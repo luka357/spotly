@@ -1,0 +1,70 @@
+@AGENTS.md
+
+# Spotly — instructions for Claude Code
+
+## Session ritual (every session)
+1. **Start:** read this file and the last entry in `PROGRESS.md`, then say what the next step is (from `PLAN.md`).
+2. **Work:** small steps, one feature per git branch (`feature/<name>`). Explain what you change and why.
+3. **End:** add an entry to `PROGRESS.md`, tick finished boxes in `PLAN.md`, commit, merge the branch.
+
+## Who you work with
+- Luka, a first-year IT student, solo developer. New to React, Next.js and TypeScript, learning as he builds.
+- **Talk to him in Georgian.** Code, comments, commit messages and file names stay in English.
+- He wants to learn the terminal: when he must run a command, show it and explain each part.
+- Prefer simple, readable code over clever code. Ask before adding a library or making a big structural change.
+
+## The product
+Spotly answers one question: **"Where should I go right now?"** in Tbilisi.
+The user talks (voice) or types their mood, plans and who they're with. Spotly either suggests a place right away
+(photos, map, a short "why this place") or asks one follow-up question (vibe, view, distance; price is low priority).
+The user can refine ("not quite, I want something with food") and get a better pick. It should feel like
+talking to a friend, not filling in a form.
+
+This week's build is a **proof of concept** to show friends. English UI only.
+
+## Stack
+- Next.js 16 (App Router) + TypeScript + Tailwind CSS
+- Data: `data/places.json` (48 places, no database)
+- Weather: Open-Meteo forecast API (free, no key). Footer must show "Weather data by Open-Meteo.com" with a link.
+- AI: Google Gemini API, free tier. Key in `.env.local` as `GEMINI_API_KEY`. Check the current official JS SDK
+  and model names in Google's docs before writing the AI code; `gemini-2.5-flash` is confirmed available on this key.
+- Hosting: Vercel Hobby (free). The same `GEMINI_API_KEY` is set as an environment variable there.
+
+## Architecture rules (do not break these)
+1. **AI never invents places.** Code filters and ranks places from `places.json` with plain rules; the AI only
+   gets a short list of candidates and may only return IDs from that list.
+2. **Structured output only.** The AI returns JSON in a fixed shape, e.g.
+   `{ preferences, followUpQuestion | null, placeIds[], reply }`. Anything that doesn't match is discarded.
+3. **All AI calls live in one module** (`lib/ai.ts`), so the provider can be swapped (e.g. to Claude Haiku) by
+   changing one file.
+4. **Guardrails:** the system prompt says Spotly only helps find places in Tbilisi; off-topic messages get a friendly
+   one-line reply that steers back. Cap message length, turns per conversation and requests per minute.
+   Gemini safety filters stay on.
+5. **Secrets stay on the server.** API keys are only used in route handlers / server code, never in client components,
+   never committed. `.env*` is git-ignored — keep it that way.
+6. **Weather logic:** rain or strong wind at the chosen time → drop `outdoor` places. Sunny and warm → boost outdoor
+   and `view`. Rained in the last 48 h → push down places with `dirtPath: true`. Evening → boost `goodInEvening`.
+   Fetch the forecast on the server and cache it ~30 minutes.
+
+## Data: `data/places.json`
+Array of places. Key fields: `id`, `name`, `category`, `district` (often null), `address`, `lat`, `lng`, `mapsUrl`,
+`rating`, `reviewCount`, `priceLevel` (text like "20–30 ₾" or null), `hours` (mon–sun strings or null),
+`busyPattern`, `amenities[]`, `photos[]` (Google image URLs, may expire), `setting` (indoor|outdoor|both),
+`occasions[]` (work|friends|date|relax|fun), `vibe` (calm|moderate|lively), `view`, `dirtPath`, `goodInEvening`,
+`summary`, `pros[]`, `cons[]`, `collectedAt`.
+Never add facts to this file that didn't come from the source. If a photo URL fails, show a neutral placeholder.
+
+## Design
+Mobile-first, minimal, modern, youthful but not childish. Designs exist for phone (Home, Conversation, Pick)
+and browser (Home, Conversation + Pick side by side).
+- Background `#F5F5F3`, text `#121212`, muted text `#5C5C58`, borders `#E2E1DC`, cards `#FFFFFF`,
+  chip background `#F0EFEB`, accent `#FF6A3D` (text on the accent is dark, never white).
+- Fonts: Inter Tight (headings, wordmark "spotly" + accent dot), Inter (body).
+- Rounded pills (999px) for inputs, chips and buttons; cards 24–28px radius; soft shadows only.
+- Home: big "Where to, right now?", one wide input, a big talk button, suggestion chips.
+- Touch targets ≥ 44px, real `<button>`/`<input>`/`<label>`, icons as inline SVG (no emoji).
+
+## Commands
+- `npm run dev` — local dev server at http://localhost:3000
+- `npm run build` — production build (run before deploying)
+- `npm run lint` — lint
