@@ -1,0 +1,2730 @@
+[
+  {
+    "id": "coffee-lab-kazbegi",
+    "name": "Coffee Lab | Kazbegi",
+    "category": "Cafe",
+    "district": "Saburtalo",
+    "address": "27 Alexander Kazbegi Ave, Tbilisi",
+    "lat": 41.7256389,
+    "lng": 44.7549732,
+    "mapsUrl": "https://www.google.com/maps/place/Coffee+Lab+%7C+Kazbegi/data=!4m2!3m1!1s0x4044731eeec32eab:0x877b88db9f471c03",
+    "rating": 4.6,
+    "reviewCount": 2781,
+    "priceLevel": "20–30 ₾",
+    "hours": {
+      "mon": "09:00–23:00",
+      "tue": "09:00–23:00",
+      "wed": "09:00–23:00",
+      "thu": "09:00–23:00",
+      "fri": "09:00–23:00",
+      "sat": "09:00–23:00",
+      "sun": "09:00–23:00"
+    },
+    "busyPattern": "Calm around opening, fills up from early afternoon and peaks 17:00–20:00, especially Tue–Wed evenings.",
+    "amenities": [
+      "outdoor seating",
+      "wheelchair accessible",
+      "good for working on laptop",
+      "toilet",
+      "bar",
+      "accepts reservations",
+      "card & NFC payments",
+      "dogs allowed outside",
+      "high chairs"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdbQmI4Fp1a5cQ8Z1tCmJq1UAFObAXmZVqD4H-W-XkkWwyPNpGidajYTCo0foLwC-KM_Yt_HBAgR3cLuttKOeCdD0FEm94sN7WpJXvzMa-7Jwz4FOHkTZmm9GXta0MzDs_7L2xz_g=w408-h272-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdqEzugu_G7Pyb8rwWmuo2w51n1oBYp9NIXtTGPfXBFHUGNcI8-xJEB-2152ZPxR5FjDxxUCL8SOJdaluKLbs4aYc_KF8tMPhv6I1uea1Wz4z7nONWffheMsxPGCrwq5UTwjpZaO-V-qmnp=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeGsOTNide_xKNOxB1HT8oL0jxAv6pMr_vOHi5JegwDMXTar1SzST047zR3p4pDBRs2UN8WwjGOhvxwIZjejXYWLq4qDrPmSBJesZBvGkMPTesIMammwpIMWG2GVSN2WYNORGbM=w224-h224-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "work",
+      "friends",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "The original Coffee Lab flagship, set by a small park with a big heated veranda and a roomy interior. It feels like a busy neighbourhood living room: remote workers by day, friends catching up over brunch and cake into the evening. Suits anyone who wants reliable specialty coffee, a full food menu and a spot to stay for hours.",
+    "pros": [
+      "House-roasted specialty coffee and strong desserts (cheesecake, cinnamon buns)",
+      "Large veranda with heaters plus power outlets inside for working",
+      "Friendly, attentive staff and long opening hours"
+    ],
+    "cons": [
+      "On the pricier side",
+      "Service can be slow or short-staffed at busy times",
+      "Some regulars feel the food got worse after menu changes"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "coffeeshop-company-garden",
+    "name": "Coffeeshop Company Garden",
+    "category": "Coffee shop",
+    "district": "Mtatsminda",
+    "address": "10 Galaktion Tabidze St, Tbilisi 0190",
+    "lat": 41.6916889,
+    "lng": 44.8014311,
+    "mapsUrl": "https://www.google.com/maps/place/Coffeeshop+Company+Garden/data=!4m2!3m1!1s0x40440d55f0b1a201:0xfd7541c80522708d",
+    "rating": 4.7,
+    "reviewCount": 1705,
+    "priceLevel": "20–70 ₾",
+    "hours": {
+      "mon": "08:30–02:00",
+      "tue": "08:30–02:00",
+      "wed": "08:30–02:00",
+      "thu": "08:30–02:00",
+      "fri": "08:30–02:00",
+      "sat": "08:30–02:00",
+      "sun": "10:00–02:00"
+    },
+    "busyPattern": "Quiet mornings, steady through the day, then busiest late at night (21:00–23:00), peaking on Saturday nights.",
+    "amenities": [
+      "outdoor seating",
+      "toilet",
+      "bar",
+      "card & NFC payments",
+      "free parking lot",
+      "good for kids"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLciZxTQZ8ZCa_-Sf7BcDsqCJ_fer-nrzxDdRYUqMDPja3t7MV-SdpR1TUW9MfUcCrxCcw3n7SXxN4esYLpDyBjWAzbAYccjMloMesy0hs_I-OLAJYSosQLIvxe5Q4uL2_O56LwYLje5Y4k=w408-h451-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeBndtntVbuhDVjlQ5Kn8MSOOoiuwueMvaY6bRtcWwlrrwojV-J1t6g01edx0p7nBb8Cp1cqZvO01gClcvkmgluL37cGr2hEg5R3WGmF48dlyHeXQB97PsxtCfDXFgHky1OgseHR7_V6UY=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeuV5yv2aR9a67F09HUUX2me4zIlUL1MLfTK7F99BRQG2UZsPKSj3w-pe_QiPYYKwtmXRdReuwgXgrG8LPqYwhLm1VzcD5f0Qe6hAY3bgKcyFMxMOGlkyd9Qb8i3ash68jcRQfPbVGEZ2sX=w224-h224-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "work",
+      "friends",
+      "date"
+    ],
+    "vibe": "lively",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A stylish, beautifully designed garden café in the centre that shifts from a calm brunch and laptop spot by day to a dim, music-driven hangout at night. It suits brunch dates, groups of friends and anyone wanting a late coffee or cocktail well past midnight.",
+    "pros": [
+      "Elegant, cosy interior and garden atmosphere",
+      "Very friendly, frequently praised waitstaff",
+      "All-day breakfast and a broad menu, open until 02:00"
+    ],
+    "cons": [
+      "Food can take a while to arrive",
+      "Wide price range, can get expensive",
+      "Gets loud and dark in the evening, less suited to focused work then"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "lui-coffee",
+    "name": "Lui Coffee",
+    "category": "Cafe",
+    "district": "Vake",
+    "address": "23-23a Ilia Chavchavadze Avenue, Tbilisi",
+    "lat": 41.709924,
+    "lng": 44.7680155,
+    "mapsUrl": "https://www.google.com/maps/place/Lui+Coffee/data=!4m2!3m1!1s0x404473325620353b:0x92250ef092d47918",
+    "rating": 4.7,
+    "reviewCount": 4292,
+    "priceLevel": "20–30 ₾",
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "busyPattern": "Near-empty overnight and early morning, busy from about 13:00 to 21:00, peaking Wednesday evening.",
+    "amenities": [
+      "free wi-fi",
+      "open 24 hours",
+      "outdoor seating",
+      "good for working on laptop",
+      "late-night food",
+      "toilet",
+      "bar",
+      "accepts reservations",
+      "kids' menu",
+      "dogs allowed"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLd9S-LBHLBOSzcjraqnc-vp5sMVDJJ0Y1qLuTNCXhKJOPOHzZRLFlzRyoe3C2avjBf1n5ldo9fIo-gxaCQ-oogRB5QGIjpHLKlYvb4N1hy4Q1l5hxeOMADfW1Dp3mYVEoTeygFF=w408-h306-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfTHauarEUX4wrvVT8O_JcwK1HYwz2bh3GHbvY6tcHdCqY5EPrQXRa3E-DuBn4bON26wEXVmppVG1_0NTB-3FVBgLxDnbpf5Nf17eohn4J-2zS1Tb9o9kmQQNiJFQHlG1RYW5QisZX4Hc2v=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLe2_Kqqjz6hBSZMzU_Hy8mkqMc-IXeCkFMZTCswdFQlvtx57zCvzLSaU7U6l30k_MUEnwweAKjDAMjyb-SOEZ2L-VV4y6jkwpwc2HECN2WSkskMZ1Ev37J3lRIbVNs4OAzQ_cjErg=w224-h224-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "work",
+      "friends",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A family-run Vake café that never closes, known for hearty portions, homemade cakes and borscht alongside good coffee. It feels casual and homey, and is a go-to for night owls, students and remote workers who need a seat at odd hours.",
+    "pros": [
+      "Open around the clock, ideal for late-night work",
+      "Large, generous portions and well-loved desserts",
+      "Free Wi-Fi and friendly staff"
+    ],
+    "cons": [
+      "Order-and-pay-at-counter; service can feel indifferent",
+      "Tables are not always cleared quickly",
+      "Coffee quality is inconsistent for some reviewers"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "cafe-mziuri",
+    "name": "Cafe Mziuri",
+    "category": "Cafe",
+    "district": "Vake",
+    "address": "Mziuri Park, Chavchavadze Street 23, Tbilisi 0179",
+    "lat": 41.7104689,
+    "lng": 44.7688908,
+    "mapsUrl": "https://www.google.com/maps/place/Cafe+Mziuri/data=!4m2!3m1!1s0x4044732da141cb63:0xbdb582c945cbd023",
+    "rating": 4.5,
+    "reviewCount": 1754,
+    "priceLevel": "10–20 ₾",
+    "hours": {
+      "mon": "10:00–22:00",
+      "tue": "10:00–22:00",
+      "wed": "10:00–22:00",
+      "thu": "10:00–22:00",
+      "fri": "10:00–22:00",
+      "sat": "10:00–22:00",
+      "sun": "10:00–22:00"
+    },
+    "busyPattern": "Calm late mornings, busiest in the late afternoon (16:00–19:00), with a strong Saturday peak around 17:00–18:00.",
+    "amenities": [
+      "free wi-fi",
+      "outdoor seating",
+      "wheelchair accessible",
+      "good for working on laptop",
+      "live performances",
+      "toilet",
+      "bar",
+      "accepts reservations",
+      "kids' menu",
+      "dogs allowed"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLej-kiYmNOlEziyMeDJYhv-2hSmf6LcOsnucEHviMujnqKD2gaU8aSHwbjDWCKJK93k0Mi1aYdexyjmUdx_4tmuQyQOAMZUXI15FPbmjg-q-D1cl9NZTH4yZEjDz92-RWO381O3xhw3Nqtk=w408-h415-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdm7q5GrIHApUSriyHYazulnsTnK4CuyiczQGJ_ccjzhhFNIwV7kse_07D2Cm40Fz0PehrpYtFJCwAY9xhg0byA0k6ACflzChpO9fedepKfmxhEFCHSGjdGUS0leLBo3A8Hy-wQbX4LCF4a=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLc5wUrGzxkWy8K0b2S8vT1RaV2cz-geDu8kC3h13FhLmLbu3--fbgc1_c0mAKcV_O-VgRQVxQ8T6el9n_Ry2_KaySUzAZn-Fm0IiEJomj8p3ZpmLPqAj2gT5fDPgM9QPKYCM0Fw=w224-h224-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "work",
+      "relax",
+      "date",
+      "friends"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A peaceful café tucked inside Mziuri Park, with tables among the trees and a cosy book-lined interior. It feels like an escape from the city, great for reading, light work or a slow coffee date, and it gets a family feel on weekends.",
+    "pros": [
+      "Tranquil green park setting with good outdoor seating",
+      "Affordable coffee, sandwiches and bruschettas",
+      "Cosy, friendly atmosphere"
+    ],
+    "cons": [
+      "Wi-Fi can be unreliable",
+      "Service can be slow",
+      "Menu availability is inconsistent"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "cityhikers-specialty-coffee",
+    "name": "CITYHIKERS Specialty Coffee",
+    "category": "Coffee shop",
+    "district": "Chughureti",
+    "address": "Dedaena park, Tbilisi",
+    "lat": 41.7015355,
+    "lng": 44.8036853,
+    "mapsUrl": "https://www.google.com/maps/place/CITYHIKERS+Specialty+Coffee/data=!4m2!3m1!1s0x40440d003d55da81:0x38755b7ff69ea07f",
+    "rating": 4.8,
+    "reviewCount": 158,
+    "priceLevel": "10–20 ₾",
+    "hours": {
+      "mon": "09:00–23:00",
+      "tue": "09:00–23:00",
+      "wed": "09:00–23:00",
+      "thu": "09:00–23:00",
+      "fri": "09:00–00:00",
+      "sat": "09:00–00:00",
+      "sun": "09:00–00:00"
+    },
+    "busyPattern": "Moderately busy most of the day; Saturday mornings and Wednesday afternoons are the peaks, and Sunday evenings pick up around 21:00.",
+    "amenities": [
+      "outdoor seating",
+      "toilet",
+      "plenty of parking",
+      "card & NFC payments",
+      "dogs allowed"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdE6SKrE8g3XqeMxw-8KNsQYzERzi-rw-g7IIRsvvJt9RvdHZL1jfGTaURpk8w-Z_mczNTBuBbteViJDMK9KIbAIVNTqSjSOUqxzmsrKD5yj4xWE8HpjtsRl1dlQJxW-wDdzOZA-gmUN2cS=w408-h544-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeC5YM_xHm4Lcf-2T4-1aFgG5nmAK42WYqFfKKJltnhNB7NR966goGh8O4IQtJDptsg6wUL0Cnlx7pmwXV3NMa1pK0-ljxyjHacShI0w_R279Z5y-nB7ykBI4YyLua8PVkjYVVmE6U2_nw=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcpCbzKPUzIeyvPMjgtlKvaxhNzLpedwJC2whOFC1K84aG-6yj5VYnHWtEcxbJmh358uBHQCklPwhK4EUyKvNzcoRuTRAkohMB_MccebKMHSQJERVVmL7EEV9MJk2BwTfuQ3LvZ5arnQQAw=w224-h224-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "work",
+      "relax",
+      "friends",
+      "date"
+    ],
+    "vibe": "calm",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A small specialty coffee kiosk-café by the river in Dedaena Park, with a few seats inside and lots of tables outdoors under the trees. It feels relaxed and charming, a great pick for a riverside coffee, brunch with a friend or a few hours with a laptop on a mild day.",
+    "pros": [
+      "Riverside park setting with plenty of outdoor tables",
+      "Excellent coffee, matcha and brunch sandwiches",
+      "Desserts and cookies reviewers keep recommending"
+    ],
+    "cons": [
+      "Very limited indoor seating",
+      "Service is occasionally cold or gets orders wrong",
+      "Experience depends heavily on the weather"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "caffeine-by-workin",
+    "name": "Caffeine by WorkIn",
+    "category": "Coffee shop",
+    "district": "Saburtalo",
+    "address": "34 Pekini Ave, Tbilisi",
+    "lat": 41.7261691,
+    "lng": 44.7685813,
+    "mapsUrl": "https://www.google.com/maps/place/Caffeine+by+WorkIn/data=!4m2!3m1!1s0x404473674f916855:0x38d9b735a0d9d12d",
+    "rating": 4.7,
+    "reviewCount": 348,
+    "priceLevel": "10–20 ₾",
+    "hours": {
+      "mon": "09:00–21:00",
+      "tue": "09:00–21:00",
+      "wed": "09:00–21:00",
+      "thu": "09:00–21:00",
+      "fri": "09:00–21:00",
+      "sat": "09:00–21:00",
+      "sun": "09:00–21:00"
+    },
+    "busyPattern": "Quieter in the morning, fills up through the afternoon and peaks 17:00–19:00; Saturdays are busy from late morning.",
+    "amenities": [
+      "free wi-fi",
+      "good for working on laptop",
+      "toilet",
+      "card & NFC payments",
+      "free street parking"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcTjxpLv1nom904PwSlaQpvBK5XqPYYOJcLdXREyqAgJN_6C6ZKC0X099UAhia9JLsa2G76JW_ukv_nVmSERK8BYEYCjKKnwy0qUc913FGQXItp91VGRMRUG-CSgNq_1SLUK1kp=w408-h544-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLco9fJeWBXs4206j2Gx2l7yo8VHuvvncLZr-kBcaIXyRo6Vpn8XVvbhsm8m8hgPfyYNSU_GiUdQkqMjxPqHdpLm29w4F7PFeG5_Nwc9yZei3hGF0HZCFsIKRMrq0ih9WRn6BesWPUFg_qgi=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeq4BICeacnEmo7cGGgVmcZgjuTACDouijWCFO6kqOth0y3Ey4H9XhJ7UEJ4m3GfvgHY-vAQCvt8Vx4zeZwh13SVkMD_IAgIDD7HOIrKf6hlGF4sLUlV_MqChp7NFGlJ5sgeXY=w224-h224-p-k-no"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "work",
+      "friends"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": false,
+    "summary": "A design-forward Saburtalo coffee shop built with remote workers in mind, with big tables, cosy corners, a booth for calls and power outlets. It feels like a stylish co-working café, best for laptop sessions with good specialty coffee and desserts.",
+    "pros": [
+      "Purpose-made for laptop work: outlets, big tables, call booth",
+      "Good specialty coffee (V60, matcha) and desserts",
+      "Attractive interior and a friendly barista team"
+    ],
+    "cons": [
+      "Often full; finding a free table can be hard",
+      "Coffee only with a small dessert selection, no real food",
+      "Hard chairs for long sessions; some inconsistent service"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "stories-tbilisi-coffee-tea",
+    "name": "Stories Tbilisi Coffee & Tea",
+    "category": "Cafe",
+    "district": "Mtatsminda",
+    "address": "9 Galaktion Tabidze St, Tbilisi",
+    "lat": 41.691683,
+    "lng": 44.8010871,
+    "mapsUrl": "https://www.google.com/maps/place/Stories+Tbilisi+Coffee+%26+Tea/data=!4m2!3m1!1s0x40440d8283744443:0x5b45dfaa486e80e4",
+    "rating": 4.5,
+    "reviewCount": 558,
+    "priceLevel": "10–40 ₾",
+    "hours": {
+      "mon": "09:00–20:00",
+      "tue": "09:00–20:00",
+      "wed": "09:00–20:00",
+      "thu": "09:00–20:00",
+      "fri": "09:00–20:00",
+      "sat": "09:00–20:00",
+      "sun": "09:00–20:00"
+    },
+    "busyPattern": "Busiest late morning to early afternoon (Sunday peaks 13:00–15:00); weekday late afternoons are usually calmer.",
+    "amenities": [
+      "free wi-fi",
+      "outdoor seating",
+      "wheelchair-accessible entrance",
+      "good for working on laptop",
+      "toilet",
+      "bar",
+      "accepts reservations",
+      "kids' menu",
+      "dogs allowed"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLde_KkwXPR2TpVhXGS-a9FFjiWCjDcKj1KA4HhRaQNAtmSwJCCljcLznCGH0p6NIC-VbCIEgdyJT55sdHH91a-zujFAqBCy7B-hPAZKYCVihY5aiYwO2lbR5FcgGp3Mhhb7DbDbem2qzGPe=w408-h612-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLf1YerD9zdyk9mwQ8I7w1T2ieF0EgbbX1bpLL4t0zCCHdunzcS4kEJSt06LNvl1kRPSdyTPylHJuOOVtzM6VIQlka8xx8nKOzsOiWhK1fUvwU8JFyWVygAISAdzMkC3DNF9j8u-nwF6yJ52=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcYda21TIdQjF8YN6QXIupTP4ecHrJ7E9XYZA6rCjKqFQXDvIlKWaOVGGfyqUYvzRsRFeYAMTXs9yg1Nr8RWFX5uoFjs8gRoUlslAsZ6MLEbzcE5ZizFiBDcQGMkOab4GGUm8RCD45RtKrV=w224-h224-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "work",
+      "friends",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": false,
+    "summary": "A tiny, cosy breakfast café in the old centre with a sunny terrace and a counter full of homemade cakes and Portuguese pastries. It feels warm and personal, popular with tourists and a good place for brunch or a few hours of work over coffee.",
+    "pros": [
+      "Generous breakfasts and much-loved syrniki and honey cake",
+      "Very friendly owners and staff",
+      "Pleasant terrace in a central location"
+    ],
+    "cons": [
+      "Small space that fills up quickly",
+      "Food quality is inconsistent for some dishes",
+      "Cooking smells can drift into the seating area"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "coffee-lab-paliashvili",
+    "name": "Coffee Lab | Paliashvili Str",
+    "category": "Coffee shop",
+    "district": "Vake",
+    "address": "24 Paliashvili Ave, Tbilisi 0179",
+    "lat": 41.7078361,
+    "lng": 44.7733923,
+    "mapsUrl": "https://www.google.com/maps/place/Coffee+Lab+%7C+Paliashvili+Str/data=!4m2!3m1!1s0x40440d6e735352fb:0x2cac644c8913c8c7",
+    "rating": 4.6,
+    "reviewCount": 555,
+    "priceLevel": "10–40 ₾",
+    "hours": {
+      "mon": "09:00–20:30",
+      "tue": "09:00–20:30",
+      "wed": "09:00–20:30",
+      "thu": "09:00–20:30",
+      "fri": "09:00–20:30",
+      "sat": "09:00–20:30",
+      "sun": "09:00–20:30"
+    },
+    "busyPattern": "Quiet right after opening, busy 13:00–17:00 every day, easing off after 19:00.",
+    "amenities": [
+      "good for working on laptop",
+      "toilet",
+      "bar",
+      "accepts reservations",
+      "card & NFC payments"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeTXzq5Mx5Y_XNH9TuovsK6sbCxmsVFIqhON8clWyw6BCQcL2VIWnBnrqY3lqDa7-3ym6AAltUv0QlUxwXjAj9aUfVvquZLEIUo_qHOsHFf_bEfoTRBD4uCY6bVN3u9q9kT5Zfu=w408-h305-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLe-MhWQac-wNZf3U9T07Mhni-xQD5kM8bQjQywQQZTzJhDWaWiJXKHBLULG_oKZcA363tR8cSENuzPar171gilp60EBngU_2i52FRTjgKsH4eNv6bZ_Ea5dNT84I3n5jeLQ6S9jR7nccBdA=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfHrmPkYsUvCdTtI7p_BabfHjJG2dhXGqMvph_aIx0WIspqFOI4M_E0xO9SvQo23sqC2iM3lKuAlqmWfMUhXHzL4SQ2UEjWx7387uEpcAfwbFcKaQ9nYQqy_u9cqy3nkA72Xhpc1w=w224-h224-p-k-no"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "work",
+      "relax"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": false,
+    "summary": "A modern, quiet Coffee Lab branch in Vake with comfortable tables, low background music and good Wi-Fi. It feels calm and focused, and suits people who want to work or study for a few hours over brunch and carefully made coffee.",
+    "pros": [
+      "Comfortable seating, good Wi-Fi, quiet atmosphere for work",
+      "Strong brunch menu (shakshuka, eggs Benedict, cinnamon buns)",
+      "Warm, English-speaking staff"
+    ],
+    "cons": [
+      "Some find the house coffee too bitter",
+      "Occasional slow table service",
+      "No outdoor seating and street parking is hard"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "okro-coffee-roastery-and-bakery",
+    "name": "OKRO Coffee Roastery and Bakery",
+    "category": "Coffee shop",
+    "district": "Vake",
+    "address": "12 Iakob Nikoladze St, Tbilisi 0179",
+    "lat": 41.7094078,
+    "lng": 44.7820775,
+    "mapsUrl": "https://www.google.com/maps/place/OKRO+Coffee+Roastery+and+Bakery/data=!4m2!3m1!1s0x40440da2ba4d07e5:0xacc5ae311adaad37",
+    "rating": 4.4,
+    "reviewCount": 468,
+    "priceLevel": "10–40 ₾",
+    "hours": {
+      "mon": "08:00–18:00",
+      "tue": "08:00–18:00",
+      "wed": "08:00–18:00",
+      "thu": "08:00–18:00",
+      "fri": "08:00–18:00",
+      "sat": "08:00–18:00",
+      "sun": "08:00–18:00"
+    },
+    "busyPattern": "Quiet at 08:00–09:00, peaks around midday to 15:00, with Saturday 14:00–15:00 the busiest.",
+    "amenities": [
+      "outdoor seating",
+      "dedicated laptop areas",
+      "toilet",
+      "bar",
+      "card & NFC payments",
+      "dogs allowed inside"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcN5MIgil1TjPE6uzCOFzvtkIjQhfBl05BdVghp3SqlYS7ILlDjXQ6ZCYltMHqZkYMBHCXL2Wow_BwExPyvqcF5S0OM-S70hXoYFkUCl1I5RcPw9zeJAUKJColnBnw-mLD5mwNQ=w408-h271-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeQWKuJSlM1mykQJ1EYvNLQxIqyOEoCOe1BdW85rYOWkYpNO2OXB0vgGbOnrcp4gQExmg8yubf66Xwv29y7zln553TXuONc2a-UjM-CrknMftHB3F7_HGClHx2HftLs0XWw7CGCPsKFu8pi=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfYuHTU7JbpRWkZOc9eHgDcCMhiN2AsnaQb_ykFYI9bO8q35BCEkWvLqQGoRX_5OEY_t9ultYM2NrUFMTC4F1fHFMNwPe3c3woQarPNXAm3G8lDi0ap3LpBEmuUhiws84Ge_C7a2kGvjvdf=w224-h224-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "work",
+      "relax",
+      "friends"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": false,
+    "summary": "A large, bright roastery-bakery with an open central bar and an industrial feel, where you can watch the baristas work. It feels spacious and calm, good for reading, quiet meetings and pour-over fans; laptops are only allowed in designated areas.",
+    "pros": [
+      "High-quality specialty coffee and pour-overs",
+      "Spacious, airy room with lots of daylight",
+      "Strong pastry and bakery selection"
+    ],
+    "cons": [
+      "Laptops restricted to dedicated tables",
+      "Food is pricey and hit-or-miss",
+      "Staff sometimes come across as unfriendly; closes at 18:00"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "bnkr-specialty-coffee-roasters-janashia",
+    "name": "BNKR specialty coffee roasters",
+    "category": "Coffee roastery",
+    "district": "Vake",
+    "address": "26 Simon Janashia St, Tbilisi",
+    "lat": 41.7056732,
+    "lng": 44.7814234,
+    "mapsUrl": "https://www.google.com/maps/place/BNKR+specialty+coffee+roasters/data=!4m2!3m1!1s0x40440d2ab8c06059:0xe253ddf4fff2aaef",
+    "rating": 4.5,
+    "reviewCount": 261,
+    "priceLevel": null,
+    "hours": {
+      "mon": "09:00–22:00",
+      "tue": "09:00–22:00",
+      "wed": "09:00–22:00",
+      "thu": "09:00–22:00",
+      "fri": "09:00–22:00",
+      "sat": "10:00–22:00",
+      "sun": "10:00–22:00"
+    },
+    "busyPattern": "Quiet late mornings and early afternoons, getting busier from 17:00 with evening peaks around 19:00–21:00.",
+    "amenities": [
+      "wheelchair-accessible seating",
+      "gender-neutral toilets",
+      "card & NFC payments",
+      "dogs allowed",
+      "resident cats"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcrt0U_fT8nZ9jjerSzEwrQ4une3MWcBy3ZQ3L3vWaDEzO8QfvCPaQfvK1fOyovxnfvvw1xbtu3tJOutAZQmHeg2dtb1tL7rPR3vq-jadpXeY0oqRejYaNdDjsVkGmfaJkBwJsiyQ=w426-h240-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdeF1qlxAC6l2VKaBrOJrBs4-Oo8YsN2Zj9dPKMqAfxJQyfngmLN5eUgH5OKMME_RQiXefQDNeMNXEeUzzNDkS9kR5xkWD7Zhfci7cDl7ZUZCRLiam7OVG1pjbBmIw3385q0rvSb3mmEcmW=w224-h224-p-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T95oEM1YB-IEGPTrz-qV56C4a1HHz5-H7ouMriVqiFIQGTxnGHW6ZsE73VY51z6by1w1GAahcSK_GJOppGfhWTSVpZ4oUjMBAvC3rW9S-UctrGreDtokFKOHfmxL3-jqIIswCvyQ=w529-h298-k-no"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "work",
+      "relax"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A quirky, quiet specialty roastery with resident cats, cat-themed art and a wide choice of beans for pour-overs. It feels laid-back and a bit bohemian, and suits coffee nerds and laptop workers who want a calm spot that stays open until 22:00.",
+    "pros": [
+      "Wide bean selection; signature pomegranate Chemex and V60",
+      "Calm, laptop-friendly atmosphere with good internet",
+      "Friendly baristas and charming resident cats"
+    ],
+    "cons": [
+      "Upstairs seating is cramped with small tables",
+      "Limited food, and some desserts disappoint"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "terrace-bar-tbilisi",
+    "name": "Terrace Bar Tbilisi",
+    "category": "Lounge bar",
+    "district": null,
+    "address": "7 Doki Turn, Tbilisi 0102",
+    "lat": 41.7014255,
+    "lng": 44.8105828,
+    "mapsUrl": "https://www.google.com/maps?cid=12213393456083551106",
+    "rating": 4.8,
+    "reviewCount": 2629,
+    "priceLevel": null,
+    "hours": {
+      "mon": "19:00–05:00",
+      "tue": "19:00–05:00",
+      "wed": "19:00–05:00",
+      "thu": "19:00–05:00",
+      "fri": "19:00–05:00",
+      "sat": "19:00–05:00",
+      "sun": "19:00–05:00"
+    },
+    "busyPattern": "Opens at 19:00 and fills up towards 22:00–23:00, busiest on Friday and Saturday nights.",
+    "amenities": [
+      "free wi-fi",
+      "outdoor seating",
+      "rooftop seating",
+      "accepts reservations",
+      "live music",
+      "dogs allowed",
+      "good for kids",
+      "wheelchair accessible: entrance and car park"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfm9oXg8iLpDhQAPQgoaLxaE5_Ea617Pe_RL5SnCeOqrpK3cMAtu3hvS55s5Fag9469eA0yyH3pZRih00syKXzupCny1buz8BS8LctMHZO0chYRwjgyYHvmpMp381d4MUy2X52FyD80CtBd",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLccigakzt7st08Qot1AC_X46hcndcPXZ0gAmQ3ss_Cutg8GV6v4EYBoSyveg8v33etG4s2yV1rOKfNHOJIyb076q30kh2QlLR6pYkVYze374TzOvuBg2e7xsI-0oGf3SUQtE7uLcty5rZHY",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeL5qUXsaCsfAfwvWxXfZhQshXa_MClTDNthiXP7SMsCtAgofrvjahv-RjL3uhAoMwarvrZ8AZJUR3OaSrdw-j-jBX0ibK7YEinSwupc9SPBEKJy5Bwhz2AXMjb4LdxOj6_Brez"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "friends",
+      "date",
+      "fun"
+    ],
+    "vibe": "lively",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A hillside lounge terrace above the Old Town that only opens at night, with a sweeping panorama of the city lights. Evenings mix cocktails, Georgian grill dishes, hookah and music, sometimes with dancing. Best for groups of friends or a date who want a view-led night out.",
+    "pros": [
+      "Panoramic night view over Tbilisi",
+      "Friendly, attentive bar staff and good cocktails",
+      "Atmospheric late-night setting open until early morning"
+    ],
+    "cons": [
+      "Steep, narrow walk up to reach it",
+      "Hookah service and drink waits criticised by some",
+      "View is the main draw; food/drinks feel pricey to some"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "sky7-terrace-lounge-bar",
+    "name": "Sky7 Terrace & Lounge Bar",
+    "category": "Bar",
+    "district": null,
+    "address": "9 Vakhtang Gorgasali St, Tbilisi 0105",
+    "lat": 41.6886757,
+    "lng": 44.8134749,
+    "mapsUrl": "https://www.google.com/maps?cid=9927145306472234245",
+    "rating": 4.4,
+    "reviewCount": 392,
+    "priceLevel": null,
+    "hours": {
+      "mon": "17:00–02:00",
+      "tue": "17:00–02:00",
+      "wed": "17:00–02:00",
+      "thu": "17:00–02:00",
+      "fri": "17:00–02:00",
+      "sat": "17:00–02:00",
+      "sun": "17:00–02:00"
+    },
+    "busyPattern": "Quiet after opening at 17:00, busiest 22:00–23:00 most nights, with Thursday the peak.",
+    "amenities": [
+      "free wi-fi",
+      "outdoor seating",
+      "rooftop seating",
+      "accepts reservations",
+      "live music",
+      "good for kids",
+      "wheelchair accessible: entrance, seating, toilet and car park"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeS49PLxhfmuGibH_-ydA4iAkc7gBBidsfxcm-18GrImlPYgOesxsY4eZaMgHIPXgSfliFZ1DwBJdBE76QgRtj4cSuOmPGvy7HLq3Ln--H2mZHp7oqyKSn6jIh0DtM80OQ_P54DH24y4Rc",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeuHfJHe2WpsrZui-BnrP9dDSYfDI5LzUo2HeHFMgt0gHnOP0K0xakDiLN6PSgBwNam8bMbN4smx_aTBHs05s5Fc1FHL0t116QMINdwS19uAlOPqEZ4LaP87Ukof-daPSNgLOjCvsO-4mqz",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLc3j9Nlg1Tm38PznJmTePww17fkMk0Tzy3vKsanYXo0bT4UNSC8BmstudGexPNq8D-LyyP8milziJQ41xNQv73T5J9PtEDyJ1y3_b8EmMX-aqrCex2o-Z3X27sqKK91qxdd1IVLhEIH4CX5"
+    ],
+    "setting": "both",
+    "occasions": [
+      "friends",
+      "date",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "The rooftop lounge of the Mercure Old Town hotel, with a 360° view taking in Narikala fortress and the cable car. Comfortable couches, cocktails, shisha and a fairly broad food menu make it an easy evening spot. Suits friends or couples who want a relaxed drink with a view near the Old Town.",
+    "pros": [
+      "360° view over the Old Town and fortress",
+      "Good cocktails and tasty food",
+      "Comfortable lounge seating and pleasant service"
+    ],
+    "cons": [
+      "Smoking/shisha can make it smoky",
+      "Service and food can be slow",
+      "Somewhat pricey and limited menu for some"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "rolling-stone-rooftop-bar",
+    "name": "Rolling Stone Rooftop Bar",
+    "category": "Bar",
+    "district": null,
+    "address": "31 Shota Rustaveli Ave, Tbilisi 0108",
+    "lat": 41.7030824,
+    "lng": 44.7939531,
+    "mapsUrl": "https://www.google.com/maps?cid=11438056386262274039",
+    "rating": 4.7,
+    "reviewCount": 123,
+    "priceLevel": null,
+    "hours": {
+      "mon": "08:00–01:00",
+      "tue": "08:00–01:00",
+      "wed": "08:00–01:00",
+      "thu": "08:00–01:00",
+      "fri": "08:00–01:00",
+      "sat": "08:00–01:00",
+      "sun": "08:00–01:00"
+    },
+    "busyPattern": "Quiet during the day and early in the week, busiest on Friday and Saturday around 22:00–23:00.",
+    "amenities": [
+      "outdoor seating",
+      "rooftop seating",
+      "accepts reservations",
+      "live music"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLd267w6qKRUHX4MEY83VyiyagK9v4Qn1jmuHVKiX1olDizfsi31lgUnFYCpII5-lYHkJ7YqZI76f8vkuEf0xra1mz9xQ5jY780qkNwHnzUiOYOJqQcl7Z2yA-drozcmdIQ0rBUBqDZP4qsW",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcx4os-JCVcAjsTfPBB9D3ab59vbc4Ixb8EF1EsTfYTALG0v8bWfJ30VhvNjfDBe5zhfRV_xDJ_uoIK-RdjEi0KcKsZabXG8WTM3MZxM1lWjqcQboYZpZ3mNRm6LuiggU_X2rg54u4AqGJm",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcmzPVZ_im-SAjLYb9kV--UXvmaDokFFdyjCa4EYRiAk8UawvIw0Nla9XFLW2O2urfJIggQIoHQhK1LjhSofIUsP_Jac_PnWw0IlhVrKXDszz0fEwcHEaNuHr6zHkc29u7Wti_voDBp1nd3"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "friends",
+      "date",
+      "fun"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A stylish rooftop terrace on Rustaveli Avenue with views over central Tbilisi, serving brunch by day and cocktails by night. Reviewers repeatedly praise named staff and a polished, hospitable service. Works well for celebrations, dates or drinks with friends in the city centre.",
+    "pros": [
+      "Very friendly, professional staff",
+      "Beautiful central rooftop view",
+      "Good drinks and pleasant atmosphere"
+    ],
+    "cons": [
+      "Reports of unannounced closures (e.g. for brunch)",
+      "Some guests refused entry at the door",
+      "A few found it mediocre for the price of the experience"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "oxygen-bar",
+    "name": "Oxygen Bar",
+    "category": "Bar",
+    "district": null,
+    "address": "1 Rose Revolution Square, Tbilisi 0108",
+    "lat": 41.7038268,
+    "lng": 44.7938854,
+    "mapsUrl": "https://www.google.com/maps?cid=9789204763471743990",
+    "rating": 4.7,
+    "reviewCount": 82,
+    "priceLevel": null,
+    "hours": {
+      "mon": "12:00–02:00",
+      "tue": "12:00–02:00",
+      "wed": "12:00–02:00",
+      "thu": "12:00–02:00",
+      "fri": "12:00–02:00",
+      "sat": "12:00–02:00",
+      "sun": "12:00–02:00"
+    },
+    "busyPattern": "Opens at noon and stays fairly steady; evenings around 20:00–23:00 are typically busiest, with some busy weekend afternoons.",
+    "amenities": [
+      "outdoor seating",
+      "rooftop seating",
+      "accepts reservations",
+      "live music"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdBrr7r7FaIQ3zZUy5w5Gj2aKkwxBmZRGbaygi_9d1XvjLK5IdvnBdsHfV9NMou6E39Go5XQnWolc4lXJEHuS9XyA_MzLDBJnM1BO3H3xAXqOvIhdnYBzpblusXH2RQuyW90rXu",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfdziXlelHk7kQl8UriBPWdvohvJbJFc3EdmtDceE589HVrV_oPCIX7FW11DxUYLMxRmQTwidcAvtLXTr856y_vLbB7rgw1C2e2SXUg1WD3vby8Q7PqPDs-E2aLpP06FbixMSWZaw",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfA3X9OVo_dUxwGhHOY9yv2m5Y2HUw1aXil-hlpbersn5_xiH0xzIA2DXd05ZU_LW8X6vDD1hkTkklibUbMnrVpqCjkUSKXrxqRw5ol9DcgY5tlvgIJGAj2S5PjjTpeHRS2SqeXs38KC7yt"
+    ],
+    "setting": "both",
+    "occasions": [
+      "date",
+      "relax"
+    ],
+    "vibe": "calm",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A top-floor hotel bar on the 18th floor of the Radisson Blu Iveria, overlooking Rose Revolution Square and the city. Music is kept at a conversational level, so it feels cosy and quiet rather than party-like. Good for a calm cocktail, a date or a solo drink with a view; sushi from the hotel kitchen is a bonus.",
+    "pros": [
+      "High-floor view right in the city centre",
+      "Skilled bartenders and good cocktails",
+      "Cosy, quiet atmosphere with moderate music"
+    ],
+    "cons": [
+      "Occasional complaints about unfriendly service",
+      "Food is limited/bar-style for some",
+      "Hotel-bar pricing"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "tiffany-bar-and-terrace-tbilisi",
+    "name": "Tiffany Bar and Terrace Tbilisi",
+    "category": "Restaurant",
+    "district": null,
+    "address": "Mari Brose Street, Tbilisi 0108",
+    "lat": 41.701853,
+    "lng": 44.799868,
+    "mapsUrl": "https://www.google.com/maps?cid=13623037485025268020",
+    "rating": 4.7,
+    "reviewCount": 2267,
+    "priceLevel": null,
+    "hours": {
+      "mon": "11:50–23:45",
+      "tue": "11:50–23:45",
+      "wed": "11:50–23:45",
+      "thu": "11:50–23:45",
+      "fri": "11:50–23:45",
+      "sat": "11:50–00:00",
+      "sun": "11:50–23:45"
+    },
+    "busyPattern": "Busy from afternoon onwards, peaking around 20:00–22:00 most days.",
+    "amenities": [
+      "free wi-fi",
+      "outdoor seating",
+      "rooftop seating",
+      "accepts reservations",
+      "live music",
+      "good for kids",
+      "wheelchair accessible: seating, toilet and car park"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcqIHRFtoaCzqfNbvE4q_PdAcx3PXks9oBXZUAu3_vu0NPZIiYpY00bHRDs0TC46LluEqZgV6Cp5qEWlSgOGHGEEvSliqSdxIkfTuvyZkDEmmLa3-jGP4E1bKPYPzanN8KCRHPI",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLekXMjXmzSXaqfCHQTtrzIR691tLziKp1huv_qIAkWpOnAiv4sx5pQBM-cfCMYWQfTdn1ESVgCmIt9F6g0x6CWYhPcbKSokNOqklXZNcpAwYQD45PtLZBRgN8_5Nw6NRo01ObM_vC7lyTVT",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfnmHUFf_pJYgXgxjvWUC2E_vdtr0nHMg54EUyaBLnQAz3Eaqms_hdeuYs7x_wq-TEmccWgG29x1jmUMacUwOnDRwv4NY3eBWeX9Hd5zP_ZwsJ7d6g9qIsq7aXwSxfLbO637pF2"
+    ],
+    "setting": "both",
+    "occasions": [
+      "date",
+      "friends",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A romantic café-restaurant with a rose-decorated terrace above the city, known above all for its desserts, waffles and coffee. Daytime feels relaxed and pretty; evenings add city lights and live music or DJ sets. Ideal for dates, brunch with friends or a sweet treat with a view.",
+    "pros": [
+      "Excellent desserts, waffles and coffee",
+      "Charming flower-decorated terrace",
+      "Warm, attentive service"
+    ],
+    "cons": [
+      "Main dishes are inconsistent for some",
+      "Reservations recommended at busy times",
+      "Occasional service/attitude complaints"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "cloud-9",
+    "name": "Cloud 9",
+    "category": "Cafe",
+    "district": null,
+    "address": "11 Alexandre Chavchavadze Turn, Tbilisi",
+    "lat": 41.6996351,
+    "lng": 44.7929572,
+    "mapsUrl": "https://www.google.com/maps?cid=7192630612009078986",
+    "rating": 4.5,
+    "reviewCount": 166,
+    "priceLevel": null,
+    "hours": {
+      "mon": "Closed",
+      "tue": "18:00–01:00",
+      "wed": "18:00–01:00",
+      "thu": "18:00–01:00",
+      "fri": "18:00–01:00",
+      "sat": "18:00–01:00",
+      "sun": "18:00–01:00"
+    },
+    "busyPattern": null,
+    "amenities": [
+      "outdoor seating",
+      "rooftop seating",
+      "accepts reservations",
+      "live music"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfaxXxJ00Ld8noXoz8uGWdLQGA1eXXhqiZ8QLQ9Z7ASzG52xAHcD-Isb6Yf9QP0Z_fJYtZ22jfSFiJ-VQF93fqMRtyCD3vWupXbKSbdO3BaAVl3l9anhmVbj6VhgAtthxG2Ske2XfMNMBr1",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcOYduw-zpv1IcLEUzIZ6wdh7ZIwljGjlgBTsy5hVIFqkvnj_e1Voecp-aJOWm8tVzfPyccvw6PSqpFv07BP_lUJZWADaHeZ7LdaDbu1-7xl56z-N7o8meePAqmmlNeyqi7bSOQVQ",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLceLVUnJMpxyMfkO6Ld1OkzOfzXPiw9s-PvWwm1J98vSgGSuZGOYbuDlND4sgT1Lm5w8xWBe76wg4ZInoMiM-6Zmd9a748n3Th-lUJhYSRjMkNOO_mVtKbfoIbbjdZgXrpXsHEaS-TopfDh"
+    ],
+    "setting": "both",
+    "occasions": [
+      "friends",
+      "fun"
+    ],
+    "vibe": "lively",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A hidden rooftop café-bar that feels like a house party with a view, with DJs on weekends, board games and occasional live music. It can be hard to find and involves stairs, but regulars love the homely, laid-back crowd. Best for friends looking for a casual, music-driven evening.",
+    "pros": [
+      "Great city view from the rooftop",
+      "Friendly, homely atmosphere with DJs and games",
+      "Reasonable prices for drinks"
+    ],
+    "cons": [
+      "Hard to find, with poor signage and stairs",
+      "Food and cocktails are average for some",
+      "Inattentive service and loud music complaints"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "rum-roof-kitchen-and-bar",
+    "name": "RUM ROOF KITCHEN AND BAR",
+    "category": "Bar",
+    "district": null,
+    "address": "4 Galaktion Tabidze St, Tbilisi 0105",
+    "lat": 41.6920914,
+    "lng": 44.8012786,
+    "mapsUrl": "https://www.google.com/maps?cid=5236377088176745642",
+    "rating": 4.5,
+    "reviewCount": 235,
+    "priceLevel": "20–60 ₾",
+    "hours": {
+      "mon": "16:00–01:00",
+      "tue": "16:00–01:00",
+      "wed": "16:00–01:00",
+      "thu": "16:00–01:00",
+      "fri": "16:00–01:00",
+      "sat": "16:00–01:00",
+      "sun": "16:00–01:00"
+    },
+    "busyPattern": "Opens at 16:00; busy from early evening, with peaks between 18:00 and 22:00 and Saturday/Sunday nights the fullest.",
+    "amenities": [
+      "free wi-fi",
+      "outdoor seating",
+      "rooftop seating",
+      "accepts reservations",
+      "wheelchair accessible: entrance, seating, toilet and car park"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcX3Kh_cpr2FSUxtFjK2QvhPhiZuuJ6OAwG_o-uPJ248vVFbKw54f3YLg4lyMbXqKERK8ZGwhF-DRFHWUuHSWF4j1AgSVa86SuPNKnfWQc6Eaiy2GALbvzUh1JjegUKoPD_KPaS",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcnxTCW_Bb9K1XTVGjTWGVtDIk97xx5RHR57mveYu0PJ07mrSMjaYkXZ62KXkP9iMn3dvte4xOBiWTZJwTsTykOSgTuhsBnWWnmCsON93-VAly36YhPTAO1ITe2PfKAzlErwo-ryiSez8WX",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdPeP1qif8bjhm4x94Symxr3XQz-M1SswLy-ueLh8R-dqPWiMW68Y-bbgjSWcwNihviVSr1175Bu4HAurCi8NiWNuPMRiHghggSztI56RoRUcsUqHEKpJ7LwU0K_Ws_xLSVVZi9jw"
+    ],
+    "setting": "both",
+    "occasions": [
+      "friends",
+      "fun",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A quirky rooftop kitchen and bar on the 5th floor of the Ibis Styles near Freedom Square, built around rum cocktails. Board games, chess and sports screenings give it a playful, social feel, with a city view and fresh air. Good for casual drinks with friends; large groups ordering food should expect waits.",
+    "pros": [
+      "Creative rum cocktails",
+      "Fun extras like board games and sports",
+      "Friendly bartenders and relaxed vibe"
+    ],
+    "cons": [
+      "Very slow food service for groups",
+      "Dishes sometimes arrive cold",
+      "Strong sun on the terrace during the day"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "see360-restaurant",
+    "name": "See360 Restaurant",
+    "category": "Restaurant",
+    "district": null,
+    "address": "24 Betlemi St, Tbilisi 0105",
+    "lat": 41.6895008,
+    "lng": 44.8066935,
+    "mapsUrl": "https://www.google.com/maps?cid=2098845119267808258",
+    "rating": 4.9,
+    "reviewCount": 4916,
+    "priceLevel": "100+ ₾",
+    "hours": {
+      "mon": "08:00–11:00, 13:00–00:00",
+      "tue": "08:00–11:00, 13:00–00:00",
+      "wed": "08:00–11:00, 13:00–00:00",
+      "thu": "08:00–11:00, 13:00–00:00",
+      "fri": "08:00–11:00, 13:00–00:00",
+      "sat": "08:00–11:30, 13:00–00:00",
+      "sun": "08:00–11:30, 13:00–00:00"
+    },
+    "busyPattern": "Quieter in the morning and afternoon, busiest around 21:00 every evening, especially Friday and Saturday.",
+    "amenities": [
+      "outdoor seating",
+      "rooftop seating",
+      "accepts reservations",
+      "live music",
+      "wheelchair accessible: seating and toilet"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdZkxNcF2QHaLqEd4Eke700bZnb06tbrkZhmO6-SIHTW8CWo9Rnlm3IzrZgJTCNvJwlE4MbG2Ue4W3ogmSzZ68jhx9MP9LkYKApaYrlKqN6qwsUO2yppUbfi0zi8uuGQZD3rA4kYau3GkE2",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfM6Avhk7EnfZpSw1qEzg1aaCL9YuPOF51NqaPUm17i1IzdRwafQsNR613MJUf_4iXgtP2TbDsGHxDMw-t06MAYPZcLIg-tsFnLUY7uw73YExmsfYEcD19QL1u6QYJrUDQEl-5KaYzP5tyC",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfHNhz-oaLYuKtDBZfh96pJWja5VT3p0xtp0zTB5TL36sprcthkEZfdhhg5qyy60J57Gz6aWFky_V2SPAu_4XvdcN_9HwKdwfnIx2TM7euUYEajmRC3KHJoIeHVYLGlpeARCFQ1"
+    ],
+    "setting": "both",
+    "occasions": [
+      "date",
+      "friends"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "An upmarket rooftop restaurant in Old Town's Betlemi area with a 360° panorama, Georgian cuisine and evening live music, sometimes with traditional dancing. It is a classic choice for celebrations, anniversaries and special dinners. Booking an outdoor table in advance is the way to get the best view.",
+    "pros": [
+      "Stunning panoramic Old Town view",
+      "Very warm, attentive service",
+      "Live music in the evenings"
+    ],
+    "cons": [
+      "Expensive (100+ ₾ per person)",
+      "Some dishes served lukewarm or underwhelming",
+      "Limited breakfast options"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "weather-report-sky-bar",
+    "name": "Weather Report Sky Bar",
+    "category": "Bar",
+    "district": null,
+    "address": "Pullman Tbilisi Axis Towers, 37M Ilia Chavchavadze Ave, Tbilisi 0179",
+    "lat": 41.7116953,
+    "lng": 44.7559126,
+    "mapsUrl": "https://www.google.com/maps?cid=13673629621611194995",
+    "rating": 4.3,
+    "reviewCount": 258,
+    "priceLevel": null,
+    "hours": {
+      "mon": "17:00–02:00",
+      "tue": "17:00–02:00",
+      "wed": "17:00–02:00",
+      "thu": "17:00–02:00",
+      "fri": "17:00–05:00",
+      "sat": "17:00–02:00",
+      "sun": "17:00–02:00"
+    },
+    "busyPattern": "Often quiet early in the evening, building after 21:00; Friday late night (~23:00) is the busiest.",
+    "amenities": [
+      "free wi-fi",
+      "accepts reservations",
+      "live music",
+      "wheelchair accessible: entrance, seating, toilet and car park"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLf8-DiWoFDY4bebcO2wL6fQWTwTAJ2pX33Gd56H4amSrroUBtjS7iY5CN4pQdjyvwbr_KTCGMWLGgaLjuixeojJdcbXY-dGzuC8D1dZEOvO1sjqZ__Qyzgr9f20BgVCvXdG8hgMb_ecF-GS",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeh90UcSEabZDFNpJe3wxoWyhYh18_KjXaTVQ5yO7tW9kRYtqduIeysAVq0RHW6wfKlujyvrce-UX07XfMSUMp2jbK8IPnYFOTY2PJpQSpxL4GWDumEvq7AGZ-tTfoWYWGWMyNDn0sBlfc",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLe6hXn902NCQ_Q_mgsEUzMb65AsAo-sOlPCl1Gz9e7a3N-rJR96MQKF0UuHw2bb-z2Jh3fsx_zRqnhrg116C90YhXgYvh_EWSk7CbJf1cyQrfAuZhWOzMiL7c_DfaMtCOplEF3Rn7vE410"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "date",
+      "friends",
+      "fun"
+    ],
+    "vibe": "lively",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A sky bar on the 37th floor of the Pullman Axis Towers in Vake, billed as one of the highest bars in the city, with sweeping panoramic windows. Expert mixologists are the star; later at night it turns into a music and party venue, with entry fees on some event nights. Best for a special cocktail with a view or a dressed-up night out.",
+    "pros": [
+      "Spectacular high-altitude city panorama",
+      "Top-quality cocktails from skilled bartenders",
+      "Polished, friendly service"
+    ],
+    "cons": [
+      "Entry fees on event nights",
+      "Loud music late at night",
+      "Uncomfortable furniture and slow food for some"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "144-stairs",
+    "name": "144 Stairs",
+    "category": "Restaurant",
+    "district": null,
+    "address": "14 Salami St, Tbilisi",
+    "lat": 41.688461,
+    "lng": 44.807402,
+    "mapsUrl": "https://www.google.com/maps?cid=6330762924461173247",
+    "rating": 4.6,
+    "reviewCount": 1231,
+    "priceLevel": "20–80 ₾",
+    "hours": {
+      "mon": "12:00–00:00",
+      "tue": "12:00–00:00",
+      "wed": "12:00–00:00",
+      "thu": "12:00–00:00",
+      "fri": "12:00–00:00",
+      "sat": "12:00–00:00",
+      "sun": "12:00–00:00"
+    },
+    "busyPattern": "Moderate in the afternoon, busiest around 19:00–22:00, with Thursday and Saturday the peak nights.",
+    "amenities": [
+      "wi-fi",
+      "outdoor seating",
+      "wheelchair accessible: entrance, seating and car park"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLejgtVjGJnvRTKl60KioVIEYHgoQ7UtkjSYmerLTVO8q21Tt2Bc14YGi-AyzlrS8_sbnCOqN1lnaqWMa_RpTbWJpyVtDQU1cP-zBNRL3p_vnWRk6KAKI3pnzpV1ej-bqc0uQAVRFQ",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeV7BVbyzSAHZan4a4ZJJdAlLxf3pEmxPdDh9BQf6pDDFZ5KdluUdTAifK8dlXUymKCLyXRrjDqXW4H59ioy0b7qGZu1zFiqkH_tEJ3AX2H9llY7yfY0kpR-BKHdawMaprxm4TqQ4zkNsQ",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLe6L4CPusGLSVys3AK_nI9Dw3VY4pF3dFGhBL7GNC7-qnRwDWT8E2sxaqmh9s2I1ZfeJHqlHxmnIoXmL8Onzm5Oboj_XQ3OmnkupGYITczoG0DlsypCq0CpURc-i6p7Vs2zyTY"
+    ],
+    "setting": "both",
+    "occasions": [
+      "date",
+      "friends",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A hillside terrace restaurant near Narikala fortress, reached by a steep climb, with a postcard view over the Old Town. Georgian classics like shkmeruli and khinkali get strong praise, and the city lights make dinner here memorable. Suits couples and travellers wanting a scenic Georgian meal.",
+    "pros": [
+      "Outstanding view of the Old Town, especially at night",
+      "Very good Georgian food",
+      "Friendly, helpful staff"
+    ],
+    "cons": [
+      "Steep streets and many stairs to reach it",
+      "View-side tables fill up early"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "bistro-conili",
+    "name": "Bistro Conili",
+    "category": "Georgian restaurant",
+    "district": null,
+    "address": "23 Abano St, Tbilisi 0105",
+    "lat": 41.6881017,
+    "lng": 44.8105895,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=41.6881017,44.8105895",
+    "rating": 4.9,
+    "reviewCount": 1001,
+    "priceLevel": "30–80 ₾",
+    "hours": {
+      "mon": "11:00–23:00",
+      "tue": "11:00–23:00",
+      "wed": "11:00–23:00",
+      "thu": "11:00–23:00",
+      "fri": "11:00–23:00",
+      "sat": "11:00–23:00",
+      "sun": "11:00–23:00"
+    },
+    "busyPattern": "Steady from lunchtime, busiest 19:00–21:00; Monday and Thursday evenings are calmer.",
+    "amenities": [
+      "wifi",
+      "outdoor seating",
+      "wheelchair accessible",
+      "reservations",
+      "dogs allowed",
+      "takeaway",
+      "delivery"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcDBnyLrf0hMRPgpzzJTkD_gw75dYluZaSSdPnzTfOGvkw5XiO46mr8AFvtcVMQOPXj-dJIM_WqmkB0wperiX7St0tB8dtXwUezJVs34VX8-DxSe-FTA58oG43e1yqlA1xP375u=w519-h240-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeLlAc2paNZ6b2_JFWiTgjuGrltba9jLePxLlZUusDK7QQbPcHeEgzBNKcacK3XOFb5cfPnBVKb95vi16RzV2h_FJcH1mnMgBrzZ3K-W90ZYtKYYFhoXAw7GWiCtOY-CFVHeOOafO2Ys90=w408-h408-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfGecL5ZEjxoAudgYRTw2z2YFGwHqXX-UEtlzBAx3ry3pBBIc1FueWgfZWSTKQ0vXFpqD5KNbPgWU1sBeNrqrELvqV-mk6dWwTDe5VBuOq_9Puge55PU1mXgRZeQQ4kNAK3I-TP=w408-h408-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "date",
+      "friends",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A small, warm Georgian bistro in the sulfur baths area where staff take time to explain dishes and how to eat them. It suits couples and small groups who want honest, well-made Georgian food in a relaxed setting.",
+    "pros": [
+      "Excellent classic Georgian dishes (khinkali, khachapuri)",
+      "Very friendly, helpful staff",
+      "Good value for the quality"
+    ],
+    "cons": [
+      "Small space, can fill up at dinner",
+      "Parking nearby is hard to find"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "van-goghi",
+    "name": "Van Goghi",
+    "category": "European restaurant",
+    "district": null,
+    "address": "24 Mikheil Zandukeli St, Tbilisi 0179",
+    "lat": 41.7041021,
+    "lng": 44.7864987,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=41.7041021,44.7864987",
+    "rating": 4.8,
+    "reviewCount": 2220,
+    "priceLevel": null,
+    "hours": {
+      "mon": "13:00–00:00",
+      "tue": "13:00–00:00",
+      "wed": "13:00–00:00",
+      "thu": "13:00–00:00",
+      "fri": "13:00–00:00",
+      "sat": "13:00–00:00",
+      "sun": "13:00–00:00"
+    },
+    "busyPattern": "Calm early afternoons, picks up after 18:00 and peaks 20:00–21:00, busiest on Friday and Saturday.",
+    "amenities": [
+      "outdoor seating",
+      "live music",
+      "reservations"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeH3JeAalvMLZ9-6ASVX4T-lSe9wqejCFnETfaE2ipb6B21sj7SUtf1iBudkit3figB_K4zyh_LKktc8T0QLg34jo3ocXv4p0jxkPP40GtQk7n0bzAb40MVXaYJXxwGLoSHLzj7=w408-h544-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeT3fX-Kf6k9PmbtEkY99YVuZqyDK2OFuyrU6zLWtrThnz3A6fmYfRkfpJoTKpgiENvMOZ7BClADFFTGZCrT99TxJ69IWT3AWSkC62WdPMauCi090Kt7efz_j6CXV4p9JPaEvQPZ5plI_M=w408-h408-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdTLARL1gnAsTimPS95TV78k-hp3bCxvB7dHYOubX9Z41qS-H8_B-Q4si-uQiKOpLcLviORKENmgQlYFaoe1viEcxI3mnZM5EqzygkKyKYGIShafnttbn78_-Ny_2IsNFqBfaw_XqmdSGr-=w408-h408-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "date",
+      "friends"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "An art-themed restaurant that feels like dining in a gallery, serving creative Georgian–European fusion with beautifully plated dishes and cocktails. Great for a date or an evening with friends who care about food presentation.",
+    "pros": [
+      "Creative, beautifully presented fusion dishes",
+      "Cozy artistic interior with live music",
+      "Friendly English-speaking staff"
+    ],
+    "cons": [
+      "Not wheelchair accessible",
+      "Parking is difficult nearby",
+      "Reservations recommended for dinner"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "le-marais-de-mome",
+    "name": "Le Marais de Mome",
+    "category": "French restaurant",
+    "district": null,
+    "address": "28 Zakaria Paliashvili Street, Tbilisi 0179",
+    "lat": 41.7077988,
+    "lng": 44.7730594,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=41.7077988,44.7730594",
+    "rating": 4.5,
+    "reviewCount": 225,
+    "priceLevel": "100 ₾+",
+    "hours": {
+      "mon": "13:00–00:00",
+      "tue": "13:00–00:00",
+      "wed": "13:00–00:00",
+      "thu": "13:00–00:00",
+      "fri": "13:00–00:00",
+      "sat": "13:00–00:00",
+      "sun": "13:00–00:00"
+    },
+    "busyPattern": "Quiet early afternoons, busiest 20:00–22:00, especially on Tuesday and Sunday evenings.",
+    "amenities": [
+      "reservations",
+      "delivery"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLf-ebLInETeZQDWjZtC_k9NLhbFkgtdCJGm28AzXvdk8wfedpVL5L5THQKer3McJZXnZgcv2b0mY9AIB0PiYwoHXPJagFcQPp7Qyz8Jv6-ZvhCcF2PYtKXe3MJRJVJcjyl5FcrLcgQPdzY=w408-h544-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcc8xK8ScyVvA2m4unhEEozQPeCGfaP7rmORkz8yxw-4NFi0lfi1Y_5gx4de8nen-qLpriqtU1oh77s_Z_T_HXDV16d4cJWmKyzz90eq9daNrMRlCpbNR3CvehO39Yh9cakMgmRHA=w408-h408-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLekCCBTuxo_1Se4wfwRD2K3u-WywxkgFkeN3RI4PVW6BHp62onuGKFB1Zz51fStHDQ_70u08sGjDT-xbXd2HPO2INTw8ew0laUWlaGVnrQeuleY2K_YXhuFICCpdcZyTcAD3Vpn=w408-h408-p-k-no"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "date",
+      "relax"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "An elegant, intimate French bistro that many reviewers describe as a small piece of Paris. It suits a quiet romantic dinner with wine, though quality has been less consistent lately.",
+    "pros": [
+      "Elegant, cozy Parisian-style interior",
+      "Strong wine list and desserts",
+      "Seafood dishes and mussels praised"
+    ],
+    "cons": [
+      "Expensive",
+      "Recent complaints about steak quality and consistency",
+      "Not wheelchair accessible"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "madre",
+    "name": "Madre",
+    "category": "Spanish restaurant",
+    "district": null,
+    "address": "5 Besiki Square, Tbilisi 0108",
+    "lat": 41.6960703,
+    "lng": 44.7932889,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=41.6960703,44.7932889",
+    "rating": 4.8,
+    "reviewCount": 1118,
+    "priceLevel": "100 ₾+",
+    "hours": {
+      "mon": "15:00–00:00",
+      "tue": "15:00–00:00",
+      "wed": "15:00–00:00",
+      "thu": "15:00–00:00",
+      "fri": "15:00–01:00",
+      "sat": "13:00–01:00",
+      "sun": "13:00–00:00"
+    },
+    "busyPattern": "Calm on weekday evenings until about 20:00; Friday and Saturday get packed 21:00–23:00.",
+    "amenities": [
+      "wifi",
+      "fireplace",
+      "private dining room",
+      "reservations",
+      "dogs allowed"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLe5WFDBu3jAcJORLdLQvKmUoTsyWwL0E45md-sfwXbI2OVIG2mI_82sm41FxCdcEzo5zYoRHylSEg85T-XmbWEZlJF9mXJyuBfsmVz_I1TCoR504wudUay1HaBAxiDrNOaSCF-14Q=w408-h271-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfMeMeFzfp_yGu4x7wYaAKAoeKqjwzN3k_4AvaF5W4IhKUzYKQa_9YPdNKZQQFm94_9DaFYtN3rxr63tu3oAA6Qj-ReBYJyPWgRDCj5-mF6kPE4RXcGDYXayJVM0l869GiTK3_71fqRoaSL=w408-h408-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeG7EKdq2qR2z-ZUw_Mt6q_8z9lCi0-awlJtDlpxbqrcbDUJQTCv6Om4-t6a3oyLapdpplG41l2A3istBdGi2UxdYkwcZwOmbCOHMoFHt2MHCuQG_pLxSu5N36SH9yBjWMmvY7cvw=w408-h408-p-k-no"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "date",
+      "friends"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A warm Spanish/Basque restaurant with tapas, paella and cocktails, Spanish music and a fireplace. Good for a celebratory date or dinner with friends when you want a break from Georgian food.",
+    "pros": [
+      "Excellent tapas and Basque-style dishes",
+      "Warm, attentive service",
+      "Cozy atmosphere with fireplace and good cocktails"
+    ],
+    "cons": [
+      "Pricey, especially for groups",
+      "Opens only at 15:00 on weekdays",
+      "Some fish dishes divide opinion"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "brasserie-buvette-by-arthouse",
+    "name": "Brasserie Buvette by ARTHOUSE",
+    "category": "European restaurant",
+    "district": null,
+    "address": "18 Lado Gudiashvili St, Tbilisi 0105",
+    "lat": 41.6974322,
+    "lng": 44.7999298,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=41.6974322,44.7999298",
+    "rating": 4.6,
+    "reviewCount": 373,
+    "priceLevel": "100 ₾+",
+    "hours": {
+      "mon": "12:00–00:00",
+      "tue": "12:00–00:00",
+      "wed": "12:00–00:00",
+      "thu": "12:00–00:00",
+      "fri": "12:00–00:00",
+      "sat": "12:00–00:00",
+      "sun": "12:00–00:00"
+    },
+    "busyPattern": "Moderately busy all day and rarely crowded; Saturday around 19:00 is the busiest time.",
+    "amenities": [
+      "wifi",
+      "outdoor seating",
+      "wheelchair accessible",
+      "reservations",
+      "takeaway"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfAJeetGv7dbG3ZOv6Z809mb3puseorhCuEO-eT6gOuTEZ0Ps_77Hg7mn1Yhtt3SfxucjHNFRfWgiB8nY5RUWe4HmThHXHP5otCeYpREA96uPrW9plp4MCRQDkWg0ucEyCMqGI3XQ=w408-h612-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcvCwueB9bAjDYxwUoY22AqZL-gUXZcfDCgZ8AUHHrlzg68tM-SsPPjbKDy9n7xT6_NIhKgRrN2xAyOLpOTi12J9Bh0BuVcLhWuADs3hj3nbbcYsUW-_YpKuW6eZ9CAuOLkBwvXGshU7sMe=w408-h408-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeK7xcRGuy-5rbTOpumftYMzeOl-xS0SiJUyuemq0An4xITe7Rx3tuyu2GJR5IEyjiFrB24bEJgqFDaKx2Z-BX07B_3ju7O2QmtdkGoobovo1YcOTlVmihkFEs8KmI94GmdGcaoew=w408-h408-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "date",
+      "relax"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A stylish, upmarket brasserie with a striking mirrored interior that gives tables a sense of privacy. It works well for a classy date night or a business lunch, and is quieter than most places in the area.",
+    "pros": [
+      "Elegant, private-feeling interior design",
+      "Well-cooked steaks and signature crispy mushrooms",
+      "Calm, rarely crowded"
+    ],
+    "cons": [
+      "Expensive with a dress code",
+      "Some reports of slow or cold service",
+      "Mixed opinions on food consistency"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "terrace-botanica",
+    "name": "Terrace Botanica",
+    "category": "Georgian restaurant",
+    "district": null,
+    "address": "Leghvtakhevi Canyon, Botanikuri St, Tbilisi 0105",
+    "lat": 41.6871044,
+    "lng": 44.8110287,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=41.6871044,44.8110287",
+    "rating": 4.3,
+    "reviewCount": 242,
+    "priceLevel": "20–80 ₾",
+    "hours": {
+      "mon": "09:00–01:00",
+      "tue": "09:00–01:00",
+      "wed": "09:00–01:00",
+      "thu": "09:00–01:00",
+      "fri": "09:00–01:00",
+      "sat": "09:00–01:00",
+      "sun": "09:00–01:00"
+    },
+    "busyPattern": "Uneven pattern: busy late mornings on some days and late evenings on Friday and Saturday (22:00–00:00), otherwise moderate.",
+    "amenities": [
+      "wifi",
+      "outdoor seating",
+      "rooftop seating",
+      "live music",
+      "reservations",
+      "dogs allowed",
+      "free parking",
+      "takeaway",
+      "delivery"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdPKVlBxTPWWJ3RRJE5HaVztTd2oG3bxbbMm3JiebMYm89mUClsjSKfpd9vOVmbqNDMcFvy7mwa4Xk8LF5Z1FaSJJYFsc4pf2alJ-DiBSEDqT-KFrLfo4iQx_Xk4YlhsAKP6dzc=w408-h272-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfuIVQdIKVJ2pyQLMV---ztrRPyt1s2axqWnp_a3mEwWV1M8giwnU60S-1NRGpTeWPZFqmx_N3bG_zlGLzzQc8UAb-hBtUcPgNaRPuW-l152IH7Yp7MpZL0W_vad3FxJkMpc7Hl=w408-h408-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfws0FPA0fPYrCdoz3ekVeaH-UsJ9kF5VTQl0CAwjitgweJRHvQ6fTgM5lRLrr6JCUg-EiZU1mH1XpRD_-ywVfQUkaDvF_kZxK4Wiuoo8-nxgIfKjUTF32ionwVcqd_YXh27kSh3bJvXZI=w408-h408-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "friends",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A terrace restaurant in the Leghvtakhevi canyon by the Botanical Garden, with live music, cocktails and hookah. The setting is the main draw, best for a relaxed evening with friends rather than a polished dinner.",
+    "pros": [
+      "Beautiful canyon terrace setting",
+      "Live music, cocktails and hookah",
+      "Reasonable prices"
+    ],
+    "cons": [
+      "Inconsistent and sometimes slow service",
+      "Has opened late despite listed morning hours",
+      "Occasional sulfur smell from nearby baths"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "cafe-natra",
+    "name": "Cafe Natra",
+    "category": "Georgian restaurant",
+    "district": null,
+    "address": "17 Samreklo St, Tbilisi",
+    "lat": 41.6973475,
+    "lng": 44.8137911,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=41.6973475,44.8137911",
+    "rating": 4.7,
+    "reviewCount": 769,
+    "priceLevel": "10–70 ₾",
+    "hours": {
+      "mon": "09:00–01:00",
+      "tue": "09:00–01:00",
+      "wed": "09:00–01:00",
+      "thu": "09:00–01:00",
+      "fri": "09:00–01:00",
+      "sat": "09:00–01:00",
+      "sun": "09:00–01:00"
+    },
+    "busyPattern": "Busy at lunchtime and again in the evening; Monday nights and Thursday afternoons are the most crowded.",
+    "amenities": [
+      "outdoor seating",
+      "reservations",
+      "free parking",
+      "takeaway"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcNwBfuyao_GBD5adSXxZSUnh_jyGx4xPCZ_HASHlzmjtmJduKAuAB6Na5lhpSsbPA_ZJeUq4nglNvy6zNttrDfb8J7nCvCOvjzxSntrJbskPfo5gobXoiS5SB-zIab38JUpKW8AKPvPa0=w408-h301-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfOPGe8ES0xRq3ePeDjqzhG3DvEWuKz2SmokgkZe9Tv7OyFLsGVgszAxBU2jW3k5QylZa1FnzSdzyQWaurAUCetQIcMOy0cp9USczJefID7qBLr_-ZMl-cKbM5-gmFvn8nC_4Lzi_J923w9=w408-h408-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcRo6s40txVajo0UzAYpJhVNsNDJdrnerRrVn4sVyl4WTC-z1nbOrXAW8o1EIRwO_iL9bppFeeNrBjT5t4fsBFM_vdPaJrfQKTqkaE6a2g3oaj-AZZObo2_mHu5OX_x8KpfDqRE=w408-h408-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "relax",
+      "friends",
+      "date"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A family-run cafe-restaurant right by Holy Trinity Cathedral with a vintage, retro interior and relaxed music. Good for a slow breakfast, a lunch break after sightseeing, or a low-key cozy evening.",
+    "pros": [
+      "Charming vintage interior and calm atmosphere",
+      "Warm family-style service",
+      "Affordable Georgian food and great hot chocolate"
+    ],
+    "cons": [
+      "Some small portions",
+      "Occasional reports of reheated dishes"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "beletage-restaurant",
+    "name": "Beletage Restaurant",
+    "category": "Restaurant",
+    "district": null,
+    "address": "6 Vashlovani St, Tbilisi 0108",
+    "lat": 41.7061175,
+    "lng": 44.7889641,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=41.7061175,44.7889641",
+    "rating": 4.8,
+    "reviewCount": 453,
+    "priceLevel": "30–60 ₾",
+    "hours": {
+      "mon": "13:00–23:00",
+      "tue": "13:00–23:00",
+      "wed": "13:00–23:00",
+      "thu": "13:00–23:00",
+      "fri": "13:00–23:00",
+      "sat": "13:00–23:00",
+      "sun": "13:00–23:00"
+    },
+    "busyPattern": "Moderate in the afternoon, busiest 19:00–22:00, with Monday and Wednesday evenings the most crowded.",
+    "amenities": [
+      "wifi",
+      "outdoor seating",
+      "reservations",
+      "dogs allowed",
+      "takeaway"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfPcpF0uDo3pI2hpX8eqVWPl4jfylPPs8emeZN85Sg9tlaxwfmNkmnDWVk3I_RKrBLHMztHuyqXBGByo2-qFycDC6W_-gDncEzwDqzAbMYmsnKqrwtWIYLxQGaK83aVq051vA5a=w426-h240-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeLil1gQAoMTZ5Xm2pQpPRJcuATOSAlvWkOzE3arf0bPi3zeN6xTlt9cNzLy7S1l3YNVL1VwTWv0Ii8iZr1r8CRePimSL1S1uS-9KA3iZ3BE1dMdUODf0v50Y9wqQlGUfFmDQvixw=w408-h408-p-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLezDMfG3QMcgLGstXeDLYDFxAI5a_vvMPSu1ah_wLUn5bGs3ikUXurkBzyGnqkbo6dCwxHY3sRkNFE0JUn2FoNfJnYnPHd3naSCHMYf51w0k0FC2FoN-6iUoi_ub6BBrR3t8A0p=w408-h408-p-k-no"
+    ],
+    "setting": "both",
+    "occasions": [
+      "date",
+      "relax",
+      "friends"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A homely restaurant in an old apartment with high ceilings and antique furniture, plus a small courtyard full of cats. It suits a quiet, intimate dinner for couples or close friends who like inventive Georgian home cooking.",
+    "pros": [
+      "Inventive, flavorful Georgian dishes",
+      "Charming old-apartment interior and courtyard",
+      "Friendly owner, good with dietary needs"
+    ],
+    "cons": [
+      "Food quality occasionally inconsistent",
+      "Not wheelchair accessible",
+      "Closes at 23:00"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "lisi-lake-green-zone",
+    "name": "Lisi Lake Green Zone",
+    "category": "Park",
+    "district": null,
+    "address": "PPRR+R9H, Tbilisi",
+    "lat": 41.7420644,
+    "lng": 44.7409704,
+    "mapsUrl": "https://www.google.com/maps/place/Lisi+Lake+Green+Zone/data=!4m2!3m1!1s0x4044725123d0f4b1:0xd180bdc92e380b07",
+    "rating": 4.7,
+    "reviewCount": 7058,
+    "priceLevel": null,
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "busyPattern": "Quiet mornings; on weekdays it fills up from 18:00 to 22:00, and weekends are much busier from mid-afternoon, peaking around 19:00.",
+    "amenities": [
+      "cycling lanes",
+      "picnic tables",
+      "public toilet",
+      "playground",
+      "dog park",
+      "dogs allowed",
+      "paid parking",
+      "wheelchair-accessible entrance",
+      "wheelchair-accessible car park",
+      "card payments"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcqBav8wr8069HAd149qug59sbBVjUzfbuXhrOVO6lflRLx_VZVGmozqIMIO-MCZ9LYO8IvtpMz_pXALfAu1zruncqiHR1CypxGQzfQRpyg3O74B6m0AxjBOHfXP_00zJEwM4YYod4dA27_",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Thg1wQYjicgNfnaYFS_WB5UeCzl9dwRE3ftCUu0n3RblvhGvwSzRX1aytIioz_wSWrLazbYmOsxEwwLoLZBX4j-ycP99Br-rsZfThMqNgy52md8Z2deacWXr6vAWm-PTjAJOuX6uSfuwi1",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RWiVUtUUog-fmy0J38qge8aGXN-vJsvY0NDdEl_fYGzB23gqAIR4JV7ae1GeXnvDJUenyy_Y_XSA60ezvTW8PTS0FEMtY1KP76QQvuwbjpd7VFB6aDlFiEf1bUjAIVRkOhwB3vuI0twefM"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "friends",
+      "date",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A big lake on the edge of the city with a roughly 3 km path around it for walking and cycling. It feels like a short escape into nature, with cafés and food stalls along the shore. It suits active people, couples and families, and is especially nice at sunset.",
+    "pros": [
+      "Well-kept walking and cycling loop around the lake",
+      "Plenty of cafés, food and bike rental",
+      "Peaceful nature close to the city"
+    ],
+    "cons": [
+      "Very crowded on weekend evenings",
+      "Parking is paid",
+      "Little shade on hot afternoons"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "vake-park",
+    "name": "Vake Park",
+    "category": "City park",
+    "district": "Vake",
+    "address": "76 Ilia Chavchavadze Avenue, Tbilisi",
+    "lat": 41.7087534,
+    "lng": 44.7491015,
+    "mapsUrl": "https://www.google.com/maps/place/Vake+Park/data=!4m2!3m1!1s0x4044734633b78415:0x9cd8390bc7aca4a3",
+    "rating": 4.7,
+    "reviewCount": 13050,
+    "priceLevel": null,
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "busyPattern": "Busy every day from about 14:00 to 21:00, peaking around 18:00–19:00; mornings are calmer.",
+    "amenities": [
+      "basketball court",
+      "tennis court",
+      "skateboarding area",
+      "cycling lanes",
+      "picnic tables",
+      "public toilet",
+      "playground",
+      "dog park",
+      "dogs allowed",
+      "paid parking",
+      "wheelchair-accessible entrance",
+      "card payments"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcbG50_P9VHzHCOFQt2g48IKTDXHHnnSe29fIhywB3Wsi_CkBmrFp2O2sQme4-Fgsk6YW3Xcvm4bGJ9BW6ekf0cr6_pPYt2sA1Qmo5-E51T3F0B0iXL69BL2rzWGiukrokdK1Ib3g",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RW1szIlpLiABB8PkR-0oQEcHPgbfi7ijE1CMy0IgR0MY1ECqLgOMJlA7iAiMyIEb-nXtFsU0tpW00R-Kd9tGdjmRmb25LQ7HJQhpL3ncgoS2ylC04F1gpj8YHWJhhWuhbuseaHKw",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S9FDZdzqA-EarhN381N3m4YAJV9B4uml7Ior82f1iBUofICXSypjPygTlUBpJsi9t5xc710WIqvxUXAzMCNuR4vv1X6gqMKV5w5K7iTVK0cQDhtO-R_tI5udhIJbENGUvlR_zEEZjYIqE"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "friends",
+      "relax"
+    ],
+    "vibe": "lively",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A large, green park in the city with wide lawns, fountains and lots of people walking dogs, jogging or out with kids. It feels lively but relaxed, and suits walks, runs and casual meetups. It is also the starting point for the trip up to Turtle Lake.",
+    "pros": [
+      "Big, clean and very green",
+      "Lots to do: sports courts, playgrounds, ice cream and coffee",
+      "Dog-friendly, with a free restroom"
+    ],
+    "cons": [
+      "Cable car to Turtle Lake under repair since late September 2026",
+      "Gets crowded in the late afternoon"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "rike-park",
+    "name": "Rike Park",
+    "category": "City park",
+    "district": "Old Tbilisi",
+    "address": "MRV6+63X, Tbilisi",
+    "lat": 41.693114,
+    "lng": 44.810232,
+    "mapsUrl": "https://www.google.com/maps/place/Rike+Park/data=!4m2!3m1!1s0x40440cfae6b42e2d:0x7113a448ec104f5b",
+    "rating": 4.7,
+    "reviewCount": 15916,
+    "priceLevel": null,
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "busyPattern": "Moderately busy on weekdays from midday to 22:00 (peak around 18:00–19:00); Saturdays and Sundays are much busier.",
+    "amenities": [
+      "cycling lanes",
+      "picnic tables",
+      "public toilet",
+      "playground",
+      "dog park",
+      "dogs allowed",
+      "free parking",
+      "paid parking",
+      "wheelchair-accessible entrance",
+      "card payments"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfIvZhhb01s3Ifm9Vk6inRxYqwmfjoXoXtQI4zhyeGxPfS1CQLtfPX8_PLe3e96UhM2Qcw4FL-s8k6wD6wci6xWQamnJrQ0sX5_DD9BFriD1KU0cSFJAqwmlWGbafBjuXhBPh46",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sje4Z4AWEY2-68lnPmo6D0qnSKCrsFuMM4b6khUVo5lUV6v6tR3Bi4mnX_K0YItjsG-rXKLYT3DEIGVBe6aRl2LwldDFniIBCCaSKYGXCHRFhyv_AWmKTGZWrmjreHeeupBMeJ",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R8M5AnG8tsJEjb335JgVFjz_vBmaLpsmjH5Et3rlt927XE7o2QqZ6mUhhggk54q2dIMMX0SdxbtTA3-cqThIeI5kfOSTKF0Jh9F3NxG_8sserUHrP8jQD_gZBFnljTw4KUYh1KX0x6-tw"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "friends",
+      "date",
+      "relax"
+    ],
+    "vibe": "lively",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A modern riverside park in the center, next to the Bridge of Peace, with fountains, landscaped paths and the cable car up to Narikala. It is lively and full of photo spots, and is great for an evening stroll or as the start of a sightseeing day.",
+    "pros": [
+      "Central riverside location with great photo spots",
+      "Cable car and boat rides start right here",
+      "Clean, modern and good for kids"
+    ],
+    "cons": [
+      "Pushy street sellers around the attractions",
+      "Touristy and crowded on weekends"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "mziuri-park",
+    "name": "Mziuri Park",
+    "category": "City park",
+    "district": "Vake",
+    "address": "PQ6C+HFX, Tbilisi",
+    "lat": 41.7114849,
+    "lng": 44.771231,
+    "mapsUrl": "https://www.google.com/maps/place/Mziuri+Park/data=!4m2!3m1!1s0x40447332f1e7c201:0x688fe1fd5f6eb207",
+    "rating": 4.8,
+    "reviewCount": 4455,
+    "priceLevel": null,
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "busyPattern": "Steadily busy every day from about 14:00 to 22:00, peaking around 19:00–20:00; mornings are quiet.",
+    "amenities": [
+      "skate park",
+      "basketball court",
+      "cycling lanes",
+      "picnic tables",
+      "public toilet",
+      "playground",
+      "dog park",
+      "dogs allowed",
+      "cafe",
+      "paid parking",
+      "wheelchair-accessible entrance"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfvXp4QFWYqnVX5p0RsV4wRK7JBkz2qOaLb8oqhVbaB3vAt2UXD_-sPiEQTSuraOd-byE36LkP9RvB5Yy1vnKBLp_btQi2vMZ6fHrAlIUnVde1rYXlULksVPbBmCfLGHy4NzLEeMw",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QOfDFU3LyUV4sFp5qqemGVXNXjMqbx4wX-sMMgEu32CyP1fraa0ybDDdubcEOFmM4INezlUFs-I6od0uxeS4yLb81uZRxExW2OpRFxiMi08hs4U1nFT8sjW_bPIspUy66XFTCBAw",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rk2ZQ6JcLy3QfnzzoeOdoXbNOz9a-lyrnGNlxR038QxbUFTzWGxysIzblJt8tYaAFRUEuETk3rxncBrpi3arEl6CHTtN31_2JNr8avEw3i_aQpRcYV-SfdDLGlapt2gnQlmgplf3nDsuc2"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "friends",
+      "date",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A hilly, forest-like park in Vake with a willow-lined pond, quirky sculptures and a café. It feels like a green hideaway from the busy streets, and is good for a slow walk, coffee with a friend or a calm date. Young people use the skate and parkour areas.",
+    "pros": [
+      "Peaceful, leafy escape in the city",
+      "Pond and unusual sculptures",
+      "Skate park and playgrounds"
+    ],
+    "cons": [
+      "People sometimes sleep on the benches at night",
+      "Winding paths make it easy to get lost",
+      "Some find it just an ordinary park"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "mtatsminda-park",
+    "name": "Mtatsminda Park",
+    "category": "Amusement park",
+    "district": "Mtatsminda",
+    "address": "ზედა პლატო, ფუნიკულიორი, Tbilisi 0105",
+    "lat": 41.6935121,
+    "lng": 44.7805715,
+    "mapsUrl": "https://www.google.com/maps/place/Mtatsminda+Park/data=!4m2!3m1!1s0x40440cc00a79a799:0x8accaace2cb10853",
+    "rating": 4.6,
+    "reviewCount": 26791,
+    "priceLevel": null,
+    "hours": {
+      "mon": "11:30–23:00",
+      "tue": "11:30–23:00",
+      "wed": "11:30–23:00",
+      "thu": "11:30–23:00",
+      "fri": "11:30–23:00",
+      "sat": "11:30–23:00",
+      "sun": "11:30–23:00"
+    },
+    "busyPattern": "Moderate on weekday afternoons and evenings (15:00–22:00); very busy on weekends from 16:00 to 21:00, peaking around 18:00–19:00.",
+    "amenities": [
+      "restaurant",
+      "bar",
+      "arcade games",
+      "live performances",
+      "playground",
+      "toilet",
+      "free parking",
+      "paid parking",
+      "wheelchair-accessible entrance",
+      "wheelchair-accessible toilet",
+      "card payments"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfv_w3Z89DJlFpcWqJ1KgrDmTCj2k1u3WjB_13yixadjWDVwTNBNhfPqJVTRys0A0AU-8k2MA7gBeXUTk8760_ATnS0pGqBBA1DduOP5EDd9MYuH0mCtpoR1DrYUG9SDzGmWbCO8Q",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TA7qGAm5ORlrp2JOz2-QXatKA-R9PvKtCJVTi5AMgpWda90hYsJ9YPhkl5YcNox5abzJhfBfx-gG9iPShWIXO62jAroAwqgJRBtxOVy_mfQ0BQXkOB20rJUNx6Kt0rUbRFIP_gDQ",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RzO0O_jK3TG6G9gilrh-JsZ7PAfo7CjNM2Gtv0GzGE55Ifsc5gizPl-h9xMjW4y5h0NvDtgqlscRuQc5-Kr1zUpmBk99G5rDlcMTlEBl-dDRrM7i1oB819kid9MdYxuxcbkvbQMrQz6s4"
+    ],
+    "setting": "both",
+    "occasions": [
+      "friends",
+      "date",
+      "fun"
+    ],
+    "vibe": "lively",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A hilltop amusement park above the city, reached by funicular or cable car, with a Ferris wheel, rides, games and restaurants. The panoramic views are the main draw, especially at sunset and at night when the city lights come on. It is great for a fun evening with friends, a date or a family day.",
+    "pros": [
+      "Best panoramic city views, especially at night",
+      "The funicular ride up is part of the experience",
+      "Many rides, games and places to eat"
+    ],
+    "cons": [
+      "Getting up there can be a hassle or cost extra",
+      "Every ride is paid separately",
+      "Some attractions are sometimes closed"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "national-botanical-garden",
+    "name": "National Botanical Garden",
+    "category": "Botanical garden",
+    "district": null,
+    "address": "Botanikuri St, Tbilisi",
+    "lat": 41.6871467,
+    "lng": 44.8088993,
+    "mapsUrl": "https://www.google.com/maps/place/National+Botanical+Garden/data=!4m2!3m1!1s0x40440cf4d48dc0e1:0x13b0111196f6cb94",
+    "rating": 4.6,
+    "reviewCount": 12790,
+    "priceLevel": null,
+    "hours": {
+      "mon": "09:00–19:30",
+      "tue": "09:00–19:30",
+      "wed": "09:00–19:30",
+      "thu": "09:00–19:30",
+      "fri": "09:00–19:30",
+      "sat": "09:00–19:30",
+      "sun": "09:00–19:30"
+    },
+    "busyPattern": "Busiest from late morning to about 17:00, peaking around 15:00; quieter right after opening and near closing.",
+    "amenities": [
+      "toilet",
+      "wheelchair-accessible entrance",
+      "wheelchair-accessible car park",
+      "wheelchair-accessible toilet"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdQwSjBIuYaeG8hBwgy5t2EHZXaw7kH4XfVfkgI8ZHDEQSKhW9iruT56WnyyGkeAcbQpqnYFhvv8eOXBgunnNGuMi5WYgJ_tA7wXaSub5RS8LHksBxESxZLrGyAOVg90bp6COLvNw",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R3pmVATXLhKWqR5cczL1lrEMQuTESZJkTeTVAQ66Rk-_W5txaHOnHnmpD_xn-vlmoKKKdq5MgiJNqTx4spqqycgU6GobtT0NuLc6fyyZh4Dy9_TXpFTAiSQNy1R-BChL2jd8Zs4Q",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SmGvswT0BvAsVzgqejtQBIAvNQ64hUGS_S_6InWC64YY9PlC6UWRS28EzOKBxJGlXVtSYg10II4PFEfpeuiQIt8OCdT93n7vWTs3Kmp6OtBiNFRJD1lKU9Ojy2-tJAIuxWV0E6ntSvs6s"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "relax",
+      "date"
+    ],
+    "vibe": "calm",
+    "view": true,
+    "dirtPath": true,
+    "goodInEvening": false,
+    "summary": "A large, wooded garden in a gorge below the fortress, with a waterfall near the entrance, bamboo groves, bridges and lookouts over the city. It feels quiet and shady, with birdsong, and suits a half-day nature walk. Plant lovers may be disappointed, because many collections are neglected or closed.",
+    "pros": [
+      "Shady, peaceful nature walk in the city",
+      "Waterfall, bridges and city views",
+      "Cheap entry (about 4 GEL)"
+    ],
+    "cons": [
+      "Plant collections neglected, some sections closed",
+      "Poor signage and steep, confusing paths",
+      "Hard to reach by car"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "turtle-lake-view",
+    "name": "Turtle Lake View",
+    "category": "Observation deck",
+    "district": null,
+    "address": "MQX4+JWJ, Tbilisi",
+    "lat": 41.6990995,
+    "lng": 44.7572552,
+    "mapsUrl": "https://www.google.com/maps/place/Turtle+Lake+View/data=!4m2!3m1!1s0x40440cb30747a6ff:0x6cd4e04761825603",
+    "rating": 4.7,
+    "reviewCount": 156,
+    "priceLevel": null,
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "busyPattern": "Usually quiet; the busiest times are late on Friday and Saturday evenings (about 21:00–01:00).",
+    "amenities": [],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfK5Nu761QDR8Nhjn13U4OTnz730dEsu3mATQCMcUlBhCysY5EsI5btpgSBxOqp0OjU9ntun16cOPXftyChG7Dgm47fcrahW1I5v-2vjKnaZ57ETfpHhvGGPYf4Fyvue0JAmN4FhQ",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rgit9ukSA3GCtToZlqxv2hH7ny65xlUiReyxdMyTj8UzgLUx0jQZXXyNr-znlBrwvm8jlKFEec01524fEUlu_-llcupcbHgx6mMqgHWjrNyx745z4kib_GCPXdsTPRyqEOOPRE9g",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qm18EtLyxxvs0zsex1lmYedStCRJ5XLMe4L9KYkluEUa031eqSEkF-a2ZubBC0Q8Z8nJ8647ydRf0msfZ8oSrJl1OFcGqjSbXEjnBqH-YFHSstNNx-UR-ggXkFc-Po2wR-KW452fiIsp4"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "date",
+      "relax",
+      "friends"
+    ],
+    "vibe": "calm",
+    "view": true,
+    "dirtPath": true,
+    "goodInEvening": true,
+    "summary": "A hillside lookout above Turtle Lake with views over both the lake and the city below. It feels quiet and away from city noise, and is a good fit for a sunset date, a short hike toward Mtatsminda or some quiet time alone. The lake below has cafés and pedal boats.",
+    "pros": [
+      "Lake and city panorama in one spot",
+      "Quiet, good for a calm break",
+      "Connects to hiking trails toward Mtatsminda"
+    ],
+    "cons": [
+      "Rocky, uneven path, so good shoes are needed",
+      "Some areas feel neglected",
+      "Pedal boat rental is pricey"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "tbilisi-sea",
+    "name": "Tbilisi Sea",
+    "category": "Beach",
+    "district": null,
+    "address": "Cycling Rte, Tbilisi",
+    "lat": 41.7687111,
+    "lng": 44.8149544,
+    "mapsUrl": "https://www.google.com/maps/place/Tbilisi+Sea/data=!4m2!3m1!1s0x40446d0bee1b36c9:0xe05ae9e729410582",
+    "rating": 4.4,
+    "reviewCount": 720,
+    "priceLevel": null,
+    "hours": {
+      "mon": null,
+      "tue": null,
+      "wed": null,
+      "thu": null,
+      "fri": null,
+      "sat": null,
+      "sun": null
+    },
+    "busyPattern": "Quiet on weekdays; busiest on Sunday afternoons (about 15:00–18:00), with Saturdays also fairly busy.",
+    "amenities": [],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcSSsMx3B-Jz1EcKQpeu87AF0iRHVU9rQBS0n3Eregzx1YuljfSXlpfaH_itK1HI-KgY2D_ioIpBLKO8J9CYRAzPpnFIpL9Uc9A6x2NjajsVijYTZm74J7OcXWdK38fScUczIzkPX8HBYOD",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RuPubIosecJCTcjyD3q7TGeBO4SiAp4ZDsiGFvhZ9hosdS9gjb639pIu1xzYtMgJAmP8elDqSwwwlXd2dS7wVA6rYL4dkDrU0jG05mi-3ns5yNivfgTJFkp-JacmMdwXEo7-QM5Qj208Vu",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QBbYyiKlK9oG-PLLHLZ_SQpXrdtqRm-mXv6gMiAas6vLfHaqMHkyBQtcPGSBku7TS1Dul_ncs5DnB9NCu888RTnw5KMVYCG2LM9oPaXQpSCjXIY6ROpj5XFn31trbfRcdLID4myHs2-oY-"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "relax",
+      "friends"
+    ],
+    "vibe": "calm",
+    "view": true,
+    "dirtPath": true,
+    "goodInEvening": false,
+    "summary": "A huge Soviet-era reservoir on the edge of the city where locals swim, sunbathe and picnic in summer. It feels open, quiet and a bit wild, and suits a relaxed swim or a day out with friends. Facilities are basic and the setting is far from polished.",
+    "pros": [
+      "Big open water close to the city, good for swimming",
+      "Quiet and uncrowded on weekdays",
+      "Beautiful views from the hills above"
+    ],
+    "cons": [
+      "Neglected infrastructure and no toilets",
+      "Water cleanliness varies",
+      "Secluded road, so best to leave before dark"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "leghvtakhevi-waterfall",
+    "name": "Leghvtakhevi Waterfall",
+    "category": "Tourist attraction",
+    "district": "Abanotubani",
+    "address": "1 Botanikuri St, Tbilisi",
+    "lat": 41.6867608,
+    "lng": 44.8090438,
+    "mapsUrl": "https://www.google.com/maps/place/Leghvtakhevi+Waterfall/data=!4m2!3m1!1s0x40440cf67bd55211:0x2c65bb4f9ffc114b",
+    "rating": 4.6,
+    "reviewCount": 1803,
+    "priceLevel": null,
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "busyPattern": "Busiest from late morning to late afternoon (about 11:00–17:00, peaking around 14:00); evenings are quiet.",
+    "amenities": [
+      "restaurant",
+      "card payments"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcwmfhcLr97Lm3J9Bkrmoe8jBy5wMWm0EVwZ14b5xS_-BBSArYlXvKgcyfv5cFkQBnyzRmDd8V3iDCESk1RhySTvbH6zaNAVp-xLEkr6dm9byh8C1bH0QKmJO8Jd4j3LokHppLs",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RwrvEvMt3LRPw3CUDaerFub3Sd992IgAPDggN53QCYgxqDyft8nC5ehOcumGku2Hm4iqeMwgUx0spDUEzDlFKALZd7A2SlmN1Of65FJ2JDUNcbsrJjCsEMZEoo3FNZJyZQtLW0",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RSKOg4RWr9zn11Ksc74QV8-YOaDr380Oosr127VXAPOTmnGiKVyh_fsHBdaNh0dw1ykK_W3gD_HamLmnICZNDfh-V-Aabeju2FClUy3agvh1I4OXQY7wBP4ZWcsbBwQQXmVJaqaxgnNInD"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "date",
+      "friends",
+      "relax"
+    ],
+    "vibe": "moderate",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": false,
+    "summary": "A hidden canyon behind the sulfur baths in the Old Town that ends at a waterfall, right in the middle of the city. The short walk through the gorge feels like a quick escape into nature, and it is a great add-on to an Old Town stroll or a short date.",
+    "pros": [
+      "Rare natural canyon and waterfall in the city center",
+      "Free and close to the sulfur baths",
+      "Short, scenic walk"
+    ],
+    "cons": [
+      "The path is reported closed after about 18:00, despite the 24h listing",
+      "Access is sometimes closed without notice",
+      "A bit hard to find"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "dighomi-park",
+    "name": "Dighomi Park",
+    "category": "Ecological park",
+    "district": null,
+    "address": "QQ9C+VCX, 6 Giuli Chokhonelidze Dead End, Tbilisi",
+    "lat": 41.7668116,
+    "lng": 44.7734847,
+    "mapsUrl": "https://www.google.com/maps/place/Dighomi+Park/data=!4m2!3m1!1s0x40446d8959d884ff:0xf7a7f069d0c642ad",
+    "rating": 4.5,
+    "reviewCount": 3012,
+    "priceLevel": null,
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "busyPattern": "Quiet mornings; busy from early afternoon to about 22:00, peaking around 19:00–20:00, with Saturdays the busiest.",
+    "amenities": [
+      "playground",
+      "dog park",
+      "dogs allowed",
+      "wheelchair-accessible car park"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcQcnTzq0eF0Tkoe6dHXkmFZ8d_9mnfjHHjEFBIXm-BUXBgaOaxf_ngMCcP6C7auPG7c-1NMC-UIarJyTPU3_1LHzWZdnIlNFkfFualTjryPbmTCGiFqohIlhkUpbSToAWj9j3ywQ",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Ry5HD7FdgMa11XfaRkJlKNT5hUkETYNM1Mxx-cIe0vGARWCDURPfjdXZ9tuCBKrhWMag13aajzUOyj-14OoysX6mGyKnlH3gXpYZJKt3P3-ne-WWLK3swnu1czFtU2OUmtr8BeUg",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R6n3IQGir3NDh_MwYBakUQsprKNtiF3PYxcY9L8cKvSCV1xXIZc7v9JeRN6M1FzClKFbhdztU_BDntUCEr0NKKcvX0UUyFB8Lu9BMQCPHDn_pE07drY63h2ao2B281GrUATMNqkfb-htg7"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "relax"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": true,
+    "goodInEvening": false,
+    "summary": "A wild, old forest park with tall trees and natural trodden paths, noticeably cooler and fresher than the city. It suits quiet walks, running, cycling or walking a dog. Recent reviewers say it is poorly maintained.",
+    "pros": [
+      "Real forest feel with shade and cooler air",
+      "Peaceful, good for running, cycling and dog walks"
+    ],
+    "cons": [
+      "Poorly maintained, with litter in places",
+      "Lots of mosquitoes and swampy spots",
+      "Snakes reported"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "pool-room",
+    "name": "Pool Room",
+    "category": "Pool billiard club",
+    "district": null,
+    "address": "N 5 M. Nozadze St (inside Champion 2006), Tbilisi",
+    "lat": 41.7907963,
+    "lng": 44.8187311,
+    "mapsUrl": "https://www.google.com/maps/place/Pool+Room/@41.7907963,44.8187311,17z",
+    "rating": 4.6,
+    "reviewCount": 175,
+    "priceLevel": null,
+    "hours": {
+      "mon": "12:00–02:00",
+      "tue": "12:00–02:00",
+      "wed": "12:00–02:00",
+      "thu": "12:00–02:00",
+      "fri": "12:00–02:00",
+      "sat": "12:00–02:00",
+      "sun": "12:00–02:00"
+    },
+    "busyPattern": "Quiet in the early afternoon; fills up from about 19:00 and peaks around 21:00–22:00 every day.",
+    "amenities": [
+      "toilet",
+      "no wheelchair-accessible entrance"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RYJOGE1ZvtCuLfvZC2Jbe-uh8Fy-525DV0yz0chcveRpckp9z7-30DF1NuWE8KafKQJHcM8afIIIahSzJ6numGt8m60qPbyBjJNJvGukUgIiqxEHDuqFzn9McftYEcIxPO-fA27k693ls",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qwbse4yI9UxIyqxUsGP_xwkvjj5qJV6RI3vNkICILGXkzNeX_HX1PCGVu7oltfaUF2E_MIDweU3b2Ke7zzZhDMOjdskSt4jbptVr9sQ1jgLzFshElWsK8C_dMSHI56crPetb6pRzSVeTjj",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLchdb6u9OQZXmuuC8Aa6SX_oEzuo5jeO8SMsjf-0O0xkQiUQjwmLF-vwZI8zRetHHjqx4UR9fVei6Y9ZKzv4WoO68j9r6raC7Y2XXvGd3orqKL_X8WYkmZUFO0Te7SK7QX5gPbicG67O9U"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "friends",
+      "fun"
+    ],
+    "vibe": "lively",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A recently renovated games hall with lots of pool tables plus table tennis, table football, PlayStation and a CS area. It suits groups of friends looking for a cheap, late-night hangout; expect it to get loud and full in the evenings.",
+    "pros": [
+      "Many tables and extra games beyond pool",
+      "Affordable prices",
+      "Open until 2 am"
+    ],
+    "cons": [
+      "Several complaints about rude staff",
+      "No phone booking, so you may have to wait at peak times",
+      "Cues are somewhat worn"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "alagiori",
+    "name": "ALAGIORI",
+    "category": "Pool billiard club",
+    "district": null,
+    "address": "N7 Mirian Mepe St, Tbilisi 1080",
+    "lat": 41.7877967,
+    "lng": 44.7616881,
+    "mapsUrl": "https://www.google.com/maps/place/ALAGIORI/@41.7877967,44.7616881,17z",
+    "rating": 4.7,
+    "reviewCount": 77,
+    "priceLevel": null,
+    "hours": {
+      "mon": "12:00–03:00",
+      "tue": "12:00–03:00",
+      "wed": "12:00–03:00",
+      "thu": "12:00–03:00",
+      "fri": "12:00–03:00",
+      "sat": "12:00–03:00",
+      "sun": "12:00–03:00"
+    },
+    "busyPattern": "Calm in the afternoon; gets busy from about 20:00 with a peak around 21:00–22:00 every night.",
+    "amenities": [
+      "toilet",
+      "free Wi-Fi",
+      "air conditioning"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TRB9GHP7EAWoMYUO03TZ_ZVWAumxt1aDC6808-DTLvXy1G9rgJnk26IQziQ9xs5qR7VYreYJr1LpZnS6bZM9Kc-b010j84GtzTmaHGTUMvDp59eU1jTco7npaZaFS5CnTlZMdX",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TsV9DS9Qpv5lx7BpwJcVE5K_sv5NoSvyb3rCDNsgMSGYCQyxxv5ioP0Q9fFJSVp0__Dpulflw8zXXTBgOfUuypk3AzcKd8CbSjxQx27Pk2ozAuLBdgnxpKVEeErCzch5nYrIDyRw",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcaIEzwHrZU9Xv15kGtRjuhjTCijYoKLfBAUnfqoTbKNv4NWFfiOnGQb77XH3e6QOmt95pK_CGi7FG9UHnsSZGqEedhFstMKPSANIDn9wllqyscJRAg474mlgJ7HJpSWhJgnOoP"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "friends",
+      "fun"
+    ],
+    "vibe": "lively",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A cozy, air-conditioned billiards club with pool, table tennis on the lower floor and screens for video games. Reviewers mostly praise the friendly staff and fun atmosphere, making it a solid late-night spot for friend groups.",
+    "pros": [
+      "Friendly staff and good service",
+      "Several activities: pool, table tennis, video games",
+      "Open until 3 am"
+    ],
+    "cons": [
+      "Some older complaints about worn cues",
+      "Occasional remarks about staff attitude and restroom smell"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "the-billiard-club-luza",
+    "name": "The Billiard Club LUZA",
+    "category": "Billiard club",
+    "district": null,
+    "address": "16a Ioane Petritsi St, Tbilisi",
+    "lat": 41.7916638,
+    "lng": 44.7557446,
+    "mapsUrl": "https://www.google.com/maps/place/The+Billiard+Club+LUZA/@41.7916638,44.7557446,17z",
+    "rating": 4.8,
+    "reviewCount": 57,
+    "priceLevel": null,
+    "hours": {
+      "mon": "12:00–23:55",
+      "tue": "12:00–23:55",
+      "wed": "12:00–23:55",
+      "thu": "12:00–23:55",
+      "fri": "12:00–23:55",
+      "sat": "12:00–23:55",
+      "sun": "12:00–23:55"
+    },
+    "busyPattern": "Usually moderate; Monday and Thursday evenings get busiest (around 20:00–22:00), weekends peak mid-afternoon.",
+    "amenities": [
+      "toilet"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TvhpypF_Z2v5nL2WRm0lxicH32sRPqdmPsK4UbXNtaarE1Kw5pM2mi6FHyzPP5LE1d5Mu0T7LGU_pEfrJ_M-Bkfeo85osZ8q5q0R-zqAD3nRabl6RCc_LsQ6B7wyVg8Nx02m2fGog_WTOL",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLehDOhJvTfCb__DYlMXBk4BU0KDf0ePZ7VLWWlE9iM_iEv5qOGODL16nCzsgnUZ0Ft1PHi8NYc6v_f3XXMNSfCjl9ToudG4Q40-HhcHy6RaCAnhWffnrLaVRHg99o1H8Uw6FCndd7OPeCK3"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "friends",
+      "relax",
+      "fun"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A small, quiet billiards club focused on the game itself, with well-kept tables and a warm, family-like atmosphere. Great for people who want to play seriously or learn — the owner offers tips and there are weekly tournaments.",
+    "pros": [
+      "Very well maintained, clean tables",
+      "Quiet, friendly atmosphere",
+      "Weekly tournaments and help for beginners"
+    ],
+    "cons": [
+      "Small space",
+      "Closes before midnight, earlier than most pool halls"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "board-games-guild",
+    "name": "Board Games Guild",
+    "category": "Board game club",
+    "district": null,
+    "address": "1 Alexander Griboedov St, Tbilisi",
+    "lat": 41.6988865,
+    "lng": 44.7965247,
+    "mapsUrl": "https://www.google.com/maps/place/Board+Games+Guild/@41.6988865,44.7965247,17z",
+    "rating": 5.0,
+    "reviewCount": 783,
+    "priceLevel": null,
+    "hours": {
+      "mon": "18:00–23:45",
+      "tue": "18:00–23:45",
+      "wed": "18:00–23:45",
+      "thu": "18:00–23:45",
+      "fri": "18:00–02:00",
+      "sat": "18:00–02:00",
+      "sun": "18:00–23:45"
+    },
+    "busyPattern": "Opens at 18:00; busiest Friday and Saturday after 21:00, Monday and Wednesday are the calmest nights.",
+    "amenities": [
+      "accepts cards",
+      "NFC payments",
+      "free street parking",
+      "on-site parking",
+      "no wheelchair-accessible entrance",
+      "LGBTQ+ friendly"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TANyRWlE-U1ACiRF4nOGpnKBA1ur_4XMojhj7OibqzgI8UPSs0Y5eS95H5xWkUQHdfkkposwV58-9Zaml4rd4jY9sL0jTsXi1CrIYTfSux-pxXU1xhOju0cA37ccZrk5C6jL2rtmUWa7o",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R0YJtDgp5cMHxDKxMIi0UQ5hPeXSXL7xBJqI_Uw5DfyiRG1QdmAEMh7rHTQb_0U8Y_fMDqdCov4pjYTaoiDRWHiwBO-i_FyC4Lc8FG2epP8lihig9QBPG3e3f5x1C2ZFgESSBg4rVhFXQe",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcSyjpx19jAy-V2BN_Zv2GKSm7CvLl5DJpRklwSxubJZ_2o8tPYEwsF1KJnmptPWo-7eXZXY28UIZckgxRLhPLJHbCrQEfP8WxNQ0MwcU7JaIYpo3i9L6lBCtPf9kAbsRwwMmjPEUCGjdg"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "friends",
+      "date",
+      "fun"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A cozy, clean board game club with a big game library and art on the walls, run by owners who happily teach you the rules. Popular with friend groups, couples, families and travelers who want to meet people — one entry fee covers the whole evening.",
+    "pros": [
+      "Huge, regularly refreshed game collection",
+      "Very welcoming staff who explain games",
+      "Flat entry fee (around 20 GEL per person per reviewers) for unlimited play"
+    ],
+    "cons": [
+      "Evening-only hours",
+      "A few reviewers find the per-person fee expensive",
+      "Not wheelchair accessible"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "mesto-board-games-club",
+    "name": "MESTO Board Games Club & Coworking Space",
+    "category": "Board game club / coworking",
+    "district": null,
+    "address": "37a Vakhtang Bochorishvili St, 1st floor, Tbilisi",
+    "lat": 41.722916,
+    "lng": 44.7806688,
+    "mapsUrl": "https://www.google.com/maps/place/MESTO+Board+Games+Club+%26+Coworking+Space/@41.722916,44.7806688,17z",
+    "rating": 4.9,
+    "reviewCount": 110,
+    "priceLevel": null,
+    "hours": {
+      "mon": "14:00–02:00",
+      "tue": "14:00–02:00",
+      "wed": "14:00–02:00",
+      "thu": "14:00–02:00",
+      "fri": "14:00–02:00",
+      "sat": "12:00–04:00",
+      "sun": "12:00–02:00"
+    },
+    "busyPattern": "Quiet in the afternoons and on Mondays; busy from about 19:00 on Tue, Thu, Fri and Sat, with Saturday evening the peak.",
+    "amenities": [
+      "gender-neutral toilets",
+      "accepts cards",
+      "NFC payments",
+      "paid parking lot",
+      "free tea and cookies",
+      "no wheelchair-accessible entrance",
+      "women-owned"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SRJtqo3bhTaBfNYxhzjhCQTPfUmEsXrpfsR9JlIFj8h63U2b0Y0fNXSRBQKJOnXaPgGq5phSI_MZkQ0RTfT8j1NxtTXC8K2EyeWgL0wweOTIz_G718eGtGYPB2-qwITmtO7yaa",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QW667mrTQ-Yy-yAEQjWtETmZ7iHWqTSCd6Ho9Ate0rrGyfUNRzmRAO_NTwGxBBFXsZ6pDjF-gBcCvIzsDGad_-zsKDDjcr3nnlBVjRMKnZgrQJM7ygD3v2QqHwHYLUO4sy6j6RmZBORfoE",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLdvQJe4HA9kHQWlNYpLaOczPfqVxWLkCD96GXnR3zmXz0Ng142tCg1Es3_PINUjm1_6miS_Gy6FNwUCbPKUz1-GhmEG68c1FYt5Rl02MYX0byFAgEeuYweRFjbPGA6KgjgHtCM3"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "work",
+      "friends",
+      "fun"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A large, multi-room club that doubles as a coworking space, with a huge board game library and a busy event calendar (mafia, D&D, book club, workshops). It has a strong community feel and is especially good for newcomers to the city looking to make friends.",
+    "pros": [
+      "Huge game selection and lots of organized events",
+      "Warm community, easy to find teammates via their group chat",
+      "Free tea and cookies, reasonable prices"
+    ],
+    "cons": [
+      "Hard to find — inside an apartment block with little signage",
+      "Few games in English; many are heavy strategy games",
+      "No real food options"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "table-tennis-club-roses-park",
+    "name": "Table tennis club",
+    "category": "Table tennis club",
+    "district": null,
+    "address": "Roses Park (Ilia's Garden), 73a Davit Aghmashenebeli Ave, Tbilisi 0102",
+    "lat": 41.7087403,
+    "lng": 44.8002735,
+    "mapsUrl": "https://www.google.com/maps/place/Table+tennis+club/@41.7087403,44.8002735,17z",
+    "rating": 4.6,
+    "reviewCount": 250,
+    "priceLevel": null,
+    "hours": {
+      "mon": "10:00–00:00",
+      "tue": "10:00–00:00",
+      "wed": "10:00–00:00",
+      "thu": "10:00–00:00",
+      "fri": "10:00–00:00",
+      "sat": "10:00–00:00",
+      "sun": "10:00–00:00"
+    },
+    "busyPattern": "Quiet on weekday mornings and middays; busy from late afternoon to about 22:00, and Sundays are busy from early afternoon.",
+    "amenities": [
+      "toilet",
+      "racket rental",
+      "air conditioning"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TGtbCoJVdwzlt5T4e8XT91bopBpiZveoMHAM6oPta6Tlk1O0urrjxxteBW6qm-u1QH0DsoweGwkx6JOfEar48DVmPTqaL5y_E9TDcSPWDNCvyG7YlbU4hFKrKj7S0oeiY1dA6h",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7tFMmcOuskpNASYDF5BVBrJ0vfthhKRDpUSKMaZsanN4Nym4lhk3Y75ib04n6kUiKWz1u-AO3fphep2vVsz1gTdRMUktUsKz8S3e_Dz34ufpHu-heJHUDvVTPMdom0uxZKwyc",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeOohzbu4ziPrtwD8dZZpZDBqgm5ycKY3tws-Ha5sgoyaSSFHMJw6nKR106B3NrX2rrHX5brONvSjRrM_eijmvXwhDWlEwuVPpm50cjINBtDP9jwYU-oE1BulaeznFMkzqwRdhO"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "friends",
+      "fun",
+      "date"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A no-frills ping-pong hall inside a city park, with around 12 good tables and both casual and serious players. Cheap hourly rates (about 10 GEL per table per reviewers) make it an easy pick for an active hour with a friend.",
+    "pros": [
+      "Lots of good-quality tables",
+      "Cheap hourly price and central location",
+      "Rackets available to rent or buy"
+    ],
+    "cons": [
+      "Can be hot in summer",
+      "No changing rooms or showers; queues at peak times",
+      "Mixed feedback on reception staff and rental rackets"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "guram-tokhadze-tennis-club",
+    "name": "Guram Tokhadze Tennis Club",
+    "category": "Tennis court",
+    "district": null,
+    "address": "Veterans and Labor Park, 6a Zaira Kikvidze St, Tbilisi",
+    "lat": 41.7461311,
+    "lng": 44.7895567,
+    "mapsUrl": "https://www.google.com/maps/place/Guram+Tokhadze+Tennis+Club/@41.7461311,44.7895567,17z",
+    "rating": 4.6,
+    "reviewCount": 86,
+    "priceLevel": null,
+    "hours": {
+      "mon": "07:00–22:00",
+      "tue": "07:00–22:00",
+      "wed": "07:00–22:00",
+      "thu": "07:00–22:00",
+      "fri": "07:00–22:00",
+      "sat": "07:00–22:00",
+      "sun": "07:00–22:00"
+    },
+    "busyPattern": "Busiest on weekday evenings from about 16:00 to 21:00; Sundays are relatively quiet.",
+    "amenities": [
+      "accepts credit cards",
+      "coaching / private lessons",
+      "clay courts"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QxNLWtsQmgyqEfiu6lJdlaUh-nLyBmEz9DrgC7FkHF3z-eps2M1rXLKsnxJwRwyM4rminW4IdYdWlVl5YkwWnVyaOt-Qj4kxmx-kfCBNjWyW30IAXIpOjscK-pnVuPmaqaRnB9",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TVlzU8Sit1GQL9ZaSf67kYlrBnYjV289jOTOp6WKlvqZ0wdB3nL6mITB5Xf8jbQHra26c3sE0yDGIg7FR_cerVD9enBzh8WmZoxyHZu-OYFIN-8CDzTDLMRaWzqWEGy7Z9C0oVuRo1rRk",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLexOjP69SCpPxbGpnQvOa8ZFiBUmSxRRwblnnChJd4X5h2Rf-dMzwdkCkpHSI438TzuA49Ngy0dh-aI4mOjR9mSrPPKf9uaVx7vOdnR2YBj35WNT8EfWznNxrYVK8X_1Rs2WLgj"
+    ],
+    "setting": "both",
+    "occasions": [
+      "friends",
+      "fun",
+      "relax"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A small clay-court tennis complex inside a park, known mainly as a training centre with good coaches for kids, beginners and adults. It suits anyone who wants lessons or a relaxed game rather than a social night out.",
+    "pros": [
+      "Well-regarded coaches and private lessons",
+      "Clay courts in a green park setting",
+      "Friendly staff"
+    ],
+    "cons": [
+      "Booking mix-ups reported",
+      "Some say the courts and lines need maintenance",
+      "Bring your own racket and balls"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "padel-academy-of-georgia",
+    "name": "Padel Academy of Georgia",
+    "category": "Padel court",
+    "district": null,
+    "address": "26 Petre Kavtaradze St, Tbilisi 0186",
+    "lat": 41.7210273,
+    "lng": 44.734255,
+    "mapsUrl": "https://www.google.com/maps/place/Padel+Academy+of+Georgia/@41.7210273,44.734255,17z",
+    "rating": 4.2,
+    "reviewCount": 70,
+    "priceLevel": null,
+    "hours": {
+      "mon": "08:00–02:00",
+      "tue": "08:00–02:00",
+      "wed": "08:00–02:00",
+      "thu": "08:00–02:00",
+      "fri": "08:00–02:00",
+      "sat": "08:00–02:00",
+      "sun": "08:00–02:00"
+    },
+    "busyPattern": "Quiet during the day; busy from about 19:00 to 23:00 most nights, peaking Tuesday to Thursday.",
+    "amenities": [
+      "accepts cards",
+      "NFC payments",
+      "online booking",
+      "lockers"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TKFoFHFcnbsZeRceZqIRKDrmNG5n9ZkwzfNozRbQtuTjf0uZm7RnAd_kOANRtqnRyad3ZgSGU4tD8uct5t-tMsW2oLjv_5p5CXUejqeZC644vN9B5X2QNR9PcT3dYhzn4ONuW2X9BNbPhl",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q0jFA0CoUuOpXzJpGC9HFEXJQF--maWFO7vrbAk9EEubzMgcxCwi9ACTv3NQFcGJnDDGe3GhDLlMpT8FAeU5A1GtQpDY44Ka7qUayW-3jIXYa4saLCBAJ6jNmbi1JdrbaqOsoR",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLfnqUIp6tECKAikKCeZEwK5Iosa3QlXmZNwjG1zmmvCMAj4cHRaAR7AO9X6wAwOVr4rTgsVo1Q7YILf4EzNJ6fiIZDrMtyENwaKiDdYnaSNYOodBNCAg1YGB8tLef7Z6HiVIzCBaI6R6S0Y"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "friends",
+      "fun"
+    ],
+    "vibe": "lively",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "An indoor padel venue, useful when it rains or it is cold, and open late. Older reviews praise the renovated courts and vibe, but recent ones are dominated by booking problems and unfriendly administration, so it fits players who mainly need an indoor court.",
+    "pros": [
+      "Indoor courts, playable in any weather",
+      "Open until 2 am",
+      "Courts improved after renovation"
+    ],
+    "cons": [
+      "Frequent booking problems and slow replies",
+      "Many complaints about rude administration",
+      "Uneven court surface reported"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "padelbade-dighomi",
+    "name": "padelbade Dighomi",
+    "category": "Padel club",
+    "district": null,
+    "address": "240 Davit Aghmashenebeli Ave, Tbilisi 0159",
+    "lat": 41.8050415,
+    "lng": 44.7686565,
+    "mapsUrl": "https://www.google.com/maps/place/padelbade+Dighomi/@41.8050415,44.7686565,17z",
+    "rating": 4.8,
+    "reviewCount": 31,
+    "priceLevel": null,
+    "hours": {
+      "mon": "08:00–02:30",
+      "tue": "08:00–02:30",
+      "wed": "08:00–02:30",
+      "thu": "08:00–02:30",
+      "fri": "08:00–02:30",
+      "sat": "08:00–02:30",
+      "sun": "08:00–02:30"
+    },
+    "busyPattern": "Rarely crowded; evening peaks around 20:00–22:00 mainly on Tuesdays and Thursdays.",
+    "amenities": [
+      "toilet",
+      "free Wi-Fi",
+      "wheelchair-accessible car park"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R0SecsVb0HMPJtNsE2Mfi5ZzYjnEfhNrLea9prgGrdC1R3hEZep5XsLd7wvD3_cnXCRV6CjYhZ76DvirU3gvOAvUl0b76o-x6wqjNdNhBqKzrQg2yeAZXhhJVD27cJcIJePRuz24PH6oBH",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QaSMqrLs7fDAExsil4U0uIr0yd018wyFS25BgtvhIrmL0xlom_l5hhQO16tzzEc_W-2_tv-hvJe92CMqAo1KZqqZisGh3RfbybOnWKlC6hXSyeLhq0M9QHe4A517G_f6IwGuXnaJ1SkW1Z",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLeJ9KntlhXFmfwyXdYi3Ks-gdd4LjYPPQISlfBDsCTIR6FpGX7UcNhIcHSquwJNx_eP6KM7519xAcxJFDz108M4fq7ep0C90rUo7gPglSBsNgRAJhgk7a98SWAX5IvCCZcyyMhHi0wAeOEk"
+    ],
+    "setting": "indoor",
+    "occasions": [
+      "friends",
+      "fun",
+      "date"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "An indoor padel club in Dighomi with a friendly manager who explains the rules to first-timers. A good choice for beginners or friends trying padel for the first time, with very late hours.",
+    "pros": [
+      "Beginner-friendly, staff explain the game",
+      "Indoor courts, open until 2:30 am",
+      "Rarely overcrowded"
+    ],
+    "cons": [
+      "Few recent written reviews to judge current quality",
+      "Far from the city centre"
+    ],
+    "collectedAt": "2026-10-31"
+  },
+  {
+    "id": "kus-tba-padel",
+    "name": "KUS TBA PADEL",
+    "category": "Padel court",
+    "district": null,
+    "address": "Turtle Lake, Tbilisi 0179",
+    "lat": 41.700655,
+    "lng": 44.7574481,
+    "mapsUrl": "https://www.google.com/maps/place/KUS+TBA+PADEL/@41.700655,44.7574481,17z",
+    "rating": 4.5,
+    "reviewCount": 31,
+    "priceLevel": null,
+    "hours": {
+      "mon": "10:00–00:00",
+      "tue": "10:00–00:00",
+      "wed": "10:00–00:00",
+      "thu": "10:00–00:00",
+      "fri": "10:00–00:00",
+      "sat": "10:00–00:00",
+      "sun": "10:00–00:00"
+    },
+    "busyPattern": "Quiet in the mornings; busy every evening from about 19:00 to 23:00, and from early afternoon on Sundays.",
+    "amenities": [
+      "accepts cards",
+      "NFC payments",
+      "on-site parking",
+      "rackets included in rental",
+      "changing rooms"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RvIi5dWQ9rxsxLLhD-TiI5lijCHcgwoMFEbbGkXwXR7X8TJYmg7M95oRlgWl4PxfrKuhKJSBSpVKEDcbNe0Xfy2OBHRH3TIYCjI-7-3RlGWVCMYmKuavpxfFX_stPRKn-VvRFGbS3u0I10",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qf5myfhn9R6XJDJYc6MWvSGlWu80BDLmAvYRQi-ITJ6ir54CkNb_2rGVROwQ1QgOHn139_u0kr5wMHliN3rx4-_hbVIQ9ffvuRNI4G3YUKwNBgZ6PbpqkG-9fs-Dqq4owYzHEBSZDbEGM",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLexCA7i5qawifAiG1HwO_qEtIKl77rNbj1rs_SpSXdvmXjeGVe5BB3NktRmALIRPkrhOe1mea5nvx-v0HjgVe1lMei7ONGVdXvgVvcGVfR-CKzL-hBipiXkoqUIO3IwidZl0ITHXEUG5k6A"
+    ],
+    "setting": "outdoor",
+    "occasions": [
+      "friends",
+      "fun",
+      "date"
+    ],
+    "vibe": "lively",
+    "view": true,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A set of new outdoor padel courts by Turtle Lake, surrounded by trees and nature. Great for an active evening with friends in good weather; reviewers love the courts and setting but mention the organization can be chaotic.",
+    "pros": [
+      "High-quality new courts in a green lakeside setting",
+      "Rackets included in the court price",
+      "Good private lessons"
+    ],
+    "cons": [
+      "Disorganized bookings reported",
+      "No toilet for clients mentioned",
+      "Outdoor, so weather-dependent"
+    ],
+    "collectedAt": "2026-10-31"
+  }
+]
