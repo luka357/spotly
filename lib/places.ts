@@ -1,5 +1,11 @@
 import placesData from "@/data/places.json";
 
+export type Day = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
+
+// Opening hours per day, e.g. "09:00–23:00", "19:00–05:00" (closes after midnight),
+// "08:00–11:00, 13:00–00:00" (two ranges), "Open 24 hours", "Closed", or null (unknown).
+export type WeekHours = Record<Day, string | null>;
+
 // The shape of one place in data/places.json.
 // `| null` means the field can be empty (we didn't find that info for every place).
 export type Place = {
@@ -14,7 +20,7 @@ export type Place = {
   rating: number;
   reviewCount: number;
   priceLevel: string | null;
-  hours: Record<"mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun", string> | null;
+  hours: WeekHours | null;
   busyPattern: string;
   amenities: string[];
   photos: string[];

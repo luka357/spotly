@@ -1,0 +1,118 @@
+// Tests for lib/rules.ts. Run with: npm test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { isEvening, rankPlaces, type WeatherNow } from "./rules.ts";
+import type { Place } from "./places.ts";
+
+// Fake places for tests: only the fields a test cares about are set, the rest get defaults.
+function makePlace(id: string, fields: Partial<Place> = {}): Place {
+  return {
+    id, name: id, category: "Cafe", district: null, address: "", lat: 0, lng: 0, mapsUrl: "",
+    rating: 4.5, reviewCount: 100, priceLevel: null, hours: null, busyPattern: "", amenities: [], photos: [],
+    setting: "indoor", occasions: ["friends"], vibe: "moderate", view: false, dirtPath: false,
+    goodInEvening: false, summary: "", pros: [], cons: [], collectedAt: "",
+    ...fields,
+  };
+}
+
+const afternoon = new Date("2026-11-06T15:00+04:00"); // Friday 15:00 in Tbilisi
+const evening = new Date("2026-11-06T20:00+04:00");
+const clear: WeatherNow = { isRaining: false, isWindy: false, isSunnyAndWarm: false, rainedInLast48h: false };
+const ids = (results: { place: Place }[]) => results.map((r) => r.place.id);
+
+test("rain drops outdoor-only places, keeps indoor and both", () => {
+  const places = [
+    makePlace("park", { setting: "outdoor" }),
+    makePlace("cafe", { setting: "indoor" }),
+    makePlace("terrace", { setting: "both" }),
+  ];
+  const result = rankPlaces(places, {}, { now: afternoon, weather: { ...clear, isRaining: true } });
+  assert.deepEqual(ids(result).sort(), ["cafe", "terrace"]);
+});
+
+test("strong wind also drops outdoor-only places", () => {
+  const result = rankPlaces([makePlace("park", { setting: "outdoor" })], {}, {
+    now: afternoon,
+    weather: { ...clear, isWindy: true },
+  });
+  assert.equal(result.length, 0);
+});
+
+test("closed places are dropped, unknown hours are kept", () => {
+  const places = [
+    makePlace("night-bar", { hours: { mon: "19:00–02:00", tue: "19:00–02:00", wed: "19:00–02:00",
+      thu: "19:00–02:00", fri: "19:00–02:00", sat: "19:00–02:00", sun: "19:00–02:00" } }),
+    makePlace("unknown-hours", { hours: null }),
+  ];
+  assert.deepEqual(ids(rankPlaces(places, {}, { now: afternoon })), ["unknown-hours"]);
+});
+
+test("occasion filter: asking for work keeps only work places", () => {
+  const places = [
+    makePlace("cowork-cafe", { occasions: ["work", "relax"] }),
+    makePlace("billiards", { occasions: ["fun", "friends"] }),
+  ];
+  assert.deepEqual(ids(rankPlaces(places, { occasion: "work" }, { now: afternoon })), ["cowork-cafe"]);
+});
+
+test("indoor/outdoor wish: 'both' fits either", () => {
+  const places = [
+    makePlace("park", { setting: "outdoor" }),
+    makePlace("cafe", { setting: "indoor" }),
+    makePlace("terrace", { setting: "both" }),
+  ];
+  assert.deepEqual(ids(rankPlaces(places, { setting: "indoor" }, { now: afternoon })).sort(), ["cafe", "terrace"]);
+  assert.deepEqual(ids(rankPlaces(places, { setting: "outdoor" }, { now: afternoon })).sort(), ["park", "terrace"]);
+});
+
+test("Show another: already shown places are skipped", () => {
+  const places = [makePlace("a"), makePlace("b")];
+  assert.deepEqual(ids(rankPlaces(places, { excludeIds: ["a"] }, { now: afternoon })), ["b"]);
+});
+
+test("matching vibe and view rank higher, with reasons", () => {
+  const places = [
+    makePlace("lively-bar", { vibe: "lively" }),
+    makePlace("calm-view", { vibe: "calm", view: true }),
+  ];
+  const [first, second] = rankPlaces(places, { vibe: "calm", wantsView: true }, { now: afternoon });
+  assert.equal(first.place.id, "calm-view");
+  assert.ok(first.reasons.includes("calm vibe, like you asked"));
+  assert.ok(first.reasons.includes("has a nice view"));
+  assert.ok(first.score > second.score);
+});
+
+test("sunny and warm boosts outdoor places", () => {
+  const places = [makePlace("cafe", { setting: "indoor" }), makePlace("garden", { setting: "outdoor" })];
+  const result = rankPlaces(places, {}, { now: afternoon, weather: { ...clear, isSunnyAndWarm: true } });
+  assert.equal(result[0].place.id, "garden");
+  assert.ok(result[0].reasons.includes("sit outside in the sun"));
+});
+
+test("evening boosts goodInEvening places", () => {
+  const places = [makePlace("day-cafe"), makePlace("rooftop", { goodInEvening: true })];
+  assert.equal(rankPlaces(places, {}, { now: evening })[0].place.id, "rooftop");
+  // In the afternoon the boost doesn't apply, so they tie (same rating) and keep their order.
+  assert.equal(rankPlaces(places, {}, { now: afternoon })[0].place.id, "day-cafe");
+});
+
+test("rain in the last 48h pushes muddy-path places down, with a warning", () => {
+  const places = [makePlace("forest-trail", { dirtPath: true }), makePlace("city-park")];
+  const result = rankPlaces(places, {}, { now: afternoon, weather: { ...clear, rainedInLast48h: true } });
+  assert.deepEqual(ids(result), ["city-park", "forest-trail"]);
+  assert.ok(result[1].warnings.length > 0);
+});
+
+test("wants food boosts restaurants", () => {
+  const places = [makePlace("coffee-kiosk"), makePlace("khinkali", { category: "Georgian restaurant" })];
+  const [first] = rankPlaces(places, { wantsFood: true }, { now: afternoon });
+  assert.equal(first.place.id, "khinkali");
+  assert.ok(first.reasons.includes("serves food"));
+});
+
+test("evening is 18:00–05:00 Tbilisi time", () => {
+  assert.equal(isEvening(new Date("2026-11-06T17:59+04:00")), false);
+  assert.equal(isEvening(new Date("2026-11-06T18:00+04:00")), true);
+  assert.equal(isEvening(new Date("2026-11-07T02:00+04:00")), true);
+  assert.equal(isEvening(new Date("2026-11-07T05:00+04:00")), false);
+});

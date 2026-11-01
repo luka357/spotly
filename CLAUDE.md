@@ -15,16 +15,27 @@
 
 ## The product
 Spotly answers one question: **"Where should I go right now?"** in Tbilisi.
-The user talks (voice) or types their mood, plans and who they're with. Spotly either suggests a place right away
-(photos, map, a short "why this place") or asks one follow-up question (vibe, view, distance; price is low priority).
-The user can refine ("not quite, I want something with food") and get a better pick. It should feel like
-talking to a friend, not filling in a form.
+The user talks (voice) or types their mood, plans and who they're with. Spotly either suggests places right away
+or asks a short follow-up question first. The user can refine ("not quite, I want something with food") and get
+a better pick. It should feel like talking to a friend, not filling in a form.
+
+**The answer: 1 main pick + 2 alternatives** (decided 2026-11-01).
+- Main pick: the big card (photos, map, a short "why this place"). Spotly stands behind it, like a friend would.
+- Under it, 2 small alternative cards ("Also worth a look"), each with one line on how it differs
+  (e.g. "livelier, with food"). Tapping one makes it the main pick.
+
+**Follow-up questions: as few as possible, each one on target.**
+- Ask only when the answer would really change the pick (e.g. "with friends or on a date?"). If the message
+  already says it, don't ask. Usually 0–1 questions, hard limit 2, then pick with what we know.
+- One question per message, with quick-reply chips so the user can answer with one tap.
+- Price is low priority (29 of 48 places have no price data).
 
 This week's build is a **proof of concept** to show friends. English UI, but the AI replies in the language
 the user writes in (Georgian in → Georgian out).
 
 **Niche (from market research):** Google Maps' "Ask Maps" is the big competitor, but in Georgia it's English-only,
-returns lists and ignores weather. Spotly wins by being a friend for young people in Tbilisi: one confident pick,
+returns lists and ignores weather. Spotly wins by being a friend for young people in Tbilisi: one confident main pick
+(plus two alternatives, not a long list),
 weather- and occasion-aware, local details (muddy paths after rain, closures), honest "good to know" notes.
 
 ## Stack
@@ -39,7 +50,8 @@ weather- and occasion-aware, local details (muddy paths after rain, closures), h
 1. **AI never invents places.** Code filters and ranks places from `places.json` with plain rules; the AI only
    gets a short list of candidates and may only return IDs from that list.
 2. **Structured output only.** The AI returns JSON in a fixed shape, e.g.
-   `{ preferences, followUpQuestion | null, placeIds[], reply }`. Anything that doesn't match is discarded.
+   `{ preferences, followUpQuestion | null, mainPick: { placeId, why }, alternatives: [{ placeId, difference }] (max 2), reply }`.
+   Anything that doesn't match is discarded.
 3. **All AI calls live in one module** (`lib/ai.ts`), so the provider can be swapped (e.g. to Claude Haiku) by
    changing one file.
 4. **Guardrails:** the system prompt says Spotly only helps find places in Tbilisi; off-topic messages get a friendly

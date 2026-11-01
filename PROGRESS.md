@@ -2,6 +2,32 @@
 
 Newest entry at the top.
 
+## 2026-11-01 — Section 2 done: open-now and rules
+
+**Done** (branch `feature/rules`)
+- `lib/hours.ts`: "Open till 23:00" / "Opens at 09:00" / "Open 24 hours" from `hours`, always in Tbilisi time.
+  Handles after-midnight ranges ("19:00–05:00"), split ranges, "Closed", and unknown (null → no badge).
+- `lib/rules.ts`: `rankPlaces(places, preferences, conditions)`.
+  Filter: closed now, already shown, wrong occasion, wrong indoor/outdoor, outdoor-only in rain or wind.
+  Score: vibe, view, food, sun, evening, mud after rain; each matched rule adds a reason or a warning.
+  All weights in one `POINTS` object.
+- Tests: `npm test` (Node's built-in runner, no library), 22 tests.
+- `/preview/pick?id=...` shows the real open status; `/preview/rules` is a playground to try the rules by hand.
+- Design scenario (calm + view, sunny after rain, Sat 15:00) ranks CITYHIKERS first, like in the design.
+
+**Decisions**
+- Answer = 1 main pick + 2 alternatives (small cards, one-line difference). Written into CLAUDE.md.
+- Follow-up questions: only when the answer would change the pick; usually 0–1, max 2; chips for one-tap answers.
+- "Wants food" is a boost, not a filter: only restaurants / food amenities count (no food field in the data).
+- `Place.hours` day values can be null (Tbilisi Sea has no hours).
+
+**Learned**
+- Node 24 runs `.ts` files directly; test imports need the `.ts` extension (`allowImportingTsExtensions`).
+
+**Next step**
+- PLAN.md → section 3: Open-Meteo forecast on the server (cached ~30 min) → `WeatherNow`, real weather chip,
+  real day / time of day on Home.
+
 ## 2026-11-01 — Section 1 done: static UI
 
 **Done** (branch `feature/static-ui`)

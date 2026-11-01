@@ -1,0 +1,151 @@
+import { getOpenStatus, tbilisiTime, type OpenStatus } from "./hours.ts";
+import type { Place } from "./places.ts";
+
+// Plain rules that pick candidate places. The AI never invents places:
+// it only gets the top few results of rankPlaces() and chooses among them.
+
+/** What the user wants. Later the AI fills this in from the conversation. Every field is optional. */
+export type Preferences = {
+  occasion?: Place["occasions"][number]; // "work" | "friends" | "date" | "relax" | "fun"
+  vibe?: Place["vibe"]; // "calm" | "moderate" | "lively"
+  setting?: "indoor" | "outdoor";
+  wantsView?: boolean;
+  wantsFood?: boolean;
+  excludeIds?: string[]; // places already shown ("Show another")
+};
+
+/** The weather right now, simplified. Section 3 fills this in from Open-Meteo. */
+export type WeatherNow = {
+  isRaining: boolean;
+  isWindy: boolean; // strong wind
+  isSunnyAndWarm: boolean;
+  rainedInLast48h: boolean;
+};
+
+export type Conditions = {
+  now: Date;
+  weather?: WeatherNow; // if missing, weather rules are skipped
+};
+
+export type RankedPlace = {
+  place: Place;
+  score: number;
+  reasons: string[]; // why it fits: rules that matched (the AI uses these for "Why this place")
+  warnings: string[]; // honest "good to know" notes
+  openStatus: OpenStatus | null;
+};
+
+/** Filters out places that don't fit, scores the rest, best first. */
+export function rankPlaces(places: Place[], prefs: Preferences, conditions: Conditions): RankedPlace[] {
+  const results: RankedPlace[] = [];
+
+  for (const place of places) {
+    const openStatus = getOpenStatus(place.hours, conditions.now);
+    if (!passesFilters(place, prefs, conditions, openStatus)) continue;
+    results.push({ ...scorePlace(place, prefs, conditions), openStatus });
+  }
+
+  return results.sort((a, b) => b.score - a.score);
+}
+
+// ---------- Filter: is this place possible at all? ----------
+
+function passesFilters(place: Place, prefs: Preferences, conditions: Conditions, openStatus: OpenStatus | null): boolean {
+  // Already shown → skip ("Show another")
+  if (prefs.excludeIds?.includes(place.id)) return false;
+
+  // Closed right now → skip. Unknown hours (null) are kept: we can't say it's closed.
+  if (openStatus && !openStatus.isOpen) return false;
+
+  // Rain or strong wind → no outdoor-only places
+  const badWeather = conditions.weather?.isRaining || conditions.weather?.isWindy;
+  if (badWeather && place.setting === "outdoor") return false;
+
+  // Wrong kind of outing (e.g. asked for "work", place isn't good for work)
+  if (prefs.occasion && !place.occasions.includes(prefs.occasion)) return false;
+
+  // Asked for inside / outside: "both" fits either
+  if (prefs.setting === "indoor" && place.setting === "outdoor") return false;
+  if (prefs.setting === "outdoor" && place.setting === "indoor") return false;
+
+  return true;
+}
+
+// ---------- Score: how well does it fit? ----------
+
+const POINTS = {
+  vibeMatch: 3,
+  vibeOpposite: -2, // asked calm, got lively (or the other way round)
+  view: 3,
+  food: 3,
+  sunnyOutdoor: 2,
+  sunnyView: 1,
+  evening: 2,
+  mudAfterRain: -3,
+};
+
+function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
+  let score = 0;
+  const reasons: string[] = [];
+  const warnings: string[] = [];
+  const weather = conditions.weather;
+
+  // Small tie-breaker from the Google rating: 4.0 → 0, 4.5 → 1, 5.0 → 2
+  score += (place.rating - 4) * 2;
+
+  if (prefs.vibe) {
+    if (place.vibe === prefs.vibe) {
+      score += POINTS.vibeMatch;
+      reasons.push(`${place.vibe} vibe, like you asked`);
+    } else if (place.vibe !== "moderate" && prefs.vibe !== "moderate") {
+      score += POINTS.vibeOpposite;
+    }
+  }
+
+  if (prefs.wantsView && place.view) {
+    score += POINTS.view;
+    reasons.push("has a nice view");
+  }
+
+  if (prefs.wantsFood && servesFood(place)) {
+    score += POINTS.food;
+    reasons.push("serves food");
+  }
+
+  if (weather?.isSunnyAndWarm) {
+    if (place.setting !== "indoor") {
+      score += POINTS.sunnyOutdoor;
+      reasons.push("sit outside in the sun");
+    }
+    if (place.view) {
+      score += POINTS.sunnyView;
+      if (!prefs.wantsView) reasons.push("the view is best on a clear day");
+    }
+  }
+
+  if (isEvening(conditions.now) && place.goodInEvening) {
+    score += POINTS.evening;
+    reasons.push("good in the evening");
+  }
+
+  if (weather?.rainedInLast48h && place.dirtPath) {
+    score += POINTS.mudAfterRain;
+    warnings.push("it rained recently, so some paths may be muddy");
+  }
+
+  return { place, score: Math.round(score * 10) / 10, reasons, warnings };
+}
+
+/** Only facts from places.json: restaurant category or a food amenity. */
+function servesFood(place: Place): boolean {
+  return (
+    place.category.toLowerCase().includes("restaurant") ||
+    place.amenities.some((a) => a === "restaurant" || a === "late-night food")
+  );
+}
+
+/** Evening in Tbilisi: from 18:00 until 05:00. */
+export function isEvening(now: Date): boolean {
+  const { minutes } = tbilisiTime(now);
+  return minutes >= 18 * 60 || minutes < 5 * 60;
+}
