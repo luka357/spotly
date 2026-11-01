@@ -27,10 +27,11 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Score function (vibe, view, food, sun, evening, dirtPath after rain) + "why" reasons and warnings
 - [x] Tests: `npm test` (Node's built-in test runner, 22 tests)
 
-## 3. Weather
-- [ ] Server function: Open-Meteo forecast for Tbilisi (now / chosen hour + last 48 h of rain), cached ~30 min
-- [ ] Real weather in the weather chip
-- [ ] Real day and time of day on Home ("Saturday afternoon")
+## 3. Weather ✅
+- [x] Server function: Open-Meteo forecast for Tbilisi (now + last 48 h of rain), cached 30 min (`lib/weather.ts`)
+- [x] Raw numbers → `WeatherNow` for the rules (`lib/weather-parse.ts`, 9 tests)
+- [x] Real weather in the weather chip (icon per weather kind; hidden if Open-Meteo is down)
+- [x] Real day and time of day on Home ("Saturday afternoon")
 - [x] Open-Meteo attribution in the footer (done in section 1, on every screen)
 
 ## 4. AI conversation

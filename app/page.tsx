@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { DefaultHeadline, RandomHeadline } from "@/components/Headline";
+import { TimeOfDay } from "@/components/TimeOfDay";
 import { Wordmark } from "@/components/Wordmark";
 import { WeatherChip } from "@/components/WeatherChip";
 import { ArrowRightIcon, MicIcon } from "@/components/icons";
@@ -34,8 +35,7 @@ export default function Home() {
         <div aria-hidden="true" className="min-h-8 flex-[2]" />
 
         <div className="flex flex-col sm:items-center">
-          {/* Static for now; becomes the real day and time of day in section 3. */}
-          <p className="text-sm font-medium text-muted">Saturday afternoon</p>
+          <TimeOfDay className="text-sm font-medium text-muted" />
 
           <Suspense fallback={<DefaultHeadline />}>
             <RandomHeadline />
