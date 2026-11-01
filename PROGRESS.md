@@ -2,6 +2,26 @@
 
 Newest entry at the top.
 
+## 2026-11-02 — Section 3 done: real weather
+
+**Done** (branch `feature/weather`)
+- `lib/weather.ts`: Tbilisi forecast from Open-Meteo, cached 30 min with `"use cache"` + `cacheLife`.
+  Returns null if Open-Meteo can't be reached; the site keeps working without weather.
+- `lib/weather-parse.ts`: turns the raw response into `WeatherNow` for the rules:
+  raining (code or precipitation), windy (≥ 35 km/h or gusts ≥ 55), sunny and warm (day, clear, ≥ 18°),
+  muddy (> 2 mm rain in the last 48 h). All thresholds at the top of the file.
+- Weather chip shows real data with an icon (sun / moon / cloud / rain / snow / storm).
+- Home shows the real day and part of day in Tbilisi time ("Sunday night").
+- `/preview/rules` got a "Use live weather" checkbox.
+- 9 new tests (31 in total, `npm test`).
+
+**Learned**
+- A test caught a bug: unknown weather code 999 was shown as "Stormy". Storm codes are only 95–99.
+- `rainedInLast48h: false` while raining was correct: only 1.7 mm had fallen, the threshold is 2 mm.
+
+**Next step**
+- PLAN.md → section 4: AI (`lib/ai.ts`, `/api/chat`, follow-up questions, 1 main pick + 2 alternatives).
+
 ## 2026-11-01 — Section 2 done: open-now and rules
 
 **Done** (branch `feature/rules`)
