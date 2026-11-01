@@ -2,6 +2,39 @@
 
 Newest entry at the top.
 
+## 2026-11-01 — Section 1 done: static UI
+
+**Done** (branch `feature/static-ui`)
+- Global styles: design colors as Tailwind tokens (`bg-accent`, `text-muted`…), Inter + Inter Tight via `next/font`.
+- Home screen matching the phone and browser designs. Main content sits at the "optical center"
+  (spacers 2:3 between header and talk button).
+- Random headline on each page load: 10 short variants in `components/Headline.tsx`
+  (`connection()` + `<Suspense>`, needed because `cacheComponents` is on).
+- Place card (`PlacePick`): swipeable photos with counter on phones, photo grid on wide cards, tags built only
+  from `places.json` facts, "Why this place", "Good to know" (from `cons`), drawn map, Directions / Show another.
+  Uses container queries (`@container`, `@2xl:`), so it adapts to its own width.
+- Conversation screen (`ChatScreen`): phones show messages or the pick; browser shows both side by side.
+- `Place` type in `lib/places.ts`. Footer with Open-Meteo attribution on every screen.
+- Design images copied to `design/`.
+- Temporary pages: `/preview`, `/preview/question`, `/preview/pick` (delete before shipping).
+
+**Decisions**
+- Map stays a drawn placeholder that opens Google Maps (no library for now; real map → v2).
+- "min away" dropped for now: needs the user's location (v2). The map shows the district instead.
+- Plain `<img>` for Google photos, not `next/image` (avoids Vercel image-optimization usage).
+- Footer shown on phones too (Open-Meteo requires attribution wherever we show their data).
+
+**Learned**
+- Headless Chrome can't make a window narrower than 500px; check phone layouts in a 390px iframe.
+- ESLint's React rule forbids `Math.random()` directly inside a component; call it from a helper function.
+
+**Open questions**
+- Google photos load locally. Recheck on Vercel.
+- Inter has no Georgian letters; Georgian text falls back to the system font. Fine for now.
+
+**Next step**
+- PLAN.md → section 2: "Open now" from `hours`, then the filter and score functions.
+
 ## 2026-11-01 — Setup done, ready to code
 
 **Done**
