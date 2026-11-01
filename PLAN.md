@@ -34,9 +34,13 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Open-Meteo attribution in the footer (done in section 1, on every screen)
 
 ## 4. AI conversation
-- [ ] `lib/ai.ts`: one Gemini call → structured JSON (preferences, follow-up question or picks, reply)
+- [ ] `lib/ai.ts`: one Gemini call → structured JSON (preferences, follow-up question or
+      1 main pick + 2 alternatives, reply)
+- [ ] Follow-up questions: only when the answer would change the pick; usually 0–1, max 2; chips for one-tap answers
+- [ ] Alternatives UI: 2 small cards under the main pick ("Also worth a look" + one-line difference);
+      tapping one makes it the main pick
 - [ ] Route handler `/api/chat` (server only), with the guardrails from `CLAUDE.md`
-- [ ] Flow: message → rules pick candidates → AI chooses + explains → show the pick
+- [ ] Flow: message → rules pick ~6 candidates → AI chooses main pick + 2 alternatives + explains → show them
 - [ ] "Show another" and "Not quite? Tell me why…" refine the next pick
 - [ ] Off-topic test: it politely steers back to places
 - [ ] AI replies in the user's language (Georgian in → Georgian out); the UI stays English
