@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { places } from "@/lib/places";
 import { rankPlaces, type Preferences, type WeatherNow } from "@/lib/rules";
+import { getWeather } from "@/lib/weather";
 
 // TEMPORARY page to try the rules from lib/rules.ts by hand.
 // Open http://localhost:3000/preview/rules
@@ -26,12 +27,16 @@ async function RulesPlayground({ searchParams }: Pick<PageProps<"/preview/rules"
     wantsView: get("view") === "on",
     wantsFood: get("food") === "on",
   };
-  const weather: WeatherNow = {
+  // "Use live weather" ticked → real Tbilisi weather from Open-Meteo instead of the checkboxes
+  const useLive = get("live") === "on";
+  const live = useLive ? await getWeather() : null;
+  const manualWeather: WeatherNow = {
     isRaining: get("raining") === "on",
     isWindy: get("windy") === "on",
     isSunnyAndWarm: get("sunny") === "on",
     rainedInLast48h: get("rained48h") === "on",
   };
+  const weather = live?.now ?? manualWeather;
   // "2026-11-07T15:00" from the form is Tbilisi time (+04:00). Empty = now.
   const time = get("time");
   const now = time ? new Date(`${time}+04:00`) : new Date();
@@ -63,12 +68,21 @@ async function RulesPlayground({ searchParams }: Pick<PageProps<"/preview/rules"
           <Check name="windy" label="Strong wind" checked={weather.isWindy} />
           <Check name="sunny" label="Sunny & warm" checked={weather.isSunnyAndWarm} />
           <Check name="rained48h" label="Rained in last 48h" checked={weather.rainedInLast48h} />
+          <Check name="live" label="Use live weather (ignores the boxes)" checked={useLive} />
         </fieldset>
 
         <button type="submit" className="h-12 rounded-full bg-accent font-semibold sm:col-span-2">
           Rank
         </button>
       </form>
+
+      {useLive && (
+        <p className="mt-6 rounded-2xl bg-chip p-4 text-sm">
+          {live
+            ? `Live Tbilisi weather: ${live.temperature}° ${live.label} → ${JSON.stringify(live.now)}`
+            : "Live weather unavailable (Open-Meteo didn't answer), using the boxes."}
+        </p>
+      )}
 
       <p className="mt-6 text-sm text-muted">
         {results.length} of {places.length} places pass the filters. Top 10:
