@@ -1,0 +1,143 @@
+import type { Place } from "@/lib/places";
+import { MapPreview } from "./MapPreview";
+import { PlacePhotos } from "./PlacePhotos";
+import { NavigationIcon, StarIcon } from "./icons";
+
+type Props = {
+  place: Place;
+  // "Why this place": later written by the AI from the rules that matched.
+  reason: string;
+  // Open/closed info: later computed from `place.hours` and the current time (PLAN section 2).
+  openStatus?: { isOpen: boolean; label: string };
+};
+
+// The pick: one place, shown as a card with the actions under it.
+//
+// `@container` makes this wrapper a "container": the `@2xl:` classes inside react to the
+// width of this box (not the whole screen). So the same card looks right on a phone,
+// in a narrow column, or in the wide right side of the browser layout.
+export function PlacePick(props: Props) {
+  return (
+    <div className="@container">
+      <article className="overflow-hidden rounded-[28px] bg-card shadow-soft">
+        <PlacePhotos
+          photos={props.place.photos}
+          name={props.place.name}
+          badge={<OpenBadge isOpen={props.openStatus?.isOpen} />}
+        />
+        <CardBody {...props} />
+      </article>
+
+      {/* On narrow cards the buttons sit under the card; on wide cards they're inside it. */}
+      <div className="mt-3 @2xl:hidden">
+        <PlaceActions place={props.place} />
+      </div>
+    </div>
+  );
+}
+
+function CardBody({ place, reason, openStatus }: Props) {
+  const location = place.district ?? place.address.split(",")[0];
+  const tags = getTags(place);
+
+  return (
+    <div className="p-5 @2xl:grid @2xl:grid-cols-[1fr_minmax(0,360px)] @2xl:gap-6 @2xl:p-6">
+      <div>
+        <h2 className="font-display text-2xl font-bold leading-tight tracking-[-0.03em] @2xl:text-3xl">
+          {place.name}
+        </h2>
+
+        <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm text-muted">
+          <StarIcon className="size-3.5 text-ink" />
+          <span className="font-semibold text-ink">{place.rating}</span>
+          <span>({place.reviewCount})</span>
+          <span aria-hidden="true">·</span>
+          <span>{location}</span>
+          <span aria-hidden="true">·</span>
+          <span>{place.priceLevel ?? place.category}</span>
+        </p>
+
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {tags.map((tag) => (
+            <li key={tag} className="rounded-full bg-chip px-3 py-1.5 text-[13px] font-medium">
+              {tag}
+            </li>
+          ))}
+          {openStatus && (
+            <li className="hidden rounded-full bg-chip px-3 py-1.5 text-[13px] font-medium @2xl:block">
+              {openStatus.label}
+            </li>
+          )}
+        </ul>
+
+        <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Why this place</h3>
+        <p className="mt-1 leading-relaxed">{reason}</p>
+
+        {/* Honest downsides, from the place's `cons`. Only on wide cards, to keep phones short. */}
+        {place.cons.length > 0 && (
+          <div className="hidden @2xl:block">
+            <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Good to know</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted">
+              {place.cons.slice(0, 2).join(". ")}.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-4 flex flex-col gap-3 @2xl:mt-0">
+        <MapPreview href={place.mapsUrl} label={location} />
+        <div className="hidden @2xl:block">
+          <PlaceActions place={place} stacked />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PlaceActions({ place, stacked = false }: { place: Place; stacked?: boolean }) {
+  // Google Maps "directions" link (works on phones and desktop, opens the Maps app if installed).
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
+
+  return (
+    <div className={stacked ? "flex flex-col gap-3" : "grid grid-cols-[1.4fr_1fr] gap-2.5"}>
+      <a
+        href={directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex h-[52px] items-center justify-center gap-2 rounded-full bg-accent font-semibold text-ink transition hover:brightness-95"
+      >
+        <NavigationIcon className="size-[18px]" />
+        Directions
+      </a>
+      {/* Not wired up yet: in section 4 this asks for the next-best pick. */}
+      <button
+        type="button"
+        className="h-[52px] rounded-full border border-ink/70 bg-card font-semibold transition hover:bg-chip"
+      >
+        Show another
+      </button>
+    </div>
+  );
+}
+
+function OpenBadge({ isOpen }: { isOpen?: boolean }) {
+  if (isOpen === undefined) return null;
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-xs font-semibold">
+      <span className={`size-1.5 rounded-full ${isOpen ? "bg-emerald-600" : "bg-muted"}`} />
+      {isOpen ? "Open now" : "Closed now"}
+    </span>
+  );
+}
+
+// Short tags built only from facts in places.json (never invented).
+function getTags(place: Place): string[] {
+  const tags: string[] = [];
+  if (place.vibe === "calm") tags.push("Calm");
+  if (place.vibe === "lively") tags.push("Lively");
+  if (place.view) tags.push("Nice view");
+  if (place.setting === "outdoor") tags.push("Outdoors");
+  if (place.setting === "both") tags.push("Indoor & outdoor");
+  if (place.goodInEvening) tags.push("Good in the evening");
+  return tags.slice(0, 3);
+}
