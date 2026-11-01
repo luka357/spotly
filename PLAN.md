@@ -19,12 +19,13 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Conversation layout (messages, quick-reply chips); browser layout puts conversation and pick side by side
 - [x] Check it on a phone-sized window and a wide window
 
-## 2. Data + rules
+## 2. Data + rules ✅
 - [x] TypeScript type for a place; load `places.json` (`lib/places.ts`)
 - [x] Check early: do the Google photo URLs load on the site? Yes, locally (fallback: grey placeholder). Recheck on Vercel.
-- [ ] "Open now" / "Open till 00:00" from `hours` and the current Tbilisi time (the card already takes it as a prop)
-- [ ] Filter function (occasion, indoor/outdoor, weather)
-- [ ] Score function (vibe, view, evening, dirtPath after rain) + "why" reasons from the rules that matched
+- [x] "Open now" / "Open till 00:00" from `hours` and the current Tbilisi time (`lib/hours.ts`)
+- [x] Filter function (occasion, indoor/outdoor, weather, closed now, already shown) (`lib/rules.ts`)
+- [x] Score function (vibe, view, food, sun, evening, dirtPath after rain) + "why" reasons and warnings
+- [x] Tests: `npm test` (Node's built-in test runner, 22 tests)
 
 ## 3. Weather
 - [ ] Server function: Open-Meteo forecast for Tbilisi (now / chosen hour + last 48 h of rain), cached ~30 min
