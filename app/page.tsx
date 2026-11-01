@@ -1,69 +1,114 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import { Footer } from "@/components/Footer";
+import { DefaultHeadline, RandomHeadline } from "@/components/Headline";
+import { Wordmark } from "@/components/Wordmark";
+import { WeatherChip } from "@/components/WeatherChip";
+import { ArrowRightIcon, MicIcon } from "@/components/icons";
 
+// Example prompts shown as chips under the input.
+// `wideOnly` chips are hidden on phones to keep the screen short (as in the design).
+const suggestions = [
+  { text: "Quiet spot to work" },
+  { text: "First date, nice view" },
+  { text: "Something fun with friends" },
+  { text: "Rainy day, somewhere cozy", wideOnly: true },
+];
+
+// Layout notes:
+// - Tailwind classes without a prefix apply to phones first ("mobile-first").
+// - `sm:` classes apply from 640px wide and up (tablets, laptops).
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="mx-auto flex w-full max-w-[1264px] flex-1 flex-col px-5 pb-6 pt-5 sm:px-8 sm:pt-6">
+      <header className="flex items-center justify-between">
+        <Wordmark />
+        <WeatherChip />
+      </header>
+
+      <main className="flex flex-1 flex-col sm:items-center sm:text-center">
+        {/*
+          Two invisible "springs" (spacers) above and below the main content share the free space.
+          2 parts above, 3 parts below: the content sits slightly above the true middle
+          (the "optical center"), which looks more balanced to the eye.
+        */}
+        <div aria-hidden="true" className="min-h-8 flex-[2]" />
+
+        <div className="flex flex-col sm:items-center">
+          {/* Static for now; becomes the real day and time of day in section 3. */}
+          <p className="text-sm font-medium text-muted">Saturday afternoon</p>
+
+          <Suspense fallback={<DefaultHeadline />}>
+            <RandomHeadline />
+          </Suspense>
+
+          <p className="mt-3 max-w-md text-lg leading-snug text-muted">
+            Tell me how you feel or what you need. I&apos;ll find the right place
+            <span className="hidden sm:inline"> in Tbilisi</span>.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+          {/* Not wired up yet: in section 4 this form sends the message to /api/chat. */}
+          <form className="mt-7 flex h-15 w-full max-w-[720px] items-center gap-2 rounded-full border border-line bg-card pl-5 pr-2 shadow-soft sm:h-[70px] sm:pl-6 sm:pr-2.5">
+            <label htmlFor="message" className="sr-only">
+              Your mood, plans and who you&apos;re with
+            </label>
+            <input
+              id="message"
+              name="message"
+              type="text"
+              maxLength={500}
+              autoComplete="off"
+              placeholder="Calm place with a view, me and a friend..."
+              className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted sm:text-lg"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {/* On wide screens the talk button sits inside the input. */}
+            <button
+              type="button"
+              aria-label="Talk to Spotly"
+              className="hidden size-[52px] shrink-0 place-items-center rounded-full bg-accent text-ink transition hover:brightness-95 sm:grid"
+            >
+              <MicIcon className="size-5" />
+            </button>
+            <button
+              type="submit"
+              aria-label="Send"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-card transition hover:opacity-85 sm:size-[52px]"
+            >
+              <ArrowRightIcon className="size-5" />
+            </button>
+          </form>
+
+          <ul className="mt-6 flex flex-wrap gap-2 sm:max-w-[620px] sm:justify-center sm:gap-2.5" aria-label="Suggestions">
+            {suggestions.map(({ text, wideOnly }) => (
+              <li key={text} className={wideOnly ? "hidden sm:block" : undefined}>
+                <button
+                  type="button"
+                  className="h-11 rounded-full border border-line bg-chip px-4 text-sm transition hover:bg-line sm:bg-transparent sm:text-base"
+                >
+                  {text}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div aria-hidden="true" className="min-h-8 flex-[3]" />
+
+        {/* On phones the big talk button sits at the bottom, within thumb reach. */}
+        <div className="flex flex-col items-center gap-1.5 sm:hidden">
+          <button
+            type="button"
+            aria-label="Talk to Spotly"
+            className="grid size-[88px] place-items-center rounded-full bg-accent text-ink ring-[10px] ring-accent/15 transition active:scale-95"
           >
-            Documentation
-          </a>
+            <MicIcon className="size-8" />
+          </button>
+          <span className="text-sm font-medium text-muted">Tap to talk</span>
         </div>
       </main>
+
+      <div className="mt-6">
+        <Footer />
+      </div>
     </div>
   );
 }
