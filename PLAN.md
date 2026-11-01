@@ -35,14 +35,17 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [ ] Flow: message → rules pick candidates → AI chooses + explains → show the pick
 - [ ] "Show another" and "Not quite? Tell me why…" refine the next pick
 - [ ] Off-topic test: it politely steers back to places
+- [ ] AI replies in the user's language (Georgian in → Georgian out); the UI stays English
 
 ## 5. Voice
 - [ ] Talk button records audio (MediaRecorder), sends it to Gemini
 - [ ] Spotly reads its reply aloud (browser `speechSynthesis`), with a mute option
 - [ ] Works in Chrome; check Safari on iPhone
+- [ ] Check: does Gemini understand spoken Georgian? Is there a Georgian browser voice? If not, Georgian voice → v2
 
 ## 6. Ship
 - [ ] Test with 2–3 people, fix the worst issues
+- [ ] Ask testers: "Next time, would you open Spotly or Google Maps?"
 - [ ] Deploy to Vercel (connect GitHub, add `GEMINI_API_KEY`)
 - [ ] README with screenshot, stack and how to run
 - [ ] LinkedIn + GitHub post (weekly challenge, week 1)

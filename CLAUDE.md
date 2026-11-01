@@ -20,7 +20,12 @@ The user talks (voice) or types their mood, plans and who they're with. Spotly e
 The user can refine ("not quite, I want something with food") and get a better pick. It should feel like
 talking to a friend, not filling in a form.
 
-This week's build is a **proof of concept** to show friends. English UI only.
+This week's build is a **proof of concept** to show friends. English UI, but the AI replies in the language
+the user writes in (Georgian in → Georgian out).
+
+**Niche (from market research):** Google Maps' "Ask Maps" is the big competitor, but in Georgia it's English-only,
+returns lists and ignores weather. Spotly wins by being a friend for young people in Tbilisi: one confident pick,
+weather- and occasion-aware, local details (muddy paths after rain, closures), honest "good to know" notes.
 
 ## Stack
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS

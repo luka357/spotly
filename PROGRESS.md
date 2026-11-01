@@ -14,6 +14,9 @@ Newest entry at the top.
 - Decisions: Gemini free tier behind one swappable module; AI only picks from our list; structured JSON output;
   guardrails from day one; Vercel Hobby for hosting.
 
+- Market research done (main competitor: Google Maps "Ask Maps", English-only in Georgia). Added to the plan:
+  AI answers in the user's language, check Georgian voice, ask testers "Spotly or Google Maps?".
+
 **Next step**
 - PLAN.md → section 1: global styles, then the Home screen from the design.
 
