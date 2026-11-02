@@ -47,6 +47,14 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Off-topic test: it politely steers back to places
 - [x] AI replies in the user's language (Georgian in → Georgian out); the UI stays English
 
+## 4b. Better places and photos
+- [ ] Luka re-collects places with the browser extension: new places + 8–10 photo links per place
+- [ ] Script (run once, locally): Gemini looks at each place's photos and orders them, best first
+      (atmosphere/view first; no menus, price boards, dark or blurry shots). Free tier, ~1 request per place
+- [ ] Temporary `/preview/photos` page: every place with its top 3, tap to swap a photo
+- [ ] Card photos: one big photo you swipe through instead of the 3-photo grid on wide screens; taller on phones
+- [ ] "Show another" with nothing left: re-check once the list is bigger
+
 ## 5. Voice
 - [ ] Talk button records audio (MediaRecorder), sends it to Gemini
 - [ ] Spotly reads its reply aloud (browser `speechSynthesis`), with a mute option

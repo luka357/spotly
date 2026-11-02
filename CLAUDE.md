@@ -12,6 +12,7 @@
 - **Talk to him in Georgian.** Code, comments, commit messages and file names stay in English.
 - He wants to learn the terminal: when he must run a command, show it and explain each part.
 - Prefer simple, readable code over clever code. Ask before adding a library or making a big structural change.
+- **Zero budget.** Everything must be free (free tiers only, no paid APIs, no card on file). If something would cost money, say so and offer a free option.
 
 ## The product
 Spotly answers one question: **"Where should I go right now?"** in Tbilisi.

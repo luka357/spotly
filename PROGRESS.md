@@ -2,6 +2,33 @@
 
 Newest entry at the top.
 
+## 2026-11-02 — Section 4 done: AI conversation
+
+**Done** (branch `feature/ai`)
+- `lib/ai.ts`: one Gemini call per turn with plain `fetch` (no SDK), JSON schema for the answer,
+  hand-written checks (IDs not in our list are dropped). `gemini-3.5-flash`, fallback `gemini-3.5-flash-lite`.
+- `lib/chat.ts`: one turn = rules keep possible places (open, weather, not shown) → AI asks one question
+  or picks main + 2 alternatives → rules check the pick (wrong occasion → AI's fitting alternative → our best fit).
+- `/api/chat`: 500 chars per message, 10 user messages per chat, 5 requests per minute per visitor.
+- Chat UI: Home form/chips open `/chat?q=…`, typing dots, quick-reply chips, "Also worth a look" cards
+  (tap = swap), "Show another" (excludes everything shown), "No more for now" when nothing else fits.
+- Language: guessed from the alphabet of the user's own words (Georgian stays Georgian after "Show another").
+- Logo links to Home. Sharper photos: we ask Google for a bigger size (`lib/photos.ts`).
+- Old `/preview/question` and `/preview/pick` removed. 51 tests.
+
+**Learned**
+- `gemini-2.5-flash` is gone for new keys; free tier is ~5 requests per minute, and models are sometimes overloaded.
+- In zsh, `$m:generateContent` is read as a "modifier"; write `${m}:generateContent`.
+- Deleting pages while `next dev` runs can leave it serving old code: restart it.
+- Our occasion tags are strict (e.g. Oxygen Bar is date/relax, not friends); the rules then swap the AI's pick.
+
+**Decisions**
+- One AI call per turn (not two), to fit the free limit and stay fast.
+- Zero budget: free tiers only (written into CLAUDE.md).
+
+**Next step**
+- PLAN.md → 4b: Luka re-collects places + more photos; then the photo-picking script and card photo layout.
+
 ## 2026-11-02 — Section 3 done: real weather
 
 **Done** (branch `feature/weather`)
