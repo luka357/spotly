@@ -1,0 +1,60 @@
+// Tests for checking the AI's answer (lib/ai.ts). No real AI call here. Run with: npm test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { parseAiAnswer } from "./ai.ts";
+
+const ours = new Set(["cafe", "park", "bar"]);
+
+function answer(fields: Record<string, unknown> = {}) {
+  return {
+    offTopic: false,
+    preferences: { occasion: "date", vibe: "unknown", setting: "any", wantsView: true, wantsFood: false },
+    followUpQuestion: null,
+    mainPick: { placeId: "cafe", why: "Quiet and cozy." },
+    alternatives: [{ placeId: "park", difference: "outdoors" }],
+    reply: "Here you go.",
+    ...fields,
+  };
+}
+
+test("a correct answer is kept, 'unknown' and 'any' become empty", () => {
+  const result = parseAiAnswer(answer(), ours);
+  assert.equal(result?.mainPick?.placeId, "cafe");
+  assert.deepEqual(result?.preferences, {
+    occasion: "date", vibe: undefined, setting: undefined, wantsView: true, wantsFood: false,
+  });
+});
+
+test("a place that isn't in our list is thrown away (the AI can't invent places)", () => {
+  const result = parseAiAnswer(
+    answer({
+      mainPick: { placeId: "made-up-place", why: "..." },
+      alternatives: [{ placeId: "another-fake", difference: "x" }, { placeId: "bar", difference: "livelier" }],
+    }),
+    ours,
+  );
+  assert.equal(result?.mainPick, null);
+  assert.deepEqual(result?.alternatives.map((a) => a.placeId), ["bar"]);
+});
+
+test("alternatives: no duplicates, not the main pick, at most 2", () => {
+  const result = parseAiAnswer(
+    answer({
+      alternatives: [
+        { placeId: "cafe", difference: "same as main" },
+        { placeId: "park", difference: "a" },
+        { placeId: "park", difference: "again" },
+        { placeId: "bar", difference: "b" },
+        { placeId: "bar", difference: "c" },
+      ],
+    }),
+    ours,
+  );
+  assert.deepEqual(result?.alternatives.map((a) => a.placeId), ["park", "bar"]);
+});
+
+test("the wrong shape is discarded", () => {
+  assert.equal(parseAiAnswer("just some text", ours), null);
+  assert.equal(parseAiAnswer(answer({ reply: 42 }), ours), null);
+  assert.equal(parseAiAnswer(null, ours), null);
+});

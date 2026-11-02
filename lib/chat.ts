@@ -1,0 +1,142 @@
+import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
+import { tbilisiTime, type OpenStatus } from "./hours.ts";
+import type { Place } from "./places.ts";
+import { isEvening, rankPlaces, type Conditions, type RankedPlace } from "./rules.ts";
+import type { Weather } from "./weather-parse.ts";
+
+// One turn of the conversation, from the user's message to Spotly's answer:
+//   1. our rules pick the possible places (open now, fit the weather, not shown yet)
+//   2. the AI reads the conversation and either asks one question or picks from that list
+//   3. our rules check the pick; if it doesn't fit, we swap in the best place ourselves
+// The AI call is passed in (`ask`), so tests can use a fake AI instead of the real one.
+
+export const MAX_QUESTIONS = 2; // CLAUDE.md: usually 0–1, hard limit 2
+const MAX_CANDIDATES = 30; // how many places the AI sees at most
+
+/** A message as the browser keeps it. Spotly's messages may carry a follow-up question. */
+export type TurnMessage =
+  | { role: "user"; text: string }
+  | { role: "assistant"; text: string; question?: string };
+
+export type ShownPlace = { place: Place; openStatus: OpenStatus | null };
+export type MainPick = ShownPlace & { why: string };
+export type Alternative = ShownPlace & { difference: string };
+
+/** What /api/chat sends back to the browser. */
+export type ChatReply = {
+  reply: string;
+  question?: { text: string; options: string[] };
+  pick?: { main: MainPick; alternatives: Alternative[] };
+};
+
+export type TurnInput = {
+  messages: TurnMessage[];
+  excludeIds: string[]; // places already shown ("Show another")
+  places: Place[];
+  now: Date;
+  weather: Weather | null;
+  ask: (input: AiInput) => Promise<AiResult>;
+};
+
+export async function runTurn(input: TurnInput): Promise<ChatReply> {
+  const conditions: Conditions = { now: input.now, weather: input.weather?.now };
+
+  // 1. Possible places: only the hard rules (open, weather, not shown). No preferences yet:
+  //    the AI works those out from the conversation.
+  const possible = rankPlaces(input.places, { excludeIds: input.excludeIds }, conditions).slice(0, MAX_CANDIDATES);
+  if (possible.length === 0) {
+    return { reply: "I've run out of places that are open and fit right now. Try a new search a bit later!" };
+  }
+
+  // 2. Ask the AI
+  const questionsAsked = input.messages.filter((m) => m.role === "assistant" && m.question).length;
+  const questionsLeft = Math.max(0, MAX_QUESTIONS - questionsAsked);
+
+  const result = await input.ask({
+    messages: input.messages.map((m) => ({
+      role: m.role,
+      text: m.role === "assistant" && m.question ? `${m.text} ${m.question}` : m.text,
+    })),
+    candidates: possible.map((r) => ({ place: r.place, openStatus: r.openStatus })),
+    questionsLeft,
+    timeText: describeTime(input.now),
+    weatherText: input.weather ? `${input.weather.temperature}°C, ${input.weather.label.toLowerCase()}` : null,
+  });
+
+  if (!result.ok) {
+    return {
+      reply:
+        result.reason === "busy"
+          ? "I'm a bit overloaded right now. Give me a minute and try again."
+          : "Something went wrong on my side. Please try again.",
+    };
+  }
+  const answer = result.answer;
+
+  if (answer.offTopic) return { reply: answer.reply || "I can only help you find a place in Tbilisi. Where to?" };
+
+  if (answer.followUpQuestion && questionsLeft > 0 && answer.followUpQuestion.options.length >= 2) {
+    return { reply: answer.reply, question: answer.followUpQuestion };
+  }
+
+  // 3. A pick, checked by our rules
+  return { reply: answer.reply, pick: checkPick(answer, possible, input.excludeIds, conditions) };
+}
+
+/**
+ * Makes sure the main pick and alternatives really fit what the user wants, using our rules.
+ * The AI is good at reading people; our rules are sure about facts (occasion, indoor/outdoor).
+ * Exported for tests.
+ */
+export function checkPick(
+  answer: AiAnswer,
+  possible: RankedPlace[],
+  excludeIds: string[],
+  conditions: Conditions,
+): { main: MainPick; alternatives: Alternative[] } {
+  const places = possible.map((r) => r.place);
+  // Places that fit the preferences the AI understood. If none do (too strict), fall back to all possible.
+  let fitting = rankPlaces(places, { ...answer.preferences, excludeIds }, conditions);
+  if (fitting.length === 0) fitting = possible;
+
+  const byId = new Map(fitting.map((r) => [r.place.id, r]));
+
+  const aiMain = answer.mainPick && byId.get(answer.mainPick.placeId);
+  const mainRanked = aiMain ?? fitting[0];
+  const main: MainPick = {
+    place: mainRanked.place,
+    openStatus: mainRanked.openStatus,
+    why: aiMain && answer.mainPick ? answer.mainPick.why : fallbackWhy(mainRanked),
+  };
+
+  const alternatives: Alternative[] = [];
+  for (const alt of answer.alternatives) {
+    const ranked = byId.get(alt.placeId);
+    if (ranked && ranked.place.id !== main.place.id) {
+      alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: alt.difference });
+    }
+  }
+  // Fewer than 2 good alternatives from the AI → fill up with our next best places
+  for (const ranked of fitting) {
+    if (alternatives.length >= 2) break;
+    if (ranked.place.id === main.place.id || alternatives.some((a) => a.place.id === ranked.place.id)) continue;
+    alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: ranked.place.category });
+  }
+
+  return { main, alternatives };
+}
+
+/** Used only if we had to replace the AI's pick: the place's own first sentence. */
+function fallbackWhy(ranked: RankedPlace): string {
+  return ranked.place.summary.split(/(?<=\.)\s/)[0];
+}
+
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** "Sunday 21:40 (evening)" in Tbilisi time, for the AI. */
+export function describeTime(now: Date): string {
+  const { dayIndex, minutes } = tbilisiTime(now);
+  const hh = String(Math.floor(minutes / 60)).padStart(2, "0");
+  const mm = String(minutes % 60).padStart(2, "0");
+  return `${DAY_NAMES[dayIndex]} ${hh}:${mm}${isEvening(now) ? " (evening)" : ""}`;
+}
