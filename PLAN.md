@@ -62,7 +62,7 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Rules: low budget drops pricey places, boosts free/cheap; AI detects it, never asks, never guesses prices
 - [x] Card: price per person, "for two" on a date; ₾ signs on alternatives; "Cheap date idea" chip on Home
 - [x] Late night (00:00–06:00): no parks/viewpoints that are "Open 24 hours"
-- [ ] Prices for the 15 places without one (8 parks, BNKR, billiards, tennis, padel): from Luka
+- [ ] Later: prices for the 15 places without one (8 parks, BNKR, billiards, tennis, padel). Left as unknown for now (2026-11-03)
 
 ## 5. Voice
 - [ ] Talk button records audio (MediaRecorder), sends it to Gemini
