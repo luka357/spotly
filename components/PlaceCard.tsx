@@ -1,3 +1,4 @@
+import { getBudget, priceText } from "@/lib/budget";
 import type { Place } from "@/lib/places";
 import { MapPreview } from "./MapPreview";
 import { PlacePhotos } from "./PlacePhotos";
@@ -13,6 +14,7 @@ type Props = {
   onShowAnother?: () => void;
   busy?: boolean; // Spotly is thinking: the button waits
   noMoreLeft?: boolean; // nothing else fits right now: the button turns off
+  forTwo?: boolean; // a date: show the price for two (and say so)
 };
 
 // The pick: one place, shown as a card with the actions under it.
@@ -40,9 +42,10 @@ export function PlacePick(props: Props) {
   );
 }
 
-function CardBody({ place, reason, openStatus, onShowAnother, busy, noMoreLeft }: Props) {
+function CardBody({ place, reason, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false }: Props) {
   const location = place.district ?? place.address.split(",")[0];
   const tags = getTags(place);
+  const budget = getBudget(place); // null: no source tells us the price, so we show none
 
   return (
     <div className="p-5 @2xl:grid @2xl:grid-cols-[1fr_minmax(0,360px)] @2xl:gap-6 @2xl:p-6">
@@ -58,8 +61,16 @@ function CardBody({ place, reason, openStatus, onShowAnother, busy, noMoreLeft }
           <span aria-hidden="true">·</span>
           <span>{location}</span>
           <span aria-hidden="true">·</span>
-          <span>{place.priceLevel ?? place.category}</span>
+          <span>{place.category}</span>
         </p>
+
+        {/* Price: per person, or for two on a date. The note says what it's for (e.g. "a cocktail"). */}
+        {budget && (
+          <p className="mt-1.5 text-sm">
+            <span className="font-semibold">{priceText(budget, forTwo)}</span>
+            {budget.note && <span className="text-muted"> · {budget.note}</span>}
+          </p>
+        )}
 
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {tags.map((tag) => (

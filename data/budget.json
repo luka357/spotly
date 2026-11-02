@@ -1,0 +1,58 @@
+{
+  "terrace-bar-tbilisi": {
+    "min": 22, "max": 33, "note": "a glass of wine or a cocktail", "source": "menu",
+    "quote": "menu photo: wine 22–33, Aperol spritz 28, Mojito 29"
+  },
+  "sky7-terrace-lounge-bar": {
+    "min": 16, "max": 45, "note": "a snack or a main dish (drinks not on the menu photo)", "source": "menu",
+    "quote": "menu photo: snacks 16–26, burger 45"
+  },
+  "rolling-stone-rooftop-bar": {
+    "min": 17, "max": 35, "note": "a brunch dish", "source": "menu",
+    "quote": "menu photo: brunch dishes 17–35"
+  },
+  "oxygen-bar": {
+    "min": 9, "max": 20, "note": "coffee, lemonade or juice (cocktails not on the menu photo)", "source": "menu",
+    "quote": "menu photo: espresso 9, lemonades 16–18, fresh juice 18–20"
+  },
+  "tiffany-bar-and-terrace-tbilisi": {
+    "min": 26, "max": 45, "note": "a main dish or salad", "source": "menu",
+    "quote": "menu photos: pasta 28–36, salads 26–45, pizza 38"
+  },
+  "cloud-9": {
+    "min": 10, "max": 20, "note": "a beer or a cocktail", "source": "menu",
+    "quote": "menu photo: beer 10, cocktails 19–20; reviews: 'Reasonable prices for drinks'"
+  },
+  "weather-report-sky-bar": {
+    "min": 17, "max": 53, "note": "a glass of whisky or cognac; entry fee on some event nights", "source": "menu",
+    "quote": "menu photo: whisky/cognac 17–53; reviews: 'Entry fees on event nights'"
+  },
+  "van-goghi": {
+    "min": 20, "max": 65, "note": "a starter or a main dish", "source": "menu",
+    "quote": "menu photo: starters 20–32, mains 45–65"
+  },
+  "national-botanical-garden": {
+    "min": 4, "max": 4, "note": "entry ticket", "source": "reviews",
+    "quote": "Cheap entry (about 4 GEL)"
+  },
+  "leghvtakhevi-waterfall": {
+    "level": "free", "min": 0, "max": 0, "source": "reviews",
+    "quote": "Free and close to the sulfur baths"
+  },
+  "board-games-guild": {
+    "min": 20, "max": 20, "note": "entry for the whole evening", "source": "reviews",
+    "quote": "Flat entry fee (around 20 GEL per person per reviewers) for unlimited play"
+  },
+  "table-tennis-club-roses-park": {
+    "min": 5, "max": 5, "note": "about 10 ₾ per table per hour, split by two players", "source": "reviews",
+    "quote": "Cheap hourly rates (about 10 GEL per table per reviewers)"
+  },
+  "pool-room": {
+    "level": "cheap", "note": "reviewers call it cheap", "source": "reviews",
+    "quote": "a cheap, late-night hangout; Affordable prices"
+  },
+  "mesto-board-games-club": {
+    "level": "cheap", "note": "reasonable prices, free tea and cookies", "source": "reviews",
+    "quote": "Free tea and cookies, reasonable prices"
+  }
+}

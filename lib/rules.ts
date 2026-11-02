@@ -1,4 +1,5 @@
 import { getOpenStatus, tbilisiTime, type OpenStatus } from "./hours.ts";
+import { getBudget } from "./budget.ts";
 import type { Place } from "./places.ts";
 
 // Plain rules that pick candidate places. The AI never invents places:
@@ -11,6 +12,7 @@ export type Preferences = {
   setting?: "indoor" | "outdoor";
   wantsView?: boolean;
   wantsFood?: boolean;
+  lowBudget?: boolean; // the user said money is tight ("something cheap", "not expensive")
   excludeIds?: string[]; // places already shown ("Show another")
 };
 
@@ -61,12 +63,20 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   const badWeather = conditions.weather?.isRaining || conditions.weather?.isWindy;
   if (badWeather && place.setting === "outdoor") return false;
 
+  // Late at night → no parks, lakes or viewpoints: Google lists many as "Open 24 hours" (or we don't know
+  // their hours), but a walk there at 3 a.m. isn't a good tip. Outdoor bars have real hours, so they stay.
+  const neverCloses = openStatus === null || openStatus.label === "Open 24 hours";
+  if (isLateNight(conditions.now) && place.setting === "outdoor" && neverCloses) return false;
+
   // Wrong kind of outing (e.g. asked for "work", place isn't good for work)
   if (prefs.occasion && !place.occasions.includes(prefs.occasion)) return false;
 
   // Asked for inside / outside: "both" fits either
   if (prefs.setting === "indoor" && place.setting === "outdoor") return false;
   if (prefs.setting === "outdoor" && place.setting === "indoor") return false;
+
+  // Money is tight → no pricey places. Places with an unknown price stay (scored a bit lower).
+  if (prefs.lowBudget && getBudget(place)?.level === "pricey") return false;
 
   return true;
 }
@@ -82,6 +92,9 @@ const POINTS = {
   sunnyView: 1,
   evening: 2,
   mudAfterRain: -3,
+  lowBudgetFree: 3, // money is tight and the place is free
+  lowBudgetCheap: 2,
+  lowBudgetUnknown: -1, // we don't know the price: a bit lower, not out
 };
 
 function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
@@ -128,6 +141,19 @@ function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
     reasons.push("good in the evening");
   }
 
+  if (prefs.lowBudget) {
+    const level = getBudget(place)?.level;
+    if (level === "free") {
+      score += POINTS.lowBudgetFree;
+      reasons.push("free");
+    } else if (level === "cheap") {
+      score += POINTS.lowBudgetCheap;
+      reasons.push("budget-friendly");
+    } else if (!level) {
+      score += POINTS.lowBudgetUnknown;
+    }
+  }
+
   if (weather?.rainedInLast48h && place.dirtPath) {
     score += POINTS.mudAfterRain;
     warnings.push("it rained recently, so some paths may be muddy");
@@ -142,6 +168,16 @@ function servesFood(place: Place): boolean {
     place.category.toLowerCase().includes("restaurant") ||
     place.amenities.some((a) => a === "restaurant" || a === "late-night food")
   );
+}
+
+// Late night in Tbilisi: from LATE_NIGHT_FROM until LATE_NIGHT_UNTIL (a walk in Rike Park at 23:00 is still normal).
+const LATE_NIGHT_FROM = 0; // 00:00
+const LATE_NIGHT_UNTIL = 6 * 60; // 06:00
+
+/** Late night in Tbilisi (00:00–06:00): no outdoor places that never close. */
+export function isLateNight(now: Date): boolean {
+  const { minutes } = tbilisiTime(now);
+  return minutes >= LATE_NIGHT_FROM && minutes < LATE_NIGHT_UNTIL;
 }
 
 /** Evening in Tbilisi: from 18:00 until 05:00. */

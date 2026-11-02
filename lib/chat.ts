@@ -31,6 +31,7 @@ export type Pick = {
   main: MainPick;
   alternatives: Alternative[];
   noMoreLeft: boolean; // true: these are the last places that fit right now ("Show another" turns off)
+  forTwo: boolean; // a date: the card shows the price for two
 };
 
 export type ChatReply = {
@@ -159,7 +160,7 @@ export function checkPick(
   // Nothing else fits beyond what we're showing now → the next "Show another" would have nothing to show
   const noMoreLeft = fitting.length <= 1 + alternatives.length;
 
-  return { main, alternatives, noMoreLeft };
+  return { main, alternatives, noMoreLeft, forTwo: answer.preferences.occasion === "date" };
 }
 
 /** When everything that fits has been shown. Georgian chats get a Georgian message. */

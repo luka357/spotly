@@ -106,3 +106,35 @@ test("evening is 18:00–05:00 Tbilisi time", () => {
   assert.equal(isEvening(new Date("2026-11-07T02:00+04:00")), true);
   assert.equal(isEvening(new Date("2026-11-07T05:00+04:00")), false);
 });
+
+test("low budget: pricey places are dropped, cheap ones come first, unknown price stays", () => {
+  const list = [
+    makePlace("pricey", { priceLevel: "100 ₾+", rating: 5 }),
+    makePlace("mid", { priceLevel: "30–60 ₾", rating: 4.8 }),
+    makePlace("cheap", { priceLevel: "10–20 ₾", rating: 4.5 }),
+    makePlace("unknown-price", { priceLevel: null, rating: 4.5 }),
+  ];
+  const ids = rankPlaces(list, { lowBudget: true }, { now: new Date("2026-11-03T12:00:00+04:00") }).map((r) => r.place.id);
+  assert.deepEqual(ids, ["cheap", "mid", "unknown-price"]);
+
+  // Without lowBudget nothing changes: the best-rated pricey place is still first
+  const all = rankPlaces(list, {}, { now: new Date("2026-11-03T12:00:00+04:00") }).map((r) => r.place.id);
+  assert.equal(all[0], "pricey");
+});
+
+test("late at night: parks that are 'Open 24 hours' are skipped, outdoor bars with real hours stay", () => {
+  const allDay = { mon: "Open 24 hours", tue: "Open 24 hours", wed: "Open 24 hours", thu: "Open 24 hours", fri: "Open 24 hours", sat: "Open 24 hours", sun: "Open 24 hours" };
+  const bar = { mon: "19:00–05:00", tue: "19:00–05:00", wed: "19:00–05:00", thu: "19:00–05:00", fri: "19:00–05:00", sat: "19:00–05:00", sun: "19:00–05:00" };
+  const list = [
+    makePlace("park", { setting: "outdoor", hours: allDay }),
+    makePlace("no-hours-lake", { setting: "outdoor", hours: null }),
+    makePlace("terrace-bar", { setting: "outdoor", hours: bar }),
+    makePlace("indoor-24h", { setting: "indoor", hours: allDay }),
+  ];
+  const at3am = new Date("2026-11-06T03:00+04:00");
+  assert.deepEqual(ids(rankPlaces(list, {}, { now: at3am })).sort(), ["indoor-24h", "terrace-bar"]);
+
+  // At 23:00 a park is still fine
+  const at11pm = new Date("2026-11-06T23:00+04:00");
+  assert.ok(ids(rankPlaces(list, {}, { now: at11pm })).includes("park"));
+});

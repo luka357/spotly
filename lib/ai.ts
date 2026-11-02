@@ -1,5 +1,6 @@
 import type { OpenStatus } from "./hours.ts";
 import type { Place } from "./places.ts";
+import { getBudget, priceText } from "./budget.ts";
 import { guessLanguage } from "./language.ts";
 import type { Preferences } from "./rules.ts";
 
@@ -150,7 +151,8 @@ Use only the facts written here; never invent details, prices or places. Use the
 ${placeList}
 
 HOW TO ANSWER
-- preferences: what the user wants, based on the whole conversation. Use "unknown" / "any" / false when not said.
+- preferences: what the user wants, based on the whole conversation. Use "unknown" / "any" / false when not said. lowBudget is true only if the user says money is tight or asks for something cheap / not expensive.
+- PRICE: don't bring up money unless the user did. If lowBudget is true, say the rough price in "why", using only the price written in the list. If a place says "price unknown", never call it free, cheap or affordable: just don't mention its price. On a date give the total for two and say clearly that it's for two (e.g. "about 40–60 ₾ for two"); otherwise per person.
 - ${questionRule}
 - A question: one short question in followUpQuestion.text, 2 to 4 short tap-to-answer options (1 to 4 words each). Set mainPick to null and alternatives to [] and write a very short friendly lead-in in "reply" (a few words, e.g. "Nice, a date!"), with no question in it: the question goes only in followUpQuestion.
 - A pick: only choose places whose "good for" includes what the user is going out for (friends, date, work...), and indoor/outdoor as asked. mainPick is the one place you'd really recommend, like a friend would. "why": 1 to 2 short sentences, specific to what the user asked and to now (time, weather). Then exactly 2 alternatives (fewer only if the list has no other fitting place), different from the main pick in a useful way; "difference": a few words on how it differs (e.g. "livelier, with food"). "reply": one short sentence introducing the pick. followUpQuestion is null.
@@ -170,7 +172,7 @@ function describeCandidate({ place, openStatus }: AiCandidate): string {
     `good for ${place.occasions.join("/")}`,
     place.view ? "nice view" : null,
     place.goodInEvening ? "good in the evening" : null,
-    place.priceLevel,
+    describePrice(place),
     openStatus?.label ?? "hours unknown",
     `rating ${place.rating}`,
     firstSentence,
@@ -178,6 +180,13 @@ function describeCandidate({ place, openStatus }: AiCandidate): string {
     place.cons.length ? `cons: ${place.cons[0]}` : null,
   ];
   return "- " + parts.filter(Boolean).join(" | ");
+}
+
+/** "price ~10–20 ₾ per person (a cocktail)", or "price unknown". */
+function describePrice(place: Place): string {
+  const budget = getBudget(place);
+  if (!budget) return "price unknown";
+  return `price ${priceText(budget)}${budget.note ? ` (${budget.note})` : ""}`;
 }
 
 // ---------- The answer's shape (JSON Schema) ----------
@@ -195,8 +204,9 @@ const ANSWER_SCHEMA = {
         setting: { type: "string", enum: ["indoor", "outdoor", "any"] },
         wantsView: { type: "boolean" },
         wantsFood: { type: "boolean" },
+        lowBudget: { type: "boolean" },
       },
-      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood"],
+      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood", "lowBudget"],
     },
     followUpQuestion: {
       type: ["object", "null"],
@@ -252,6 +262,7 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
     setting: oneOf(prefs.setting, SETTINGS),
     wantsView: prefs.wantsView === true,
     wantsFood: prefs.wantsFood === true,
+    lowBudget: prefs.lowBudget === true,
   };
 
   let followUpQuestion: AiAnswer["followUpQuestion"] = null;
