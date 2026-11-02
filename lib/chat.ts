@@ -1,5 +1,6 @@
 import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
 import { tbilisiTime, type OpenStatus } from "./hours.ts";
+import { isEnglish } from "./language.ts";
 import type { Place } from "./places.ts";
 import { isEvening, rankPlaces, type Conditions, type RankedPlace } from "./rules.ts";
 import type { Weather } from "./weather-parse.ts";
@@ -55,6 +56,10 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   const questionsAsked = input.messages.filter((m) => m.role === "assistant" && m.question).length;
   const questionsLeft = Math.max(0, MAX_QUESTIONS - questionsAsked);
 
+  // The user's own latest words (not the button text): a Georgian chat stays Georgian after "Show another"
+  const languageText =
+    input.messages.findLast((m) => m.role === "user" && m.text !== SHOW_ANOTHER_MESSAGE)?.text ?? "";
+
   const result = await input.ask({
     messages: input.messages.map((m) => ({
       role: m.role,
@@ -62,8 +67,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
     })),
     candidates: possible.map((r) => ({ place: r.place, openStatus: r.openStatus })),
     questionsLeft,
-    // The user's own latest words (not the button text): a Georgian chat stays Georgian after "Show another"
-    languageText: input.messages.findLast((m) => m.role === "user" && m.text !== SHOW_ANOTHER_MESSAGE)?.text ?? "",
+    languageText,
     timeText: describeTime(input.now),
     weatherText: input.weather ? `${input.weather.temperature}°C, ${input.weather.label.toLowerCase()}` : null,
   });
@@ -85,7 +89,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   }
 
   // 3. A pick, checked by our rules
-  return { reply: answer.reply, pick: checkPick(answer, possible, input.excludeIds, conditions) };
+  return { reply: answer.reply, pick: checkPick(answer, possible, input.excludeIds, conditions, languageText) };
 }
 
 /**
@@ -98,6 +102,7 @@ export function checkPick(
   possible: RankedPlace[],
   excludeIds: string[],
   conditions: Conditions,
+  languageText = "",
 ): { main: MainPick; alternatives: Alternative[] } {
   const places = possible.map((r) => r.place);
   // Places that fit the preferences the AI understood. If none do (too strict), fall back to all possible.
@@ -128,11 +133,13 @@ export function checkPick(
       alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: alt.difference });
     }
   }
-  // Fewer than 2 good alternatives from the AI → fill up with our next best places
+  // Fewer than 2 good alternatives from the AI → fill up with our next best places.
+  // We have no AI text for those: in English chats we show the category, otherwise no text
+  // (better no line than an English line in a Georgian chat).
   for (const ranked of fitting) {
     if (alternatives.length >= 2) break;
     if (ranked.place.id === main.place.id || alternatives.some((a) => a.place.id === ranked.place.id)) continue;
-    alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: ranked.place.category });
+    alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: isEnglish(languageText) ? ranked.place.category : "" });
   }
 
   return { main, alternatives };

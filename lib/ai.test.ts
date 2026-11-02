@@ -1,7 +1,8 @@
 // Tests for checking the AI's answer (lib/ai.ts). No real AI call here. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { guessLanguage, parseAiAnswer } from "./ai.ts";
+import { parseAiAnswer } from "./ai.ts";
+import { guessLanguage } from "./language.ts";
 
 const ours = new Set(["cafe", "park", "bar"]);
 

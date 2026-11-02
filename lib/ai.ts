@@ -1,5 +1,6 @@
 import type { OpenStatus } from "./hours.ts";
 import type { Place } from "./places.ts";
+import { guessLanguage } from "./language.ts";
 import type { Preferences } from "./rules.ts";
 
 // ALL AI calls live in this file (CLAUDE.md, rule 3).
@@ -152,18 +153,8 @@ HOW TO ANSWER
 - preferences: what the user wants, based on the whole conversation. Use "unknown" / "any" / false when not said.
 - ${questionRule}
 - A question: one short question in followUpQuestion.text, 2 to 4 short tap-to-answer options (1 to 4 words each). Set mainPick to null and alternatives to [] and write a very short friendly lead-in in "reply" (a few words, e.g. "Nice, a date!"), with no question in it: the question goes only in followUpQuestion.
-- A pick: only choose places whose "good for" includes what the user is going out for (friends, date, work...), and indoor/outdoor as asked. mainPick is the one place you'd really recommend, like a friend would. "why": 1 to 2 short sentences, specific to what the user asked and to now (time, weather). Then up to 2 alternatives that are different from the main pick in a useful way; "difference": a few words on how it differs (e.g. "livelier, with food"). "reply": one short sentence introducing the pick. followUpQuestion is null.
+- A pick: only choose places whose "good for" includes what the user is going out for (friends, date, work...), and indoor/outdoor as asked. mainPick is the one place you'd really recommend, like a friend would. "why": 1 to 2 short sentences, specific to what the user asked and to now (time, weather). Then exactly 2 alternatives (fewer only if the list has no other fitting place), different from the main pick in a useful way; "difference": a few words on how it differs (e.g. "livelier, with food"). "reply": one short sentence introducing the pick. followUpQuestion is null.
 - Keep it short and warm. No lists, no emoji.`;
-}
-
-/**
- * Guesses the language from the alphabet, so even the smaller fallback model gets it right.
- * Georgian and Russian have their own letters; anything else we leave to the AI.
- */
-export function guessLanguage(text: string): string {
-  if (/[\u10A0-\u10FF]/.test(text)) return "Georgian";
-  if (/[\u0400-\u04FF]/.test(text)) return "Russian";
-  return "the same language as that message (most likely English)";
 }
 
 /** One line per place: only the fields that help choose, so the prompt stays short. */

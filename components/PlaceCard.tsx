@@ -73,8 +73,13 @@ function CardBody({ place, reason, openStatus, onShowAnother, busy }: Props) {
           )}
         </ul>
 
-        <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Why this place</h3>
-        <p className="mt-1 leading-relaxed">{reason}</p>
+        {/* Can be empty when an alternative without an AI text was tapped */}
+        {reason && (
+          <>
+            <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Why this place</h3>
+            <p className="mt-1 leading-relaxed">{reason}</p>
+          </>
+        )}
 
         {/* Honest downsides, from the place's `cons`. Only on wide cards, to keep phones short. */}
         {place.cons.length > 0 && (

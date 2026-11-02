@@ -106,3 +106,12 @@ test("after 'Show another' the language comes from the user's own words, not the
   await turn(messages, ai.ask);
   assert.equal(ai.calls[0].languageText, "მშვიდი ადგილი სამუშაოდ");
 });
+
+test("filled-up alternatives: category text in English chats, no text in Georgian chats", async () => {
+  const onlyMain = { alternatives: [] };
+  const english = await turn(hello, fakeAi(onlyMain).ask);
+  assert.equal(english.pick?.alternatives[0].difference, "Cafe");
+
+  const georgian = await turn([{ role: "user", text: "პაემნისთვის ადგილი" }], fakeAi(onlyMain).ask);
+  assert.equal(georgian.pick?.alternatives[0].difference, "");
+});
