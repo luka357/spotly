@@ -3,6 +3,7 @@
 // scrolling (photo counter) and to images that fail to load.
 
 import { useState } from "react";
+import { photoUrl } from "@/lib/photos";
 
 type Props = { photos: string[]; name: string; badge?: React.ReactNode };
 
@@ -26,15 +27,15 @@ export function PlacePhotos({ photos, name, badge }: Props) {
         className="flex aspect-[350/188] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] @2xl:hidden"
       >
         {tiles.map((src, i) => (
-          <Photo key={i} src={src} alt={`${name}, photo ${i + 1}`} className="w-full shrink-0 snap-center" />
+          <Photo key={i} src={src} width={900} alt={`${name}, photo ${i + 1}`} className="w-full shrink-0 snap-center" />
         ))}
       </div>
 
       {/* Wide: big photo + two small ones */}
       <div className="hidden h-[304px] grid-cols-[2fr_1fr] grid-rows-2 gap-1 @2xl:grid">
-        <Photo src={tiles[0]} alt={`${name}, photo 1`} className="row-span-2" />
-        <Photo src={tiles[1] ?? ""} alt={`${name}, photo 2`} />
-        <Photo src={tiles[2] ?? ""} alt={`${name}, photo 3`} />
+        <Photo src={tiles[0]} width={1200} alt={`${name}, photo 1`} className="row-span-2" />
+        <Photo src={tiles[1] ?? ""} width={600} alt={`${name}, photo 2`} />
+        <Photo src={tiles[2] ?? ""} width={600} alt={`${name}, photo 3`} />
       </div>
 
       {badge && <div className="absolute left-3 top-3">{badge}</div>}
@@ -49,7 +50,10 @@ export function PlacePhotos({ photos, name, badge }: Props) {
 }
 
 // One photo. Google photo URLs can expire; if loading fails we show a neutral placeholder.
-function Photo({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+// `width`: how many pixels wide to ask Google for (about 2× the size on screen, for sharp phone screens).
+type PhotoProps = { src: string; width: number; alt: string; className?: string };
+
+function Photo({ src, width, alt, className = "" }: PhotoProps) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -61,7 +65,7 @@ function Photo({ src, alt, className = "" }: { src: string; alt: string; classNa
     // our server for resizing, which costs Vercel usage and isn't needed for a proof of concept.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={src}
+      src={photoUrl(src, width)}
       alt={alt}
       loading="lazy"
       referrerPolicy="no-referrer"

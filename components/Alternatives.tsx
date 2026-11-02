@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Place } from "@/lib/places";
+import { photoUrl } from "@/lib/photos";
 import { StarIcon } from "./icons";
 
 export type AlternativeItem = { place: Place; text: string }; // text: how it differs from the main pick
@@ -57,7 +58,7 @@ function Thumbnail({ src }: { src?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- plain <img> for Google photos, see PlacePhotos
     <img
-      src={src}
+      src={photoUrl(src, 160)}
       alt=""
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
