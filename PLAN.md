@@ -41,7 +41,8 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Alternatives UI: 2 small cards under the main pick ("Also worth a look" + one-line difference);
       tapping one makes it the main pick
 - [x] Route handler `/api/chat` (server only), with the guardrails from `CLAUDE.md`
-- [x] Flow: message → rules pick ~6 candidates → AI chooses main pick + 2 alternatives + explains → show them
+- [x] Flow (one AI call per turn): rules keep places that are open, fit the weather and weren't shown (max 30)
+      → AI asks or picks main + 2 alternatives → rules check the pick → show them
 - [x] "Show another" and "Not quite? Tell me why…" refine the next pick
 - [x] Off-topic test: it politely steers back to places
 - [x] AI replies in the user's language (Georgian in → Georgian out); the UI stays English
