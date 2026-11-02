@@ -1,0 +1,3122 @@
+[
+  {
+    "id": "cityhikers-specialty-coffee",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QCdoIPVII2rHj8wt3q4zJVtKkLESSkKNzeMti5M4c3TIFRgSBvGmUurEKVaCiB0ipyQyme9-P0g_HhVs2Vtmcdxrdq3bKY48h2ZBIDhc_R_OjZ3ONLgkpuFryvFE9dBL-8S81DeURsdbgR",
+        "score": 10,
+        "kind": "view",
+        "note": "Gorgeous river bridge view with coffee foreground."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TtUPnV8niumAOnTGUuiXgVXma8t2hJhea-loK2UZ9Y0lEjKmb0zGk0_8wa_tbwnFmmgb9dmy3llxvjSXiuJ9Hp4PeUTTvXIQXfgAGioCMx3g3vpAhtCtww2gnekGHxPjcLU6HLMdznejZ7",
+        "score": 9,
+        "kind": "interior",
+        "note": "Stunning warm interior view toward the bridge."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ShwbkTNlX1kC8ynAhZJRi2RUFB8_Jd8zQggmzeKhrae7PTOmPF_1rXKmoPDsUbLf09YGVrHgjJ8lDLcLPMeRTyVU_0QLlewY1EStK58qnr-R79_cT-mfsze6R9pS9WiyaK1S55xXVVlNmr",
+        "score": 8,
+        "kind": "food",
+        "note": "Delicious looking brunch plate with sunny eggs."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RO93dZEjgiEMtQ8fPYaQjFCdC2uBp3l9zdbPCxZVMac0X4hC4YRx_L1YWGAPoujyulqsXN_pcZ16LgblsmUn4dvTVBToIot9HPnC0aFfRKTVjpwQi_qHi6a4ysN6kWncIYEXSax0g6fY8Z",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Cozy evening vibe with outdoor seating lights."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q-3bK3yZRGtSs3ZUe57Wo3XFcCIiMCcS9hEVoQChGvPBohIOwFCxbsRKPklCLcDrSbc5wPZ_VmEzv4DzqNlGzRahacFAmi75ClJzJel9gombfFH5EiGG6-yCRFwJHvvJE_GNbQopLXjEti",
+        "score": 8,
+        "kind": "food",
+        "note": "Friends sharing sandwiches and coffee outdoors."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SrqvjRwuVB83K0ztJtfgAmEJws_-I5dPWd0br_db-Mp3vexEbN0rR9DMv4AnRnA3GRdf2kpCjrW5bHMGlLuW3T0ZvLfOljSvALFrRjBF-tPTocjsHMVt2uSKOXC_ZQfnKPkVf_RFXzkl09",
+        "score": 7,
+        "kind": "food",
+        "note": "Assorted fresh cookies laid out nicely."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qmrq8Yc1H_rhZbVKCsIxcuPtvrIkamraEuq959nivlrDMlJKVWl4WZUQhqA-r_qpdTKoBILIMuZm5ZNjJzwRse5HKUhLRIT49DFfn7kyd9Iaia9dvJGL1fMTm5Dr0C_ZwkSFIIwj0QJ_3H",
+        "score": 7,
+        "kind": "exterior",
+        "note": "Clear view of the kiosk exterior architecture."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SEd24ix3SstkLYsdoszQWjN-u5WAknSuj0Pi4S25iQTXu1CEdTXUSZaKJ4o6byE7VB4l4tuT0G77r2zRQIRozaaUH3kXa82QXj77F9si0gaWERY2iunp2653Yr8cKM8TwzfLxehy8qfsF_",
+        "score": 7,
+        "kind": "food",
+        "note": "Tasty looking grilled sandwich with pickles."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfMTWhFYPTNMdU4LZ7SMZOZaVW_Jw10RNcozA_GfFq_rXNDXEdlgfuMT2EAaF9LDQ1t82-4BZXVk_9MGppQT7XuPqN52NLJLx3QypyYJpC-L-NiJ6HazLphFrJIeEk9GTvKDV5AQNwEjFFf",
+        "score": 6,
+        "kind": "interior",
+        "note": "Clean coffee bar setup, similar to photo 2."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q8CP9sIc7lnnvmGJh9UI6_uWyGpzOQxy8afHw7Pf2bhAcNnti5MJaaw083wYaxCiq_iKOQnckue9al3qVY_LFUSlT2OgkSenqDR1csT-QPQ_KthR_yb7lR3v4tTfTUb7QVVLoEgSR53yXX",
+        "score": 5,
+        "kind": "atmosphere",
+        "note": "Simple cup of coffee inside, slightly plain."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sj_zjgD33mkmuPx6-P-YocaibYVjKXqps02Ik0__HVg6KEN5SnJ9B4-Fimpo18vZ8kx8eeZvcnlA5MojU73YE_e6rQ_KddSuw0uYWo7vfXNoW9BWIvmnKwRDMSYkR7GuYc2seIYcHxbR-z",
+        "score": 3,
+        "kind": "interior",
+        "note": "Nearly identical to photo 1, scored lower."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QVGKwcExSJPz4Q5NTl4ZaZ8r-ZTj4zg9gd6HvbLSattfsRfMk-r76JZakXaNID5JDghG4JGTNfbjQ1b49eRghbTvFYKe5QVuApL4GEykIZ5yduOiStR7wE-nyaIXpFZPOp7OilV9h1YpY",
+        "score": 2,
+        "kind": "menu",
+        "note": "Plain price list menu, not inviting."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "coffee-lab-kazbegi",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RCWAr8XAsM1n4O_NZQtkM2-m6gugEdpr9yFCsPu-a3kkgxUO30i_RPtQHy6izKTf5P1FGWYqJHmcNGo3O_uib4iLNQdxRp4QXivw9K1uvldszdnm1CvkRtwx7ndsW4eZIFA4dTag",
+        "score": 9,
+        "kind": "interior",
+        "note": "Spacious and cozy wooden interior."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYC_Ny35flaBRfcRgehVMJTgrR2xua--2HeC-H2SMnsYyMfM-ftbOoVAmLvFSAlCZUAqu7ARf9K7liwTvmXhrjf5bkupozwCE4nXxqhryyh6wj6Ht2DZYxYb5ZD1HPfKmDo4dj2pAPXzlY",
+        "score": 9,
+        "kind": "drink",
+        "note": "Beautiful latte cups with detailed art."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qza4z8Bny3_Ip6kogJgF5rZ81190_-IzKoq4x47MxNw-DXmhoNwiwJhdnq53WGaqtZuVWSuWpMb3OPgmg_S7ZOaTDVUJCmw1AS3VSt3L8gHdQRrzUDDM1tGd29lC3QRCIf5zOBmg",
+        "score": 8,
+        "kind": "view",
+        "note": "Latte art with lovely park view."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QLxx7-lKDV8zfQDMOtdCXtU7716k49Xfwzrv3bbH3nxVxl5NE5p_NzPhPsWnveQuZIlHs--ynT1NrInxoFIhkmVBYQYKrVTxAXDp368eMcfo8WWQuyqH55rupd0IBEIB6LucbztZm8wpQb",
+        "score": 8,
+        "kind": "food",
+        "note": "Eggs benedict with salad on plate."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RV8j4k9nfhxIRRqFFs08qOsfeIjl1zVELJJtQuOBmUd7IslbmBSn3DpIR2PyWkPqJXUZCDXTA8D0-PjXq4f0zLMxc9Pp0df7-rF_i_p91vzQIUdhejf1szNFLl4-1hw0IaQaI3",
+        "score": 7,
+        "kind": "exterior",
+        "note": "Cafe exterior entrance with festive drawings."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QZ1uBDqL_nLZrivlIJTL0xyDF9PWPS_LvJ8z_C2wdhOCUObASQX7nkjKa2uiD0AFyq238YfBCsyJ4p-ezeKquBOLwlioaoeZuqfH13pA2_I8r7TnXi2Fn5tfwjAyWvyO6KTiG8ZA",
+        "score": 7,
+        "kind": "food",
+        "note": "Two flaky croissants on black plates."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QINnirdfWTU-xS3O9ucEw1B5faTwdbCmBIW7zC6e1JBOHOzSxiTSTROhVgBo31If_5-YunbFp8e8MFhPzQxSQLqn1fw_lYaJwiyvgkzfNBF8A2HubJguTWlpJw94J-ouf00zup",
+        "score": 6,
+        "kind": "food",
+        "note": "Sandwich with bacon and side salad."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TDmO3t9aAyvfcv_pu-A5UDNP2wSUFM8gvx5xmExKtAGNzD5fIvdabV5-UnRybTdbJqLN9no0aFDGYNAZk5AO1CwCCKJvKN1zAIIvFfp3TeoEAgIFHsSx29aKo5XkX5Qlvt8Hf1mrlvX7I",
+        "score": 5,
+        "kind": "drink",
+        "note": "Two cups of coffee on dark table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ShEzejGdvzy06wcqkjEhG34niss6th-LD8VJb4iT4tFbo_DsmpVIRucYWdfji_CgxDgUVVxFl6aUWInEVwdNfRoA4-IbXUszpfIUZFYNs1Frn0a7hG1Yr8BNzVeczvPe0NU_s",
+        "score": 4,
+        "kind": "drink",
+        "note": "Iced coffee in a glass."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R-8BaFRI4uq0u9UgNx11XZEVZ9MOeG0x0hEN5d2SJeQB9gUsHJVJyqyICQ3L4OXVXaTvxUduM-2Qsovob9OlJRFWsLR1LYdrkWuWurlkbZwnfwAmFiF_n7fG8MlnUeOsdlDBCBiVF8jwvE",
+        "score": 2,
+        "kind": "menu",
+        "note": "Paper menu with prices and QR codes."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "coffeeshop-company-garden",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdIwty-TU9OTPX92m9byXdMQMB1j72tyoURyxzTNDr6gbDixwMZkFCE0aSoO8wM6l6s61EVrcg0DAD2RFRksIocr7kA58Xg-fs323Pq7Vihtf6FyJ6fQ_R3lZM8WmkyMMENQSmUUwWy-Mk",
+        "score": 9,
+        "kind": "exterior",
+        "note": "Inviting and stylish garden entrance view."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcYyeGu_VVWi5o83Q2EGZoj0jgfti2aBilQNYpUAgDam4KTvBJ6lkP3JeZ365IsAVRBAfTbygPhYPXecG-Pha1PYw95H9zxEPQy-_W1ELJ5MLRQdR0DSnWuC4dCPzy7_SpKyn5UQOADf18",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Lush greenery and cozy outdoor seating area."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q4Ita2YmOQ4h_H3e2O3ihyi6DZNXMYOGlJf31PGPnLmciWCvs1lmt9cputHeOtDuM505ngHltB6DI3AuOFR1BgATl5RmbgOfgOi8bw830EJgU6AW6hOQDwJ4g9ytmm6152DyZY02xc4Jnm",
+        "score": 8,
+        "kind": "interior",
+        "note": "Pancakes and cozy rustic cafe interior."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdZTW106HDKUxQ5fPwvpO7U93hdad_clVDaBFwzhmNcYZ-ETXdFDjABnjN9B2X96SbAmIlkRhckOXsQYWIAap8xcBFJ6ze64fA2nvlhpKcz6hVnpfBLws3LlbbEt_d1JAp7Z-BSAwB18_-l",
+        "score": 7,
+        "kind": "food",
+        "note": "Delicious sweet breakfast dish in sunlight."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RLSLVp3b13ZAiRYj3mcbjWe_zJikcCuj8ne7NYEXv5O5LJx7pF3THQZs-KKmXDKEEIqa62dZPcrfWVs-DrdqmEuIpOalNmwwXOj24WnLCMoXfNoiM1dZ9smvo0XWkx6LSNBG7yEQMl8Ww",
+        "score": 7,
+        "kind": "interior",
+        "note": "Warm wooden interior and bar counter."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfn3KclJXNU65wcEFlmVu3H9scEB-oAJH2_UuQY0Rv_HxwaP5Zpj9pa1noetqvmQryRQB2zl4TkD1acZQPXIFKpLHB-4ioNK_Vy63Qv3hcRjfSiQu7jc9QBAY294Sl-ZdnLPTiGMl023rJO",
+        "score": 6,
+        "kind": "drink",
+        "note": "Fresh morning coffee setup at a table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RiW6WjhCLjVhNleloqntLt-a_zDYrFpKxGn_383cEaD6FBUB9xLAmI54YEBz-3OZh1E9uRGv98XD1M_U3j8l5KnEWMnoj12TFFPgEXAHDdIFPUyB1RtQ5DqKzILCBULTrdfbp2IJbiUsk",
+        "score": 5,
+        "kind": "drink",
+        "note": "Dimly lit evening coffee and water glass."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSM1oOJzUr1vLhtGpfBffRvAy_WDC2gPtxqzC1PB0fk_ret2-X0Gf2d7S_lNKgsYkksVR3u7rO0eiV1qXVYJhjiBjDTRoQdWs-BOdnkkGePtdaOhTtgFF19eAj3fnH_sktCpZacr9ud3U",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Duplicate of the entrance photo."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfoDTOzf2BZtHD4ccX_KEBigf-vBZXfWR7EdsyErsLO5No0JBsap5xO6gyfrsM8nxmtZeOBMAgY82VBxMtUz8VVDQVwD0_bbmyzc9UrNlo1tYCD85FBUIJ3LFhV5SH7w6IyalPu2NbReEc",
+        "score": 2,
+        "kind": "menu",
+        "note": "Plain drinks price list screenshot."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tr2vvrhTnIHqEwNd1vuc5i5IRzodwjSzLjxOjQQAjdQwma6W-8ZYav_E_YR33zIcdtV26S-xdutw0baK8R6EjtzC0hbmTVodjPrNtzzcXSjgQ-2FMF2CvjWVFjc8JngLS8L21bpU9s9R8",
+        "score": 1,
+        "kind": "menu",
+        "note": "Duplicate drinks menu screenshot."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "lui-coffee",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SDe0rm02F5ywpVn8VMPi82ww2fwEp4bpA19DYI67p8A1459H0SpB95rqm2FiwPA7dzUDXOU-wGBRWBBywQ7p3mgChHIwJHw5Uk7IL-Rbc7MhWjmiHcL3yIgWK_KmbcbX7BGrHB",
+        "score": 9,
+        "kind": "food",
+        "note": "Appetizing avocado toast with poached eggs."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TWNgmYtjeQ3IvOCRb9RfXEclMw2uhfDu61RRXjgO59swcMyK93m4w7lufPDDvdrQYl57OG3zTn8tEBFlirhJkE5WRjEHsVqZKHK0GmFKa8bkGN0tXW7ps5hO__eIEbDulBL6FplA",
+        "score": 9,
+        "kind": "food",
+        "note": "Delicious cutlet with melted cheese inside."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RnllYDLjwbTPMM86urlc2e4o-8vO-jXg54uBXtHdtuAQm_TdKjJxZOuCBB3ryzssv2Nczhm9KLWliawUpECc3M29oH8XQ4oE9uOOlsp9TLVSOIr1Bit8hWkqmRiXVsLHk5zWMPSw8oPU--",
+        "score": 8,
+        "kind": "interior",
+        "note": "Cozy and welcoming interior with seating areas."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SJnbXVtvr1OQzpFRyXxhk0gZZmjd_hcmnc-E30_8zRYcorU7BrLKFZ6jVA0A2WfkS0WBVNj1lLERLTA4vD7DVfjtbElciVgfUdRzc433ASOAGaOgnqsiKRe8Fc8U32pVshc_bz",
+        "score": 8,
+        "kind": "interior",
+        "note": "Detailed view of the counter and pastries."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QRFrUVw3CDvj-fO1UXW2iSrYXP5KpHkc89fbVo4l_9JpXocYUExXoHR6D9kaNZw4CRR4c6wMiEPAAjX3cTzlAvgFNppM5aG7YEXCkNelJh0n5EeC2pAONHh8Llq8A746JKcR0EH-2VC1pT",
+        "score": 8,
+        "kind": "food",
+        "note": "Traditional borscht with bread and lard."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QiO4aII2RPTVpR1esi_oS2y5ZG1jo3CdNtS5u3Bf7OJueDSXWFkgGn3UVitaEOeGKnABql3zo4AKf6UEf2wMOERuiECocWyTHR996VSBqsGx-KYmL6vldoHUpR28KRNQpR8tFMnw",
+        "score": 7,
+        "kind": "food",
+        "note": "Warm pumpkin soup served with crusty bread."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TQoMSe3jBkRozabjrKK5rFeMg1LhWXtyqVNgvd8AvQE6T0s36JJVkukoSmPeqXkCjGZrHO8Y0T0v5AOVUT54Wk_3Z1L9mym-kKxVOSypo-u6kUb_m11xP40x7NuKyCAjOjtnLt",
+        "score": 6,
+        "kind": "exterior",
+        "note": "Bright exterior view of the cafe storefront."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R-DHMQzsFt3Dc7Y8saVplTVkMx_yZxmA3WRDUsPXxD5CQlLtd2lUpA0NQehnQXd3prXyAobBd0tzUusUrIj0qvobcnlaZ_Yxhw4Z_F6imVhmsGf4-xGN8H6y_bLEzuaI_wuJo5TyD-z7Ot",
+        "score": 4,
+        "kind": "food",
+        "note": "Top down shot of two bowls of soup."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QX1GcBD8RGHrcxoStHrT4JrOOkx92UAu34YEDkV4-om86kt3W7mf9rzIXtzi4sQ_ePNi4iwgbODuTHM5mfD7pjGAGXetieoewyu-UnQie_nTGAm9wPy5oiT0y8mso5ATsxCHWn",
+        "score": 3,
+        "kind": "food",
+        "note": "Plain wrapped burrito on a white plate."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SoFfN8OU0CptRdzFdst6jw6n1E2W_sAkcQICK2GwRoyG4LwJDy67dj2Zpq9BQsIa_QLmyFFtof89hfFOHq_IK4MxqIb5r8K_ZF6jeS6xgRBP3qNlY9bvgscwuEnBBTNQRoUy9xVtdXCK4s",
+        "score": 2,
+        "kind": "menu",
+        "note": "Digital menu showcasing various food options."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "cafe-mziuri",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RMUnoxNK1msgEyHFfF_As-H4-sgXSdm5Av0sPcwBHaFMKpRzNBRwAxVimtj4GGN3GoP-oLzclua37eOxfsFy664vuBRARI6GcqonXD9C_gvaxL7ufCmVIxzdgfDXAQrYQUzhdeIJ8zG5N_",
+        "score": 9,
+        "kind": "interior",
+        "note": "Bright and cozy interior with wooden ceiling"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9She_QQUhUcYEwKZ-ZHjkNb_7LO-8SFKKm8VxrYo2QdXER2thmiaOH0xNaAWLNYhHnVhBGEfwyzKaJXlS4OrpJv3GvtH6bNHMRI5rnuknBfnxlApa5GoOI-Eemtv_0S26K5o0a_BA",
+        "score": 9,
+        "kind": "exterior",
+        "note": "Café exterior and terrace in Mziuri park"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R3pvOvFRTr51ofT0TdDU-7ybNh4OqGXXTDNJe4n3jAVUOpKuKqIHErd787hNhrY0YRXjlJfCeovBgzRN-SvktXbcFtvnOvVnLQczigNVT9PGoh6yPWkr4BNZxy7V2Phex4hVDp",
+        "score": 8,
+        "kind": "food",
+        "note": "Bundt cake with tea and lemon"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SgHJDqh6nANrgrMzIIXeO1uI57YciEO3k1Y1EXQxPcQVDypkA82OxKv9OvS6pyCnelWefw9lUzm2T6nIH8fN5qMi2Pp0kvr2iIYb0C7GRsVIbIpFRKyJQClO1bHBkP9TmzlWWIdA1En6AR",
+        "score": 8,
+        "kind": "food",
+        "note": "Appetizing hot dog with greens"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Syi-LSnOddWGk9wuA5UnOJPwA9wFsJRdICn2r3yb2IYCXD_Sb82a8IOq-5hbduJaiLxKaeECvPWEvtrcAd3uS_eTPnSpMlT5M4ap-nv0FeyAHrWVY7eRSMBjShZYNLr3pV8_YCaD_YikqP",
+        "score": 6,
+        "kind": "interior",
+        "note": "Bar counter with cakes and drinks"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TiKuR_6gsFAh3R4rA52YKdhFHuZASkF43SDEki1SKw0pyT2dU30L3HasPq5YdGQyas08hUo1qNcqp0mLR1Q_n2kTTiVdSv3aW4iLzdFJjmzuIlA4CM_TT2lUUIQWCTYs6RIVXPQg",
+        "score": 6,
+        "kind": "atmosphere",
+        "note": "Outdoor seating under trees in park"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcl-OxfKaBwrrNyvgIpTd1c2lYVvFfSMVvVCAm4z7kmmfJARsA-QweVFsDOe4tLg5NkJty0BLzSYTOGAjX-JDhokTv1NEAXKlbWup-jWSg8MhVLYja8Z8guwde6VcFM2R1LFhHf",
+        "score": 5,
+        "kind": "food",
+        "note": "Chicken salad on a wooden table"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdOWzltwXtqJIFBbd-e_4bnJJVwQNAHj_OVFYdV-7Zmp0QWdvvs408cnQZq7wVY9NwDp0km9Wrdz0vWsLA9ta3wZmPmXuXTtjWQ6hZKJz1C4YvzVz4oWP8fU-w3PUbS2HmRUX5A",
+        "score": 4,
+        "kind": "food",
+        "note": "Yellow soup in a black bowl"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdzBQWSl62bc2U5bI6Th214KmrrZ53omqlJQPqrkEXk1CLieFvf4t7xwujHfcdYaM8Sw7bzt5FAfNZPEc7pN68cvpv0ost0CxCDH__Rpk3ceRgNxgWjHUhszq5qivgoeXGFotE9AGzR9r3h",
+        "score": 1,
+        "kind": "menu",
+        "note": "English and Georgian tea menu screenshot"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RZ4a2tH-TpptH8johRZelDv3ui1F6KtAYN5fofmqJqnO-ibfJYnhLCf2JcqsImcwnx1ZVO9qaCFbG8Cgyqa54rN8dDIw0Sl4yiTdIn7kWdNYt6dXlmgaAimi3MYfBC-mZoshlQE9oLizRv",
+        "score": 1,
+        "kind": "menu",
+        "note": "Duplicate menu photo of tea"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "caffeine-by-workin",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QhPqxOSLmUgblh4EDy2DAKPKP1tkzpyCuhoPmKH_VTfNC1GRkEcI2MWE3kvy89_rFn2_YmHl5rSimr4Qrlqu73u-GWarB9qBkt5TetS7gM7xd3v0hKaD7RU263uOc08fmupIVDhw",
+        "score": 9,
+        "kind": "interior",
+        "note": "Bright counter bar with espresso machine."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RTHGPVOPSmqrVbddOHAS0n0Zb-TWl5qeLIwXV7cAbNlWIM7Nxak5a5rIVj2CXXGUT97DX2B-89TwyDjzHTRjJzXVDidpz733o-IPXmuQ8cqaySPWxncq4hVZN5wjcm4EIqGUQ8",
+        "score": 8,
+        "kind": "exterior",
+        "note": "Welcoming entrance showcasing the cafe vibe."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SILymrZk-gZ1JiMFQMEmhJ-zPzDxCYTpJYQcbc4ZGa2wxKNihicPWf-O4acJXOtZNcplVRPxHOsdHufFNe-9U9ykUnnQaWYhgvwmy57jJz4jkevuk17RyvdwaAPN7TAHVIBSa7",
+        "score": 7,
+        "kind": "food",
+        "note": "Matcha latte on textured wood table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TxTx9Rz7IbGkKaAhk1rDbSxka6m-Zdnp2RHSHdxSBJd8HCpKAUaSplyAHMaq2DEdFgWVmrVDmV_973mW_-xvP_TcA0fptf3LGQR7E3SysqGnpWEl5s5xRLODf8hlFxnoU_fYZO8Q",
+        "score": 7,
+        "kind": "food",
+        "note": "Hand holding latte art cup."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QdD3_l49-Kj7riY3kVYaANraeJQVQpPUpzMGpPpe75yUbWb9GONaKGT2pjfTsun59J_sa2vS6lpyXrDVGdnjIMPWbSvh1CJVBrQc1nNWpOQFgYvCnuZIv5OVHS-gM6jnHA4LzRV_wGj5Ga",
+        "score": 6,
+        "kind": "food",
+        "note": "Top down coffee with red dust."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3_g56qGn98Hmf2r-r8JIfTB7sk64woNOtWnKGbKoilkOpUjzPaXknuqS441ou0nABLX0be1gzAhqkujGgjy_35VY9jpHXIs9yqC-XeItY4yVHUpYtUpCn8quVxfP0Txxg4-S6",
+        "score": 6,
+        "kind": "interior",
+        "note": "Iced coffee and pastry on table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QGkbeqsgcYderK3CXDDBsrv7vJaXCJIintO5bjaQU0vS0GWn88OPZARomGUB8A1qw7WAlbtCmS7IdpY2obydcUCaOfY8NcqUKG74nwDEvNIG7cnqCVW27ju7FKP_-ALzNQt5rVbPXXCVRF",
+        "score": 5,
+        "kind": "atmosphere",
+        "note": "Coffee cup on a working table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QWGE7j8CpQA8nwTbsCRm2zRZCCnU-54rXTEmrHEfGQ3240lTMh_-3nm2xbWSNSP2KEhyeblpIgi-aZXqjlzrOEHG8u04xfyCF3oH0wvdLtuPnE-1CiYE_x87wVZ95HS-HPKjYnzPBGAz45",
+        "score": 4,
+        "kind": "drink",
+        "note": "Two drinks next to a red bag."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QFfdVvOV6Ju69jCyFcSTr0XXjCvEaXq9kM-RIbTFCzLiacM7ZS2ktBPsz7ELykFhre0gs_fGCmOYAISV9EFTsXxs3-PAi4yWugLV7AEvEa0Cs_9x7Ds1jCzDHm4xaoZnEU6EE",
+        "score": 3,
+        "kind": "exterior",
+        "note": "Close up shot of storefront awning."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sw8HQgMnZv0iS_9EICoStV9OrRFyd1b6MLjj-K0i6ewFpnS9kKhYFE7Ujb1ltsowvaL1kF-bYQCeb7yQ9uim9NhdZpEazQW-jyaF3rmMmSOmhqgNwKdNXZfTcuz2-Y3hyIx_eqVtunGQms",
+        "score": 2,
+        "kind": "menu",
+        "note": "Summer specials printed drinks menu."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "stories-tbilisi-coffee-tea",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q04Kt-rmTRhKM3O3IcxuzY03T2iByDzZfYaNUTQACu-W2Bva1rJcZHHTPwVbY2MImnJ_dfl8xMMCY8PGSgqu_nvCJln7L7X0kb4hn94ihVBF_0BhmOmtexlZRfoRWCIaMhtXz_F0vq-05S",
+        "score": 9,
+        "kind": "exterior",
+        "note": "Inviting sunny terrace with plants and awning."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SBMFhpSvF7jS8t9Clhchw5Hk-2a7XZBsIPJuGIaUMf1kXSVQo1t4JYkkHWRBLRAc4yq5IErIJH3x4zf_YUgOh3-IbuWfAnSR22i8aNEmw4MR5oKAk-nBiER1sJVRvPVlKBsjji6Yw01GP3",
+        "score": 8,
+        "kind": "food",
+        "note": "Appetizing granola bowl and fresh juice."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SS1AvXo4C3qJY99RbRwNGXX9v-I954v0_Wz4kgB6ke9ANtr6YWwRwNOcu2g4JoopVm6Amcc48vlpSccmruhsuLwzjbWvVgWvdWtQfkw8RJMYukuen3r-NXstZY-47D9SYxYWv0V0ujn1s",
+        "score": 8,
+        "kind": "food",
+        "note": "Delicious dessert and two lattes from above."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SnSAfl_8R3oS5oFMCkif21ISOZCbdf-ybEzn8meNBrLjXi2PTti4StmWp4k7K8b5SKEHgyi8-od5bNoEfHoTXMOxPjzOdP9N2oco3CafgTvfRQY4Udtl5dXxH0xyNTLlgwMDAL9maweS07",
+        "score": 8,
+        "kind": "food",
+        "note": "Hearty croissant sandwich and bagel brunch plates."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S4inIyDcnZc0pjc-rSCIW3XVeUfKDYkmftANQn1AGjX986kWIY_cIQjW4I4uIeMVhOsbVjUS0Xpzj2-2K-UAT0TgEMegylh5g3HqMm8JmT987OIEJyq8a_d4sEop3Cdb-sayZi3L4l8pGb",
+        "score": 7,
+        "kind": "interior",
+        "note": "Warm cafe interior featuring a floral centerpiece."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYsWgozZG4Fw4mcPqFmhN3tZNj6lgRCDPiQku4MSlSWNue3oFDB4y3E73Lb9cMEMgpG7JE6-zHtc_o_4mi4KCGq9_IPsGYfkdQXEM0LjtjRZ8jfrZM-YXaF5diVQb0BGPfvyxd9Hd9FfKs",
+        "score": 7,
+        "kind": "drink",
+        "note": "Beautiful latte art on terrace table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RfFKfd_iyz4wxDzgdezMQnXMz2gqK_GgLX3I9HN6-CEoQuP3GQ1PnswrFSsrJ276XTNqFr9UhdgVr1Vio5CUvKFwt-NZh_mR-jjWRT4202j0El1_Mw2GtNJ4_6auWoP6Ow_Qv93YFP4Pe2",
+        "score": 6,
+        "kind": "interior",
+        "note": "Cozy indoor seating area with framed art."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TYSk4EpF8B8qefQ0xOCJnTW2zUAzNbCvoToJLlMJIx47zqNM_e_RSQsrxV_Fu-2KSsHlZNVsg65kUg3Z1CmqPymIpFEOaG2HhK7HmeI6UDd7YxYScZzCg3eUf4rnUIiCTRu95N3a63qzNH",
+        "score": 6,
+        "kind": "food",
+        "note": "Avocado toast with fresh salad on wooden table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tyx2o--wh5irmyEL-KN7OqEKt69ValHwzDs6LFawJOUczWZc7fGkYyjATPHPu5rhLw6Kqgfqejydvdlq8uR6GGs--3ajSgOnWLKAR0u2aILCmlHfBf2vqrOKJlygsA-8Pxcfy2XKzSKQM1",
+        "score": 5,
+        "kind": "interior",
+        "note": "Creative mirror setup and wooden tables."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RbFYeTv-vQRLoBenwKWfeJLjoVfrg79QpJV_gLytDVLGUL4Pij7pJz_yEwYa_ZblGm9YMo_WOzfzhzNPxXBPy2ZV7mJg0-w9dTOT9M56LLGtYFiBVvxk-RHYPIVQw1Og4SQvxZsMZ16bTJ",
+        "score": 2,
+        "kind": "menu",
+        "note": "Cafe drink menu on the table."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "coffee-lab-paliashvili",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R4N0lJcIHx9P2nJX6hRvjO1kAr0rTvOsgF9BBC3TLlhAEVeO0FLPKHQxJ565j0VUXNvIj0R31FmXDZWQAZ-l7KdvY6pyZ4FNjqc6CtW7HI_c--SigBgTSxmu7qJECwk0a0AOE0",
+        "score": 9,
+        "kind": "interior",
+        "note": "Cozy modern seating area with warm lights."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SW8fcbN_IL0acMjlE5zhaGeBiYgNrSaRCOv7D0CjfjFR8Y-9lrdnVaVApxbM3rFb8kV02zpwkg9eQIroFBbd-FtAQpNbKpuI-HAlW85MSF2Z0lZObJGbROagmvM3KUlAg4Z3pl",
+        "score": 8,
+        "kind": "interior",
+        "note": "Nice high angle overview of the cafe."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sv0Cw6SbpYFGQP-1ft5g7QTU1-KI98zkEY7gjhjO7-jtW_JVKqnksKoAmyIIkUflCmY4TGFHh-YYByeTdKQT1R_RlKvJqi_xNQMP4BURisT3Mggq3cCJHJ4-9x2ca2BlgLTm2k",
+        "score": 7,
+        "kind": "food",
+        "note": "Beautiful gourmet dessert plate."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TXeYivkVAmEUnkLZmj-qedyyDWVH1ii6Anex4zF9zJXijjT5bZlviiKmnPlWzqVlolz7yX6dezMFEFFJRZ49tqm4L2Q2bvIjI7lqavoyvocMr2pLrC4TfFVCNOVoB-M-zRgbg",
+        "score": 7,
+        "kind": "interior",
+        "note": "Interesting corner with plants and elevator."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RAkLf6c8pvxC75wVWPyQbj4EkTjz9nu3dkdpwLo7rEpekyihlPqky_2qT-GkHipJZW0o6MJG3yvKplio-TClCIrGIqUq3QzM3I368TY02mHaMisv-K0EHYcqTXlTlxTYIjgYcZhQa4Mcjs",
+        "score": 6,
+        "kind": "interior",
+        "note": "Similar angle to photo one, slightly weaker."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TR9BRa6DGGvHwmb_4kA5ci01LEuM-PbQ_0XW7BOBvWI57GFfycoM1CxaKDAnFBn14n1NCAH-qp8eGipiTDQNZnkHiIze7BHkKPeGt7YtbVlCwE4IcKRadn8W0HYv_6Wo3sPKy1ksJ8nzo",
+        "score": 5,
+        "kind": "drink",
+        "note": "Coffee cup on table with blurred background."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tf0_8Fro5mnkWnWhf1De2S-2PR3hmkQqKpBugx71aviN5SoiCbc2rBt_GTr-_gHpfyNCPERBnFFHic5YEpuYiYISjHgJ6NqhCcZkYMe_ekZnwdSVYCD4npgpL33b5sa5Z3alSGXRTWrmls",
+        "score": 5,
+        "kind": "drink",
+        "note": "Close-up of latte art in cup."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ShUPtV3CVN1NDvQ51NBIqIZZ21Qv6BUM31F8MmOO2nH20twycGMoQgqIVQhjyvjG3tztE4fQ6ccszJfqdQABwsm7vjiUbFlMlFxGpwBLGhDfVdcZ_tFLWc4pWERlOsZqXMwZn4hK-bYLA",
+        "score": 4,
+        "kind": "food",
+        "note": "Messy table with spilled matcha drink."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QRpCleFYPJcurhZ_qQwU42Cn9ylwUQ1wMFsM1tRSW6IdZj3KX7MSMmJ5wkjWn1gWbs3--Iq8ufXqo8tzSnvHLZ9qwYsRimtZfudajl5J_djhqQgZ3qoBwh7VnoMEi3IM2z7tdOTCoDPIg",
+        "score": 2,
+        "kind": "other",
+        "note": "Distorted panoramic 360-degree photo."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SfIabGscTv4-qEM_qxuIU4C6RVXtmSt3JKlUHCVsZFhiygV81auiJcGW1KfsbyMZ-W2493N21xKatoxo3JLkpjkTIG-ULStqZr4TyYiPLCQohxRQkR3MhKsQg-NO6BpFIBfYhfLmVT_4FS",
+        "score": 1,
+        "kind": "menu",
+        "note": "Printed menu document."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "okro-coffee-roastery-and-bakery",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R81AP7Fw8T28H5vAjzTpJkxdREDI7YUleAw6MlE683GI-plLN2siOxL0ivhL_5cUyXs2heD5zTGWrDJ2kP4LbGj3_uIRaGkz3E1F6HvRY3R1fe-jiLLG6QBgxHja7M2KcRCU-aAH0zpfCR",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Spacious interior with graffiti and nice lighting"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RG7D34Bx0o_X8VJa4NIW7-hdzmOPwVmfq58uh9txqawghHMiB-BtkxR2TIOZCVWzjca1uEChrvAe1ld35rPqmAHLXYf0jKdQp-hhwsftRBpmRC22wpE1UQ24CrEVE2hkqBLwUYNtBoAl42",
+        "score": 9,
+        "kind": "food",
+        "note": "Appetizing french toast with iced drink"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TEGmjoZ9_X1qKLedMabzoIR8uAuYWb1sWdtkTXCAJWqhP6Dwvi7L5Ttl67Pp_kWlmkLt14EEqKSX6BJcPkLagmzZdv2icEKq8EFME2z4gHlVDMraotg0Jtine2zHYNhI8RYcDZWQ",
+        "score": 8,
+        "kind": "food",
+        "note": "Display case with delicious baked goods"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qtk5GFH2AmAGidNhXv25NGGJNq9OghE_MAc-LynAoK1Meg21CnJ564E7PpoKz4uKmg1DiYCDjwJb9IMecqMPpHosooF1IxLNOXo5ezd3FXqJCQUKq7XdXS59Im7Wo-rGcUhIg0zyvEkhTr",
+        "score": 7,
+        "kind": "drink",
+        "note": "Aesthetic cup of latte art"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Su6MfE5tamzegZY5kUrVWjbMsUiErGLtdSfXhbY6Ya8onnCl7JiA-VxNVMasnu1jmmN36xFAAk5wbppTGmBsDcTz9z3arfN3t4_TuduTZThjFwerlFgETSPmNuvx4mWoAcav3MVU-qOwj9",
+        "score": 7,
+        "kind": "drink",
+        "note": "Affogato in stylish ceramic bowl"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TqRDsDr0oiJhlUj8ZAbR4FO4oBuNDKi777CITxNlgC6Oud5Pc3AWH-MsL-IFcO2BrlM_bVGie91Ct5kuN7x2lHjHdnlmjq6a-RLmZZhMsrHtkTQRMhH4FbfhfetCBUyqCpg0zz",
+        "score": 6,
+        "kind": "interior",
+        "note": "Industrial counter area with coffee grinder"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SDVTZDCR3oFznY5tq9WC7AuDZLkpL3SXxhnegkhTbEkfjelFDM-nkzzgD7Mk57MquVn9UxOy0hh56CNtV-froFKLD71RF9Foqnz2phXKJvPSwhL1nESZAoNyPEDUUQYO0CXAOb3p6pOgfM",
+        "score": 6,
+        "kind": "food",
+        "note": "Matcha cookies and pastries in display"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SD_6hA9VfihiPd6AK5byMkXDnbb5fS0ielMUsXAG8q8g9cJmFYI8zDuuzOEpJ1Lc_UD8ONKwazXBxRbTNxQfBMvm5aNmVzR5eUzVFC9G3GKDN65yiTFBayE7xPg34a568jvfo7",
+        "score": 5,
+        "kind": "interior",
+        "note": "View of seating area and exhibition poster"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SICvwb4cEMX3klXuUlDDLCUBaCx-E0_u2u1UYB9YQmgPJWGOLg-GhPugmQ7upUCX7XERstRSIbBLs3ZTawqH2z0k4VSyrx_UfprRa8bPDxEjcLwFJtxzyLvALEYOxi5ybVSM9bK5KEiYbt",
+        "score": 4,
+        "kind": "interior",
+        "note": "Close up of coffee bar setup"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q9K_NzmbluWtGy1UkEz7dmEZB9JIWCPPEkWpAfGZATaa2gpPWeVrkP6hZY0BCxd14quZIkzuTdQ6iLwM_X-9n4aZyYXPV6hSdY7DKDkE23MxXVClbOhx5F4Sbs6OZkhwC-3GVLZErKFhRE",
+        "score": 1,
+        "kind": "menu",
+        "note": "Plain text menu with prices"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "bnkr-specialty-coffee-roasters-janashia",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rj3PAGAgD7Ot6BP6z_zhK7yPo7EOReeeFSLxedw1uFw0tTfkUERvAiW2eiSE37sboeKlTZMJn8uHU-53VAFIaTH67wuEu1mgstSB_agIMwh8iSae8e9rjFdmRxunNJz_ROT5-08A",
+        "score": 9,
+        "kind": "interior",
+        "note": "Cozy and stylish interior with a cat."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R6bkTIqxbBjfMqBnoscvxyLv2hqwTVynIQcUsw99fvGui7wYxjZqvwyrP79zoyeIRuWRN9OzLnjOksVDMM0xZI8AKNXht0bAHVbmogEaW7QWUCOKtxS2ASLPA8vyo8M6ZoiI9u",
+        "score": 8,
+        "kind": "drink",
+        "note": "Pour-over coffee setup with beans and plant."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qinmr1Onu7HbnV9oiDgGfEtpt2otvTdY3ZjPjxXu164flkMQTB42oQ29yavyymy5u3GYA5Ky8_oeROjFajn5yB2EZ5vR6KU7H5bQarUEPpzYb2XKROzTSbXHtweFbed_IsUTGPfQ",
+        "score": 8,
+        "kind": "exterior",
+        "note": "Cool exterior facade with outdoor seating."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T7CCGXe7rOFe4DGnHCOLYdtmmbs1w0exL2fdWPz0sb0ijtuZVGcYBZJDiyIA6B3c6BXGDFK1q9gcVXppTFv8Yaby6xF0zYVhR4swZ8i0nCqvFd6hXhvqtHhf4dgIHNr0caFkJaB6OFg1k",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Relaxing workspace with coffee and sleeping cat."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rh6z4SM0alG436vVFLAMEQkBjIvQUi3BPW5LWEKOIPKJ2rUXaQ_5eWqIroaM1dBqgM1rhHkx79d_f-LlDZrRJV24YQUvBPpZBYwNOgLNy6AnhI9IZ2qQE0-CHJydLYMT5Q5yc",
+        "score": 7,
+        "kind": "drink",
+        "note": "Trio of colorful drinks and matcha."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QQFFNjKS_Rout9hJAQnDQasZl-ecS7nWQNsajRtb_EutVOiaFx3xGQZfN_y2DCMxfi02QGIMuxO_2fr4pTT2g2h_j5rjGg_R0yN5TgAviMmzIrQYJ9EhLEHvLJl9ytTslYJu0e9Q",
+        "score": 6,
+        "kind": "drink",
+        "note": "Friends cheering with iced coffee."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3XjfoqkxrydSwYXEqpVDgo1lEk4O68_zTsdg2mYwz_9QHIf0OwiR49Vxu1QggBGqixnE2uiKLUrYFRkaQWCtRoFM08s1-BrozeF__w4EtMgCW8SotfJdR-P7YUyVelDtHsUxb7w",
+        "score": 6,
+        "kind": "drink",
+        "note": "Flasks and glasses with pour-over coffee."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SpkII2SSxgnWEnJnM6D9pZkYVrPW11rLQThsXgHndHmg_Cgfver4ssXqXDzDUDCPz7lNQx3c81VnhZCWOWB3HeMmUfCETHV3Id5FiTb17d6IrA1BbwQeWQKv4ZmgmsXN7J4PUVKA",
+        "score": 6,
+        "kind": "drink",
+        "note": "Bottled coffee stouts on display."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QLoEjwjN0or_3RV1pzu4RGklgAL4GLEp1GOJmFKyUrafFpvKVtm2-SSRmy5i-lDNR6txUonYSqlsePHWkkiZe0x_0wdmgAwT94i3HJg4UTOMsI9vjKDhJwl4OlzuoRVMqPlRoIIw",
+        "score": 5,
+        "kind": "activity",
+        "note": "Pouring specialty coffee into a glass."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9REJlydB_Y43EHagNMmxqptSFjS3xb5e2ldlxgsYDY9pvvP0CGuzagKJu99xg5pX5WYNyY7IwuJyyuKidsWPTAd6rjwmKFEzoRhqFZc00modgK42FtW8P5HHjBg6LjDTchaL2Y0jg",
+        "score": 4,
+        "kind": "interior",
+        "note": "Distorted 360 panorama view of cafe."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "terrace-bar-tbilisi",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Srgqkycmc0XWPeFsFQsEur7xQSK7GFHyjsixWNGqSuF0nZ5Q2ygtct7tx4bBC2K6_53xaFVAMhtdQ7kj2YHL02h3C8s3yEZ8-s01OPjwdlZ3a-UOSjqzPMD-HUXhO69RUBJlT5qw501KA",
+        "score": 10,
+        "kind": "view",
+        "note": "Breathtaking rooftop evening skyline overview."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TSZx0Fa9zBjIXjojbFy4T2Bb7WF2PFKp9Eh0CyPshlGUeVA5OGDzNrhfglj5asKOCuMEA5DUOH1pB0FNDFdK01GWtHc42wapjvZFIYiDfr2i1qTV2jZbBvSVkm68NE14dTKyDRYWvtPc2S",
+        "score": 9,
+        "kind": "view",
+        "note": "Stunning night panorama of Tbilisi lights."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SlHTC6ibpb-dcEni_5V0WT51qhDuP_oHa__uNJ_azXgfQibp65ArPlWhzJ1XptkDRh7Qv4A8QaHFteBT3P28p5IGV9yRZacfWxqliNQBHJD3XhjpQUNMGvSyNdZ6CajmE0KDSUaQ",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Vibrant terrace gathering at sunset."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QvimBCWadqkkeVYK70x8vXYbuZcUtakji2OyzdipTZdGVQ6pl9yvVKvCS31cDDDIBEP7IcztFV3UHhm0C8lxR9CNBD_FLLo3yh7Qfgrkyguta3bv16AA-_LPe60MPQIrheP48fQH7J5w3r",
+        "score": 8,
+        "kind": "interior",
+        "note": "Charming outdoor lounge terrace seating setup."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QBWfO9HDny7QzpqgrWirTAbJXerG2mLqhsBUd3exTCi5dpfukED_R3e9x68_ST7TVIlc0xqf20AJoWnPTGl7eKvdtLW9teeQtwtmppJdtckKwMIVjVyg4ZxRd58BfmmweVkzyO8QUJhYUC",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Cozy indoor seating by a warm fireplace."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SZ9RoXb7_aHBzVRFpHWaRBA5nh3qI0h6Qz1tJ-6cDBHbTms5SR7jsUalC40IgvfCwP01dxMaOlYR3leB1mbRJ2GTO-deaz0X2ahdRQz209437uWCF9byy47rI8avwcGlxNxhSuow",
+        "score": 7,
+        "kind": "drink",
+        "note": "Wine and seafood with golden hour views."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QrMLHv8Q1BG3gIW4njldjBMFKKQcfCuAN9tFKhSEY3bJD3rciNmqstMKo7YFsU41PeNy9Q0KIhPZiRxuImV8lBfqA2SU7rIQV_vdKtPydbZ7WRQpLbm3eDpokO4QZ3CNIhPSfQ2sES9_4",
+        "score": 6,
+        "kind": "food",
+        "note": "Dinner with a city light backdrop."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SROWM3zcGXbOlMM9SZeCak9nC3ELeI0wYgpCmiGdk6tZk9FaIhh_sHri9tlMAW8EPvWdWF3Lug7u0U-F6tevzONOyoJicsEcN0TWnXSc_t9ubcHe-xHinGNBIwM1192nuSqd8CmaFSYBwU",
+        "score": 6,
+        "kind": "activity",
+        "note": "Bartender pouring a colorful cocktail."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RwaQ0_nfLb6DcvKtxOVbxVyxLn0FjauMnt08f8hh3hCOnOadx6ZKo2x0zgyOqMWmO-uxZR4fo2zCxOwcbYg6fRxLc7So43l2MwAmNCa_vFMMxdwj8wzE_V516UPszjYpD-8FoBYA",
+        "score": 5,
+        "kind": "food",
+        "note": "Appetizing close-up of a fresh pizza."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RkIsNjKjbIdw197aB5zIoGVPsjgSs1VR_JGY87hd7kUdNCzt1Lm5-c8XQeohTde2CIHMYcfS8qgndJFWzeltKggvhAcLfvsqOo5APqECcFZgsTF9Fz0jrX91wrUpJawxfcMoVe9lk8pM55",
+        "score": 2,
+        "kind": "menu",
+        "note": "Bar drinks and wine menu list."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "sky7-terrace-lounge-bar",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SVaLIQwHmLrySLHjXgpyl4g5LhJzZ8V7Ni75vzfsy2Wjwn7-pj2RDEmREmE33itVb68HjW8fPWs97ylsUtjHE5vCZyZbB_VIpXQSkgQTZsq56l8Q9JTaJlr6KsOaIIHELnpYqU3DeOp_A",
+        "score": 10,
+        "kind": "atmosphere",
+        "note": "Gorgeous rooftop sunset view with cozy interior."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qw4JqhaMFFla8M7liWwhQCVf5oksrDN4SBxa69vSdiwAVoJ0se931l3rn-F1jBUycYmGSNUwyv-VjI64hil-q6U4OQ4qvAhkjvRpanVL3Ek-qemc30R3C7TEMQ1ZhGnvy8X2Xk4W_A6IU",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Bright daytime lounge with beautiful blue sky."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QdoMcc__ZzUUMd48K7ZD2xWa656C8lV6xNO4-ljhrsBzz0Wk7_W4HZJKOgDszc_bSyTzULXsujIrY1M2xtsM1bPMJn38zCakulDp95PPXeASR2ST5STD5dZKipp-K39uUfWv0",
+        "score": 7,
+        "kind": "food",
+        "note": "Delicious looking seafood sharing platter close-up."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q0JUPYIg07BOyoBIV-ZEijPYIloPZVUdWgfh17tXCvpbZ41RWdkcmYI-HZRmXzr0_TT2wWnCUD2PYYVIwR762ktGTh76eMYxUVotiatWxpOtZAwJcGa3bQVEKIWTMUm4wM357gs0c3yEVh",
+        "score": 6,
+        "kind": "view",
+        "note": "Exterior shot showing Mercure hotel and skyline."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RX1AR8kWCVZrOcETCs_9LyLgEX5T4WQ_pRIlUb5YCdg8Aadb0gBKagwGwMTW39Tx6rD61f59chTBk1P0Ct4PgXwtKNXz15IaaDeXojwyBtbdtK25sypRkv7wGf_TfT3FwcaJi9Oc6ap30E",
+        "score": 5,
+        "kind": "food",
+        "note": "Appetizing pasta and sandwich spread on table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QKptxQs2mR5nqRfOttGbQy_H3oze0bz-rjelPGomuXPOY9AUVn4TGJgNOjQb2lZJQ285wEf--6PKbKe1qgGePmKKPaSMWM7QB18gHnOAgvGf_jO94SkA5mm8qFPe14Ok-ypC14Ad85SYI",
+        "score": 5,
+        "kind": "drink",
+        "note": "Pretty cocktail closeup with edible flowers."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5QdvC5XydIY_XqdsNZUsInsV_4amW1GHbigZ7FAnaFEaBCxP1gpBybHPjS-yybZItzUgmSt7D106Iu1FwgYGUG8naB8uF1V3RkjB-1lrBh5vTxZDBYFTsSkfV8ymS7CPlt21dKHpUgnc",
+        "score": 4,
+        "kind": "interior",
+        "note": "Dull daylight shot, lacks inviting warm mood."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SV6JvM1YYyP2OrR6hLw7fEpAmAZ40y7BW5rAt7OHJN0-qJx-pvut9w-_guCkkeOVKF6nWQ7QrUrwK9tn7uyMBeCrTkPDdDFct4SF1chdk5Q8Swzg2pxDyHJtpC7eFYs_hu_-U-Y8ceWBMd",
+        "score": 4,
+        "kind": "interior",
+        "note": "A bit dark and reddish, slightly gloomy."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R5L7MlNc37kuyC1vonoAOL3vbl8GCAmxytyVazYTLtg211X58S2EES2S3JZlA-5pVedlMthh7hnOIfyyCbp8lCpi6ZZ5g3iK6C-E_LL8BVIYWOAIPL1kkKRL-NCE8Up5blmk-iJA",
+        "score": 3,
+        "kind": "people",
+        "note": "Blurry waiter walking past, poor composition."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SheKktEwd2JErKMYoqRWlqaaKfOqMwvvSte8FXdqI5aTFj3czJOOgECA3L_97TEXYjqOOL9vitbR3vNgium4k_3jWtYIQeRX-AnusclqY4buKPhmFu-H8oshZ9ZMuuq9p3Wi7WWtwMbXaT",
+        "score": 2,
+        "kind": "menu",
+        "note": "Food and drink menu, not engaging."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "rolling-stone-rooftop-bar",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TOgRgzVS0ADWIuDL6cP_PItv5ClMEB1i9jEol7Cgq2j8DaPXP3jz91tBY1YlRRv90msKJnRCJUyHLRLpK1qJ3VQ2i05wxY4ezb8yzG3fJpfF3KA_7dSvqN9ppu1bxsofb0CyPP4R5ni0_I",
+        "score": 9,
+        "kind": "interior",
+        "note": "Sleek and stylish modern bar interior."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9THdOKvIWRH_CFpKAOUifIGjKDHS726GGYii7pLsDSVV6-DBa_XeKMLEwQX3sa-9ws_bRPMT82iXXXIwiRVoOXufnEKiDCavId7YTvkNMeEJFOTMOiHDQ0HCIhWOx7S-tPyRa07Mmjj8MxZ",
+        "score": 9,
+        "kind": "exterior",
+        "note": "Sunny rooftop terrace with scenic background."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9REq1q2kephQfb6FxxUH4LnPQhPaRvm1aqKXmx7_wcJl3kQH2RLPybISm_mu0m6Vmv_stBrhui7DI5ipkbkOD9QV2R7whrfzxYp8si6QTD7ULJUQXW7bYAIkL3bGMMKKPdnBNKhDh6ctL_y",
+        "score": 8,
+        "kind": "view",
+        "note": "Beautiful evening view with wine glass."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QAnMvWGU4BnOxPPDU7-gFxISSP3-4S4Im2dVo0iQU_zvpZupy1V1Y5Sr8wDnrzvSPmufqEQr4ufxl6DqPnAnsrYzg_ubslfAuhmQOt-zmlZgGLaiLQoEURGkujnUhfG9yBaZ9IhrHrj2Hv",
+        "score": 8,
+        "kind": "food",
+        "note": "Inviting brunch spread in warm sunlight."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qbn68pBiEzroNxyDXyWwRgKZeQKjhhIRKlnhqTxKelnMyyKNKJ8Gphez8DeZ2TY8m6324LFTN88LhlRhi-flA3iPADsNj4o_dNKjjWibwaF-rl5Fj59N7INKS831Wxyp6k8Lw7XZE-1-0W",
+        "score": 7,
+        "kind": "drink",
+        "note": "Festive disco ball ceiling and drinks."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TLcfJ1FbqRtdGApDuAimDBzdOclPpmNZffzL4s8e-rPwcXBGHWZe-lafGDyev5MqhnWE4sP_mjPC3_uXMGQqXMjeNXjOs_jqIUD3pqLVVDh-bAOoqYrs1ykEmK90V-Oz8e7Tst787gD1cj",
+        "score": 7,
+        "kind": "food",
+        "note": "Artistic pastry dish with cheese."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q5IMPdTI4tfjtkNJr6y4qvVo617us6WT3Ma6NckSRQ5K_ZBlEuAS_AbJXK_dxaUyUgLgLEhWj-tHi8NqLL_jaYORhbK_EzN0lTMlHQRVxEjG1mBEMCOmduWaSVOXclzUZXsnR9v8tNQlnI",
+        "score": 6,
+        "kind": "food",
+        "note": "Appetizing open sandwich close-up."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SkEQrKOx3OOBGNhfS84GD-91atVVyckqPhVIZTPJ6TEHk4Xcri96NRH80KmKq9czcPbiDoXsH-ZHLFizaZQRM9h2n4umvKhr7JNo6OaH6pyfnFUYgBdqG8Xcq7Lsi15RWujWcPpES5XlN7",
+        "score": 5,
+        "kind": "atmosphere",
+        "note": "Dark night shot of rooftop feature."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rn_5NlE-9nwFEPVlRLjLLdbyLn6JPKuMsrV5Jus7FilV_j1z-NUmMWAkO2w5TlTFtW2UmCfKYwKa7tdRnp9hRqeDy9Ei2qgJS3J9PKXdbeVYDg0hnaHLGB-IJMg4T7kPTgfmpUGMB-12RD",
+        "score": 1,
+        "kind": "menu",
+        "note": "Plain text brunch menu."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T57o3-3IvNTaXMKKI8AbUEZl5rKnMFeQvtfOuSxCP1rrPyg5pQS5WEOc0roNvTm9I9G_F3zCwcUC6b4FjDPRuaqegVhDkoYQVt9x9Feggl1cHlegnqA8DiO0C1R5FKpNsK5u-wjs36ggQE",
+        "score": 1,
+        "kind": "other",
+        "note": "Random branded tote bag on table."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "oxygen-bar",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R3EcEAWa48bduh6Wv7mkYc6Kfs7VOQabnzFNQlOiKknvMKLDRHyy-wxnX-chQ3CWSNXTf9_8mKfWJhNjSTK9E3rECc7zqQmnMOrkze1uLDGbD7dzibZuzyWHBhJK5HvqaBFKkpuW8zYAVg",
+        "score": 10,
+        "kind": "view",
+        "note": "Stunning daytime view with Tbilisi panorama"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QGDcsaDU5nnQ-7IIgDVL2-c_IQkFFvgw4MFP3UGAIzUZNYFphwtlLNIohYIGS9IeI0EmYOpVhq22P_WgcckJW1cvxYPuGpK7izAW-aQOqmPrmkaL6hd8tI2FzC_55YmdxU5hXkamWdUipu",
+        "score": 8,
+        "kind": "food",
+        "note": "Appetizing dessert and coffee in sunlight"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TRyONrjXp7SvmtZj50ZVxzPTxp4ZzdUIDmh8UCj5B4eXU09-1KLytEMTi-YZGn5fMyOl1oBOXGTFkTk44tVipIze_wY1YOa2955I0q3dCM1yHt_duJ9Y4Ls9b4RsH-k5TKPkFfrYRlntvG",
+        "score": 8,
+        "kind": "drink",
+        "note": "Beautiful purple cocktail on the bar"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RL3u2zUNbvy3gj8oeOSlADvwbcKo5NvbN6R3U7vt30nGIbgoIOO-TblvNS6wXVJY2BYDQ6p_NRPcxBwVDWIsXTEp3f-jL90lHLibvpWi4lRvAA2n0RoDPtpvBO0xPx93cLj_4",
+        "score": 7,
+        "kind": "interior",
+        "note": "Wide shot of the stylish bar design"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qm68kZ9SnUdM-f4bhfkh7o4xaYnBxPA-8E_WLAXxzruaCmOt6o0onGn84Lhfoth8_zO2adJaauG2coWGDT9IxxqFJ_4POlIKq-yUycrsbj1BsnzSbOdUfFzmO64RXboBc8I9lc",
+        "score": 6,
+        "kind": "interior",
+        "note": "Cozy but a bit dim bar interior"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TeIDwhvjuthzs17pfBXH5TbQtcECfeyy5eweThunjbMg5uDl8W1TH4fI_YRIDX0zFnp3ahhFIKetH0PItSTerBB2yGeCKVMgHTM48rG1NQkqYTC4RXAeXZ2r23fnKrYzrXfFtiL-cojmlP",
+        "score": 6,
+        "kind": "interior",
+        "note": "Evening atmosphere inside the bar"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T96L-vgfTCD1cc1DTsIRNd9TmAcWi8lKn-g4ZN_yWgMHzX_6tIT7zznJgIOAnJImCBbwnG9oxh_KtPHtaYs9yBkMuW6fI5VyeLihKQXONhEnOB7Esbo5YlxWfqBChStiRRGmkTNUccfE0",
+        "score": 5,
+        "kind": "interior",
+        "note": "Art piece in the dark interior"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RFGYpGA4nK2cImhHWr9K8s7it_8Xvw5bslaPtKlnbSJa_wf5FMhdfSGUL6k5PYTIEvQlzdCSaud4uCNKRbv7RN6sojZ5fTNiq8bD0f8TWTbS9Haum8HEmgbfZAEP7jZhjpWjRuivtOP1K1",
+        "score": 4,
+        "kind": "drink",
+        "note": "Drink and snacks on a table"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3eEcGuxZyj9LDq28VfDc5pfWi5MSGZAIhbaAjjs4Lpd5mmjGiSK4-Y3nxEXVYvdMpeVCmJ8R3GJtJrYhk1Y4vLq-9dYUOB7yK_03eT5q6y1Pwfe-0w1pyRHgW0HS24HZFiY-i",
+        "score": 3,
+        "kind": "people",
+        "note": "Bartender pouring wine close up"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TPO-ruw1zLEEQEjTZ94kkoon3ceWcFdGjJwzxDyDAbbUqkpevQWwRkElpN5OEhXCqKVkqovqiuK3SuF0D8ZFUYYOBRGs3S_leuRlQI-lwYXRsqw8FhyDtOZ8Jv-HBaAW-pEDPgYw",
+        "score": 1,
+        "kind": "menu",
+        "note": "Drinks menu page with prices"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "tiffany-bar-and-terrace-tbilisi",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLe3yqp8zkTPFdIsWjL-dRKGZhYW9N9l6loJaNofsanQD8Z1Jr8H-i-WC9vk4KbpjjL3XgsOk7_8Yzzwu8NmWRklU-FiDvAeJZSOSBHdJGx4fpojNsAyWS4fjaNzbM3QtkhIwQR4",
+        "score": 9,
+        "kind": "interior",
+        "note": "Spacious and modern terrace interior setup"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcjF19XavBSDH6tZlDamZ2LIPfE-cj6ay7CUc9pIR0lPIqHKcpEeczsrcnPKBBbqh4l3YYpwuBeiyKCVeOfFdixOq3uYu1jAEjuJC0QRb72dwqphL58EXSxYe9pKZZg7mGUnt8F5U_Pl8H4",
+        "score": 8,
+        "kind": "drink",
+        "note": "Colorful cocktails on the rooftop terrace"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TpvmM3e2u_APWI1uufLGO8Q9kDSwsJPO5NLgEyNEMsQcqoK_q79aHRRy5gzGtGW5aWSj3EGztQxg9EjsL2a4vNR1zupbC2uwO5dVXffu0Eg0m-dLiZxlOQYG1CW7ialXmE8EIdvdOUvZGg",
+        "score": 8,
+        "kind": "food",
+        "note": "Delicious main dish with wine"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc05KUjtHi3rv9Ydo5ghoFMxmCZNEXzIunAmsXGxo7lff7Fq9D2L_U2KUOPkFkJBc7LY4XJzJoAMeI3uWlTdDEZ9G1DX-GaPUqQXLPRgZTFOPkOTYrZhA7cEH6NuAoNb9RpPCfCit_s9bM",
+        "score": 7,
+        "kind": "food",
+        "note": "Appetizing salad dish close-up"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RaT6dSn39NrxOmP0VtBYomn0XVJPAjxoArbpBQoC3R958ihpZAmrKjxYVgfhVnLf1BnIkmdbMhNbuKn_ZnLRBqYICbyn-oXOadW6Y1XhRPnjBAMEz4vDylPZhVMMFYNhYy8uPYoyliOVK9",
+        "score": 7,
+        "kind": "drink",
+        "note": "Refreshing pink lemonade with flowers"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdbctjx2fV-b-wFiOg3MF6JqaKs587bsDWCbOOBIywdKIHjHRpKnXrRbOxgK6Nk-Ti2VzjDez_zjZOQ8kdpA5pjjriEBEP4RWBUgAHtKT4wWRE5SOOXI9oH9HeKCki0QqdIjTbx",
+        "score": 6,
+        "kind": "interior",
+        "note": "Coffee cup on table inside"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QnWxMvfaTnHp7ReICON4wXNBY41Jya7R72PfjdyosGm1OEnjNzJqZH23DM2B65jchTRCSkLKufAs8YPNI9o6CLqjv3vbPBZC4Q0ltCoT6_XKlnv8zS1Qv8M1zzcOMADnXljibW",
+        "score": 3,
+        "kind": "interior",
+        "note": "Nearly duplicate of photo 1"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLd9PcPknr1K28C4X7Ezhx9yPHrkQBkbWrMpwDTA1F-Vy3UsYJAjs1mSTS0KY42g9XecKnTAq-qcQBA4azV8fajcsBncHESAaB5s61nylzgcdquGr-LPipj6A1lGYk2_nHIHL6W34Bk_R4hg",
+        "score": 2,
+        "kind": "menu",
+        "note": "Text menu page"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TIBmKMCnCRGboh-1wCB-8KYqKfwo6yXC-yXpiMjJ7_jl47l5rAgNYvXAJ9kQonggze29VkDhQQR8IB2LpYKaG6wsfBVVuQmRb1J15IdRAqtEuWcC6X5aZIGF_r2Mi3B2zpYxf3bg",
+        "score": 1,
+        "kind": "exterior",
+        "note": "Unrelated hotel entrance photo"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S-ZWBBzQhLaRtiFnhNiHC1X3aJ-EeLWEk1kJklPgpplVQNpXjwe3rGg-bmP0C-6cF3WJg8M9udcHJ1EZ7e9ot-y69eIzBdokkaqHFAx88wz90fR9uGeEbAvMxi8SieQu0UkBSRjP1Q2xiI",
+        "score": 1,
+        "kind": "menu",
+        "note": "Duplicate text menu page"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "cloud-9",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QCk_p0KtR7FT9LJd3OAIrwIEqr1J0QrEO80P-HUZDlP0UdPJKQ3AjsbtnlW6977GEPUwEzt0KhFo3EncTL-TIONTSHOEEkptNMRh2wvr3F5IvXtj6k3j6dbkZs3_vYaD-cthz-",
+        "score": 9,
+        "kind": "people",
+        "note": "Vibrant party crowd at night"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RBd_rQNDsQIrYEEBYQmSpg3XX9-L4zD1xTNjoMgdCmFo-XXiKfimuH8NrCr-myZ6c2MLNtKq6KHBkj1sGez8ABz0wn4lutiHdEqHTunWJMVhJWEu5aO259NAUmQ9lvpRZLGqI",
+        "score": 9,
+        "kind": "interior",
+        "note": "Cozy rooftop lounge setup"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TYZiokvylm4yKq8lA59aIXm3dY-nzM1M8nSx294jx1VHrMlxOXE3G6w9s-q1gh7NP-4xie5uQV7GXZmfd96YutOUovQtGQrkfVrxRg4qiR4b1bJ60as35Khm9Rl7Gv5b0X_5EZAVFMGbId",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Illuminated TV tower and lights"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RNRVdGZOqPZnfJICFcY5vK7b1gGsF57H3qmVbz30yonBj_x4FAsKWOLwHkSjUc9ImNLbkc_OC4uN2VJoBOIzzQvYRJqRG_0ATbDu4XvRLK8lGEOqE9FfHrT68hC0Cnhs7LQTnKCgdR195w",
+        "score": 7,
+        "kind": "drink",
+        "note": "Drink pitcher with city background"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SNdOrKvb3pfos8VBLRddSkbchkaAxk_W9TFAk7ImqAwk881pxZcJr_w3EF9NGa6JJYTnT6_qCYHjBQqBAW0oBzq9sPFjXKMSzsWs5Nsi43iNO3gW9iCFUfhvqZNQHkJGnNNel-i48duNIK",
+        "score": 6,
+        "kind": "exterior",
+        "note": "Empty rooftop terrace in daylight"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SI-4RmwiLuFCSrNpvFhIrT2SQyCodYEz0oje9Up7psiC0EfrY2o0RUCQuVgWdK4XWHsPUrqdSb2RKn2U0jy1Jps1atF-qY4yhIRN7FIMGNzcnX-Ip63bmG61JdBldKaIKADQsBRa1eANxT",
+        "score": 6,
+        "kind": "food",
+        "note": "Pub food on rooftop terrace"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qwch-8D7dHyY5C1M0qVrfTc3thkAbiHvPL112X2zVpHA1Th7eMuyYWq8bp9CWxuCV9S2IG3QD8kCsuD8DGPEYsvqp0msMU5XDZTrKkyszwhyBqrwjpIIVHol9vWsFi76SXstV4OCqAABaT",
+        "score": 5,
+        "kind": "atmosphere",
+        "note": "Lit sculpture at night"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qet2uOceREHcIWQJ3EnBCgFGXACbGCCmWXbZb8RlGQ8qcDZYttEw0cTw27RY_mkuqo5JjHESvqqeI4aKFVGSug-yR7SM50BY7kwJVd9DVfRN7qg8qujAQSVCPNRZJu63A7Gck",
+        "score": 4,
+        "kind": "activity",
+        "note": "Clothing rack event on roof"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qu3jFgzAo5WJa3KiDmj760BuoLhRtnoyLjaHg9FN8T0GKpmUSRpaod_MLgCJ6mwEfujSa8aX3SgOqh09am6ekClozyJr3wdEYDOEbISKHJH5ODB7HSZ4ac1bzHP8Lg1EzS5TiELYWOeVA",
+        "score": 3,
+        "kind": "exterior",
+        "note": "Obstructed view of rooftop"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T7VdcWkQ_jhh2dgDKnBWG4RiLp5ZbFQnK7Gg4_ypeswB36AlnUjlEHMbFyTyYTMIkGXhiuuuzLP_qTaohsi489IRjCsgBUiX4pLskNzMwxv6fXdieOIT11WTXuoPvrgscN2lTEgg",
+        "score": 1,
+        "kind": "menu",
+        "note": "Drinks menu in Russian"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "rum-roof-kitchen-and-bar",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RdijN6LEzp3f7RRwyCxOayToW3-Obqx8LX4Es9CiCT_8W-TJ6BWq62xryC8AJKNi9a1lVjL3CUNrVlbLzyyyKwpKWtJP3f4xQZyy1yzSynzrYn4M_CwYBtaxY39waaQvAhvOXa",
+        "score": 10,
+        "kind": "atmosphere",
+        "note": "Bright rooftop terrace with cool van bar."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R58p7f4JmNTfB__M8TrmhQZWCX68fsCiP2O12AlsIfJZnHHktsqzGUVxrVjuxtQBtoAh24z2tlzXdNSHUXoUnJYjk3ujr-WfWlpNjMHh_ntNdRIz3RcjK1y0T_mzqksQSntvQ",
+        "score": 9,
+        "kind": "drink",
+        "note": "Colorful tiki cocktails lined up."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RFhL2eUNllG6rrWN_SHBu4CzQNFlF0qRExBo7mIDHiwfFa840VDZNMK0xd03OeT3Vwrby5xOEXCkBB5LTb24fS8JXUuiNerTEsSrNM_mB2an5Dbhtt5B1S91r0-zD7nh6Wbgmj",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Drinks on table with people in background."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T7zTRaKo59fGQ4d0HRvDH7253zCQBilIALa5xK1lWToSYpAcoR67QrNjDMjdzZ1xF6WsI7m9hmRKUi5-U84ZQD-b2vWnb4u0irOn5HW3bGHiat2h9Ces2JZUa8TYQKjzONUDYybg3sEM8",
+        "score": 6,
+        "kind": "interior",
+        "note": "Close-up of quirky camper van bar counter."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T7Me0liMJ8RHSoHEAqW7SApNKvVUIN4fmFVYvgvbwNn7RwG1ek4RcW1K4NsN1CZ7ujgf6l0YUJBo8Y-UHVuoMPqZPyDgeR3POIObHCnyQWIGh34lP6PgVDL1Zqe01YHG63E134ypRbZqQu",
+        "score": 6,
+        "kind": "food",
+        "note": "Appetizing tacos on a wooden holder."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TTKBV-aZjwic-KE3thMGFfnDorUa2xLsRtd1oWvbCjnPhm_IO5hr5RF03KBk8Pp8fFFyJkn_DspC1Wa7EXY5VVW5BbUYlFS0dkiEZM4wI5ytBkJapSQOEQkXwjqydxGSy9lLqv",
+        "score": 5,
+        "kind": "interior",
+        "note": "Empty indoor rooftop seating area."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SKxsZzb9MBnWIZhw2r7zbz3XvkHl3S4hKegsq68l2fLoiajr62njyhPkkc37LOsKoVBuG6kBo3QZX49ipjEvQbyne0Be3tL_ofzRfR5TqOIqxeBTY56Hm54Dkfdacs9gzt2Tw",
+        "score": 5,
+        "kind": "food",
+        "note": "Tacos neatly arranged on white surface."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RaQ8geAG26bhoZqD76dav5M04zZN7cVkBj6BhTHxP_GSRGhEK0RZYL7qIL83lfWFvF8LtBcrIqKIEJrsWJ-HpP7IyI7HOJVu3bMG-7fU5kqiNeVuWO3PateIkZhAZyUUcNzxxiGQ",
+        "score": 5,
+        "kind": "food",
+        "note": "Burrito wrap with dip on board."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SwnUVlb75Oz1w8dhUaPTkHMIcaQoKn8rvhZgTaofDBKLoGppj-V1arIeC_HxamSPny3nA0EYJGiuoZDQWblUQxy0gtHnCZNC7fFzk7VZvb6fu2rH0PFI9EAyqBfz3rxt6xTqQ5XA",
+        "score": 4,
+        "kind": "food",
+        "note": "Bowl of soup with vegetables and meat."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qk6upsjPQT8IAjiHpTLRUHAlgecgOHXaCKTb37T16UDcwYdY-pgRncYbrwPI7HWj1vsQYlu7MeuQTGo5laMU9WoFywYTzjWhWW7j1Wjmo0C1fAIt_sFgs-aQbf_AGSzb3G9Uq9YaJgmpyx",
+        "score": 1,
+        "kind": "menu",
+        "note": "Menu page with dishes and prices."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "see360-restaurant",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TdHfqR3SHF_N7YXIuJU8FuSBD-JSajZXEkjhnUXA5p2f3lVh6bGjk-t7B8z-mAZlvFXj3IPlUUwof_BYM4rIuVaR81VWmxXPCbAFmyj88ShTcMQ6wL0uRP7Xq2DxL_iMD4dndcLObST8Y7",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Rooftop dining with live music and views"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SzHBhDjdMGE4W-zUj4WJ8An2m0g96fO-043Q3SpGiING9_X7-EdTWKYP76gRWP_HK1ndPA3qOxHRlmPfBh3UwQsz4rRguyfpVNwL5AlKW0VlwiPiUZGsW7HkP74Ld8igL-KttWl7Yjxzqk",
+        "score": 8,
+        "kind": "food",
+        "note": "Appetizing khinkali and chacha bottle"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QHuzCLgv6jXkd5FZ-a90l08ALpvltZoTmADjkhmsEVVNg_sbQqJEGUEAbdn0BHi23IHYy38_HyGONoGYQE40ENJVJ18GkywQOjZu_HpIY5YOQ0D_g7aWDIpI0PsG-YiQWtG077",
+        "score": 8,
+        "kind": "drink",
+        "note": "Pouring red wine with cheese board"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9STON817ZPIFTo15QHdFAWFWPNpj03H9WKPjPQPddI9yVBQSuxLvFarY5IJ8FjYu2yZ-Pf_fh30hTHMUzD1eexvdv4lkJ4OYbtjpI5izlvALfRk1tAsIfmRAwb8JEwkuuDRikuGDjB4t0k",
+        "score": 6,
+        "kind": "food",
+        "note": "Delicious looking fish dish closeup"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RzIOwFsw2QZ_Q90K23BTjcvpThtXMoREo4Mc3AU_uLTW79g4FyCpbgXUblJcfwlOAupjzVsYdMR-_D1pO7qn02f-imECTCMA4BZedvTUNxXQyRtBPd1ektlJPwIbDYu__wFNzfaOy6r9E",
+        "score": 6,
+        "kind": "food",
+        "note": "Two dishes of restaurant food"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RQokmwrRDnwHRUgSiJvmhL2CdEiXy_y_Kl9J3EhAnVVqaKrnjn3H38n68kXBgYdeju4S8LToS3m-dFTPO7XXaCWTJbpp34OoXj0Ru_W6sI9zzHPLGLXrQG6KzxFKeCm3Hkda6F74mQdCBs",
+        "score": 5,
+        "kind": "food",
+        "note": "Plated dish with pickled onions"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RcvN_YX3XqG5uYwu6ASIKBMVeqJWl47Uej9eMAWxKfF268ag1sx8QGfCGdvZWEy-kDzl5BaCzQGgL36YFEc6KYXuZ-0QhUG658eOrXPq0GigLZ7v_TgdDwpWSVPqmdkG1mY-zneg",
+        "score": 4,
+        "kind": "interior",
+        "note": "Wine selection in rack"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QOvhwiNMlEDcstv_QwW3mULbsLuaT3KNaI8PDUNYBXA6ACGoMlIoY2dL-2_jNvzsv0MYre5l4LyuDsJ-ULzKk6t3QVoXnGdhkPXuPLw57PtGl-53zYeczTYMKRRkqUwLa_kzmd8Lc3PRB3",
+        "score": 4,
+        "kind": "food",
+        "note": "Single slice of tiramisu dessert"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QjJWljYFLGPdfsd3ZYde4JDlblX-dqJ9pJk3x8J_4WemggIbfv7zC5EgLXVmi5s-H_gXJGup6TSfH4JyCQBd3tnWAWqulOkT5vuo9Ca_EMKuF_IY9FooqE0o8OoZtuPvfi6WMEaVYGsJs",
+        "score": 3,
+        "kind": "interior",
+        "note": "Blurry interior view with someone working"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sh7FD7BhOmttKOxH0uHpva5wazkTGSQPRydwQBOHpDUUsUNVB0nHZ03cI7kzozqjCfIBg74v31PKktThTq7tGkG0pChyWUKQyfyMJBT8NK1TJtfZ2OTeWHMyhLmTlcCq4ooA42RM58pK0a",
+        "score": 1,
+        "kind": "menu",
+        "note": "Appetizers menu page"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "weather-report-sky-bar",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Td1O-6bvJlmsKs7FBa8ac2QHLLw9FKV_H-rEGZqpLY3akgV2TF0yZGooB6U2PX92ALALSgQkOq8TPC1bAcWP1VHaotVj_Sz3a8mKY42QtGsy-YvLj_ayqpQe0nltT8rn0fD679_VrcphnD",
+        "score": 9,
+        "kind": "drink",
+        "note": "Stunning signature cocktail presentation."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ShLk8huFb1MbL6bNsvurhufeqir8pb0HipFSdQCju6X4wo9oqOWOK0rZ4glHwbhJf-Ke9MX49m9RetGvMFc7GZOizBdaniDrWvsmYSBudkL6_9opgGAXZoEF3JQWhFHKlZYWk",
+        "score": 9,
+        "kind": "interior",
+        "note": "Bright daytime view of the bar."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TvU2cpZhR4NHSl-iSEdJTFu9Z-CscPokxBiAUYpeEAyxTKZ9uDT9cDS9RpkcFjUkIQvI-Wfes8eb7LxhSSs5153coOqwvQZ-TFRVAc_uUiwKDDGK75WLRsDVwChpfPzuYxmVsIWbkmOiX8",
+        "score": 8,
+        "kind": "interior",
+        "note": "Stylish purple interior with panoramic windows."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TxuHON6uVv4SAbxSn-qMc18l36YBBhlsZ0i27eiMc3lOh3x9Z0Yp-JAfH-ntnVGk9yqimHYhE-Lw4UcOucQuf-icslFiHf4vCu6MVXqy3ZxbP52v1r3CGVBUyC1l2nCJOnjEG2CrdFsAs",
+        "score": 8,
+        "kind": "drink",
+        "note": "Impressive illuminated shelf of cocktails."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SILi3a4LhzaK6URnHT-f1CfKUCL82h63aKj4U0QLX64ydsNhKqnCyv4G74_fVwvjAiDUA3Zs_EIyV3hJFd7BHSQIqVxSDqT5RvehRbkvVNn_IcgMxLc8JwKpucXoTtjiUbgc-ZqedIjMQ",
+        "score": 7,
+        "kind": "activity",
+        "note": "Bartender crafting a drink."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QH5Sgr_0bOQDhQkw8hmn4asTOHCUrKId_pmMm2bARBxSpAUi3xhJXPgsoauwKE0OXDl8Vs2BO7bUfcisJDSy9rh0Wf2xrmK4Xx60IqU9w5zRC3N-xsxxsST_wzP-VMVVtO3AL6MOD08_FJ",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "DJ setup with neon sign for party nights."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SHnpP4p-euUAJEkTWSUAFOQlKIN6MWDwZNZ9pLj2qmePGNxFR4EpKwf3kTCtW3pYvZ45qEZebnmiwJ5AU31a2vz5oqJpDq7vC9bvhkG0ZhWKW4zCFG6BfIXy5ztCWZOOv_iQLSOfof7YXO",
+        "score": 6,
+        "kind": "drink",
+        "note": "A cocktail at the bar."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tj09fPaE8XapvhcqiyS-FsScijyjzyuii_Z54P4qCRDPLnyqpJ2TDPmkaSnNg8_bC4eKSc1rY-RFKtD_B8DM44B0oAAKgH8VPoyfIC-kck7SJO5GrohM_143536dNKhILKcHYQwrdXoVPO",
+        "score": 5,
+        "kind": "activity",
+        "note": "Pouring liquid over ice."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5PhZOqwaaJAS9UCkODoSCqLe9LVG_p-FG9igsPytWDKsLtxDFkxM5hoj8FvZrLouzJcyz5K4cKpr-hkzJjdDffa7dc2lBB0rbq1cs5-Iqdb_YgaXg4WdnS0BoBZYcQy-CVGXbxQ",
+        "score": 3,
+        "kind": "people",
+        "note": "Motion-blurred bartenders behind the bar."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TW6QkiYoxgg4we_ryuEaHMXnkIUPdREPoQJwLCg9EfVQ7R9Dga26n5yCtqWBLOmmjZOccnJS3ARPTDpPqskl_mv7wScm7f5FDFZ32Oz0_kXktdzJnu_zCEq8o7A2ZqNRd1rODMAlcGUzQ",
+        "score": 1,
+        "kind": "menu",
+        "note": "Text-heavy drinks menu."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "144-stairs",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sy-3Eo63R4d_HhKzVnqcd6VULN8L-07MZjNSVGu221SpOnsTcPyVhJHaekbeNix7A3xLf2wWAw6VMmVAz-2Bv1JjXSt0ujYGBLELKcpZjV9-mm0_JmR3c-_RxlMfYda7CB2ey4mw",
+        "score": 10,
+        "kind": "view",
+        "note": "Sunset over Tbilisi with wine glass."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TPhdLrN9Lgy_NLtvNwj5J-l9GEe03v_wbqus_jupafSViEhZpP8-Qf1-2xqDhRuP-alE7iIXTiOBJeATghyPoI7tEF0XlODZXUcnjvrytRoaAZl-J_tXE3w_fbGyvNRMEBZBRtlg",
+        "score": 9,
+        "kind": "view",
+        "note": "Terrace seating with postcard city view."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RH9zv_K28VDUB4soqfaJmm9N8soh-7ltsdEqnH0EvyzDJrJTjNq7hJXYDxzHFtJCDCPWtTToNaXxVSU1Tamg12o64N8Fyi-e2o_g9jwqZI_GfmURUVkJ_V3QvW-cJLIsdahxIpsV-JC4A",
+        "score": 8,
+        "kind": "drink",
+        "note": "Wine bottle and cheese with city lights."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SIMTIuvAJDJtOPH_XSqpSLrtNCRRtDzcs_vqmsuFu4QSI9cY-7cW1zHR5LthlVxjesIYgtGKS63hm9228vYdll-7k2IpUjHSaJ48BPYfxIWe36lomdX7lxv6n5R2toBo6zpiVzCZ3eI5G_",
+        "score": 8,
+        "kind": "view",
+        "note": "Sunny panoramic view over Old Town rooftops."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SmIoSNOe6phakiR6-E7NVfv0YXhEWIbLS6lJjFisASEtO2_dm118L69edO2loqLeWJcG4inqGtUha2Xyx7s-PtzVdJZ4X01ZkRdBjx-8oX6Eo26BUGDYErOK6ryd-tZx7YM_cq7MWayHoy",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Cozy covered terrace with skyline backdrop."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TXBE7wp2WK8IPTwNByuymvxkMY9s13K_zbzCcTuB8ZY38p-fuo6Liwdafmg3UXihl-PbcY2FFWe6KubHJs6VQFDsYXwYX5xmbeudRointOljy3mbH_FR8eujzP2ISdriwFNs_4og-QaujR",
+        "score": 6,
+        "kind": "food",
+        "note": "Delicious grilled meat and bread platter."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QK-ojAOvlc8rRgH5Q_14GNf53GpnjIT95VgoTIxw8cxyvhyO-QxtNm614LhS_WaMuQHZ9V9ukYdjnbC7MbWnStpx_y4TFFVVlXU9C_V4cWLYPiQ0FE4Mnr6ZwVIFZWDl8aVAZAK3caj0Y",
+        "score": 5,
+        "kind": "food",
+        "note": "Khachapuri and stuffed eggplant close up."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RouDIXkfxOBQHExLxh_L8aUphbGM3ag7H7mvXW2yLSKe-PKf-tPQYFJApXQFlYGFblpalFp76w66x9dxfz5kulQInhEekwsmERfkMP6Ug9foXKLRSXXo7wYjdPRVvLC8tsd8iPzNUHxy-o",
+        "score": 4,
+        "kind": "food",
+        "note": "Table setting with water bottles and cheese pie."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TiOw-rsf189ZEQMcT9GQBcYc5kOibO-AqzkQaZQ7wLxb8eHgNi6lUbhZDX_rzOGx7y_M-W4aZFT0ZEGKwNdKjZ8PgTPu8a7U3EpcuCMl3IklSvDNm8y853bz94fT-DzSE_QaHD6w",
+        "score": 3,
+        "kind": "interior",
+        "note": "Distorted 360 degree interior panorama shot."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RvrIQxdvvyetEuDjgE9ueP7knQLKjvJrM2VpNRRJxA2E4O-7JkZYkggyntlEPCUAiyyDwL36iSZnx6gC2bN-__bfvJRiJfPQb5T9CXcHSxu5lGFNkFGE0GcFFPVe7IgbwYe4pVigOO2HY",
+        "score": 2,
+        "kind": "menu",
+        "note": "Printed menu in English and Georgian."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "bistro-conili",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2ATA7O_2CywfiUg4RTweqBAmnoO-2k-n9J79vkxPpLraTN5vDeslXeFLMOqX4GmO0T7VxWvRKCm0UGMiaWBI-mTO58C5a4-QZFMNqQybXSTchdUd4XXWlGX7W56A_SpqmWLup",
+        "score": 10,
+        "kind": "interior",
+        "note": "Warm, stylish interior ready for guests."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RDSKIDRjbBmEKk_9-ZvJYSuHeyWdU8P4RBICEmagX-Gz6bb-iY1Qb0UOIhdEC3THpjXdc2UCcyeR5fJbM4r9rhTvIP_LKoO8qx-GeGQlyKDxWJZjQ-OdrErSzxl_7Gq8RoAaZhplur5d6R",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Cozy table setup with wine and snacks."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RWaAU2GC7IZwwzy9vN4Tg49n4RJ-J1DXj1A33ftxXNO_WwgbGqks0kOCN9x5O05lcKdwsyIj913WoXlYHiNHlY3Ygg8qLFCSlzLeXf9xPpxBMxhDPymO0hbp3QflJBeCQbD5rc",
+        "score": 8,
+        "kind": "food",
+        "note": "Delicious khinkali and Georgian dishes spread."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sj-S0xnbzcIzjZGT8uNO11J7PVcB1YvcbckmEGyvIr38_hOFTLQQCBWNd6HzEGmsB3PYyNpWCR3GCAyUSjuWnbbwH0zPCerrrQq3z7iS-M_hApgmu-wAWW0Sbtm0YV2jaBBWFK",
+        "score": 8,
+        "kind": "drink",
+        "note": "Colorful refreshing drinks with fruit."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rb2wdkqZPOsZGh-_z8GVasp65psUIL2S-lICe4dUtyaZ8wxseb_E7LnQQPB8zQeiC7ndTKL4G-9GB12uNgzQp-PTAgY3egdAXyrR7UKZDYZHBvmkMhAYjdD_IfnxjNSNmEHV7n",
+        "score": 7,
+        "kind": "exterior",
+        "note": "Inviting bistro facade with cozy lights."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RFLsy8Wj46aB2EeWot-8Bf0f7xZuNk7bC6L1pQyaUH1r_iEmZcWGZz7mlofLrm0Cp7B548n1GrzXfwKP-uqO7afJa4xbw-UMWwuMfWvNDxCJXTIGSwjnPGqirFDq10Qv1BB5te",
+        "score": 6,
+        "kind": "food",
+        "note": "Neatly arranged fried chebureki pastries."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TKAieSRWlfbaJQDZobwE0OEy-_dZTDTM3jtSXaCgitxpPnu7T-PyJRGnD-dn9mBOnxbDPy20eFZzkTWSiI6PpdLopI0UaJC07u0I0WwwghSEyait3a8wHXZ5f0NNZOeLrRozgqDFgQONKu",
+        "score": 5,
+        "kind": "food",
+        "note": "Georgian salad with heavy nut topping."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TSqgi0do8hHOWi2JqD53JAT87kp1ujujNAPohg-qjUMXSIzfa-jxdnAANiP_DVKxXcqmxmzEcWkLYO63O-sdiZ6AHN1lOCHLJz5zKT1ebqLpvZ3g6adaTpCrYCt5y-_a0p9Lv8gBRdBK3r",
+        "score": 5,
+        "kind": "food",
+        "note": "Sliced round bread or khachapuri."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RBZvATRy4ubFTdrWkUveiqmT24LVvO9F1NxY6C4JdQtxmK8VBAXNorPL1AYVOtyIJeK79WQwl-_W2hgdhmOTGF5cCny0G01HJVAdRPx_5RsYJSRK88Nuu7Ih5jXm96CPBXaCNjQ9jVblyB",
+        "score": 2,
+        "kind": "food",
+        "note": "Unappealing dark bowl of green stew."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SR9nrC2UzVSQoxLZzOku4A5NxpqAk1dPRURRRkq4-NJwSmBqFvlq6g6ruASeMQnq94TRgZsDPc5hRJhHssaWfbSKoGiFBdkWPcXc4N7naBSRrt4ny7BdjDTP7nhzB2EtCREJFuj-3YyCY",
+        "score": 1,
+        "kind": "menu",
+        "note": "Boring text-heavy restaurant menu."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "van-goghi",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QClpq0BVLxRgd-WrPSt7hr-d6OH_OUEuxruXAGJyYuE6oGaGRzSGX9yZJpggl-EmqQrYQkU387ADMICEz-p9wYWQF8G3qyVVS4BdlLEXIVTh36PKiSxv2Uu3GXA9-MCMVve85iYgkeOgY",
+        "score": 9,
+        "kind": "food",
+        "note": "Beautifully plated creative dish."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SiDrSzRe-Cbr1t6rbGad5pzRjBWOi_sQYrCqJlKCObScBtHJXeNlYrDWHisQZyRBVZDG8lMeu04cHfO-mTXNMY-AtFm9i9HRSlrmyNysZO1u0i3n0oDjKsY7bEcWzy7eLjme39GjnbpPSk",
+        "score": 9,
+        "kind": "interior",
+        "note": "Art gallery inspired dining room."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SXmPtqnH_ZmG2JK9latCNz_q8A_Fdos9PMVwTx6aWgGaHsaJOZlNlvV9eLNfd3lYgmq8YQuMk4YX7wtKJIZfX7SYibcEeyyNvt9SGCJAE2rXzleNf2bJ86tIVhIVqrC_rMzVp0",
+        "score": 9,
+        "kind": "drink",
+        "note": "Cocktail and gourmet meal."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TfZtrtg1KU_rdxExhEXdPBsG8DxZPsgdmRxU1dFEfOw0tiJbjg_rgXsh7e2te6MqvGAe-XJj0uP4DsvHGFq1jQ7QhkTI5Y3CnzZkDJolXSaVKDHH3LUAi8GAw7If7cnZjNRHZ6F3poeMo",
+        "score": 8,
+        "kind": "food",
+        "note": "Appetizing dish with tongs."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qs18hmfomJwKmG439xQGYITeIsM5l8iSon2_INUFsvnl43NZgfbR9TG2STdtNuN0dYluBV83Wqf09uP0KtMw7ulaP6gzuTs2qZ8e2zXQ2TNzJVveYo-PVABBM_tfS5VQV6sM8e",
+        "score": 7,
+        "kind": "exterior",
+        "note": "Cozy covered terrace seating."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TyO7IdlCfBRmqueTERk6SaO2HxOvngsVNZ-zvbDGPxhBEF9QSGly7NKtiBdRZPG715m5EqwaXMKQiEqI8KfYPNZzKis8z2n3ayXv3ZvSKA8MZAWp33nmHzJXpu6Mib9e4s6ipQjmx2KQrK",
+        "score": 7,
+        "kind": "food",
+        "note": "Savory tarts with garnish."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QyctLVU0zTAaZk8q5JBYLyW-zVl9ZD5cn47UtZ_HoO9H3rZtmp98vt_iadgGsJoCnI2E8mNfQJWHRycWfd6drIltLkEJzjP2AmXUhF00DPogNNA33wpiDr3B4VO7u8k1Ohl6EA3A",
+        "score": 6,
+        "kind": "food",
+        "note": "Close up of artisan pizza."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q8cj7Tgb_KYYyuzCD8G_0_9sS4BI7f0zhqd-6IuVIOmwMcG5FfOcJm_xClwCHWhIQQ7ZqucK1s0IHjNNfcTVqdPO7wC2sUqE6KjpjvjFbhVcAtRrnQI3nlVHACNRAoxKLKg1IIvpPjLe3n",
+        "score": 5,
+        "kind": "food",
+        "note": "Ice cream dessert with candle."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QgMLioVCn9K52O29CfojEf-0iIhy19kTH7r46p5420OgU34ZP2S2G7l1dT0JH3KROrVwVDoUR9i9BGXsgLj5-FqoIWfp0QNsFG1FehMTq1QfI4Ijnj4ij36HX6IHMARlOxhr_52TrZEoul",
+        "score": 4,
+        "kind": "food",
+        "note": "Partial pizza on board."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQRgBP-lyX5qV6QQFLupcCUukFur8FyRhhL0DWyxo6YKqJ00J0eOvFDIHUp-BEYCQ5LsFL6Agsz-hgOG2Km4Qmh-eG9M9x_o3FY6JRJIv9TGPEghcrO2QfOPs7wIk85SS7WbhYSMBnkLs",
+        "score": 1,
+        "kind": "menu",
+        "note": "Restaurant menu page."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "le-marais-de-mome",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T-JBx1hGoGukwJ0piUlMPInlikXVuFVqH83dr4pA6gYmbu1pUa_0v5CoHLB9YiTgd3s3mKDh0Z53qKRvpzQeXX9omntWwxpI5CaAXRhy7o89FV--IqrlA96jdkNBrw_yjFa9EKDl8NqaY",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Elegant dining table under crystal chandelier."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qaxv_quouxT5hqMTMVkwgC4Hrq65o3oipyFjFJeZ0QSezGPALReHjAoQ9meVi8rX_NojJvbdcuaCJeH8y-M3lb5_n4WeleTai7KiCP7FqC8Weu_mn9-mVcT1RpGlOFqD3vhZsKxmW2WYCg",
+        "score": 8,
+        "kind": "interior",
+        "note": "Cozy bistro interior with wine shelves."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QWl2B5Hdz9tBj3HsP0z-2aabkLRMIU4bMXtVo4T_uTuwpI40BBXMb1mEVVCwqcZEuIMo_q5GHwbJaert-swyGBdhjpeC1H3jAdRcRsExMokwHhOhSuGUjDIFlJ0oKGpaHEmtvHdQ",
+        "score": 8,
+        "kind": "interior",
+        "note": "Warm interior lights reflecting in mirrors."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qz1GcNSryeWpGd0KcY-XovkWSNU6idBYrJV7JxNxZ4i1ixYcH_-3OaDZVHW1naUf56v00Gpw9RvMf27NoR4SAWCjoh2U8l_VazAggvrodkIiN2Q_bspovUdVjQ2hgQYa64v6fm3U_LYEU",
+        "score": 8,
+        "kind": "food",
+        "note": "Beautiful dessert with berries and mint."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TdT8L0ib1KhlXXCd8wE6yAaHYe2ya33tKVw-hqQNRmNhENOpd0Lny8_URcdxLsf8PRpmYIBbEbnhPr1ZL66mKwZhiTIZuPfx6iFHZ110Xp8MIvAbNJDmKDn-gujNGZHc-h26t82DZ96HWY",
+        "score": 7,
+        "kind": "food",
+        "note": "Fresh green salad in black bowl."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TBkHi7kr62qdwsotZ7m2IRza8a_PcQB_OaI2W1Tj_kd2qSdtvlID_b-Ndx0hCtD7HQd_z1cEBAvu-P9zN6kUZjallwPKZT5gG6_SJ1IsR2QwgR1zqJnqkIvRsUDrxGvRvllpYQSqpEiJw",
+        "score": 7,
+        "kind": "food",
+        "note": "Dessert in a glass with sauce."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QBO65kWeOHPQfSwFOhTEEdKPea21inOtuMtX3R8IU4nv3CoQGQHOHDYvATlnUv-ky8DmUkugIZrdk5V9YjvjytmUWmPqyPszAM0bnZ-k-tU_HhYSWxdasA-d6CobRHshwlR8yAEC-E43Dq",
+        "score": 6,
+        "kind": "interior",
+        "note": "Flowers and menu on dining table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T5RNOTqbo5jGUyDLikbHwqHomG_88_LN58R-tTMZq8Z4EmGFJLBW4fhsArWBry7uXiViZolbnrTvKpO0CyllMYPfplSptpVVIy5X5e-lXOWcY4MKR_BnFhURGBlRSltNLXaCsY1Lndm3_0",
+        "score": 6,
+        "kind": "food",
+        "note": "Steak cut over mashed potatoes."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQHt6FGOLnzhIFY3jJWI1k0up6ZjwWSAj1br_KxKTSYtS6BL05C2jixX0OK5sRb616Ko0SxD_tDpu-echOlANTDp4Vkil6v1ITVSWAKUTVGIP2Nz2ZePozIeBIIsZlOihyyzUoAx2OgAKx",
+        "score": 3,
+        "kind": "atmosphere",
+        "note": "Duplicate of the first photo."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SZz03mPfDG898hoT7wcVARjLPDEFqm63D4ngKyzx4A2Aila0_kPyQh151DCx3iVvsWbrHyTMLzjfyss07yuAyur5iW780rWy9RPSs-SAtsfBxF4MZEoIKnY4OXdvF0l6vKI2Yrlw",
+        "score": 2,
+        "kind": "menu",
+        "note": "Restaurant menu listing."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "madre",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2nx-7lDKQaihKLgxKAsjgPOWcaLQQ1ovPL81_hOHF7Rprrj2jgi9uvfNdygOg5sh1iaMfuQZNxv7UAz-E9vdNMAh2m4dFK1pwerjbgsK9Z8hIZSqEpSHJw_u4xmVfhBTINmIOWw",
+        "score": 9,
+        "kind": "food",
+        "note": "Fun shot of hands sharing Spanish croquettes"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sz7TZcCkXPtoFSFqWvjuhUN2oDkgYqRfUe8uEl6pqiRPcydp6szdc6e009uEBAqvqWsHswtkiXCIcs58vbt58bXHJBkJMisNW4N7EopDUXgd63PTe9EqscMzirh7zZj2aS2sTsxg",
+        "score": 8,
+        "kind": "interior",
+        "note": "Cozy warm restaurant interior with bar counter"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SYUGDTCYgU9a2VunbWKVLsGLuXmu6UzYfKZcU14ACN_Lhv0UqRqxob9SLJHDDtxUd5nGtipIvp9esdH7h9nVQPQCae5bxdAErDNaQkWZl1pkFmZdCuCG9tHl2mcgwj6PG2C7pRaLMtrskq",
+        "score": 8,
+        "kind": "food",
+        "note": "Basque cheesecake slice and wine glass"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TogM2yU4Outa0STlHPZTLYdo7YV3jlEHPti_NwBz-3Q3ssyT3RvVixhdSv_ocX0S4EmR0vfTuqQ1brf34PbjI_RjF07HIhGr7t-T4QIl--VWw4p25MUsmKMP_M0iZQNIXloid5vXh2bS0",
+        "score": 7,
+        "kind": "food",
+        "note": "Appetizing sliced steak with red pepper sauce"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RatgNcG84n4xSRyfxfUVLsreXvkb5gp5UWgcKEATYhnodtizR06mtyGkiffBEGR8aw0RmWJ9drMclLjJGoCoey7PfY9GslF9Eg9JlvR8uCjjvaVSP3L5YMwxUPnKAoGwYZ_w6SPKEz34Qa",
+        "score": 7,
+        "kind": "food",
+        "note": "Tasty garlic prawns served in clay bowl"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SrQlKieDcg9yNgmSipbWHDRCSwzEsumoNv2BaYSpRblBroHigzxYtsOS0QYUydg2sl8fQTAlxe5iCTJFGfXksG5H2cQDfcuvbPO-058K-0-dkeMDrwXL_2MnIqnaKj_0Nhi5VYZw",
+        "score": 5,
+        "kind": "food",
+        "note": "Close-up of meat dish with chimichurri"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QxiVbORPOxGlY7vVgnjuuKxU0w9hDPa4AU9BvrmUJjxBKfPRblsxUd748Yat48J1xOH3k8eL99MMCnB_5LTLwpw7I41TddbrMPFVxYcB5DnZLygKPop5VwESEUN6u4281BuV_DhdQKF4HR",
+        "score": 4,
+        "kind": "food",
+        "note": "Awkward close-up of baked bread"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TGBUJtzTfSl8-L1A3oYs5YWKclbDE-XjMQFLNiC6NZGhwfRGWXV29voi2KwdBZu_7hduKnUU9GHoCS5zVwqI1u0iJo9l1EmE2-E0qXlQF-vxVUDnC3nIl6wPwoS7kVVpNzBbMVfTSmkJjm",
+        "score": 4,
+        "kind": "food",
+        "note": "Seafood rice dish with yellowish lighting"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SqKNLqmWDL7Z1fn1ZyGo_V4ghML0nUUYouzVLb1G30UVbAAdhSQ7bZzg9OS4CzqHRwOOWSggqwO9JtIL5O9nXrRe8dYUkiDuMXNo4Ya_sgKt1U_MllSMv36LqigosftIeS88NA9YmcNrxg",
+        "score": 1,
+        "kind": "other",
+        "note": "Receipt paper list"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QuUVbJFSDb6f16EnbmXMiJ7G7eadxBVTZlfHD9nJc25nXqKLbiOfUd84XaVeVa944RNlwFOlpwz8-VnsPuq7us6QXEd5j_nxogWfU37AJXvxTbXjoAdW-eIL5MNXJQKEr0Sf0U1g3Yeqtf",
+        "score": 1,
+        "kind": "menu",
+        "note": "Restaurant menu page"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "brasserie-buvette-by-arthouse",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R_VbQJE5qgDGvjZCyea7BH1M3KPkB9B8Dpo5nUYzuKLEHoAJolRT2hE0xYAiulQFG6k7yYVMQNBRUPyBqDr2HADFlT9pECGwLZ8yz8yqp-a8_uEnh5dE4AZscXl__69DjjXQPkGw",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Classy dining room with stylish interior."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TiZg8F-2gAxCMiCG8ymK5vaxHO_vBCBX-YYeS_IBDQjtaw8Iu8XYxUeGVIV8QzCV0cg-8_Ut7sm1wR5U1Ahv8v2IkRgyrwHEo0-ecGUMAviciHcew2ldLQQw4i78q8Qnc9TJG0Tw",
+        "score": 8,
+        "kind": "food",
+        "note": "Appetizing souffle and coffee."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QN2l6rJ_zwoweBwDkOefuIz-4QuujajGQXCgT_oRKwMNH_7ZtbfQJHgQLXrO5-pkQwQ2L66sXDfSZi2nsdQZF-su7Nk2H_CEP2-ueRpViN3jWTVQ4v43hDaBno223gWRW-sK81dYHlJVV5",
+        "score": 8,
+        "kind": "interior",
+        "note": "Stunning mirrored bar display."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S6J4YGV24pxmRjMnHkdcbKvrwhxjOd7WNIbBrp1f-52Y8d79y8SvrpR2m61WLqqIaKfMfoCYs0d9smsN-_fo_RqMF_hSuFxo8_qS9_8NBwNRVfSuEQCcgp9SDw0Q-cSHSZ7Ti7JHKByLHA",
+        "score": 8,
+        "kind": "interior",
+        "note": "Beautiful table setting ready for guests."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TzsREUJzkoml6H8b-SlfEMC8tVJAyqUpzPjq3Nqq-XikedyOnmam3cxlzddz7gX3JXXmVWtp_nSZ3gdOEgPFfw4ufa8lfRpzfSRKK8CogpQkkJOxDzknj0ujknlUZhT3DxtbWw",
+        "score": 7,
+        "kind": "activity",
+        "note": "Pouring cream over dessert."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S2xWDrr9CfTHAgUlhg9UnK1OeHQfOO7srlKG_z7WeutfK8b3kSxjVAtgLShzorRKDFUNHHksl9qq4UeXZT5memDvjpP7lDL4gvQzj-3Bx36LwTfPn-diA-_EOhmxZcFWqXa3AzW5sZWBKn",
+        "score": 6,
+        "kind": "food",
+        "note": "Steak with mashed potatoes."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RYhw3yObID5hYoQzLU8KzzKR0ty0JcR1cPreXH1vJOiU3vO5iotHkP5DRtPQQPljDk3Scw3vlwS3FaEBXg_A4wO3Lb1bDBFyQ024hHeBa4ug6hejhKdO3HbFOrUcMo-8aNYAGwf_UZuls_",
+        "score": 6,
+        "kind": "food",
+        "note": "Plated meat dish with greens."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SFGhPrWxSqriZAj90JJZWWTNrg6ynnA2g006yIvZitEkrLTkLoVSe0Xp1Q-NAzXaQvqfbFRJ1wyOP_1GefmpH_c7-usYKAf-L5Q3Jn_Wu5LEAE5O3z0N6MN-hgP-JOjbB65DKiBQ",
+        "score": 5,
+        "kind": "food",
+        "note": "Close-up of fried food."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXgV_Qmzj7UUtjz4f2pILHk_nV27muew6n709XXt29WoNTrX2HRV6tntFTFO3iPJVtB7CXxWbtRwa1jP89fkYIhQjl9xpp77lB_LV--vPHJJxjgWap13cSXRdu3Y0wJgPnkcIjrQ",
+        "score": 4,
+        "kind": "interior",
+        "note": "Distorted panorama of the dining room."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QhKu_CN86bcpe7Ve4iVNyZEYJ1SqNWerRRQ_Eg4RPquBeV_WmowEd-Qjr6ZdA67V74jVCBCYe-SI6vxVXZ4qo0wQU1QmN_5ga4fs8zUWuOTxzN1bA938qXzLHnkvLPUPmRCmQ7AXUrZEV9",
+        "score": 2,
+        "kind": "menu",
+        "note": "Text-only restaurant menu."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "terrace-botanica",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QVqga5Z3BedxpqPhFJ7Km3P5yI2QnfE6irJssByj-uj3-M0IUeHXy864doJ42Vuq-ZswT6HcadZJl0NwYcdGKNlr1hoKjoD4n8kFaQaeYZELRwPiieppPJpPH8BtyHDo1h0N80fq1CNIMb",
+        "score": 10,
+        "kind": "view",
+        "note": "Stunning sunset view of Tbilisi over dinner"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QNNPG3KZLA58C5LqKJuk8BDICfgIKnjVnfcSj1FqSNHj_2t9F2qsK9IYr736_uxzLheRDN3-BVOADrpROw8EUedt7KVoQnutGSnfCtNvvSdJiWPQzPAu79t1dVHao26gSpK73g",
+        "score": 9,
+        "kind": "view",
+        "note": "Gorgeous canyon view with food and wine"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QgV9cU-jtat2Vc6etIYVS0QOYCldoc-a6T3qfwoMcIpEJntYkx3gLn2aFHsYngKzPnCIBHhBU_clXfUxe7adgEvKdSk25hBcPFkfEqfUyhc2b-ESBLoygyYC5-_IQwCcN7xns",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Cozy warm lighting on the evening terrace"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5qiF-Fn4X6ccXn8mB7VW8Aii7n7hx4swIskgrOHW09EFKwj6nBFJz0kCa-jzwbG298tkduwY1Bgz1rkXgCptei7xtdyFkEX185RfOOpBM0vRqnn6iuYIjJhapGvOfyelgmmtM",
+        "score": 7,
+        "kind": "food",
+        "note": "Chacha and traditional Georgian snacks"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TbKvfWit1mgrVuWu6dVI9P8piGgnTN-KbQa-poZJy1M3392sNjfMHmhzORrbq-Ax93Qfytmwdw-ZMY28m42AH3PR5wTTbJoe4mPyEP7roPgP1IGImQi6HYXGDPrzJyTNy6ZtSg4svzM9wD",
+        "score": 6,
+        "kind": "exterior",
+        "note": "Sunny terrace and bridge by the canyon"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSAbmM3hcmfY3YJ1i_Q-VWKWwVeus0vfKE3kVeB0jk-GGeOV2oSh56R1Aqf_HHYxtPHVegISDbmRqjsBZr6HOGX5XGkZJ8yT2dTOWsdEx_aFLh1y3hUciyM7RELZkjaP3tEjMy",
+        "score": 6,
+        "kind": "interior",
+        "note": "Atmospheric glowing bar counter at night"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S4BmI7op2rnPBTNfx5pVFyDFm5XAcLYwPjbNkZC6-HVndEmjjmZVWeLnhEhWtl8ZdLDBFOMNjEOyln97BSo7ikFZycc6Z_Zqyd8FNnPvLdTx46FOKKryudlh_gEspdUYY46xKVYZBFcxFp",
+        "score": 5,
+        "kind": "activity",
+        "note": "Live music performance on the terrace"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TCX1duvaLmMaJT2tl99YJnJELUm_R1sxapCx9IzHT2mL9ajt8Wk-MthQ-rH1Ec_teC-9OM0tNn1BwReERUiDqKTdTEKDrdm5QbmfMw0br5EljbKcefuaJ9terS_A-fKXWg_g5V4bAWYk5u",
+        "score": 5,
+        "kind": "view",
+        "note": "Leghvtakhevi canyon river and old bridge"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T3iUUDTf5q63fUUoNKY6a5sdrukp0uidq6HwH66XrHNcC1POH_2s__3E8b0JqRnKf8FpCQDjzbPwJQ5448TzhSfYP9UlK6AN_iwcl_PK8ub-adj54TIUe6UCNXr-We9NEm3D5o",
+        "score": 4,
+        "kind": "people",
+        "note": "Friends drinking shots at the bar"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QjpEt9Vt6UnuSV1V1XUkR4DfQWnC-C7xRie4HSx0aeHWv3Gc6wETnfyW8AxBJGzNbUe9zKPkobdTOBTPicbYcsDCR2koaBozvQ3hIDICk8qeCkK_DSh_u9nf09Tw7Fg-dvvD6A",
+        "score": 1,
+        "kind": "menu",
+        "note": "Drink and coffee menu list"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "cafe-natra",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SRIKGb8ledIQAuziAZ6IBfmGr5Ci32OVI7QT2iHaJguu6K4yFs-NoqluTfDPOw7XurskMcG_iZEvjO34qa_jOqrTXjJrFeKK6yerOAevNgxCee5HfQ9bHhux4SWosGHx1FEjA9OHbq62Q",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Gorgeous vintage table setting with warm light"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TliN1PXY24_I1dDyaG4g6ggSxOHT5lAYG0Gvko73d4do7p7CXlXkHvd3LLIPb9lqbrj1r6Kll3LMJRBZoXeUhUf4zjmz8qLX-VlYnPvGsf7pYD9BHFy09ila52sM2UV-9edLM",
+        "score": 9,
+        "kind": "interior",
+        "note": "Cozy retro interior with charming vintage details"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q38rIJzwIQ2KECwna1dckjLupsnTQugI_foG_OYgU42AYa2c5bUlmj2b64vApd3EGo3ZvULDZlB9eQEd_73-8iVTaLrr6cT-5yDRRM-f-IGu6u1iZaTu2GGzXGQVk_NnpYEiEGJw",
+        "score": 9,
+        "kind": "exterior",
+        "note": "Inviting warm lighting on cafe storefront"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RL3LCeuesvEJq3Tu3fMEAlwNQvxeSzl0mQQzZCdbGpqJSRvXIUbRy0aO4mYjdD-KqH2u-GgJ8w0WlcfklxerTE_5SZctFKYj2TWLXZnT7BzDPH89JyvqTnpTxddJW2gXLV2ks",
+        "score": 8,
+        "kind": "food",
+        "note": "Nice cheese platter with retro typewriter backdrop"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S48G9kv7cpy5jP6pPFhxwivCwtANvvyU9GhQZf2xq4iI54syvvhgvcOYfd87NDLyh4STHFKhCyGf6ohv1xjeTrUORATdi0rjeSOK_HYr9a-OfG_SG-seBCAKpWZOc101x6yDe1cIJawRot",
+        "score": 8,
+        "kind": "drink",
+        "note": "Appetizing latte art on patterned table"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T16usSJxrC0yrvW36Oxe5WWqj7IQedwx7nRafpH57KatCJHunDAyuMht1P9GU5XaNH72bhEt2OQW1VGSN9iUacSea3isb2XdzDF5_7KfnP5mXZ0cMwXy9PrINMEZ9wWS7HYHPckni2bz3r",
+        "score": 7,
+        "kind": "food",
+        "note": "Traditional dessert presentation on decorated plate"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sg_pv0waRpP0b0bDn_L8dgC9rpI8BgpinizLSY2H7RqRVthtLQ-sbqQAduOKfm6n6ZaohGZUZsfTMEX6oqJzJ9Q4bzsDLK0m66_Rb0XHap067wxD1UD94mxVSACTyvSZaBcuAVH2i1R0g",
+        "score": 6,
+        "kind": "drink",
+        "note": "Nice glass of Georgian red wine"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S49QQUgCR0j-UxLLoVMabKgjVpdg3TgndUQwMa6vUNBhJLzDAbMt2mwxwME3SW2TgfNEj1gWHzH4zwnCVNcHkzQLAD4-DItB2DHMkIFguC_1UBZAqYGwj_q-CKaRfehurkJJefwadjmJI",
+        "score": 5,
+        "kind": "food",
+        "note": "Appetizing dish, but not very special"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TPfycujbYK9Ps-0w8vjwPNtVYkrxL-nFyJAEnS-tEard5UgNwo058xY3uPXzj6LCbj8l2mdaOSVnIJ98B-w_NRZckAoWKjFCIQ3PgXLzLeaXOejWNCpwNbiIx1Rg0MHZCm5q9HIvWT7gbH",
+        "score": 5,
+        "kind": "food",
+        "note": "Tasty looking salad and main dishes"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RcUtSxtqSLk1atlfjswUjDf2Bvu1TPNR0qWaPgUrh5ZDVEoi2rx08tDC6lDb9VrFG2f68uSRuR5endIL_v66wdS6XYTcB16sJgEWmf4kzluTkZ8SiJ0ZDD0IEX3OC-D-2k6a48xw4d_Jcu",
+        "score": 2,
+        "kind": "menu",
+        "note": "Standard restaurant menu, avoid for card"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "beletage-restaurant",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qx-COxvSSxjNFBnrzXFzIInGCwslpmsp4tp5ziWvGsJGKpgBVa6ghUF5b9hJUmTr1XHajfHsMkg2aQVBnTCjcuTLgRXd3B0c6zNk167CMNzCMObTdkQVNx6Au3UYTeRqwHI5Ns",
+        "score": 9,
+        "kind": "interior",
+        "note": "Stunning historic dining hall"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QpETarmHjW3w0ovd02qPtlqzKPcEdFgMqiv26gJ3XDIwusbWDM40vLIAYA24pk85-D_bxOn7w8ssw-exGQ3RdFXX_c1-ADvTy5_FVRur8ykJ1-xLDRJ8pr0p9gkC5uLmYlqSOi",
+        "score": 8,
+        "kind": "interior",
+        "note": "Cozy dining area"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q-LvWUznLdzzdUUuhVG01AOwXUmiFkZbuwsVm79nstoPI-JfWCLayZ1uDU5E9Va8cBb8_8KGkh68TXiHMABcjN5GYs1yoH5WD2T8bd68aubro_Tv0BkYJkaljs3HiYCylvd00r",
+        "score": 7,
+        "kind": "interior",
+        "note": "Festive tables"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TTCKyz14wNu8WP8N3u564DcYme7kypSIE2yDNECC-hatWeNfOGmkm_aAQKBbnO9wHc5UcFz4C96ArVHjUi6pYDl4-e1N1RW0kpOkL2n0z_5H_bbkhY_rUOAMSAkgkm-1dLnMnM",
+        "score": 6,
+        "kind": "food",
+        "note": "Mushroom dish"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TsyCFhOyCu4C-AaXpltK-Tly89UmCwBajHzZhPIdvj_Ih97awweiAmzufF8gJZtruQwyR5KJw9HxSg_0YivmeNLQ77sgbnT_OMkBhHUfRNAK2h2XsfuC7S-5bdWgVlIeZJQE71CA",
+        "score": 6,
+        "kind": "food",
+        "note": "Sausages and fruit"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QfR486Yqw0jQ117lygg43qVGlqFVXOGyxQjxU9WSavVNXZb0UJZRWwMu-3MtM-iW8enwdoXeIvhL3o2oZ_0_oRyOJvptNmJeGCLjUwsMKzYmSzxkofIAxd-Nxj17oZo6WLRyZMOg",
+        "score": 6,
+        "kind": "food",
+        "note": "Baked fish"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tw2K8W5AkoHif6Jp1buC_jeyye3JLLMEXcxNGLyvQFqI9pGMLSqFUHm1KsVAbO2Nb08UiFmLAfsNhKgKQuU0J2YvtnRUDKN4eSFx8qpo7UPHrI_zn2h5yPTPmdm15p_FMIZrTD",
+        "score": 5,
+        "kind": "exterior",
+        "note": "Entrance at night"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q1cPHybfEr473G3HsZ8YJHstCW_ey_AIvS0Bp32IOmh417tNS1BfkLVgw6DBWQFzbVBxRP4GMp1ZstHCNsUifxq6EsMNlfUXAUFudPhMkkCW6ci2YzmPIySAzYEuSkE1SYpn2CpA",
+        "score": 4,
+        "kind": "food",
+        "note": "Eaten meal on table"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S48v3TVP-46bb0fVsxIctu6Y97NMpwoO32TvpSvwdjd1b05jJ4XFarmRnBHw4nQOE0cmopmwI6o90ovY3c8AjbAljhfSMbk6JTfC1k82UbSX_Z8IS4HE3N37Eav6aqsp21IVI",
+        "score": 4,
+        "kind": "food",
+        "note": "Messy table setup"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Szz5WJeVNYURvn1dcp7P8ktuySic3saNJfsT9M3oUCFgyyg3QFdcCahZsnWJWf3uvnIAhK8BD1Hw5oKIPvtbbLVEbqgIxPtLFWRdJavHZRh8puEXSV5HDnXHk9uPBSGs8Ij0QNwQ",
+        "score": 1,
+        "kind": "menu",
+        "note": "Menu screenshot"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "lisi-lake-green-zone",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T_90OyHLWSGp1K4l_7B500V2S4H76D7KCqepkRhjRhJ2D7f4hteqnRtMiMNsDeiwpWb0FueCbjwWJpIA5e2rwt8A-SWJYhZaQB8JwdcM3Ar-Yf1jWC8C135mZ6-8HLfsziCM8lMNVz3lw",
+        "score": 10,
+        "kind": "atmosphere",
+        "note": "Stunning dramatic sunset over the water."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SyP8C0efgKy1BYEKXaUFkxtfqTzcX8tWzY0w2dc9xcb8enh5e2NaYl21kXy2RpeXjm5kUVq0MyHc7v-QKvOHMTyNZz7-sTgwGc7o_ulyjC1VeDaHnKxgn794JXnqYLj2AlsOoQAwKTvCKQ",
+        "score": 9,
+        "kind": "view",
+        "note": "Bright sunny day at the lake shore."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SlBGehP8FFppIrQ0wh2Aa76dl-bz9tVJt5O2QFTmSGVIESWh6Pgz6lTZvQ9wHvFSN2RZqzCxm2M4EuRpUnTLVKqT6f1gTyS6zWc5RO6zk3RWPYbecJZXDmaQi4AdCCIgF8Dxwr",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Relaxing beach view under leafy trees."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QvUc5-ktcMAx0eTa74hxXw-GCqzufO2_0ijfjlIqxmL-rDMnyNOEJvHc5AUY7AVRAWB76IhISkdcpS2lWiO2Mdt07n2AUwEuVKfZByXUG9-UEK6p5_kMzW53JpQDLuEBGy6ZY",
+        "score": 7,
+        "kind": "view",
+        "note": "High vantage point showing lake curvature."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SkF4ic0ujAAiOaoYWh8onMSbGr7OLLJZELnv2l47frkAIsHvdOZxAQwks9M4wizuSZVQ9KTjRH2w9D7HvdJoJpgOd7ZDTa4kQ9sLlHey8E81jNIVDcSp9UZpbkUxfYy9_ANyh2",
+        "score": 7,
+        "kind": "activity",
+        "note": "Giant wooden art installation in the park."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RKaXpV8AULKdxU6N9TiclqoTq2avuGBmq2PAUPM41HHDDoe2KxD8M0wCqqpXde_UChdtuTTnC0EKVzwuKpZwB_3uZtrT-DhhTsc8IoHhRUy72nYM4fwJNv4E-B78wL17XaZsjn",
+        "score": 6,
+        "kind": "activity",
+        "note": "People enjoying sunny day by the lake."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SkL0ZWt8eIoE7xLbZBbdsBm1XkTYSS6guI0np822BVsefcUN8ndT8fmApMdwMNOi1u5b-hDhHImmS26ohsP3MN19OFThYdoBZY8Vgv5j-_BFhFU_bTF47ag0kUYuU36ILyKevAfHJS1BCW",
+        "score": 5,
+        "kind": "interior",
+        "note": "Modern concrete building exterior in the park."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T0O3PTjyqHCb7BM7aJfwUWB5fl2wfm6wrRjjROn4owWf3eVYDylDP0n0_2c_xkALbRzlpbrbda_d4wyKDOsK0SDNptQsUnkRyhz-SfjzoYvj0w4zIywaB6CQ8moSc1ovRt0yrv",
+        "score": 4,
+        "kind": "view",
+        "note": "Distorted 360 panorama of the deck."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Skd1vsCUFWBCV9WAyG469s1vH6lp7tf4gblyh0BcA7tqruCUMHXF67Sy2XsL5gaF8U3TdtIq1shkuKCB-4VCFNZtiqMTLxDqa8V-nUSpijNNQjWJMHPy0_ftM_73D0v-1y5ILjZw",
+        "score": 3,
+        "kind": "other",
+        "note": "Just a building sign close-up."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S8BkwiuXN8UJkkIivyqSjWJxlL1_KElL0g46IFwi1eyuPTv02a_GZGBiRB-xM4NejBphvSqCgUfu1Izxss4uw0mrqk4DeDrbdNAOIasDLzQ83cI8O23s6kjtV7OvV2UGaru_lFJAVV-_w6",
+        "score": 2,
+        "kind": "other",
+        "note": "Accidental selfie with cut-off person."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "vake-park",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TliABr0JAj8BfmQmqpo88UoeGY6e_ayhjjb27-Co2FPzcm60Sx3WslG2uL5kcTig40JEbarXZYRf6sM6R_omKaNQtw8_LkbDx65oesctTw9Au80sgcLx6GQTk-Zi69e8FHJvw1bt50pIPG",
+        "score": 10,
+        "kind": "view",
+        "note": "Stunning sunny day view of park"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TDy7S7oXtunWaKp9FsiGgZCWLBFFt8FZliFXL1jalIohRZCbn8R6ne5p7t4BdOyrarkIn7YBcN4AhlgZCEQjjGi0ZedcOOkfidEcBJbauK_n711lT8Nx0DRcoKOtG6QP4tkFgyiQ",
+        "score": 9,
+        "kind": "view",
+        "note": "Autumn colors and grand park vista"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QQRVVrG6RlKaoykxC_QDcrtIa1ZWXirsV_tGPbTCfOA_f2hyBUgOm1EJZxIJKvsD2ewFh5x0ZWOwbx2umyLGsMwogNWT4pTHz3M9ebKepOeJZqvp4G6ljKTrD1C4WnUoo1I_wMLQ",
+        "score": 8,
+        "kind": "activity",
+        "note": "Cable car starting trip to Turtle Lake"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TB0PALZ2DlFkxlEl7VastkDxR8RDZ8EFwjiLkErTTZvpb5p6Cxn08LD3y_muhs3rumtFe8fUMntweX7tbpoaX1IVzlAtugcBglLVEmcGaz4Ft8aHBGhHZQ2ua9EyOLaRWvA26QMcYFeW8",
+        "score": 7,
+        "kind": "activity",
+        "note": "Cute squirrel climbing mossy tree"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TqlmhXDdUupuRepi5jMqP4jnb8FJP1XjdcPf44KbIRTtnC6XF24vQ3gBGqMYFANbKMUNxUUKsZWQEzs_k7mKQoip-1LkhhgSQ6pMUN15urA5X1Zk2yPPQfKUQyBemKirATJrkQ6Q",
+        "score": 6,
+        "kind": "activity",
+        "note": "Children carousel ride in the park"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TRA3h0RB1azdXMhmt0dyie0Eaj-8PmqCjCl4olLJFVVeq4KFRoQaUQlMs1u3KwYoCdASAS2r_i2WWzO-t4-24q6-MRyKwMyYqMSKQkU5Cwm_AIAfveLuelRGsk8t4q6a55h9dFMg",
+        "score": 5,
+        "kind": "view",
+        "note": "Distorted 360 panorama aerial view"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tc8OoKVaw5wloY01ek5w4MGp0LguIw7F4jynmvFkZbRqz2aSOgZgVB9qvZRIk8cJqNT52FttOGzDzzzQ7cbIRSP7I45_9Jzk0zzfJdXqWDSCQgoBCBJaUJVAtXR9WaiOyVy_ze",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Dark statue shot on overcast day"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QuxSi-MyOfMBXOz8qj9Cja8_VgeTKXYtOTfabZCgTAvFoK3v8sJiFlqMTkzcumAMGhaBBW2t7qXBUe_DFtHSSrX-3nJcimYpNNbdWtRR51dT1jbEIXLIj2w0C2HSn4KS449iqU-g",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Somewhat neglected monument plaza area"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RNqE1HTXRAeKql7uEuG6Rfqg38vzOe8eBRrrs0wiwY-9vWAIeYvzwQnSxuzp059497W2QCs810uWxFg6yU5DJawSse_RUmMyCc7OU85xz7fomD3LwmQdsT3Gg2gSyddLOOwueawg",
+        "score": 3,
+        "kind": "exterior",
+        "note": "Unflattering close-up of empty fountain"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RXlTQlb4rl21DXg71d-8YYEbEakBDFjrHGrQLDmWNHfBOPfMX_bTfGQ7n8R0r2B6vtSZwwIoODno98d1H0ruN7jVVm1syz_GLRAhXUXegiSO4tHO34H0jZEbrcsSENjLRRYvHb",
+        "score": 2,
+        "kind": "menu",
+        "note": "Park trail map and informational sign"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "rike-park",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T9BLdPc81q_fr-KctZ0yRaEvs9JvQDh_4Kq_c1pHSmv_glR27BaMqHO5DPZzseIL0qPAYe7x515qi3Mqj55m6AJwr_NUJnpna06tA-ym0gATvAHbVEX1xDe_favfmP3QkjCp-4",
+        "score": 9,
+        "kind": "view",
+        "note": "Great panoramic aerial view of Rike Park"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rdfs9AwyMJfnW5bCRtGOXTJzQzixYtxowucmVSRwXPEx2dLSFkOp9ieyfguMPlYaDk08qJM10YQsOcVM_CVx23I6fi9fVqNPertvmsfNyKCnQool6Vzsgnugu98n9ORpii_pfL-A",
+        "score": 9,
+        "kind": "exterior",
+        "note": "Striking symmetry of the Bridge of Peace"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RKEx6R7vwFbpvtV8wXd_bLnAj4I3hft0VBAiuzb7n_U78elxy1AGFeMTAKjSIMJBKWSjlCyQJuNu8zj-nEcaSL-45i_UdY8Rda93ZxK-lvteLVhJzhrVbXDuYQChb7-k4tHtFs",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Stunning nighttime view of Tbilisi illumination"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S6011Dgkl6_VrrBiWxgHTpg7giiBxXlU4C24DuowTS6lgxcJLvDtmW3PEmrBRaCFFNkaVI-no-bmSW6nthlZ44WL20Jd9kPsTN1HnVSjILZLZAt0R7M8TyZpgpfWHBKAVRi4MfHLl_gPA",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Evening lights near the Bridge of Peace"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SEsY1YOHau9FLzUnwfmMGZUXHmfdGAG_kKoFXsOWDencX7KL0UJ6u3IgFwdOyISgTGHPg-UNTuneZfAbtyAKJe931ZSVzAI5di1sZEoK9eq7AiWEE5MOzWUvFBHaVDrs8kQA3_7w",
+        "score": 7,
+        "kind": "exterior",
+        "note": "Sunny daytime shot with the tethered balloon"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TkxlUWuj2y5UEnQB5aIEKlLSs4ooz5BLs1eg-vBAOmDWgGE3TcDF7e2crTiDs4mXN-GS7U-kr_Cpm1UY7Z-aONJttw69SZ6oTBWrKfKmbaXQmICGiqlpBjp8Vxpoe0xU6jq8U9",
+        "score": 7,
+        "kind": "exterior",
+        "note": "Modern architectural structure inside the park"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R1Pj2HMK8n6Xx_SttrRDi8017XmP3oyG1Y-5i1iMydj7mBk8CyTVBMj4Vx_tfKAJBw_AuLSfChIBk-rfUX33vyB3bhK9v4Bxl8Tku7LrWAk5vH3Nglkeies0SIwvGT54IolSOwryMpllI",
+        "score": 6,
+        "kind": "view",
+        "note": "Similar angle to photo one, weaker lighting"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RwDv9Ygklj1CYihCMeyCh0atAskPOm2ubeqvQu8ikiu0reYtsPTk1esor_5L-X25tGh7i8BAQ20OJawQLbmKQo1y6ImN156ahEjqVLfZd5Eu3EVwazVv2b7IlraT4QXAtFMtJQ",
+        "score": 6,
+        "kind": "activity",
+        "note": "Decorative metal tree sculpture with parrot"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TICvex-l4O6KecW-k9QwTXERxCr2nr58LtSoNo23fVu5-6XvY8JBzdhaYXB4Ir4AXq2uSv6DoDGKs3a1u2BNkb-NDjSYNJmNhR0Zz3EnGh08dxpYUw27YkCfz6jH18ztQPh38",
+        "score": 5,
+        "kind": "view",
+        "note": "Distorted 360-degree panorama of the city"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TYGEilmHUnXWVBGgjPS7JaM3gTlty1fStaqmZ-viwBd6dlQ7UXJ9AEkNieaFi-DG0Kj6ExFThVM6bpPEAMkqidGGeMjq4HHTkx3LyOLWp0nrz6y96C-zcmoxFMWoiUWVNnpRv_Lw",
+        "score": 2,
+        "kind": "people",
+        "note": "Awkward selfie blocking the park view"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "mziuri-park",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5l2HjVcJ-RVA03_eNoAWXFd44Xzo4JO4JSbCKxYEYeuCOkJqLL4Kc0zl9aus8o0Vxfkrd8KVveSbKrADOdD32ZP6csC6iO4Xn5ITEKJFP-EzPMh34mFGPLbqKcf0IXBxFPrycZw",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Beautiful sunny view of the park pond"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T4tYFFOMPCAwQzrjqjlw4cHCsjM-rTQmBBVUVvjD_lSA9dfCXp4YLTiZEvXqTTcFTVKzJDtluHe2EtymKLktbU9DiKsBx-Z5NpXIGH8kkvTtUSLkj1W7zGAPnbxtegTQJdwsc8",
+        "score": 9,
+        "kind": "activity",
+        "note": "Skatepark in use with urban background"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q7HNPAjEWjpRj98fcMmN9lvw_VDCWtybaRddE_4eRiK3vIWFfCKbgfroOnGzGpY9Y8ni7ZAduO7_hmQbt1-Upjyy6F78feVpUdUSjauAaWX3HEowX95q0tf1Rlek42MPAUUhQEF_0OehQ-",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Nice fountain and people relaxing on grass"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SRUhwzK_QfaAYJUJq7q_j90a_5iq3te9YFPjz2VaxrYQIr0cdG8Gbzv877MsEYXFcxojqFKf5ngmyqIIRiXcuL9-VPyQ5WlIALKO8sOtNngJzOZslMGVPV6iwr4kA36VkcyGgt",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Quirky modern hippo sculpture by pond"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SK3XqRZo3wkoZg9sKXYg7g-Jqqp3EAgn6aTmV3jSGDrQKgBsZPrWHtgG_RRh4qa7rnmM_LHMRocfHFhEmFimtJ6JxNZec7hFSO-E_FnSMeA4krUIZ8pWBi2S9oUbszCD8xfiDE",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Inviting walking path with trees"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TeYhCTdsDfgQHe5h90h9CYW1OaLGHvgbf5F9DDYUJ2cCHhu8wzE9fs1EJjSxTQ9VPtYTxaGQcHrasbptzowpUrU8NR1J6vPQYnsXEzCqKTUlZlbJylop9HbEWGAhjRITn_2uwV",
+        "score": 6,
+        "kind": "activity",
+        "note": "Child swinging on playground"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R2q8TbUniBBJp45J6-WhSvOvfIIaV0aZHG-urR_6RHoVsi-JfSKpMxLZJ13TywVfon_ow66iw3lEwTXPv30b29wyiIrovhywE20Hf8VGvsJfMCZau7bw4ke9f9R6a8EI1axie6",
+        "score": 6,
+        "kind": "view",
+        "note": "Wide panoramic city skyline view"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QZJzOWS-I88YWJOgzJDiSfH_9QMVyL1R--DCPnGjO7QOLdtgFZGDf8fhDDhcOwhnHrBjVtuNLTD6iVyWJkksI8BG3j3Qqw6IGDGVZmehE-c3cEzxDh6jNLJ_Dvef-yFuWlV4kBP2h3Ji41",
+        "score": 5,
+        "kind": "interior",
+        "note": "Framed trees and entrance sign view"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QjRRqLiXoJUEwxRPaCdgP6FaHKuRe0oOQeF4fG99j7KPxydqnEC2uItGez-mahU9lLNJtqyi2YVxRjcYQpr27EYtit8CD7VIlJGrUIZ50KOH6Qk19W_n9YtAdNadvJfE-O-TuI",
+        "score": 4,
+        "kind": "atmosphere",
+        "note": "Similar angle to photo one, weaker composition"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RqDL8Cf_XFKGLL0WfYtSBx4Xdf7kK_yH1InBvdjUOhEcDArEkx6RNG2-tTBMdh6e1ni3IGZ2e8ykfO5XDlZzDts_4znhgBNi4ghDro5d17duNPGRRfLEwouN8ga2bEOGi9s7TZ",
+        "score": 3,
+        "kind": "atmosphere",
+        "note": "Similar angle to photo one, darker water"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "mtatsminda-park",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TC5uSmnQLW-aaCNsotn_tI23sYUWw8LXCwLsLTlTSgNepmAbM-TPvZ9rOQSYLFgmyF1hZm9ulYoxxx4720t4AklKx5AKFvma2XKKt_vDfruHaYzdNBVmT-WyWZbtggEti_qZEh8Q",
+        "score": 9,
+        "kind": "view",
+        "note": "Stunning night skyline and cozy lights."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tl1Ofb-Qyzl5YpCgeSYlNoIxeX26eMO3hoRT3eanlPLL8KIU6ywVUoddCs_dRCIPJj-1zD89Cyd7dm264mfFDE_fR-rfs0Wi2MciveSL4e-1aXi4GlQFSoUAUm5a3JKbwGTu3oOw",
+        "score": 8,
+        "kind": "view",
+        "note": "Ferris wheel and scenic Tbilisi view."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R1B8M3pZynYudXAveVib4gx5udkCo1jaPMABNPQfkSuD4JhM05d6c4wq1fMK6ks3FHlW5PABSkrz6h-FpNmSwTsnSLlMA2ATTCVg2ZklGYhiD9m_hDVtotG5xVKR_iADm9VLTe",
+        "score": 8,
+        "kind": "view",
+        "note": "Aerial panorama of Tbilisi tower."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QQ9KayZtv3Z3bxslxYDBIo5MXN_8zxJr71SlJb2jhZVs7foM97oLSpIdFREHVMt69H56xDjukp1TG8q9QgnAy0lbIa0AkKQhzOFtVvk3hESW2wjNHAYKjdnKcoxl_DXiM6M4HX3A",
+        "score": 8,
+        "kind": "activity",
+        "note": "Vibrant rollercoaster loops and bright colors."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RckkJqn6C45DVNoz14yN1FVuvf6eS3rM0fyXA-k8Ej-sMEytJXGWn7ExV73GLIWnhaIWxvyvC-QLl6aKsifG2MyyMEHmO-OQ4e2I_rWhxC7TdTlbj039M0vfgREIFXg2JPlgYlUsp9HEjz",
+        "score": 7,
+        "kind": "activity",
+        "note": "Rollercoaster view over the city."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Synr4jUZ1pjzWC0KDWCKGo04mtbf9zIXVfEGoL8owMceaOEMjoXT2Y_9Mz5o0isLhcWhjmTXrB2GfiWaY-wkaasjX7wNbOuqMyZEndyoQRljqyc9S5qEgeYrEBTfZKdMdT7D8zxA",
+        "score": 7,
+        "kind": "exterior",
+        "note": "Quirky upside down buildings."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q-fvmHG_nrU24Sed_pATeiumvktFzzRv5h2XBFTluwIhv3d24TgnVaALFUlNvjhikx5VlDLCXfOLwe16YgZwsAN4ALrQePlHDiZAYrCstSr38kRHWfMwIyvvs6dL0tOAC4-4o",
+        "score": 5,
+        "kind": "atmosphere",
+        "note": "Fountain and people in park."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q83dNIcd3raPq1l-66Go3EQICteZNCHyITp8WawHFh-yY4zDCCyOXJ9aUaAIUOXMxD-uxrWE8m8kmMBaEyOxtcFWy0Q7ZprBaC8paZjZw7g44d-kgKrFQQwjBO-4Nvb6XwCYCqrV-w_aAA",
+        "score": 4,
+        "kind": "atmosphere",
+        "note": "Casual park walk on sunny day."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q4xUMPnsIO0dzARPRzdRrLcLptQzJ6kGSoQ54-2OdnCJMfJBLdUGTpzqwCqdcQ8zDo2CymwQDFT8bjCVCCad8GBTPSY5jVV0A4uVSUGYHEoOBUJtHL_uUvg9lMzwNtToLC3CnI0HVKIVo",
+        "score": 3,
+        "kind": "activity",
+        "note": "Dull overcast day, unappealing composition."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SvoEErZM7NwFi3wWloJeC0JHdvqr4aiTIVto8ROG2TgijbRZg8mT_QEd60IIaofPrW66DQM7qNXTcJvF1s5HAix5yKgQv7HxLrIR1nsKs-qoIpEVM06EO1avyqE5d1y2-JIf18",
+        "score": 2,
+        "kind": "other",
+        "note": "Distorted 360-degree panorama photo."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "national-botanical-garden",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSDLDV98pbo5CyzIWe7Ggjj4XrsHXTQeFScK3zxZVNI7tAkbcpAyWh9SvjUHis0u4QK8W4uWvxkRkVJwGS1XLmcYz3hh-qHDW7q8olhwqNnRNsOqos7UKH_kq9n-CD-1Z1uWkHEw",
+        "score": 10,
+        "kind": "view",
+        "note": "Breathtaking bridge and gorge valley view"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QvHd6pv7stTNGt_1yTLpb07C8I6nhf5qb8WucWxqx0UZpWqHOvokhxJL_fJVFMWfSyevKlUxzF7GteWE60J3TeBTBOD6qDMW1k22vaQ8ysqlVzycEJeq1rW_m-kDbBjW-W8mvbqA",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Iconic bridge and waterfall in lush greenery"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2r7yRkUDRBiFfvAU4e7BV0gIFIxdP8ywmSP--Vgqwe6wsNjELKuHum80khulFZ76hKZeQkT3yAoiD5ngAaKs7xRPbdnYQxY1EcC40hCVzmmESVqry31vBrPlqmbNeREaDH8_8vg",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Inviting nature walk with hiker"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QMMZ6341svV4L7hqzn2SJ3fMvaa9xx75gmaQF6UCcoi-0gHHuc46SbGPKSt7MZc66kJNH0ECOjmzoJ-XAcOJtrtsCh8-r9SHaPQMPyk5IcN4jNvI-7N_eJGLVU0k1eIsNkYrnH",
+        "score": 8,
+        "kind": "view",
+        "note": "Autumn colors and scenic overlook"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYCsXsiciPX8TSmseRQ1Jqc8UBiu-CyCM29ScJ5uMM6T_I05oaGP_TV0tFDJv-yTZjijdIZQnJWFmxUi2O63NxiLqedpeTsPZTWXQHcseU6xONKtKWo8Q8Vby31ozQMWP2boJp01P5hvI",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Shady tall trees along walking path"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SPUn6B_tnz9kuCOQMXTGbfA7Hj5nQJb9n3nu8MUZz4AoJ-KxV9KYS2OdILMDvgvGIzfL5U67gfzmnkkBZfXUp6cyw4xSohkzAGCovBTy13c0cWnoBmoMHlOY4-lItisOmlroJv5g",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Vibrant purple lilac bushes in bloom"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R1WtDDNkiuoI4qY4d3VPv_Fa-XnMtZH6HoTpBIFPYfv4CZwa1vW5z_VOkVguNUyz-YxhaizXLcSP0-eL2KQUKrnooBdaw_ek5cKcOvjHNWQzTP20jTZs3dhGrCawj4DqGA-YNp",
+        "score": 6,
+        "kind": "atmosphere",
+        "note": "Nice close view of waterfall stream"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QS8jny09GBLfZRMg0HgfH47sz9d3r4pyFzgey-9BaeZhZ6F0Tg2SR3pirjU3-_Pjl9_sdXuxkIXVzgoJPrGrb0SCV4aJQ3M0XKANqm8ZE6miLcXa8Ji--LJ-LvaTP0xm0AHsOb",
+        "score": 5,
+        "kind": "activity",
+        "note": "People near waterfall, slightly messy framing"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QzZH7xIMd7Gw92lIHv7urDw6V3G3I4kA2kIWr_IJf3lQYR8Fcqa4D8OunFCGvpzKz8y3XgHPVoX39PWPb1Y-J_c1qJWmWGClZwuXG-wv2Cklwtt3B91R2_Q4HOIKgdL3IKn3dC",
+        "score": 4,
+        "kind": "activity",
+        "note": "Zipline riders over park landscape"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tg53YGYF0I8VkcXtUgujdwP7fbBVdENLHk52S6AhcJk1HB0Tzqifooorfl1rEYkBqMbYlhedvsTkmFOK6cWyfAFb6s5_kROw47gVRPGMGl1yLk_4z7O4EX0tahOG0NRuEgA3pp",
+        "score": 2,
+        "kind": "other",
+        "note": "Distorted 360 panoramic view photo"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "turtle-lake-view",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S-TkyDHgiQ4dYJDjM5SB2ZK20ZraMueiFYHI6idjswkumXQMzi8oDxoqsRyasM8_yNYzrjTeOKBvumpMhfVul8uK5yduDYNB3hmGo1Yn6QktNQ6ScNvf6aLUr68jvr1Vc9XS0E4A",
+        "score": 9,
+        "kind": "view",
+        "note": "Gorgeous elevated view over Turtle Lake and Tbilisi"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S2PXTydk0OA_d8KfYOFaYvByk1NJJTKkqrSwihUytBKx4MxzFskalxeye-KJnoJqMp97hLp-fpEyVZ00kupuD3A0QNI703HH7tTALU7CX7Jezh4B8zsEbTNxUzqRb-JdMBsM83",
+        "score": 8,
+        "kind": "view",
+        "note": "Clear, bright daytime view of the lake"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2Oeoe5tE4sWbIF3omofBGCKokRNixT39azXIN1lr7KLMAcNGZ5WvHDLSmaZJDiRtUZ7NoGQpa293C3np9MbkFgm-jBI5lzcjv7t7wPulOh71Xsu4YhVxMzjgfBIZQYE1ptRY",
+        "score": 8,
+        "kind": "view",
+        "note": "Scenic wide angle showing lake and city skyline"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SEaKMpEDxlpbRR798ygeB0wJOlGJYWmgvRxXmKc8tpyFOQQNyUgIW8US7KBtUjVpQ5jOStSYkqs1v2ht8Ui4gteJIlOKCGG6PJ5pbUwQrlJqHr31AvG5t7mBS0GNH-lPKek0M",
+        "score": 7,
+        "kind": "view",
+        "note": "Night cityscape with lights, slightly dark photo"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SNFDaWArASPPt5FEkeDccSjr1n6fMp7NtMN-5KFdIkNkLTWB7dpK1bFy9PhC0K0G-37X4oWP8Hsdo6g1E76CaN3TnSRhDtjAHZdkxH1W7tWs0824ZOqlURx7BN_oC_07ChYyHA",
+        "score": 7,
+        "kind": "activity",
+        "note": "Hiking trail leading towards the viewpoint"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R16nxasXp_pqjngfFiqypWrluJJ4HEV6HCGTd9jhsw-5jxtopjvq3g7gx_2hbwlVHWvbwVPMmMvHwH8HFytrgH6LEJXr3r7WU3xcDXt12WbD89xbRvB02k7rKTw35Qt0N3R2Fdfw",
+        "score": 6,
+        "kind": "activity",
+        "note": "Hike trail aerial view during sunset"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QMRpAZCRr7yVwbPwb_CTkOeqc9mZx-mqX_gX2DXSRVVuOqxxbx1GNMmSWChQ8Oj1pqh_EUtInoBmGPWh5d30hjc0FbHtOeHEXbfN0WPeoHeu_nKd1HdMGCEruNcrhVFrELR1TA",
+        "score": 6,
+        "kind": "activity",
+        "note": "Lake shore with pedal boats and pier"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R67RxFA23yOnPeLE5BJkC6SB0sYJbZqiEqls--WxBP61sFDT0JTiTHmlnSXBuBfqP4Q9OSfCguioS87gKcz4KC5on4eT9vXlOi7Y25JnuO_IOsqGSO9C_jiQhJFSHPAWCTaE8",
+        "score": 5,
+        "kind": "people",
+        "note": "People at the viewpoint, sky dominates"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SztQLCdxk1t_wtql0LvyWwmY6bnYW6A99BU-_CrnL45ikBGbPKFohDDN-EfYAExTu43-6XAwAVn8LoOUYnOLscuZsC7hL_AKJYH5lFMQA_0Y9GYQdJTCfgP-YUVU4xWYEPqPr_3YrwB9Y",
+        "score": 4,
+        "kind": "view",
+        "note": "Framed trees block too much of the view"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SnAePDeUB4ieNYNpo-qbomFehav0vtiCO4HtkUgY9FNmsyKtWy85JOtBFMWPt1GH9N-HzKjb3bwxGk1NE3RFI0fTd4YX_6PvMIiTnmMMh5meVQQkDz6XAfQ8U7EFImsxCq2U2wCQ",
+        "score": 2,
+        "kind": "view",
+        "note": "Distorted 360 panoramic view, poor quality thumbnail"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "tbilisi-sea",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TSrPXp30ULX1cVvhzvG6Vj3Q160mBOA9AKHQmFveMAtIv3kxD3wNU-r8i8jBISbfrF46ldO5XgPupA0fISzyAUTBekFZmcwNf9K2DNYGFADV2vQLl33ypgP-qQNttGiYsipVBYB44RtZZf",
+        "score": 9,
+        "kind": "view",
+        "note": "Stunning panoramic view of the huge reservoir"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Shgd_RyxGK-vornMJedNYgHaF10ON9uo2OuuGeW5vAdK9g4FZ5_HAMjGn0FTSg3NyRbAPsMu58GYxHhqQcJl63BviNkZ3ScUlnXIui6Dps93urOZ6-Ux8v2lNpatipqkwbrg0z0NyZByEE",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Sunny beach day with umbrellas and swimmers"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TY0rORuA-aIMD4y17I7eT2H4EPTcsEHGNcAKK_pRllIg6IJS3cDYjEpJxjMcFhCDhRLDOftqMcAfFq2ze7bshCr2XhQI_p0lQWjwKtePa9RahJgK9_LQfiZ8ui6zGjpRMiyM_iLRqYcKqy",
+        "score": 8,
+        "kind": "view",
+        "note": "Beautiful cloudy sky over the wide water"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q69SOBDBnKLReKy2wAQztDu5t5z06SPdj7XqhrkoBAY4-rJF0hgeP3ZKM5ts8Fk0XLluCScVatM_yeGfrKCM27SV07OPcMUKF1raOnburZkWBCgI_Op54IW_xkZf7ui0znrhDi",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "People enjoying a swim on a sunny day"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RJNXDvoXLvbVGjjPa8w96cCjnpjUDLwZzw1O0lUEwH2_CHiGjLX4oljY6bGVo5KMFnL-HA5MrwXwtO4ekTCe7G-LpdRL2b__sR8eEhRXCw2dco5w0Vr1OBIqh7-AdHoGzj3e-HYYhEz4nM",
+        "score": 7,
+        "kind": "activity",
+        "note": "Sailboats and sunbeds on the shore"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TXw-oJoI7m2h2mFt8r1fAjXkbo5YGJYrWJeQtFW67dlsrYA0wxC4yIXIKAMly3IV0f8_7ZMojWm0EO8Iu7W8Me37CfqNEzGciwtJjB2TMerAVICMnY9UmiQsYcG7BTltS1O5jK",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Scenic evening landscape by the water"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q1w8kpPMWyepvb37Oupht-n82PR6pJcfjja7P4jvZ9lEyQic_M6VZW11KYShClslRoCu-bCqULsF-RNgWB7Z5weJJ97wj_4frn5d6UceRnm6BFHOwGEOJsDVp-K3pESlbh8gSp",
+        "score": 6,
+        "kind": "atmosphere",
+        "note": "Quiet pebble beach with white sunbeds"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TaYB6IS42XvIVZZ0ymmteEFpLwSDC4_3sN8BR_9Cd4PwCl17j9CpXDOTZ5mhBb227tgG-qaf94yPElSxQDQvMj0w1c28vLCrY3cuAD4nErq1TpKPW3fH1pyB4elxh3_UN2fSjw-Q",
+        "score": 6,
+        "kind": "view",
+        "note": "Peaceful blue water and distant sailboats"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RrdBt6bdbWafGyIvyjapDQ99VT3Ix_HR71E7p5tYOA28JpYeBiOmrJV_UB-pBDxiS1K3gLeacKUbUi9ap-1iTpRXCqz2Av175H5MQkqXsx1nex_1ie35mpWnHvsZORTRGHV6E",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Basic beach shack with Georgian flag"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QnrHTkOrinnBfHMuophpP3LocJYRZJ03tGA8ENv4s09RDrv0o_hKJcSumN72jLKXmm1iVxYsbhNOYA4TI4ICamDJlz68c-b_z178fqi-l3NX86gaA2RkI8Jggte1HGvYAIn3a5",
+        "score": 2,
+        "kind": "other",
+        "note": "Distorted 360 panorama, not appealing"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "leghvtakhevi-waterfall",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R9u_cYg5DdhXB8Ea5SLcSVvAocKLMpaj2fXY8MfLb14uLlN47yCiC58vi8pk6AefTPShpC42k0HAJkSBOqu2Oj8drWbPFjDmJMoPkMSGlYNIv2jyw8qvKwDQypwTxIPZP6s4s",
+        "score": 9,
+        "kind": "view",
+        "note": "Stunning vertical waterfall with lush greenery"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RozZ-Xp0MvGGntStT7jl9LmQRGbkOUKlBBA1IniVckIPqCZhSE4xeAFPAsRGpqgmL-LmUxOZjxlK4wW5TUnmDqhcvVVb0bdy4gGRJODFU03NiH-_wPNeHp4cnRGcr61YIiNB_q",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Charming gorge view with colorful houses"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ReBypjh44f71MYzu1I32EeG-AeV3jeXp4x8PoBymPMbH6rF-yrNiBZiwQOWErkSrvzWP5ainJ7DdgO8C7Ghse-G32euc3yPZcZ7LTc__daz6fKb8cfpUMx6bWMVncO1_jQ-yJZ",
+        "score": 8,
+        "kind": "view",
+        "note": "Nice waterfall angle with bridge above"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TQNK4cb-yiTBOtoLzP5KFsnPTsWKDOEmp39wVCZN20h_QoB9cPXfLB0pOPtIMVDzr0w3e73srgRMmpfnDNsuTHj2Yg8LA9IA9Pt4xzImeVI_bCmmSBUZ00WMAahq2xY52fMPMZrAicdz90",
+        "score": 7,
+        "kind": "people",
+        "note": "Romantic bride and groom on bridge"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tacwz_zPwC9t3XTQkjfsQUvyNj4zXsggkk41pTL8PCOQxwXdPzHVPhk6IpcZ88DMkM4e11DmCX_4X8-ZHKUHAEbSHLiNjAF8Vf6DfvC_OwEu-9a9jnOoC9YTd8uJnkDUYzZPJz",
+        "score": 6,
+        "kind": "view",
+        "note": "A bit dark with ugly fence"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TGOEQvXARXNj-gvT33Yr04kzNyrgZXblyqAOL5WatiMBupsH0GZsrnaywg1URf0nyIg1GZe8mhpOu5eWJsop1-7CCHMPWe8vHEjf97Tw0tozn0dTo-KIlYsyGQ73PBL0FPnlY",
+        "score": 5,
+        "kind": "activity",
+        "note": "Walking trail through the rocky canyon"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rkki826wxmLi77PE-sQAwbWPDZ8Lws0Fz8tzbW-x_4nVnGcdlRo1ADO5It_B3xRFprSlw-yCz16OXDMI8tHag7EzrQTe-iAEXF2QoxTsvHa-YMRstzhZoP0HNnEPNMn4eX1o5F",
+        "score": 4,
+        "kind": "atmosphere",
+        "note": "Empty canyon path on a sunny day"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TUxGark7pg-S_2WY16k8iI_zUxqpZHu-a1V-zoJlXqrQYM1iN5zGWZGd_w7qme-iXmyhRQikktDJyCGAsQO2ZgWVYVaPhAUPl6k1D0B1Sh9vbjZB5sQk4lpDhySRhfEE6xPCcLZxluPuaM",
+        "score": 3,
+        "kind": "view",
+        "note": "Gloomy weather and muddy water"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QC_0WBVJSLxROO1Wp0Pge7YOaZXKb9aPrQ0-EfoRIq2JOmxJmrx0xyx7m90MsCnIJRDfSnF6dZN_cXU1-F8Y1Y0w8vxcIw3kH1cwo1qy7FFGZtEMead3VRS-LrDPk9K3GW0NpJQg",
+        "score": 3,
+        "kind": "people",
+        "note": "Random tourists blocking the bridge view"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RNYxI9jGA-69CSDpeLjlGP-9OxSH6k_w8Np7Ve1AC4YrzspbUXIIiF6d7NRzzusbo0yQG1BWY1Sr65R3AYx3_P4uDMbx1lQcpzKkMOSe1cJNocLoVHmTRXswt3fKNlXD06S_OR",
+        "score": 2,
+        "kind": "other",
+        "note": "Distorted 360 degree fisheye image"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "dighomi-park",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SekkxRDdY6iCB_VHoBKJi_mZyxAZK-O3nUe0A0_pCranZ-DiPqop1b7_mPBZOIxZVE9Qkq6g3cqiUap0Bf2TfzX2T3VGovy5E9Bte39EfXyOQz7QUZYOc1pfYTBxpN71gleUnqEA",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Inviting shaded pathway through tall trees"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TMfky0rVRiWgd98UEshiF1V20r53017QuzoIfBhRJ1F4ehz06NN3sQTGOYSSMTUJRG8aqyataFmJMBq3CANp9xm8jOFrwQjiiEFBH9zHzSaabpeNZIterhMXb3Q7iEx0EmR5FzFw",
+        "score": 8,
+        "kind": "atmosphere",
+        "note": "Gorgeous golden autumn foliage and sunlight"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SHFCsoypVWWx-aT_5ZAwrz-2yV52COl8anX0RGKPdTvv1tSf-_Z78UXv5OzBcru05p7XHSnw0yrLEeRNtW5rlBqwN9jRQtA9yBuUEH1ld1PyrUsKi_twNsAiia9NMRPM9cdH7s",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Natural dirt path winding through trees"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SiamgKXkxyBa1ZU4elO9QqFHASM2kgqRlGXzxArphkrBtSXzSsa9Cul5Q5IDQsXYN8nIlguwsa3_qtTWRxyugwM1J-FyAGhMg9zcdjkKzQ736cC--yh9parXR0mtbjHG7nZ5g",
+        "score": 6,
+        "kind": "view",
+        "note": "Looking up at a canopy of pines"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RluccAeGbueXgrY7LV6tXHqThblRuh7oABeDe810oenhmeYmRRyksUccJFT6JldNBbH0dD9o2DGzBUq8bZMebJv4_nfooQFxp_wc-Wd2FmEXI1TAnUXgfV4aF4l2_f9NUrLNAUE7bu4ns",
+        "score": 5,
+        "kind": "atmosphere",
+        "note": "Quiet forest glade with scattered benches"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RBtXUsLJSt8OqU09VMw8TtkQxbhaUPWWE2MkiMDGXasWPaAju-S5iMxI7P-mlXqwyT75n-Nz3bgIbItIDnMKgLFzW4yyfcEFRq-hcOxC0-RrDDZXyv-TPFO55lI2DtupJqJCjekxCmWbw",
+        "score": 5,
+        "kind": "other",
+        "note": "Oddly shaped old pine tree closeup"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sa8EF4DInF5Pi-gR1qWMddfoEEZCguNNU34AlAOGla31g42FQV443xFBdMY6U7vR7HGJK3fil9wCVbDwUKolsdby5k6cjNvLaeqIWiT7hVGx2ivAe8Ee64FhgTHNLd5u8Zvx4x2VkAANGb",
+        "score": 4,
+        "kind": "other",
+        "note": "Generic tree trunks, lacks clear composition"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T3LC2ziMs4hFP6A-saFZ7K4UdZv4rnUTeNSeJUy-1HX3MyXerryGkPpGkiQHhXY_XA-Eo8g-Vd9y693ZUsHAyrSk3p2ziIRNqYLIF2r05jxwgB0OSmVoBx5navOhrINPqmJgfN",
+        "score": 4,
+        "kind": "other",
+        "note": "Upward shot of a single pine trunk"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQ5ZxpEaFbskE6ErS-x2NOIsm6Oh23KdRGruVqBm8Qtgn1MrHl6tMpDduyJMF2ttIn9aA0O6xTizCAGjP5U5eLTJNLcghOx63oMW8_tVURxEyK7RXC_omUJaaMH26V_Fuj5TSg",
+        "score": 3,
+        "kind": "activity",
+        "note": "Dogs playing in a dusty open area"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R6aXewK169KwrmCfhIQlnk6NJXq9ZCPf70-pshO8NLniQKYo4UIStjsGswh3j-NUM2LH2TuxrE8-Z30S4xt5wMK7F2yVv7UJ_LUMQl3IDGAP7TUuKiXULeoDZMDEgKIoKyY2s",
+        "score": 2,
+        "kind": "exterior",
+        "note": "Paved modern walkway, not wild enough"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "pool-room",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RAoPzB8nEujHIJPMbacXy9R1dr8C7mn8vkP6QscZF-PBVFs53MIDcr8VzCYUI_87saH8VwjPhFxE3GUBsGXO-CA5E1n0NulKjro9e0G9w8Ht7xQfLeX0Ki7tYHPtP5Nu0AXcdjhfdAd4A",
+        "score": 9,
+        "kind": "interior",
+        "note": "Clean shot of modern pool tables."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SZVNhPHVnAFvIspCHLXUmj8EbDeZYC2kvMbyM8-ka0EQnsomfjdPCOZdlBQvO0FSvGP5Lw7koocWSsT6Ay-4v76QrIRY6bJHQnoCI6j7mMhooSRg38So9WAVTqSQahqXKFM3O-9g",
+        "score": 8,
+        "kind": "interior",
+        "note": "Spacious hall with many table tennis tables."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RMZ7edGwIAxbd727KBE5RN0bBQAI9Or481Sq6tJDZeks8-dmOwMeCN8WBnfHJHc0aep3hgr8UyKX-Hy4wj7e4E-N9MWrUqpCfuTWS3KebO07t34FWfWYVPkfy3LyWxSrazwCJZPsU71fbH",
+        "score": 8,
+        "kind": "interior",
+        "note": "Cozy bar counter with ambient lighting."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S92_S8BH77pg5EzN1Qwqude1rp27oAeIsPtoTRKqj5HhuZxVNlPc3EipohJFZMbh0mB9wBhAMOIxagYCD6VauVjWU0tBUjn6zB4SjqFgJxeeONha45BqmJGmK5htybdWlvrxC-jw",
+        "score": 8,
+        "kind": "activity",
+        "note": "Warmly lit games area with table football."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SuZlbEqcWbeewGuipB5SJKcKyXcDhqLnyzVT2wlYcBCUT9n53JuBtBGmRktq-vyf44dzSTpWpyfz4R4YFqVNryNH3EKuZ2tS88azkaKZT4zk13A5ckuem5vfvl28uan2jXnL6yIXS8MykC",
+        "score": 7,
+        "kind": "exterior",
+        "note": "Bright building exterior with neon signs."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QKFUU8kOfpLVzhmk7ibagcCPi415GJRvii6hQB9HAzPdxtHfVuVA44LpuDuM8ag3tpeKQ8-M2vWt0uPMpVoF0wRLZd3aakGYsbZfT2gr7bOqwV5a9B3hKYS7CzUC8piEstUgIAM7R4E1xS",
+        "score": 6,
+        "kind": "activity",
+        "note": "Close-up of billiard balls on table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SKRGpzMB7stsLHnrGuIpdTwn6uz0PB549L5DUrrn3oBjjb0sk9fNorRnY1XQ3pTeVokVBDnb7kSD0txrvdAd-aQ3sXvEus8QYaTL9n1X20PzLa9aeq_KWc14M3fTtZw8iX3DlS4qEixK4D",
+        "score": 5,
+        "kind": "interior",
+        "note": "Another angle of the pool hall."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RXL9i2pphicI7Sprn69ePgaODvHGbholEuRxht7Oifv_65Qs1Qb22INUk0MIUvWagHSvJ5MN7Wj8LF2mCh9OxGK8Gs3-b67sw_qpOQhmEORrHShUoFnl73fpcusVIg5pALLdHedOU2nGil",
+        "score": 4,
+        "kind": "interior",
+        "note": "Almost identical to photo one, weaker angle."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TIzHQFqYKDAr13IEOs5SnnLCAOu4w87yRtEYzU7lx6SQPEn7GlOCFsHTWJBzlPobur59tMPoo4dAU6yb-8ENDusd8jMqD7NqygjfMmp5iGZndYRQLjSncS5qaie69ElDnwUOeQog",
+        "score": 4,
+        "kind": "interior",
+        "note": "Partially blocked view of the bar."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tu59MCk0C6XorL2TctQtn2olxI6BZAXUz6K-jBFmXrlgw9-o6DC3awkbtFSHEveYWe9jSVNFKy2Ud4cG1qe-TPfazKuSGPTr2MuWaYc8m5-1hrmAMRIiHo_W3cNwSDvBbh1BXCJ5F4mGMA",
+        "score": 2,
+        "kind": "other",
+        "note": "Dark, blurry, and out of focus."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "alagiori",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q_m9wl-Asp1rGUoikH4AWPXp_LDcdAFIKFFK001o5tqxFsZQ7PWVr8w7g-EEZmKRzj9qhWubrpUsnUryYPZFfI8MJkNo76j7u_3l-6QS9XnrjxCk9aGzUg_ql27dB6-k85JCpS",
+        "score": 9,
+        "kind": "interior",
+        "note": "Great lighting over green billiard tables"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SKFeFKROHldlOy8gCRQi54wBDdixjFnfk3ERRQkrLsEDZSCxLgRtInxsk8fpv_mLl9vRGXTJjEafd5-vI70XOt13kqY23jl9lJ-9w-vCdxNQLC3BVRl7oOHQLQyeyBfT4UWf46AA",
+        "score": 9,
+        "kind": "activity",
+        "note": "Dynamic close up of pool game"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SbgAHKcPUkxbYfGA-MyOf7uYwlGkviY9scXRqa66_JCB5JO-gMv2uVHAJn6B77q_n-GQ6m_dv4ynwuW_f-14pTBz_K2c6D0_bn9UAX3xObTAjRu6BC7vd7DfYUW9esEWAr6DW0Rg",
+        "score": 8,
+        "kind": "activity",
+        "note": "Person playing pool on blue table"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sbi9_p9C_5fgw1fMz7daHI1_4I3T3FjIEGUcBduySNnoJh65pCiNURtWTvds-2GcdjQCbfA51tHKQ0pqR4ncH0V0OxH1aN43rG7pHIkZ_oDj8ZoQWBtgn_1qwKXpXfAQ6Cfbi6",
+        "score": 8,
+        "kind": "interior",
+        "note": "Cozy glowing bar counter"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RbIP6R8UkDZX7WeDA27WxbhMkqe3iLqWLmdXToOkswbZaEGJ1LD9buWiQ-of9KzoynQRXd0e9HThPKoCpy1268R8oX5ItyRRTTyCFFdVfwhmQwWPrRbyASPE_XQVaPtBNqz-YX",
+        "score": 7,
+        "kind": "interior",
+        "note": "Wide shot of billiard room"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RyeFH5RNjoW7K3c-F1LbuNoTvk-wM8eh5rL2GzzmW6ywpcLxlXNm_pXfKCzFCn3vRIaEUiKBNwnwqe89q_1IT67rbOYOSZfN3mv4TYU19cyfAqgMiDTzFL192ABJOFql_atsgnmA",
+        "score": 7,
+        "kind": "activity",
+        "note": "People playing table tennis downstairs"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RxYRfGPLx0NtcqCrRTLD6mutyUeQ0RmeUBAtzMxN5egrLE2HOl4CRaauMlNgfooWJTkp-bJAKnOsxN4ZKV16x8jeTDUIVAnedEKxRedX_v3TLd7jlCjtFk6kyNq-0cjtN0cORCWg",
+        "score": 6,
+        "kind": "interior",
+        "note": "Empty tables under dim lights"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TFKQ7zw93qnOCfcue1JONUh-v6pNmj-adz67IHrEkzqrvRNzuxuFYcCE4q9CAPzOctYHCbTv3Qk95ENZQ-xjqOaG9C4a1Km2CQ9skO_oF3xfqYMfeSpRHwDm8RZZUvRebNWlI",
+        "score": 6,
+        "kind": "people",
+        "note": "Friends talking near the bar"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q96mxyspNvWam4Tb5OjpWyvy6UIwxaLybbtaod1kKW-LkQc9uh-ZGMlwzg_IG6vNmvEpVf0b-tVPu_Q0V7jzDJkYJs8QfJxHMg2nJnl127QDIpuH86KClbCMyTE7R9KcVXra6n",
+        "score": 5,
+        "kind": "food",
+        "note": "Buffet setup with snacks"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcSxLq0KZKnlvRclPKYOdCVhEgEIWG5OHl1sr89UKUVLJrlk4C8j1FjGfB_ddMPSthdMO98Y6sKXlx78ETjKJianWDDbqCydnPViOa-HjNH9Cn7T0IXHi3G98qD5IRaoXD5VVuI",
+        "score": 2,
+        "kind": "interior",
+        "note": "Duplicate of the first photo"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "the-billiard-club-luza",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qekglaerq5WveNWB5DBwz7Tj9Hf-rT6XrMfU_8YtHteacWkdgghQE4ilpEvnWS5vyx4P6JCZrh-jzMU9f_GOb3tdpZ8VBzvGHb4KZ5uiZJoCPztfq2NtKCqzOg8MN4sQJhErOJ_wXAefJg",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Bright, active room showing people playing pool."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QCiGIiAe1TVnoE6kcUCHSNTl2Ka_V5Z-_U2LdfLTEKL0HNbamvu3hXocpZLCmdwkyx2p9HvKbE32_5SgtQc3cis0YwUAz_0A2XWOosrwRP-ytq_5xeNbX-4D1pBBD8N4HGvH5VrLo7wCZz",
+        "score": 6,
+        "kind": "interior",
+        "note": "Cozy space, but a bit dark and empty."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T5YJcWNvc8FY4hNJN13Q9X1psRMDCUoEz4ilEWwI6tI8ELpHWQvrbshA3BdYrd4PFWH7Wjl7cpExBWzpv_jovtG9GSkHuzq0B9aAF8BUO7sR0XgKgDwYmRziAzKrnrzowfCT7IUQ250uE",
+        "score": 5,
+        "kind": "interior",
+        "note": "Somewhat dark and empty green room."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfVh4nS567gtviqrBRa_5YGznfVvq7qAxVx2oaBCKS0vkk_3pg5iEshQUxeRedU5fBtZ__n6g8WJEwKfAPZCXszsS142olMzsEx6f6kDII6NWuR8Hhk1Wgx6_1w-7MHwjHBqXhBk7CO95aS",
+        "score": 3,
+        "kind": "atmosphere",
+        "note": "Duplicate of photo 1, much weaker."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SA_hcJKbczUrBcu7EviRjVaBlAwf4SPHZonDJw_7F2fWTXCD5CY1D-7-tuHF747MRVAYpgwMnntJtA89lOJgCp1eSb1RCcol0sTOO5ckN9mPR4h-ZVKRe8kScYWQmCKYt1Ns6orPutsCvi",
+        "score": 2,
+        "kind": "exterior",
+        "note": "Entrance door only, not appealing for card."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "board-games-guild",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SV0RqUNsoPGjyfub9EftSWkmXDHkBBMTGT3HBDdiAZzLRL5j67IOhGOS-faUxFU5N0353mzwr_SdaeQ36LiqtEaNK6ABtdTodM_jgidKLL3CKaZYbDm0qC2y9KtCtzGE59e8lTEFh25uV5",
+        "score": 9,
+        "kind": "atmosphere",
+        "note": "Large group playing games together."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Ts6h86OK5gQ_X7Rt6UlKo-MiV_1shiYhwENxkFkWuPM4uEKAu3HbUJmzcCfYiQKjlD-Ib9_c_PFMQXPy2Xes6BNJmlgZMkB_VlGBD9CmjlR6bsH8SBLGvBcFlZmWw9Wicy6KnEaCuitJRH",
+        "score": 8,
+        "kind": "interior",
+        "note": "Cozy room with fantasy wall art."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QA04W4BME9uIyZC0BnwmE_kTIFsvcydtYL3OmkTJrVkTJLApMJryUN3yMiBonn_lPrDDLjGCJGo5-Vp5XLUj01Ck5qiR8HeL6LuWpgzNgNKmz3Gz_NIwLPs4h0mIB7dBwMRwwZaCrYsfQ",
+        "score": 7,
+        "kind": "activity",
+        "note": "Group engaged in a board game."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S3ZEzovBhB17ngkvuJi8YfzFJUcSULRMT-xT7wbRjTrxvYCaP2kru_Btpoe4LV4CwWw9QOHnnynn0pGmby_xe6wGy68smYrBd0and4ooolVyF55a6MTpDO5qqqqxOM06zgLUrfCKnAm4OV",
+        "score": 7,
+        "kind": "interior",
+        "note": "Nice gaming table with wall weapons."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QJsaundvFRifu6Epa02hmvxge53aup7XwBeaQZ-i51j6827OhsHSoPjNgaeYA_eZkDasaIuxvISDbOIFYBfLrhaqdVHJTy3w-ozqSbWLhmDroKvoFUfOCuUZKiOVMgZ6Pnq6mBHSpi5yg",
+        "score": 6,
+        "kind": "interior",
+        "note": "Shelves packed with board games."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QrnyapeZmkKkWz9DCNqQ6siC6cFAttfPo_u8IptOVZYitthN6HUwOluKHwzAJrFYNqmwbkDn4yJWPEwNrItfrSMpiV-F2BQbOjV-aIUBT9x3BN2P1ZEsu5Z-WG7TOcFg6F-P_uPdA-F9k1",
+        "score": 6,
+        "kind": "interior",
+        "note": "Bar area with drinks and neon sign."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sh9EzwCzYtgVxJ0jITSqZjOOaErfwJ_3kLwvMl6NdwGFtoTHheaauZpJH7KmOZCmSGajRmjbc84ampGTT1ISpwsDchLX8SkggSl-m5_UMsXVU51fW92vxoBjIjuZchVfCu7gfjShW1xz4",
+        "score": 5,
+        "kind": "people",
+        "note": "Person hosting or playing with laptop."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QJLHxDLO4_eKpkqSEFvKKr7kruPrNrUFANmgbHmF8yOggTIoFw-pBl15EHvpyC140fME4HNKQAyrKlaombRTTKccCvfsM3hbDUm9FvVI32ZXZpxJc4VZUJAfK-364Zaus5iQQbaKjAe5HG",
+        "score": 5,
+        "kind": "drink",
+        "note": "Colorful cocktails with neon background."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SoZq4YTzFGpwiVm1wm1VFCookU7jn6KiJb934K9uxOkGVkmRP1Nd1WtB-PhiacX5utXGR65D9sbeF2oSx45_Lw4sodyTK7xK9_YzjCJYVgKFRjoyKvn21wGng-A3hzECFhXcyvBAkZsfmj",
+        "score": 4,
+        "kind": "activity",
+        "note": "Close up of a tabletop game."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcG0NCetBqzvCwGHMtcHEjqA4A6nEvNslo19ZbRAvXftYqUcPoPlfRx_q03AOUD-A1HTi3z7qN1Ej7EFNtJAKqFNc_WRJjXh6Lkalrsd5ThTfajqfLxyhI_as46oREMrK5_UJIhB0cXfbc",
+        "score": 3,
+        "kind": "interior",
+        "note": "Duplicate of game shelves photo."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "mesto-board-games-club",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RUV2RfM2z0v_Ahl5AbTDR61lutRcPaDVP2v8HB5jOlf_JMJhnDCLyZ3KsSMomspZlFKn1Ad1u5LDmVQUUMXmyCr6gycD5b6Yf07zPdKnyFrfs0ViS6AoyNcYEaHGpTILeBaBIT",
+        "score": 9,
+        "kind": "people",
+        "note": "Group playing RPG together in bright room."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TwcsRwNIdju59aRygXDJlc3N6T-XyjBQg7JsM6BHNeYon7t9eWe0MQi7cD1cKi-716UJ264Ae9fu4_SGcTygjqxpCU0aEz8tCifAnUZR5odjJsHT1NGpU85al3ZO34zJopQTJ84WT-jBOr",
+        "score": 8,
+        "kind": "activity",
+        "note": "D&D session with digital battle map."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q6tkIRN88rvCoa3kw2sWczZwHJuEa1tve-0Fc4_qIW0arJzeSig5Nl8s3ak584WIU3tm4n-YUM6ACq7xHo_YWvKHhLjIbBhDbrexsrGwXSWa92azyivScVnd7GpeEzxegd0rb9NA",
+        "score": 8,
+        "kind": "interior",
+        "note": "Bright coworking room with cool wall art."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SV-AaExyp6MJHBg_PCKP-pGRNzWNvzt_BKIR0Q6RhmriN600FwFVizacxZTc7oLG4qB9b86q66Gha3quGD5ImXm_z5C679dv_xF06OoBAKl5qEoMxwG_Gdm5N4dmHjRv8wW6x3knk9P0Y1",
+        "score": 7,
+        "kind": "interior",
+        "note": "Shelves full of popular board games."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SubruzoOjNV0VF33adyktiUm4sZC7IcNmI2Uc5LEv0aBWjFGwesb5Mk7jZEeyA3vNgjwC58w16_T8TJviLd85_trGJ0EkxNNQQhmAFrSpF03ExX1yqyh1FpB0mWzY-qLp6W_Yt",
+        "score": 6,
+        "kind": "activity",
+        "note": "Detailed shot of complex board game setup."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TSVvHIbFZulzPJKE8dpGYL7bGumoNSs6Vl1rny58NTIhiCjKUQ0R_oWWY-magh-T6egX3E8t768ETQ32WPv7kn8xXKmwz6ZXv1DeiKqg0elyVyqYBS0UFi2AACHKmpRsh8yeteKw",
+        "score": 6,
+        "kind": "activity",
+        "note": "Tabletop gaming session in progress."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SaeuLKSko1QDP3E7xFYjmnlsho-205bSu3qsMi3bJOcMQNvNZEM3J5n2OP6pMzSZ128njb02H1MVpwqLeGJoQEu76XrhCxXbDZMYgXnQL6hpAxLRHtW9bU25fN_xPbyCWeUhS_sGzSbO7v",
+        "score": 6,
+        "kind": "activity",
+        "note": "Board game components nicely arranged on table."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2OimmCeoIvHf8YivwPymQNGkYsayEo5SYpvzl5R50YVnilyFOxWsL9R2qovLWrYSDrsgRKlAhcsIuU0KpERo44I4PDYWtKM2bSjpKyDvt2EvuwVni8G2xJsQi1wHB9Sz7RKNNjODtHz8y",
+        "score": 5,
+        "kind": "interior",
+        "note": "Another angle of the board game shelves."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSYjA9fiijabzoqPvBT744Qn69HDPPy9BExZhM7cXnCFVeBwiTds5FEiVDu-wGXWwI9zGfMGqxNeLQobCqNDNUPRnwbEn6sg84poKqocch97g7vJwwXoybkrnIsHDsG7diYPnd0g",
+        "score": 5,
+        "kind": "activity",
+        "note": "Close up of hands playing card game."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcV5dLKrQP4stdIlMCuhxyZqQRRPoPS3lhxLqmtMNguk7jRdSZTjc6fGI2XRJAQqI3VCxxSez6EtURSGXYHSmTXPwLTghYSGeZRi3GhYvm-MMUIHVxII1YoxUkFqjAyitAmg6N6",
+        "score": 3,
+        "kind": "activity",
+        "note": "Duplicate of photo one, lower score."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "table-tennis-club-roses-park",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QuVC9MOJB-RRBOpg_x0qKieXytaks4TI_Nwn5x9kZyF6wY6IU10DHgHFeq6Bi4y-XRKrjapmtbRSLfb_IC1_bBFXiNxmu7j5LI2IcPdi2woplCfaI86VVzLJFPYj8MrJINErby",
+        "score": 9,
+        "kind": "interior",
+        "note": "Spacious ping-pong hall with multiple tables."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tqz43JBVuvZfdCtsCDlpF1z4b3m2oKZcFsLnL6I5nVMczqI_SBd8PsTNLSUas3v6TzupcPrQJrE3WPi7TB5b4fvJyVJ0qwMWiS2pkd-uqmHrVhkvnBN7UpCCwHoKjAvg_F4RmY",
+        "score": 7,
+        "kind": "activity",
+        "note": "Happy player laughing near table tennis."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R1UjaP-itNmQT5wa5luNWGWegwzAhzSubOx59KWqVoLzqeqhSvHwWTDZJTZMRMYNlyr-I7PsSXqNDzJP7R11Jsh8CG_G278vvsRUaFvz-g1uglYaXmXhAKUIedbOLZtUMU0oboZOpsTM8n",
+        "score": 6,
+        "kind": "activity",
+        "note": "People playing ping-pong inside the hall."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TC_lOZp5ClmDSL4shDWl3wy5eoRn-hADF5JUZeRhmf5vvf5OVrF0xV5gBvcJzDIQpyOEIWltXm-_Fz3dqUET2XFvrEHxUragKu6hVBb2KHCuYDexWlbKyl_y9ZPD4T85VLCzX4",
+        "score": 5,
+        "kind": "exterior",
+        "note": "Nice park surroundings outside the club."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SgQ9qIGQ3n9PYvaHQcV50L94moCEUatjG2MV-Tqy6qkqAL_ZbD_TOCCF_F05jVXKYQQv3XFq1FSirGUVqvMqjHP8H3QgpftX5YgG7iYyRWsUX35yrh5DiQ5IIwtE3dDbXRhiJo",
+        "score": 5,
+        "kind": "atmosphere",
+        "note": "Decorative park lamp with birdcages."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QVwxdaQ3q_wKUxkm34sCVohbY-uJom8JXlBmvhCSPUYmgxCcFaQ67rqfiMHcsD4_IgK2WWqPi3dhwIA3RlRP-crE9-Nh6mJleyfakn4CiMvtInTQdeA_OFLNdX56hYEJe-wNBDww",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Park pathway and plants near venue."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QfFh2hcYEdaP_z905-NJ2l7NAGCorwIc2nJiH7k2_hryxQp7m4yOp_dgP9WddoLwVg3qfj55YyGDunnaY-kF0po3w5dnxl6cKiaQu5tCZaBXMr-gaKdR_n91toopBGI1AvAvS1",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Empty gravel yard outside building."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R9qdH3yT-_3RLCzsPfzonQkpFdQDM2RWj_YEHUDJ4EDYqMkd71-G27-eKuYuyWhGioVDtJlfcsPE1VtU-1zc_05igsNgV67OhlOCq-fgAjNhGtXHqXNC8YCTLPtKExg6UgV9Q",
+        "score": 4,
+        "kind": "people",
+        "note": "Visitors hanging out in the park."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9THkBYDHHZsQ3KpCMwxfdxd8Nr3bxDF8lPW-CRWdvsf5n8U-9csepOKkoLxqE3Zon8DdT0AKCiZKbrR7cPWTmUODmaM-sehJCeP0gUZdpGjvybeYDsQrSq8CnhSKmKSuzK1grucZw",
+        "score": 3,
+        "kind": "interior",
+        "note": "Blocked view through safety net."
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLczGr1fNzGOyJy2PsIQ0HTaJlEwomqeYebZT7Volj4gitAaRgZ9IxZgQw5MK9cAIt6QjM6IYfgViCfzhO_X12TWBkmUwSES_zk8uev9pFf_VB1hc72fp1WGSNqV7-JxqDmXue5J",
+        "score": 2,
+        "kind": "interior",
+        "note": "Duplicate of photo 1, lower score."
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "guram-tokhadze-tennis-club",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TWfhdJcgpghBJ1v7Zlrtof19nLqwN762_L4kqNI3EFSnBS7I8ceC5p6QwXA0Xxr5x8w1TNG7aLX1_zZLD9he_2fBmZyRzf7pZSFD3B4M54jLKXCHBWApfLr1dmpaSKmyaSboPA",
+        "score": 10,
+        "kind": "activity",
+        "note": "Kids having fun training on court"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QqF7mD6PniTYh5YW30QWQToG4R-Q7mL8cf4-Qh-1Fa92a3fHgpIWM3m9bK7NeiaAbi8lPg-bpdwIJVMBU4g0h-gPMCt1qQnorsgvlN7kFzYCiMsUdbpXp1AKpfLuue9EWQFUVFpQ",
+        "score": 8,
+        "kind": "exterior",
+        "note": "Drone shot of the whole tennis complex"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TtKJuPtaYOP9YITlR2XKAhVUTz-gf-AQDyuEdCRbQbKHZIC5URGreqSVapORAcvo7iuHRipM9okQ6RVCwzxZW-3glqC95YrIZGLtxLKfT06_QkQJXXFAnEZG4OnQVYBe-yLfs",
+        "score": 7,
+        "kind": "interior",
+        "note": "Cozy indoor lounge area with posters"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RhU9AReuuL6L7wt3_JOattZxesgibbs8fgJXFENDxj67_yahCfQgUlBCXlDyZ0Juab1AANJoEi2O5KLa_7KhiTeHWzoGMbRc0uFSmyEZtmkgHPwqJhL_AIwU2H99IzsxkJKLv2z_DoCOs-",
+        "score": 7,
+        "kind": "view",
+        "note": "Sunny panoramic view of tennis courts"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sg71I2nSKJjH1jO4vZBPs0faLgeIfUQIy7RZaQ2jYH0ISPxGSZPVeHzqEMvzAshU2RLtyw7pVgZMLOe0aOZ8CMFDM-ZWQX39YHIkLtAjWMX5w4-7UBMDoJOSbl0t1kVkZdazw",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Indoor covered clay court in use"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R7kcWevbUj47JnE88Z05KnDPmbOrnzuE_fSRHuXXPlkQs2FvnLyfpW6r-lUzvs77GKBlfRpff4Sw6mmfPOXyvR-BvCnG9KVUeBi1Jrc7syfiI1_-0_huInMI3pVQQRO-HN3_f6",
+        "score": 6,
+        "kind": "view",
+        "note": "View of the clay courts through greenery"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TlgACZAJzUGILTlWP4Z4TFAuUF4INHPBnO_ufQo2csMEI2E2-H61HrNvAV0eGDXUrSpUa4TUymadEBsvH6ZrueMrOSGzg6SlLyll6CwrhNeFPY2ZIeWfxlVkU1mxd9ijUIaRia",
+        "score": 6,
+        "kind": "atmosphere",
+        "note": "Framed view through leafy park trees"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QbiABlr1qR9y323wgCx-msIQhkPUQubtiRATO7-wf7VBtA3vl8yAFsEmmhwfi3BiVfW_91ykeeHAFpsPzvIkzph35L20pIo1Wh4BvCPVc3zE7bB-NpJJqCtE7kJWLJfDCqEEF4b1S0DNI",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Empty court with apartment building background"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SAWHUK6qBk9bCJpgIaYthp0b83Y3s4L_3YZJ07GnmBDzZotdoc20mohzO4Jcbt7LoF-SN3A4dUgbFZLYgXyKk7S6tcpQMUvcuV5v4x18TaR1TfLfIfjwWdCKfhRHm77brD3E0v",
+        "score": 2,
+        "kind": "other",
+        "note": "Empty dark corner by a blank wall"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfUUxEO5FZh0oDwep2qoNM7tp3OgWGLCIgYoOmz2VLf35CKM2kVxdJI5y--_xjzV1Gf2c44BeF_rKtNfQ8sVFH8NibLEIft8vJKrDC4w3maE8zTQ4YuWnYXVx4kBLccka126-YY",
+        "score": 1,
+        "kind": "activity",
+        "note": "Duplicate of the first photo"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "padel-academy-of-georgia",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S3EJfqlQjMzJj0lcyKtiptPBha-GnnLePUUpnAKApN50Ajvvm1007hCcXJIAtfMYGRcmDh-afocrR4jIr8hnWRsWxJ5vgnEqgwFX8lsTw4FuyS28NeuOSjX-Va3wIotj-4877augD5uOyP",
+        "score": 9,
+        "kind": "activity",
+        "note": "Dynamic action shot on indoor court"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tqt0DhWdf7Pj-DbiD7_UFK3RIQ7gn53-9Ks4VGS9v9baGaMBDoJCsNNttEExgrysC-GoReMBrPS-qGW0UGfSw5C6wNd2BRpWkaL9K9yBKQ6My-1WTzq5DOf34oM3GGrHQ4potU",
+        "score": 7,
+        "kind": "interior",
+        "note": "Good wide view of indoor courts"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TT9QPhGUAMMDrdUvyTevgoNkDJsc8FbRj3SebuL5NtB-FD5q8C7cHQWh4_g8AyyaQ7amvnzITBzF25cDRVUaxwfJglR8GQBSOHvhG1Yf_mZENWJWUbPN2YVAUK_SkbT2JlKzrY90XjDQHm",
+        "score": 4,
+        "kind": "interior",
+        "note": "Empty court with sandy patches"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rp0RflMaIK4BLGCqY9sO5aiaKiN_vw4plud6slOfFyEcMSWqgTKmKZZx27CSmcGipctNLLO61fFanLpn72Wg_WeVNcsMqNfIocNk4I2vHqQAN-UlH85Dwylyqf2Uo4HM_zkCuT",
+        "score": 2,
+        "kind": "other",
+        "note": "Logo graphic, lacks venue atmosphere"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcfOYdc3IhQwK2Ad4g8KhLXBILLhUFxMADuoxHclv_YXhtkIXXkATxG9FcA7HVKr80oGokLJjNP74-5AGb6QbCL84UDOD_GbWKG1BmKumqoPKLKC9DcaWxsLi4naJAU8HCbLOyRoMfklL8w",
+        "score": 2,
+        "kind": "activity",
+        "note": "Duplicate of photo 1"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "padelbade-dighomi",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QBR6uL0_aONW5VjQMFEsw2UVg_ZYhTwnNNAOji7btFD99l6Yoi9BF0YopZNTSst3js6DI9EZ35_31joC-OANI5tmCS5SjPjnh7a28XqqpTQ9U2yB8JK26_lLjp-GajLje--Uwq-x26ZRXz",
+        "score": 9,
+        "kind": "interior",
+        "note": "Welcoming indoor club layout"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q0_TOdgm0HsR-FoBefdJ6Z5wISeWebem_r9HsIUHcbMTxINKL9ihomQWMS5lBwuHc0T3glSrtB3G8hbERPGIva4aeA5-CBBrX8nxLhSYH5YkppNg29XFSuycR-ESh3kCWtaLBj",
+        "score": 9,
+        "kind": "activity",
+        "note": "Great action shot of players"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TN0gS-rjmW0Zv-i_gzWw6Q6jhyF1CrH7_ki0yqX4cze45hDg-pTLhTnqIPsHJGXLek7UnA3wsOpLYS7vygzYU28Mm2ZxoYj6ueDe0yZZJ4HLTwz9Io7auPAud8UsN7XgyfY6P0rg",
+        "score": 8,
+        "kind": "activity",
+        "note": "Action shot with friendly atmosphere"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TAI6-lJPJm-oN8HVTTyI25x3KR_Gao8reZTo882C22UT_z5ubkyKwvMJtgQRBioDFXW5lX9bg-Lz4kfwPOLNQ5YFJff-_OE1DMHI5skPU5q8FUIE2zxDLlkYx9kRC3daymaYqqBe8hfaP0",
+        "score": 7,
+        "kind": "interior",
+        "note": "Bright indoor padel court view"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QQhxdWyuE7ii6J3Yb8U-8W4A4hD_KvKQ_0fwVxKKjF_FrJTT-UCCUWZZqNbZAsRXg5WV0-iupFF2Dy3-Kv8y3lgQaV5CnLrt4smXHLXiq_gHBEtm9jKEGzZnMf1OBVhiQ8e7ka",
+        "score": 7,
+        "kind": "activity",
+        "note": "Dynamic player hitting the ball"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RMe84rLf4ZSttCx3bj0iRPHhHp24Bs46K5kvMjIjrMtHrC-tPk6jcoSvmq7YxlhfYB2VvT3NhnCOBNzK71df9VYfgriBNBwA3L-dJEXoUin7dtfv0gw7KMO6vgPf8uWQ64BnTY0EkmFwc",
+        "score": 6,
+        "kind": "interior",
+        "note": "Clean net and court setup"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T57CgUQK3xfVV5UHUB-TXsinLGTC1U07yu7Q-YDCtNbnbWK_9s750_HJYSL8q5uSqm4NzPHGCaUkOdZu0FJVjJEPfU5Mo6LHvr9l2z8SrDWO1FLWRmS8tvKi0gtumzwfx6Hpuj",
+        "score": 5,
+        "kind": "exterior",
+        "note": "Night exterior view of facility"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RZckQCcH-VtzuHFLlqCWq6wUE6Z5yJ7gIMSJ65n4GSyqcpPqw1mRW4ZzSMP71Z_e_yQsZq32GesVli7_IDhr5LGWJw6mqREBsU0p8YdpezHMV9LZkzYsHWCn6xwO4Xi6uPoCpQLr0TdrLk",
+        "score": 4,
+        "kind": "interior",
+        "note": "Reflections ruin the shot"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RO_xI7dXL1UMqFPL5zdmcqGGbSF6hpCXKvmAYukzS-lYm7NEL0btesjGS6RFIgxvJyGQIJsKoG5eqdczOW0Pm2YVd5onvQeQCPwO0nIog94JhJIU7OiNSCpcRYdhU45j9FppxtzA",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Too dark and blocked cars"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QeQDZRbHT9gZ2quvX0jeV2YP6Hf3UUSXQuzLVmFwRCo50kg--1hCtarjuA3_V2iYen_fX2HV6iFdtnXGJkVOAVZu-gMXAUi7P3UyNWIC12JoLhNTYX0G86KMDiUIRGEXnyiLQihABuHjN8",
+        "score": 3,
+        "kind": "other",
+        "note": "Too close-up on court ground"
+      }
+    ],
+    "failed": []
+  },
+  {
+    "id": "kus-tba-padel",
+    "photos": [
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ST74Xk_Q5iJWCFRlbo4NDToAENwU8Vl9Ps--H-sXOwCLxNjd7tJd1FhEPzOmS9UaYZQW70AQYxw39N3HI0EUFREuZl_nugHMJ7el-cStYPVEGdEDlFqi8NbZo9D4p02XfsK7RYRXaUWndl",
+        "score": 10,
+        "kind": "view",
+        "note": "Stunning aerial view of padel courts by lake"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TFvF3ElLdti7JIRj1VwjnzCF_wvPPOYA6ET5X3KGo_kc5TQuAUg2ekbZOMXVrU6JuFDpje3K4NphvBg7sm-pu9s-_J7FvPhjIazWQCjDCZQ40-otrSrNaVdyWMMs7H3xpENa25esbd-gJ-",
+        "score": 9,
+        "kind": "activity",
+        "note": "Great angle showing courts and people playing"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qc3pyIjUKCD1jmEKD20HcpYM51QjCbXs8dMR-NpNuPKbNKbajJ7WlItBdv_IUawx5rWWSYuLby1_rvIchf2QCeAAbXRZyKu5-fDip6jYniVWPIWQMzcE58khkowCqzDyr2ea5yFYIIv5E",
+        "score": 8,
+        "kind": "view",
+        "note": "Scenic panorama showing courts and Tbilisi skyline"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SYgdhimqZI77cbRZYSF3jwchxhTee-RqjS0yCNsV4MvkOYIvoQisf6eB_gabtP0HzGH2BZaRczdiOY6UovbJWhsu03bIBGoeP8_lefoVBQXa8YaOb8ADQZTJTTCIL2WuACqoVdSkfwewE",
+        "score": 7,
+        "kind": "atmosphere",
+        "note": "Cozy evening vibe sitting on park bench"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QubjMEW7f4wKmk2dWGpI5DmVCEoghnzOA6soO_U5vgo1RcLf3GqH61Ucfwb5ZtjyhIwvoLDNpBjD6LJOQktQHZNbhHpgwz3vlrQEhpcMEM0C7FfXMAd4BeNOsnKm4LESJfBWqZ18qBiDxM",
+        "score": 4,
+        "kind": "exterior",
+        "note": "Padel courts partially obscured by bare tree branches"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfrNAwDD135S1-9GZ5Kmad3SSHTRlxeKaYprtDM3IadEuzvwW9r0rB936rzy9codcPbvQv_eexm0KruQax8FP7CSzmTFk-JlgCw9WI6fRJJBC7k5AYM4vyeWw3vqonv49kMtRd8DzQVDDxN",
+        "score": 3,
+        "kind": "view",
+        "note": "Duplicate of the first aerial photo"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RhgUm-Cv_Ji7Dijwu2DzD6aDajJ3lgzD3zpk6-l3-xBXSdZ_RGB4b3KyPl8BbflIPvYW86yo5f0thzfbR582zDyNJnMzCppfFf8-nu-6OYaVNtk856VZ-s8b97W58Gf9ZuD8Ta6A1ELtS-",
+        "score": 2,
+        "kind": "other",
+        "note": "Construction site with ugly fence and banner"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T4p8miRI11ZK_2v7sTXOeEsQHKMZrCgX-bOaztm70LYiJ_Fe7Qzt0Pu-qxhRow7bg1AGAAd8gnA9vWYp9331FjW6bosScls3HMA7qEDICEEEIV_DKTNAtvyme3PdogBBPQS4UF70FeVCw",
+        "score": 2,
+        "kind": "interior",
+        "note": "Small kiosk shop with staff inside"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T-USZ_0nW5C-OLJ-SBlzJP-C5O6UdbDCvKpRFS_hm8t0-JkvRK1Wi-nKwwX8C3z0Xp_0540EeA6zjCQNn7uu4HmRP7_1ZUrWCflxL4CL7NjbJWYNUEa5ylY7eDeUXeG5RuecYzd6aHH1Q",
+        "score": 1,
+        "kind": "other",
+        "note": "Random outdoor gym equipment in park"
+      },
+      {
+        "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SbP1nDbXLBSteII8P1OYpTM3Cj80WE-iqlD_zFEK11C_pubZY7ID_tswf7sl5SsutC24Jc2nggriSP9xNkNwdnlVY4QEOA2O2ye3is8pP_QqIcK_Cl0bUyjrylDVLx0lNZajIwPkKLBGQ",
+        "score": 1,
+        "kind": "other",
+        "note": "Unrelated fitness setup under a canopy"
+      }
+    ],
+    "failed": []
+  }
+]
