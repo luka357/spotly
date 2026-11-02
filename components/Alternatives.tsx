@@ -17,7 +17,7 @@ type Props = {
 // "Also worth a look": 2 small cards under the main pick.
 export function Alternatives({ items, onChoose, noMoreLeft = false }: Props) {
   const note = noMoreLeft && (
-    <p className="mt-3 text-sm text-muted">That&apos;s everything that fits and is open right now.</p>
+    <p className="mt-3 text-center text-sm text-muted">That&apos;s everything that fits and is open right now.</p>
   );
   if (items.length === 0) return note || null;
 
