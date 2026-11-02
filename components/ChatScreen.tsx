@@ -150,7 +150,10 @@ export function ChatScreen({ initialMessage, weather }: Props) {
         {/* Right: the pick */}
         {main && (
           <section className="flex min-h-0 flex-1 flex-col" aria-label="Spotly's pick">
-            <div className={`min-h-0 flex-1 overflow-y-auto pb-2 transition-opacity ${thinking ? "opacity-50" : ""}`}>
+            {/* The scroll box is rounded like the card, so when you scroll the card is cut off with
+                soft round corners instead of a hard straight line. No scrollbar: it sat on top of the photo.
+                You still scroll with the wheel, trackpad or finger. */}
+            <div className={`min-h-0 flex-1 overflow-y-auto rounded-[28px] pb-2 [scrollbar-width:none] transition-opacity ${thinking ? "opacity-50" : ""}`}>
               {/* Phones: Spotly's last line above the card (on wide screens it's in the conversation) */}
               <p className="mb-3 font-medium lg:hidden">
                 {thinking ? "Looking for another place..." : lastMessage?.role === "assistant" && lastMessage.text}
