@@ -27,10 +27,16 @@ export type MainPick = ShownPlace & { why: string };
 export type Alternative = ShownPlace & { difference: string };
 
 /** What /api/chat sends back to the browser. */
+export type Pick = {
+  main: MainPick;
+  alternatives: Alternative[];
+  noMoreLeft: boolean; // true: these are the last places that fit right now ("Show another" turns off)
+};
+
 export type ChatReply = {
   reply: string;
   question?: { text: string; options: string[] };
-  pick?: { main: MainPick; alternatives: Alternative[] };
+  pick?: Pick;
 };
 
 export type TurnInput = {
@@ -89,7 +95,9 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   }
 
   // 3. A pick, checked by our rules
-  return { reply: answer.reply, pick: checkPick(answer, possible, input.excludeIds, conditions, languageText) };
+  const pick = checkPick(answer, possible, input.excludeIds, conditions, languageText);
+  if (!pick) return { reply: noMorePlacesText(languageText) };
+  return { reply: answer.reply, pick };
 }
 
 /**
@@ -103,11 +111,17 @@ export function checkPick(
   excludeIds: string[],
   conditions: Conditions,
   languageText = "",
-): { main: MainPick; alternatives: Alternative[] } {
+): Pick | null {
   const places = possible.map((r) => r.place);
-  // Places that fit the preferences the AI understood. If none do (too strict), fall back to all possible.
+  // Places that fit the preferences the AI understood.
   let fitting = rankPlaces(places, { ...answer.preferences, excludeIds }, conditions);
-  if (fitting.length === 0) fitting = possible;
+  if (fitting.length === 0) {
+    // Nothing fits. If the user has already seen places ("Show another"), we've run out: say so
+    // instead of showing something unrelated (like a bar when they asked for a place to work).
+    if (excludeIds.length > 0) return null;
+    // First answer and nothing fits (e.g. everything for work is closed at night): best of what's open.
+    fitting = possible;
+  }
 
   const byId = new Map(fitting.map((r) => [r.place.id, r]));
 
@@ -142,7 +156,18 @@ export function checkPick(
     alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: isEnglish(languageText) ? ranked.place.category : "" });
   }
 
-  return { main, alternatives };
+  // Nothing else fits beyond what we're showing now → the next "Show another" would have nothing to show
+  const noMoreLeft = fitting.length <= 1 + alternatives.length;
+
+  return { main, alternatives, noMoreLeft };
+}
+
+/** When everything that fits has been shown. Georgian chats get a Georgian message. */
+function noMorePlacesText(languageText: string): string {
+  if (/[\u10A0-\u10FF]/.test(languageText)) {
+    return "ამ წუთას ესაა ყველაფერი, რაც შენს მოთხოვნას ერგება და ღიაა. მითხარი, სხვა რა გამოგადგებოდა?";
+  }
+  return "That's everything that fits and is open right now. Tell me what else could work for you?";
 }
 
 /** Used only if none of the AI's places fit: the place's own first sentence (in English). */

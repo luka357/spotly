@@ -32,6 +32,7 @@ export function ChatScreen({ initialMessage, weather }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   // The current pick: [main, alternative, alternative]
   const [pick, setPick] = useState<Shown[] | null>(null);
+  const [noMoreLeft, setNoMoreLeft] = useState(false); // nothing else fits right now
   const [shownIds, setShownIds] = useState<string[]>([]); // every place shown so far
   const [thinking, setThinking] = useState(false);
 
@@ -72,6 +73,7 @@ export function ChatScreen({ initialMessage, weather }: Props) {
         ...alternatives.map((a) => ({ place: a.place, openStatus: a.openStatus, text: a.difference })),
       ];
       setPick(items);
+      setNoMoreLeft(data.pick.noMoreLeft);
       setShownIds((ids) => [...new Set([...ids, ...items.map((item) => item.place.id)])]);
     } else if (data.question) {
       setPick(null); // a new question: show the conversation again (phones)
@@ -156,9 +158,10 @@ export function ChatScreen({ initialMessage, weather }: Props) {
                 reason={main.text}
                 openStatus={main.openStatus ?? undefined}
                 busy={thinking}
+                noMoreLeft={noMoreLeft}
                 onShowAnother={() => send(SHOW_ANOTHER_MESSAGE, { showAnother: true })}
               />
-              <Alternatives items={alternatives} onChoose={choose} />
+              <Alternatives items={alternatives} onChoose={choose} noMoreLeft={noMoreLeft} />
             </div>
           </section>
         )}

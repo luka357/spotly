@@ -115,3 +115,16 @@ test("filled-up alternatives: category text in English chats, no text in Georgia
   const georgian = await turn([{ role: "user", text: "პაემნისთვის ადგილი" }], fakeAi(onlyMain).ask);
   assert.equal(georgian.pick?.alternatives[0].difference, "");
 });
+
+test("last places that fit: noMoreLeft is true", async () => {
+  // 3 date places in total: main + 2 alternatives = all of them
+  const result = await turn(hello, fakeAi({}).ask);
+  assert.equal(result.pick?.noMoreLeft, true);
+});
+
+test("Show another with nothing left: a message instead of an unrelated place", async () => {
+  const shown = ["date-rooftop", "date-wine-bar", "date-garden"];
+  const result = await turn(hello, fakeAi({ mainPick: { placeId: "friends-billiards", why: "..." } }).ask, shown);
+  assert.equal(result.pick, undefined);
+  assert.match(result.reply, /everything that fits/);
+});
