@@ -2,6 +2,29 @@
 
 Newest entry at the top.
 
+## 2026-11-03 — 4b: better photos
+
+**Done** (branch `feature/photos`)
+- Claude collected 8–10 Google Maps photo links per place with the Chrome extension (`data/new-photos.json`, 472).
+- `scripts/rank-photos.ts`: one-time local script; Gemini (free tier) scores every photo 1–10 and names what it
+  shows (menu, food, view...). Result in `data/photo-ranking.json`. 31 menus found and pushed down.
+- `/preview/photos` (temporary): tap to choose and order photos, "Save" writes `data/photo-choices.json`
+  (dev only). Luka chose 4–8 photos per place; they're now the `photos` in `places.json`.
+- Card photos: one big photo, swipe (phones) or arrows (wide), dots; 4:3 on phones, 2:1 wide; `srcSet`.
+
+**Learned**
+- `gemini-3.5-flash` free tier is only **20 requests per day**; `flash-lite` has more. The app falls back to lite.
+- Corrupted files in `.next/dev/types/` break `next build` and can make `next dev` serve old code:
+  delete them and restart `npm run dev`.
+
+**Decisions**
+- Budget matters (e.g. a date on a small budget). Price per person on the card; for a date the AI may add
+  "for two". AI doesn't ask about budget, but uses it when the user mentions it.
+  20–50 ₾ per person counts as cheap/normal, not expensive.
+
+**Next step**
+- Budget: a price level for as many places as possible (from the source only), on the card and in the rules.
+
 ## 2026-11-02 — Section 4 done: AI conversation
 
 **Done** (branch `feature/ai`)
