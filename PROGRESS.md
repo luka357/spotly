@@ -2,6 +2,25 @@
 
 Newest entry at the top.
 
+## 2026-11-03 — 4c: budget and night rule
+
+**Done** (branch `feature/budget`)
+- `lib/budget.ts`: price per person from Google's `priceLevel` or `data/budget.json` (menu photos read by
+  Gemini with `scripts/read-menus.ts`, or reviews; each entry has its source). 33 of 48 places have a price.
+  Levels by the middle of the range: ₾ under 30 ₾, ₾₾ 30–70 ₾, ₾₾₾ above.
+- Rules: `lowBudget` drops ₾₾₾, boosts free/cheap, unknown price a bit lower.
+- AI: sets `lowBudget` only if the user says money is tight; then names the rough price (for two on a date).
+  Never calls an unknown price free (it did once in testing, fixed in the prompt).
+- Card: "~10–20 ₾ per person · a cocktail", or "for two" on a date. Alternatives show ₾ signs.
+- Home: "Cheap date idea" chip.
+- Night rule: 00:00–06:00 no outdoor places that are "Open 24 hours" or have unknown hours.
+
+**Learned**
+- Google lists most parks as "Open 24 hours"; the waterfall's source even says the path closes ~18:00.
+
+**Next step**
+- Luka sends prices for the 15 places without one; then section 5 (voice).
+
 ## 2026-11-03 — 4b: better photos
 
 **Done** (branch `feature/photos`)

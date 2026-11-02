@@ -13,6 +13,7 @@ import { ArrowRightIcon, MicIcon } from "@/components/icons";
 const suggestions = [
   { text: "Quiet spot to work" },
   { text: "First date, nice view" },
+  { text: "Cheap date idea" }, // shows off that Spotly thinks about budget
   { text: "Something fun with friends" },
   { text: "Rainy day, somewhere cozy", wideOnly: true },
 ];
