@@ -20,6 +20,7 @@ export type AiInput = {
   messages: AiMessage[]; // the conversation so far, oldest first; the last one is the user's
   candidates: AiCandidate[]; // the ONLY places the AI may pick from
   questionsLeft: number; // 0 → the AI must pick now
+  languageText: string; // the user's own latest words, to guess the reply language from
   timeText: string; // e.g. "Sunday 21:40 (evening)"
   weatherText: string | null; // e.g. "14°C, rainy", or null if unknown
 };
@@ -129,8 +130,7 @@ async function callGemini(model: string, apiKey: string, input: AiInput): Promis
 // ---------- The prompt ----------
 
 function buildSystemPrompt(input: AiInput): string {
-  const lastUserText = input.messages.findLast((m) => m.role === "user")?.text ?? "";
-  const language = guessLanguage(lastUserText);
+  const language = guessLanguage(input.languageText);
   const placeList = input.candidates.map(describeCandidate).join("\n");
   const questionRule =
     input.questionsLeft > 0

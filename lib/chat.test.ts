@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
-import { runTurn, type TurnMessage } from "./chat.ts";
+import { runTurn, SHOW_ANOTHER_MESSAGE, type TurnMessage } from "./chat.ts";
 import { makePlace } from "./test-places.ts";
 
 const places = [
@@ -94,4 +94,15 @@ test("AI busy: a friendly message instead of a crash", async () => {
   const result = await turn(hello, async () => ({ ok: false, reason: "busy" }));
   assert.match(result.reply, /minute/);
   assert.equal(result.pick, undefined);
+});
+
+test("after 'Show another' the language comes from the user's own words, not the button text", async () => {
+  const ai = fakeAi({});
+  const messages: TurnMessage[] = [
+    { role: "user", text: "მშვიდი ადგილი სამუშაოდ" },
+    { role: "assistant", text: "აი, კარგი ადგილი." },
+    { role: "user", text: SHOW_ANOTHER_MESSAGE },
+  ];
+  await turn(messages, ai.ask);
+  assert.equal(ai.calls[0].languageText, "მშვიდი ადგილი სამუშაოდ");
 });

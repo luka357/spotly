@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { OpenStatus } from "@/lib/hours";
 import type { Place } from "@/lib/places";
-import type { ChatReply } from "@/lib/chat";
+import { SHOW_ANOTHER_MESSAGE, type ChatReply } from "@/lib/chat";
 import { Alternatives } from "./Alternatives";
 import { ChatInput } from "./ChatInput";
 import { Footer } from "./Footer";
@@ -156,7 +156,7 @@ export function ChatScreen({ initialMessage, weather }: Props) {
                 reason={main.text}
                 openStatus={main.openStatus ?? undefined}
                 busy={thinking}
-                onShowAnother={() => send("Show me another place", { showAnother: true })}
+                onShowAnother={() => send(SHOW_ANOTHER_MESSAGE, { showAnother: true })}
               />
               <Alternatives items={alternatives} onChoose={choose} />
             </div>

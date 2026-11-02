@@ -11,6 +11,9 @@ import type { Weather } from "./weather-parse.ts";
 // The AI call is passed in (`ask`), so tests can use a fake AI instead of the real one.
 
 export const MAX_QUESTIONS = 2; // CLAUDE.md: usually 0–1, hard limit 2
+
+// What the "Show another" button sends. It's always English, so we don't guess the language from it.
+export const SHOW_ANOTHER_MESSAGE = "Show me another place";
 const MAX_CANDIDATES = 30; // how many places the AI sees at most
 
 /** A message as the browser keeps it. Spotly's messages may carry a follow-up question. */
@@ -59,6 +62,8 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
     })),
     candidates: possible.map((r) => ({ place: r.place, openStatus: r.openStatus })),
     questionsLeft,
+    // The user's own latest words (not the button text): a Georgian chat stays Georgian after "Show another"
+    languageText: input.messages.findLast((m) => m.role === "user" && m.text !== SHOW_ANOTHER_MESSAGE)?.text ?? "",
     timeText: describeTime(input.now),
     weatherText: input.weather ? `${input.weather.temperature}°C, ${input.weather.label.toLowerCase()}` : null,
   });
