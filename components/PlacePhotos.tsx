@@ -4,7 +4,7 @@
 
 import { useRef, useState } from "react";
 import { photoUrl } from "@/lib/photos";
-import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
+import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
 
 type Props = { photos: string[]; name: string; badge?: React.ReactNode };
 
@@ -52,11 +52,11 @@ export function PlacePhotos({ photos, name, badge }: Props) {
       {tiles.length > 1 && (
         <>
           {/* Arrows: only on wide cards; on phones you swipe */}
-          <ArrowButton label="Previous photo" onClick={() => go(-1)} hidden={current === 0} className="left-3">
-            <ArrowLeftIcon className="size-5" />
+          <ArrowButton label="Previous photo" onClick={() => go(-1)} hidden={current === 0} className="left-2">
+            <ChevronLeftIcon className="size-8" />
           </ArrowButton>
-          <ArrowButton label="Next photo" onClick={() => go(1)} hidden={current >= tiles.length - 1} className="right-3">
-            <ArrowRightIcon className="size-5" />
+          <ArrowButton label="Next photo" onClick={() => go(1)} hidden={current >= tiles.length - 1} className="right-2">
+            <ChevronRightIcon className="size-8" />
           </ArrowButton>
 
           {/* Dots: the current one is wider. A soft dark pill behind them keeps them visible on bright photos. */}
@@ -94,7 +94,9 @@ function ArrowButton({ label, onClick, hidden, className, children }: ArrowProps
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`absolute top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-ink shadow-soft transition hover:bg-card @2xl:grid ${className}`}
+      // No background: just a soft white chevron. The faint shadow keeps it visible on bright photos.
+      // The button stays 44px big (easy to hit), even though the chevron itself is thin.
+      className={`absolute top-1/2 hidden size-11 -translate-y-1/2 place-items-center text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)] transition hover:text-white @2xl:grid ${className}`}
     >
       {children}
     </button>
