@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getBudget, levelSigns } from "@/lib/budget";
 import type { Place } from "@/lib/places";
 import { photoUrl } from "@/lib/photos";
 import { StarIcon } from "./icons";
@@ -38,9 +39,13 @@ export function Alternatives({ items, onChoose, noMoreLeft = false }: Props) {
                 <span className="block truncate font-semibold">{place.name}</span>
                 {text && <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-muted">{text}</span>}
               </span>
-              <span className="flex shrink-0 items-center gap-1 text-sm font-medium">
-                <StarIcon className="size-3.5" />
-                {place.rating}
+              <span className="flex shrink-0 flex-col items-end gap-0.5 text-sm font-medium">
+                <span className="flex items-center gap-1">
+                  <StarIcon className="size-3.5" />
+                  {place.rating}
+                </span>
+                {/* ₾ / ₾₾ / ₾₾₾ or "Free", so you can compare prices at a glance */}
+                <PriceSigns place={place} />
               </span>
             </button>
           </li>
@@ -64,5 +69,16 @@ function Thumbnail({ src }: { src?: string }) {
       onError={() => setFailed(true)}
       className="size-16 shrink-0 rounded-[14px] object-cover"
     />
+  );
+}
+
+function PriceSigns({ place }: { place: Place }) {
+  const budget = getBudget(place);
+  if (!budget) return null;
+  if (budget.level === "free") return <span className="text-xs text-muted">Free</span>;
+  return (
+    <span className="text-xs text-muted" aria-label={`Price level ${levelSigns(budget.level).length} of 3`}>
+      {levelSigns(budget.level)}
+    </span>
   );
 }

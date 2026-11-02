@@ -29,7 +29,9 @@ a better pick. It should feel like talking to a friend, not filling in a form.
 - Ask only when the answer would really change the pick (e.g. "with friends or on a date?"). If the message
   already says it, don't ask. Usually 0–1 questions, hard limit 2, then pick with what we know.
 - One question per message, with quick-reply chips so the user can answer with one tap.
-- Price is low priority (29 of 48 places have no price data).
+- Budget (decided 2026-11-03): Spotly doesn't ask about money, but if the user says money is tight it drops
+  pricey places and says the rough price. Cards show the price per person; on a date, the total "for two".
+  20–50 ₾ per person counts as normal, not expensive. Unknown price → show nothing, never guess.
 
 This week's build is a **proof of concept** to show friends. English UI, but the AI replies in the language
 the user writes in (Georgian in → Georgian out).
@@ -73,6 +75,8 @@ Array of places. Key fields: `id`, `name`, `category`, `district` (often null), 
 `occasions[]` (work|friends|date|relax|fun), `vibe` (calm|moderate|lively), `view`, `dirtPath`, `goodInEvening`,
 `summary`, `pros[]`, `cons[]`, `collectedAt`.
 Never add facts to this file that didn't come from the source. If a photo URL fails, show a neutral placeholder.
+Prices: Google's `priceLevel`, plus `data/budget.json` for places without one (from menu photos, reviews or
+Luka himself; each entry names its source). `lib/budget.ts` combines both.
 
 ## Design
 Mobile-first, minimal, modern, youthful but not childish. Designs exist for phone (Home, Conversation, Pick)

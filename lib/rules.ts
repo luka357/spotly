@@ -1,4 +1,5 @@
 import { getOpenStatus, tbilisiTime, type OpenStatus } from "./hours.ts";
+import { getBudget } from "./budget.ts";
 import type { Place } from "./places.ts";
 
 // Plain rules that pick candidate places. The AI never invents places:
@@ -11,6 +12,7 @@ export type Preferences = {
   setting?: "indoor" | "outdoor";
   wantsView?: boolean;
   wantsFood?: boolean;
+  lowBudget?: boolean; // the user said money is tight ("something cheap", "not expensive")
   excludeIds?: string[]; // places already shown ("Show another")
 };
 
@@ -68,6 +70,9 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   if (prefs.setting === "indoor" && place.setting === "outdoor") return false;
   if (prefs.setting === "outdoor" && place.setting === "indoor") return false;
 
+  // Money is tight → no pricey places. Places with an unknown price stay (scored a bit lower).
+  if (prefs.lowBudget && getBudget(place)?.level === "pricey") return false;
+
   return true;
 }
 
@@ -82,6 +87,9 @@ const POINTS = {
   sunnyView: 1,
   evening: 2,
   mudAfterRain: -3,
+  lowBudgetFree: 3, // money is tight and the place is free
+  lowBudgetCheap: 2,
+  lowBudgetUnknown: -1, // we don't know the price: a bit lower, not out
 };
 
 function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
@@ -126,6 +134,19 @@ function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
   if (isEvening(conditions.now) && place.goodInEvening) {
     score += POINTS.evening;
     reasons.push("good in the evening");
+  }
+
+  if (prefs.lowBudget) {
+    const level = getBudget(place)?.level;
+    if (level === "free") {
+      score += POINTS.lowBudgetFree;
+      reasons.push("free");
+    } else if (level === "cheap") {
+      score += POINTS.lowBudgetCheap;
+      reasons.push("budget-friendly");
+    } else if (!level) {
+      score += POINTS.lowBudgetUnknown;
+    }
   }
 
   if (weather?.rainedInLast48h && place.dirtPath) {

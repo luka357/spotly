@@ -106,3 +106,18 @@ test("evening is 18:00–05:00 Tbilisi time", () => {
   assert.equal(isEvening(new Date("2026-11-07T02:00+04:00")), true);
   assert.equal(isEvening(new Date("2026-11-07T05:00+04:00")), false);
 });
+
+test("low budget: pricey places are dropped, cheap ones come first, unknown price stays", () => {
+  const list = [
+    makePlace("pricey", { priceLevel: "100 ₾+", rating: 5 }),
+    makePlace("mid", { priceLevel: "30–60 ₾", rating: 4.8 }),
+    makePlace("cheap", { priceLevel: "10–20 ₾", rating: 4.5 }),
+    makePlace("unknown-price", { priceLevel: null, rating: 4.5 }),
+  ];
+  const ids = rankPlaces(list, { lowBudget: true }, { now: new Date("2026-11-03T12:00:00+04:00") }).map((r) => r.place.id);
+  assert.deepEqual(ids, ["cheap", "mid", "unknown-price"]);
+
+  // Without lowBudget nothing changes: the best-rated pricey place is still first
+  const all = rankPlaces(list, {}, { now: new Date("2026-11-03T12:00:00+04:00") }).map((r) => r.place.id);
+  assert.equal(all[0], "pricey");
+});
