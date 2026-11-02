@@ -1,0 +1,573 @@
+[
+  {
+    "id": "terrace-bar-tbilisi",
+    "photo": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RkIsNjKjbIdw197aB5zIoGVPsjgSs1VR_JGY87hd7kUdNCzt1Lm5-c8XQeohTde2CIHMYcfS8qgndJFWzeltKggvhAcLfvsqOo5APqECcFZgsTF9Fz0jrX91wrUpJawxfcMoVe9lk8pM55",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "Saperavi dry",
+        "price": 22
+      },
+      {
+        "item": "Mukuzani dry",
+        "price": 33
+      },
+      {
+        "item": "Pirosmani semi-dry",
+        "price": 28
+      },
+      {
+        "item": "Tsinandali dry",
+        "price": 25
+      },
+      {
+        "item": "Rkatsiteli dry",
+        "price": 22
+      },
+      {
+        "item": "Danska",
+        "price": 143
+      },
+      {
+        "item": "Stolichnaya",
+        "price": 148
+      },
+      {
+        "item": "Jim beam",
+        "price": 22
+      },
+      {
+        "item": "Jack Daniels",
+        "price": 21
+      },
+      {
+        "item": "Aperol spritz",
+        "price": 28
+      },
+      {
+        "item": "Mojito",
+        "price": 29
+      },
+      {
+        "item": "Still water 0.5",
+        "price": 4
+      },
+      {
+        "item": "Coca-cola 0.33",
+        "price": 6
+      },
+      {
+        "item": "Turkish coffee",
+        "price": 6
+      },
+      {
+        "item": "Hookan",
+        "price": 75
+      }
+    ]
+  },
+  {
+    "id": "sky7-terrace-lounge-bar",
+    "photo": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SheKktEwd2JErKMYoqRWlqaaKfOqMwvvSte8FXdqI5aTFj3czJOOgECA3L_97TEXYjqOOL9vitbR3vNgium4k_3jWtYIQeRX-AnusclqY4buKPhmFu-H8oshZ9ZMuuq9p3Wi7WWtwMbXaT",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "Mix Nuts & Marinated Olives",
+        "price": 16
+      },
+      {
+        "item": "Hummus",
+        "price": 17
+      },
+      {
+        "item": "Charcuterie Board",
+        "price": 82
+      },
+      {
+        "item": "Fried Calamari",
+        "price": 24
+      },
+      {
+        "item": "Mini Puff Khachapuri",
+        "price": 18
+      },
+      {
+        "item": "Cajun Prawns",
+        "price": 26
+      },
+      {
+        "item": "Chicken Tortilla",
+        "price": 30
+      },
+      {
+        "item": "Tomato and Cucumber Salad",
+        "price": 18
+      },
+      {
+        "item": "Quinoa, Shrimp & Avocado Salad",
+        "price": 29
+      },
+      {
+        "item": "Angus Beef Burger",
+        "price": 45
+      },
+      {
+        "item": "BBQ Chicken Wings",
+        "price": 25
+      },
+      {
+        "item": "Penne Mac & Cheese with Chicken",
+        "price": 28
+      },
+      {
+        "item": "Penne Mac & Cheese with Shrimps",
+        "price": 38
+      },
+      {
+        "item": "International & Local Cheeses",
+        "price": 42
+      },
+      {
+        "item": "Seasonal Fruit Platter",
+        "price": 36
+      }
+    ]
+  },
+  {
+    "id": "rolling-stone-rooftop-bar",
+    "photo": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rn_5NlE-9nwFEPVlRLjLLdbyLn6JPKuMsrV5Jus7FilV_j1z-NUmMWAkO2w5TlTFtW2UmCfKYwKa7tdRnp9hRqeDy9Ei2qgJS3J9PKXdbeVYDg0hnaHLGB-IJMg4T7kPTgfmpUGMB-12RD",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "SMOKED SALMON BENEDICT WITH HOLLANDAISE SAUCE",
+        "price": 33
+      },
+      {
+        "item": "BENEDICT WITH BACON & TARRAGON HOLLANDAISE SAUCE",
+        "price": 25
+      },
+      {
+        "item": "STRACCIATELLA SALAD WITH RUCOLA AND ORANGE DRESSING",
+        "price": 34
+      },
+      {
+        "item": "CROISSANT SANDWICHES WITH SMOKED SALMON",
+        "price": 35
+      },
+      {
+        "item": "SCRAMBLED EGGS TOAST WITH BACON JAM",
+        "price": 19
+      },
+      {
+        "item": "MORTADELLA SANDWICHES",
+        "price": 29
+      },
+      {
+        "item": "MELON AND PROSCIUTTO SALAD",
+        "price": 24
+      },
+      {
+        "item": "RICOTTA CHEESE TOAST",
+        "price": 23
+      },
+      {
+        "item": "FALAFEL SANDWICH WITH YOGHURT SAUCE",
+        "price": 19
+      },
+      {
+        "item": "CHICKEN SANDWICH",
+        "price": 35
+      },
+      {
+        "item": "PARMA HAM TOAST",
+        "price": 27
+      },
+      {
+        "item": "MUSHROOM ROLL",
+        "price": 25
+      },
+      {
+        "item": "FRENCH FRIES WITH PARMESAN & TRUFFLE",
+        "price": 24
+      },
+      {
+        "item": "PANCAKES WITH SOUR CREAM & BLUEBERRY COMPOTE",
+        "price": 17
+      },
+      {
+        "item": "FRENCH TOAST WITH PEANUT ICE CREAM & CARAMELIZED BANANAS",
+        "price": 21
+      }
+    ]
+  },
+  {
+    "id": "oxygen-bar",
+    "photo": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TPO-ruw1zLEEQEjTZ94kkoon3ceWcFdGjJwzxDyDAbbUqkpevQWwRkElpN5OEhXCqKVkqovqiuK3SuF0D8ZFUYYOBRGs3S_leuRlQI-lwYXRsqw8FhyDtOZ8Jv-HBaAW-pEDPgYw",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "Mint-Lime Homemade Lemonade",
+        "price": 16
+      },
+      {
+        "item": "Mixed Berry Homemade Lemonade",
+        "price": 16
+      },
+      {
+        "item": "Passion Fruit Homemade Lemonade",
+        "price": 18
+      },
+      {
+        "item": "Coca-Cola Classic / Zero",
+        "price": 8
+      },
+      {
+        "item": "Tonic Water",
+        "price": 12
+      },
+      {
+        "item": "Red Bull Classic",
+        "price": 16
+      },
+      {
+        "item": "Bakuriani Still Water",
+        "price": 7
+      },
+      {
+        "item": "Borjomi Sparkling Water",
+        "price": 7
+      },
+      {
+        "item": "San Pelegrino Sparkling",
+        "price": 14
+      },
+      {
+        "item": "Acqua Panna",
+        "price": 14
+      },
+      {
+        "item": "Orange / Grapefruit Fresh Juice",
+        "price": 20
+      },
+      {
+        "item": "Carrot / Green Apple Fresh Juice",
+        "price": 18
+      },
+      {
+        "item": "Espresso",
+        "price": 9
+      },
+      {
+        "item": "Double Espresso",
+        "price": 11
+      },
+      {
+        "item": "Americano",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "id": "tiffany-bar-and-terrace-tbilisi",
+    "photo": "https://lh3.googleusercontent.com/grass-cs/AABkmLd9PcPknr1K28C4X7Ezhx9yPHrkQBkbWrMpwDTA1F-Vy3UsYJAjs1mSTS0KY42g9XecKnTAq-qcQBA4azV8fajcsBncHESAaB5s61nylzgcdquGr-LPipj6A1lGYk2_nHIHL6W34Bk_R4hg",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "Shrimp Tempura",
+        "price": 31
+      },
+      {
+        "item": "French Fries",
+        "price": 14
+      },
+      {
+        "item": "Mexican-Style Potatoes",
+        "price": 18
+      },
+      {
+        "item": "Chicken Strips",
+        "price": 26
+      },
+      {
+        "item": "Lasagna",
+        "price": 33
+      },
+      {
+        "item": "Four-Cheese Spaghetti",
+        "price": 28
+      },
+      {
+        "item": "Carbonara",
+        "price": 31
+      },
+      {
+        "item": "Spaghetti with Shrimp in Cream Sauce",
+        "price": 36
+      },
+      {
+        "item": "Fettuccine Bolognese",
+        "price": 30
+      },
+      {
+        "item": "Steak Salad",
+        "price": 45
+      },
+      {
+        "item": "Caesar Salad with Chicken",
+        "price": 37
+      },
+      {
+        "item": "Caesar Salad with Shrimp",
+        "price": 39
+      },
+      {
+        "item": "Georgian Berry Salad with Walnuts",
+        "price": 29
+      },
+      {
+        "item": "Vegetable Salad with Cheese Balls",
+        "price": 26
+      },
+      {
+        "item": "Signature Pizza",
+        "price": 38
+      }
+    ]
+  },
+  {
+    "id": "tiffany-bar-and-terrace-tbilisi",
+    "photo": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S-ZWBBzQhLaRtiFnhNiHC1X3aJ-EeLWEk1kJklPgpplVQNpXjwe3rGg-bmP0C-6cF3WJg8M9udcHJ1EZ7e9ot-y69eIzBdokkaqHFAx88wz90fR9uGeEbAvMxi8SieQu0UkBSRjP1Q2xiI",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "Shrimp Tempura",
+        "price": 31
+      },
+      {
+        "item": "French Fries",
+        "price": 14
+      },
+      {
+        "item": "Mexican-Style Potatoes",
+        "price": 18
+      },
+      {
+        "item": "Chicken Strips",
+        "price": 26
+      },
+      {
+        "item": "Steak Salad",
+        "price": 45
+      },
+      {
+        "item": "Caesar Salad with Chicken",
+        "price": 37
+      },
+      {
+        "item": "Caesar Salad with Shrimp",
+        "price": 39
+      },
+      {
+        "item": "Georgian Berry Salad with Walnuts",
+        "price": 29
+      },
+      {
+        "item": "Vegetable Salad with Cheese Balls",
+        "price": 26
+      },
+      {
+        "item": "Spicy Seafood Soup",
+        "price": 22
+      }
+    ]
+  },
+  {
+    "id": "cloud-9",
+    "photo": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T7VdcWkQ_jhh2dgDKnBWG4RiLp5ZbFQnK7Gg4_ypeswB36AlnUjlEHMbFyTyYTMIkGXhiuuuzLP_qTaohsi489IRjCsgBUiX4pLskNzMwxv6fXdieOIT11WTXuoPvrgscN2lTEgg",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "Water",
+        "price": 3
+      },
+      {
+        "item": "Sparkling water",
+        "price": 5
+      },
+      {
+        "item": "Cola / Tonic / Ginger ale",
+        "price": 6
+      },
+      {
+        "item": "Pot of tea (Black / Green)",
+        "price": 8
+      },
+      {
+        "item": "Coffee French press",
+        "price": 8
+      },
+      {
+        "item": "Espresso / Americano",
+        "price": 5
+      },
+      {
+        "item": "Cold coffee / Tea",
+        "price": 8
+      },
+      {
+        "item": "Espresso tonic",
+        "price": 10
+      },
+      {
+        "item": "Non-alcoholic Mojito",
+        "price": 10
+      },
+      {
+        "item": "Georgian lemonade",
+        "price": 6
+      },
+      {
+        "item": "Alkhanaidze",
+        "price": 10
+      },
+      {
+        "item": "Gin & Tonic",
+        "price": 19
+      },
+      {
+        "item": "Limoncello Mule",
+        "price": 19
+      },
+      {
+        "item": "Mojito",
+        "price": 19
+      },
+      {
+        "item": "Aperol Spritz",
+        "price": 20
+      }
+    ]
+  },
+  {
+    "id": "weather-report-sky-bar",
+    "photo": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TW6QkiYoxgg4we_ryuEaHMXnkIUPdREPoQJwLCg9EfVQ7R9Dga26n5yCtqWBLOmmjZOccnJS3ARPTDpPqskl_mv7wScm7f5FDFZ32Oz0_kXktdzJnu_zCEq8o7A2ZqNRd1rODMAlcGUzQ",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "Tullamore Dew",
+        "price": 17
+      },
+      {
+        "item": "Jameson",
+        "price": 19
+      },
+      {
+        "item": "Four Roses",
+        "price": 23
+      },
+      {
+        "item": "Bulleit Bourbon",
+        "price": 25
+      },
+      {
+        "item": "Bulleit Rye",
+        "price": 31
+      },
+      {
+        "item": "Four Roses Small Batch",
+        "price": 37
+      },
+      {
+        "item": "Woodford Reserve",
+        "price": 47
+      },
+      {
+        "item": "Glenmorangie The Original",
+        "price": 35
+      },
+      {
+        "item": "The Glenlivet 12 YO",
+        "price": 41
+      },
+      {
+        "item": "Balvenie 12 YO",
+        "price": 53
+      },
+      {
+        "item": "Askaneli VS",
+        "price": 17
+      },
+      {
+        "item": "Askaneli VSOP",
+        "price": 27
+      },
+      {
+        "item": "Askaneli XO",
+        "price": 51
+      },
+      {
+        "item": "Remy Martin VS",
+        "price": 41
+      },
+      {
+        "item": "Remy Martin VSOP",
+        "price": 51
+      }
+    ]
+  },
+  {
+    "id": "van-goghi",
+    "photo": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQRgBP-lyX5qV6QQFLupcCUukFur8FyRhhL0DWyxo6YKqJ00J0eOvFDIHUp-BEYCQ5LsFL6Agsz-hgOG2Km4Qmh-eG9M9x_o3FY6JRJIv9TGPEghcrO2QfOPs7wIk85SS7WbhYSMBnkLs",
+    "currency": "GEL",
+    "items": [
+      {
+        "item": "GEORGIAN LUNCH",
+        "price": 45
+      },
+      {
+        "item": "Sweet potato creme soup with peanut butter, fried gnocchi and smoked mackerel",
+        "price": 28
+      },
+      {
+        "item": "Soup with roast beef and paprika, with spicy tomato sauce, cheese broth and sesame oil",
+        "price": 32
+      },
+      {
+        "item": "Eggplant rolls with nadughi cream, walnuts, peanut satsivi and highland cheese",
+        "price": 20
+      },
+      {
+        "item": "Chicken liver pate with Kindzmarauli on brioche",
+        "price": 20
+      },
+      {
+        "item": "Mini meat khinkali with bonito broth, sweet ajika and ginger",
+        "price": 25
+      },
+      {
+        "item": "Antipasti Plate",
+        "price": 60
+      },
+      {
+        "item": "Georgian salad with matsoni mousse and walnut sauce",
+        "price": 20
+      },
+      {
+        "item": "Assorted ice-cream",
+        "price": 15
+      },
+      {
+        "item": "Beef cheek stewed in Saperavi with fried cabbage and mousse of potato and suluguni",
+        "price": 49
+      },
+      {
+        "item": "Sea bass from Batumi with cauliflower and smoked mussels porridge and red caviar. Served with sauce of squid with dill",
+        "price": 65
+      },
+      {
+        "item": "Sunflower on canvas* - Delicate dessert with halva mousse, brownie and compote with pear and grape",
+        "price": 35
+      }
+    ]
+  }
+]
