@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import Form from "next/form";
+import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { DefaultHeadline, RandomHeadline } from "@/components/Headline";
 import { TimeOfDay } from "@/components/TimeOfDay";
@@ -46,15 +48,21 @@ export default function Home() {
             <span className="hidden sm:inline"> in Tbilisi</span>.
           </p>
 
-          {/* Not wired up yet: in section 4 this form sends the message to /api/chat. */}
-          <form className="mt-7 flex h-15 w-full max-w-[720px] items-center gap-2 rounded-full border border-line bg-card pl-5 pr-2 shadow-soft sm:h-[70px] sm:pl-6 sm:pr-2.5">
+          {/*
+            <Form> from Next.js: on submit it opens /chat?q=<your message> without a full page reload.
+            The chat page then sends the message to Spotly.
+          */}
+          <Form
+            action="/chat"
+            className="mt-7 flex h-15 w-full max-w-[720px] items-center gap-2 rounded-full border border-line bg-card pl-5 pr-2 shadow-soft sm:h-[70px] sm:pl-6 sm:pr-2.5">
             <label htmlFor="message" className="sr-only">
               Your mood, plans and who you&apos;re with
             </label>
             <input
               id="message"
-              name="message"
+              name="q"
               type="text"
+              required
               maxLength={500}
               autoComplete="off"
               placeholder="Calm place with a view, me and a friend..."
@@ -75,17 +83,18 @@ export default function Home() {
             >
               <ArrowRightIcon className="size-5" />
             </button>
-          </form>
+          </Form>
 
           <ul className="mt-6 flex flex-wrap gap-2 sm:max-w-[620px] sm:justify-center sm:gap-2.5" aria-label="Suggestions">
             {suggestions.map(({ text, wideOnly }) => (
               <li key={text} className={wideOnly ? "hidden sm:block" : undefined}>
-                <button
-                  type="button"
-                  className="h-11 rounded-full border border-line bg-chip px-4 text-sm transition hover:bg-line sm:bg-transparent sm:text-base"
+                {/* A chip is a ready-made message: it opens the chat with this text. */}
+                <Link
+                  href={`/chat?q=${encodeURIComponent(text)}`}
+                  className="flex h-11 items-center rounded-full border border-line bg-chip px-4 text-sm transition hover:bg-line sm:bg-transparent sm:text-base"
                 >
                   {text}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>

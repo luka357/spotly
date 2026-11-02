@@ -1,0 +1,68 @@
+"use client";
+
+import { useState } from "react";
+import type { Place } from "@/lib/places";
+import { photoUrl } from "@/lib/photos";
+import { StarIcon } from "./icons";
+
+export type AlternativeItem = { place: Place; text: string }; // text: how it differs from the main pick
+
+type Props = {
+  items: AlternativeItem[];
+  onChoose: (placeId: string) => void; // tapped: make it the main pick
+  noMoreLeft?: boolean; // these are the last places that fit right now
+};
+
+// "Also worth a look": 2 small cards under the main pick.
+export function Alternatives({ items, onChoose, noMoreLeft = false }: Props) {
+  const note = noMoreLeft && (
+    <p className="mt-3 text-sm text-muted">That&apos;s everything that fits and is open right now.</p>
+  );
+  if (items.length === 0) return note || null;
+
+  return (
+    <section className="mt-6" aria-labelledby="alternatives-title">
+      <h3 id="alternatives-title" className="text-xs font-semibold uppercase tracking-wider text-muted">
+        Also worth a look
+      </h3>
+      <ul className="mt-2 grid gap-2.5 sm:grid-cols-2">
+        {items.map(({ place, text }) => (
+          <li key={place.id}>
+            <button
+              type="button"
+              onClick={() => onChoose(place.id)}
+              className="flex w-full items-center gap-3 rounded-[20px] bg-card p-2.5 pr-4 text-left shadow-soft transition hover:ring-1 hover:ring-line"
+            >
+              <Thumbnail src={place.photos[0]} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold">{place.name}</span>
+                {text && <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-muted">{text}</span>}
+              </span>
+              <span className="flex shrink-0 items-center gap-1 text-sm font-medium">
+                <StarIcon className="size-3.5" />
+                {place.rating}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {note}
+    </section>
+  );
+}
+
+// First photo of the place, or a grey square if it fails to load (Google photo links can expire).
+function Thumbnail({ src }: { src?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) return <span aria-hidden="true" className="size-16 shrink-0 rounded-[14px] bg-chip" />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- plain <img> for Google photos, see PlacePhotos
+    <img
+      src={photoUrl(src, 160)}
+      alt=""
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="size-16 shrink-0 rounded-[14px] object-cover"
+    />
+  );
+}

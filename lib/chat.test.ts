@@ -1,0 +1,130 @@
+// Tests for one conversation turn (lib/chat.ts) with a FAKE AI, so no internet and no quota.
+// Run with: npm test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
+import { runTurn, SHOW_ANOTHER_MESSAGE, type TurnMessage } from "./chat.ts";
+import { makePlace } from "./test-places.ts";
+
+const places = [
+  makePlace("work-cafe", { occasions: ["work"], vibe: "calm" }),
+  makePlace("date-rooftop", { occasions: ["date"], view: true }),
+  makePlace("date-wine-bar", { occasions: ["date", "friends"] }),
+  makePlace("date-garden", { occasions: ["date", "relax"], setting: "both" }),
+  makePlace("friends-billiards", { occasions: ["friends", "fun"], vibe: "lively" }),
+];
+const now = new Date("2026-11-06T15:00+04:00");
+const hello: TurnMessage[] = [{ role: "user", text: "Somewhere for a date" }];
+
+const baseAnswer: AiAnswer = {
+  offTopic: false,
+  preferences: { occasion: "date" },
+  followUpQuestion: null,
+  mainPick: { placeId: "date-rooftop", why: "Great view." },
+  alternatives: [{ placeId: "date-wine-bar", difference: "cozier" }],
+  reply: "Try this.",
+};
+
+/** A fake AI that always gives this answer, and remembers what it was asked. */
+function fakeAi(answer: Partial<AiAnswer>) {
+  const calls: AiInput[] = [];
+  const ask = async (input: AiInput): Promise<AiResult> => {
+    calls.push(input);
+    return { ok: true, answer: { ...baseAnswer, ...answer } };
+  };
+  return { ask, calls };
+}
+
+const turn = (messages: TurnMessage[], ask: (i: AiInput) => Promise<AiResult>, excludeIds: string[] = []) =>
+  runTurn({ messages, excludeIds, places, now, weather: null, ask });
+
+test("a good pick is kept, alternatives filled up to 2", async () => {
+  const result = await turn(hello, fakeAi({}).ask);
+  assert.equal(result.pick?.main.place.id, "date-rooftop");
+  assert.equal(result.pick?.main.why, "Great view.");
+  assert.equal(result.pick?.alternatives.length, 2);
+});
+
+test("a pick that breaks our rules (work café for a date): the AI's fitting alternative takes its place", async () => {
+  const result = await turn(hello, fakeAi({ mainPick: { placeId: "work-cafe", why: "..." } }).ask);
+  assert.equal(result.pick?.main.place.id, "date-wine-bar");
+  assert.equal(result.pick?.main.why, "cozier"); // the AI's text, in the user's language
+});
+
+test("nothing the AI chose fits: our best fit is used", async () => {
+  const result = await turn(hello, fakeAi({ mainPick: { placeId: "work-cafe", why: "..." }, alternatives: [] }).ask);
+  assert.notEqual(result.pick?.main.place.id, "work-cafe");
+  assert.ok(result.pick?.main.place.occasions.includes("date"));
+});
+
+test("already shown places are not sent to the AI", async () => {
+  const ai = fakeAi({});
+  await turn(hello, ai.ask, ["date-rooftop"]);
+  assert.ok(!ai.calls[0].candidates.some((c) => c.place.id === "date-rooftop"));
+});
+
+test("a follow-up question is passed on while questions are left", async () => {
+  const question = { text: "With friends or on a date?", options: ["Friends", "Date"] };
+  const result = await turn(hello, fakeAi({ followUpQuestion: question, mainPick: null }).ask);
+  assert.deepEqual(result.question, question);
+  assert.equal(result.pick, undefined);
+});
+
+test("after 2 questions Spotly must pick, even if the AI asks again", async () => {
+  const messages: TurnMessage[] = [
+    { role: "user", text: "hi" },
+    { role: "assistant", text: "Ok!", question: "Who with?" },
+    { role: "user", text: "a friend" },
+    { role: "assistant", text: "Nice.", question: "Inside or outside?" },
+    { role: "user", text: "inside" },
+  ];
+  const ai = fakeAi({ followUpQuestion: { text: "One more?", options: ["a", "b"] }, mainPick: null });
+  const result = await turn(messages, ai.ask);
+  assert.equal(ai.calls[0].questionsLeft, 0);
+  assert.equal(result.question, undefined);
+  assert.ok(result.pick); // our rules picked the best fit
+});
+
+test("off-topic: only a reply, no pick", async () => {
+  const result = await turn(hello, fakeAi({ offTopic: true, reply: "I only do places!", mainPick: null }).ask);
+  assert.deepEqual(result, { reply: "I only do places!" });
+});
+
+test("AI busy: a friendly message instead of a crash", async () => {
+  const result = await turn(hello, async () => ({ ok: false, reason: "busy" }));
+  assert.match(result.reply, /minute/);
+  assert.equal(result.pick, undefined);
+});
+
+test("after 'Show another' the language comes from the user's own words, not the button text", async () => {
+  const ai = fakeAi({});
+  const messages: TurnMessage[] = [
+    { role: "user", text: "მშვიდი ადგილი სამუშაოდ" },
+    { role: "assistant", text: "აი, კარგი ადგილი." },
+    { role: "user", text: SHOW_ANOTHER_MESSAGE },
+  ];
+  await turn(messages, ai.ask);
+  assert.equal(ai.calls[0].languageText, "მშვიდი ადგილი სამუშაოდ");
+});
+
+test("filled-up alternatives: category text in English chats, no text in Georgian chats", async () => {
+  const onlyMain = { alternatives: [] };
+  const english = await turn(hello, fakeAi(onlyMain).ask);
+  assert.equal(english.pick?.alternatives[0].difference, "Cafe");
+
+  const georgian = await turn([{ role: "user", text: "პაემნისთვის ადგილი" }], fakeAi(onlyMain).ask);
+  assert.equal(georgian.pick?.alternatives[0].difference, "");
+});
+
+test("last places that fit: noMoreLeft is true", async () => {
+  // 3 date places in total: main + 2 alternatives = all of them
+  const result = await turn(hello, fakeAi({}).ask);
+  assert.equal(result.pick?.noMoreLeft, true);
+});
+
+test("Show another with nothing left: a message instead of an unrelated place", async () => {
+  const shown = ["date-rooftop", "date-wine-bar", "date-garden"];
+  const result = await turn(hello, fakeAi({ mainPick: { placeId: "friends-billiards", why: "..." } }).ask, shown);
+  assert.equal(result.pick, undefined);
+  assert.match(result.reply, /everything that fits/);
+});

@@ -34,17 +34,26 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Real day and time of day on Home ("Saturday afternoon")
 - [x] Open-Meteo attribution in the footer (done in section 1, on every screen)
 
-## 4. AI conversation
-- [ ] `lib/ai.ts`: one Gemini call → structured JSON (preferences, follow-up question or
+## 4. AI conversation ✅
+- [x] `lib/ai.ts`: one Gemini call → structured JSON (preferences, follow-up question or
       1 main pick + 2 alternatives, reply)
-- [ ] Follow-up questions: only when the answer would change the pick; usually 0–1, max 2; chips for one-tap answers
-- [ ] Alternatives UI: 2 small cards under the main pick ("Also worth a look" + one-line difference);
+- [x] Follow-up questions: only when the answer would change the pick; usually 0–1, max 2; chips for one-tap answers
+- [x] Alternatives UI: 2 small cards under the main pick ("Also worth a look" + one-line difference);
       tapping one makes it the main pick
-- [ ] Route handler `/api/chat` (server only), with the guardrails from `CLAUDE.md`
-- [ ] Flow: message → rules pick ~6 candidates → AI chooses main pick + 2 alternatives + explains → show them
-- [ ] "Show another" and "Not quite? Tell me why…" refine the next pick
-- [ ] Off-topic test: it politely steers back to places
-- [ ] AI replies in the user's language (Georgian in → Georgian out); the UI stays English
+- [x] Route handler `/api/chat` (server only), with the guardrails from `CLAUDE.md`
+- [x] Flow (one AI call per turn): rules keep places that are open, fit the weather and weren't shown (max 30)
+      → AI asks or picks main + 2 alternatives → rules check the pick → show them
+- [x] "Show another" and "Not quite? Tell me why…" refine the next pick
+- [x] Off-topic test: it politely steers back to places
+- [x] AI replies in the user's language (Georgian in → Georgian out); the UI stays English
+
+## 4b. Better places and photos
+- [ ] Luka re-collects places with the browser extension: new places + 8–10 photo links per place
+- [ ] Script (run once, locally): Gemini looks at each place's photos and orders them, best first
+      (atmosphere/view first; no menus, price boards, dark or blurry shots). Free tier, ~1 request per place
+- [ ] Temporary `/preview/photos` page: every place with its top 3, tap to swap a photo
+- [ ] Card photos: one big photo you swipe through instead of the 3-photo grid on wide screens; taller on phones
+- [ ] "Show another" with nothing left: re-check once the list is bigger
 
 ## 5. Voice
 - [ ] Talk button records audio (MediaRecorder), sends it to Gemini

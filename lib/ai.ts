@@ -1,0 +1,292 @@
+import type { OpenStatus } from "./hours.ts";
+import type { Place } from "./places.ts";
+import { guessLanguage } from "./language.ts";
+import type { Preferences } from "./rules.ts";
+
+// ALL AI calls live in this file (CLAUDE.md, rule 3).
+// To switch to another provider (e.g. Claude Haiku), only this file changes:
+// keep the exported types and `askAi()`, replace `callGemini()`.
+//
+// We call Gemini's REST API with plain `fetch` (no SDK): it's one HTTP request,
+// the same one you can send from the terminal with `curl`.
+
+// ---------- What goes in and what comes out ----------
+
+export type AiMessage = { role: "user" | "assistant"; text: string };
+
+/** One place the AI may choose, with its "open now" status already worked out by our code. */
+export type AiCandidate = { place: Place; openStatus: OpenStatus | null };
+
+export type AiInput = {
+  messages: AiMessage[]; // the conversation so far, oldest first; the last one is the user's
+  candidates: AiCandidate[]; // the ONLY places the AI may pick from
+  questionsLeft: number; // 0 → the AI must pick now
+  languageText: string; // the user's own latest words, to guess the reply language from
+  timeText: string; // e.g. "Sunday 21:40 (evening)"
+  weatherText: string | null; // e.g. "14°C, rainy", or null if unknown
+};
+
+/** The AI's answer after we checked it. Anything that didn't fit the shape was thrown away. */
+export type AiAnswer = {
+  offTopic: boolean;
+  preferences: Omit<Preferences, "excludeIds">;
+  followUpQuestion: { text: string; options: string[] } | null;
+  mainPick: { placeId: string; why: string } | null;
+  alternatives: { placeId: string; difference: string }[];
+  reply: string;
+};
+
+export type AiResult = { ok: true; answer: AiAnswer } | { ok: false; reason: "busy" | "error" };
+
+// ---------- Settings ----------
+
+// Tried in order: if the first one is overloaded or over the free limit, we try the next.
+// (Checked on our key on 2026-11-02: gemini-2.5-flash is no longer available.)
+const MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];
+const TIMEOUT_MS = 25_000; // give up on one model after 25 s
+
+// ---------- The main function ----------
+
+export async function askAi(input: AiInput): Promise<AiResult> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.error("GEMINI_API_KEY is missing (.env.local locally, Environment Variables on Vercel)");
+    return { ok: false, reason: "error" };
+  }
+
+  const candidateIds = new Set(input.candidates.map((c) => c.place.id));
+  let sawBusy = false;
+
+  for (const model of MODELS) {
+    const result = await callGemini(model, apiKey, input);
+    if (result.status === "busy") {
+      sawBusy = true;
+      continue; // try the next model
+    }
+    if (result.status === "error") continue;
+
+    const answer = parseAiAnswer(result.json, candidateIds);
+    if (answer) return { ok: true, answer };
+    console.error(`[ai] ${model} returned JSON in the wrong shape, discarded`);
+  }
+
+  return { ok: false, reason: sawBusy ? "busy" : "error" };
+}
+
+// ---------- Gemini ----------
+
+type CallResult = { status: "ok"; json: unknown } | { status: "busy" } | { status: "error" };
+
+async function callGemini(model: string, apiKey: string, input: AiInput): Promise<CallResult> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
+  const body = {
+    systemInstruction: { parts: [{ text: buildSystemPrompt(input) }] },
+    // Gemini calls the assistant "model"
+    contents: input.messages.map((m) => ({
+      role: m.role === "user" ? "user" : "model",
+      parts: [{ text: m.text }],
+    })),
+    generationConfig: {
+      responseMimeType: "application/json",
+      responseJsonSchema: ANSWER_SCHEMA, // Gemini must answer in exactly this shape
+      maxOutputTokens: 2048,
+    },
+    // No `safetySettings`: Gemini's default safety filters stay on (CLAUDE.md, rule 4).
+  };
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+
+    // 429 = over the free limit, 5xx = Google is overloaded. Both are "try again later".
+    if (response.status === 429 || response.status >= 500) {
+      console.warn(`[ai] ${model}: HTTP ${response.status}`);
+      return { status: "busy" };
+    }
+    if (!response.ok) {
+      console.error(`[ai] ${model}: HTTP ${response.status}`, await response.text());
+      return { status: "error" };
+    }
+
+    const data = await response.json();
+    // The answer is a JSON string inside the first candidate. If safety filters blocked it, it's missing.
+    const text: unknown = data?.candidates?.[0]?.content?.parts?.find((p: { text?: string }) => p.text)?.text;
+    if (typeof text !== "string") {
+      console.warn(`[ai] ${model}: no text (finishReason: ${data?.candidates?.[0]?.finishReason})`);
+      return { status: "error" };
+    }
+    return { status: "ok", json: JSON.parse(text) };
+  } catch (error) {
+    // Timeout, no internet, or the text wasn't valid JSON
+    console.warn(`[ai] ${model}:`, error instanceof Error ? error.message : error);
+    return { status: "busy" };
+  }
+}
+
+// ---------- The prompt ----------
+
+function buildSystemPrompt(input: AiInput): string {
+  const language = guessLanguage(input.languageText);
+  const placeList = input.candidates.map(describeCandidate).join("\n");
+  const questionRule =
+    input.questionsLeft > 0
+      ? `You may ask at most ${input.questionsLeft} more follow-up question(s) in this conversation, but only if the answer would really change which place you pick (for example "with friends or on a date?" when the message doesn't say). If the user already said it, or any of the places would fit anyway, don't ask: pick. Never ask about something the list already decides (e.g. don't ask "inside or outside?" if the list has almost only indoor places, like when it rains). Never ask about price.`
+      : "You may NOT ask any more questions. Pick now with what you know (followUpQuestion must be null).";
+
+  return `You are Spotly, a friendly local who helps young people in Tbilisi, Georgia decide where to go right now.
+You only help with that. If the latest message is not about going somewhere in Tbilisi (homework, code, politics, anything else), set offTopic to true, write one short friendly sentence in "reply" that steers back to finding a place, and set followUpQuestion and mainPick to null.
+
+LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" first, then reply, why, difference, the question and its options in ${language}. Being in Tbilisi is not a reason to switch to Georgian. Keep place names exactly as written in the list.
+
+RIGHT NOW: ${input.timeText}. Weather: ${input.weatherText ?? "unknown"}.
+
+PLACES: these are the only places you may suggest. They are already open now (or hours unknown) and fit the weather.
+Use only the facts written here; never invent details, prices or places. Use the exact id.
+${placeList}
+
+HOW TO ANSWER
+- preferences: what the user wants, based on the whole conversation. Use "unknown" / "any" / false when not said.
+- ${questionRule}
+- A question: one short question in followUpQuestion.text, 2 to 4 short tap-to-answer options (1 to 4 words each). Set mainPick to null and alternatives to [] and write a very short friendly lead-in in "reply" (a few words, e.g. "Nice, a date!"), with no question in it: the question goes only in followUpQuestion.
+- A pick: only choose places whose "good for" includes what the user is going out for (friends, date, work...), and indoor/outdoor as asked. mainPick is the one place you'd really recommend, like a friend would. "why": 1 to 2 short sentences, specific to what the user asked and to now (time, weather). Then exactly 2 alternatives (fewer only if the list has no other fitting place), different from the main pick in a useful way; "difference": a few words on how it differs (e.g. "livelier, with food"). "reply": one short sentence introducing the pick. followUpQuestion is null.
+- Keep it short and warm. No lists, no emoji.`;
+}
+
+/** One line per place: only the fields that help choose, so the prompt stays short. */
+function describeCandidate({ place, openStatus }: AiCandidate): string {
+  const firstSentence = place.summary.split(/(?<=\.)\s/)[0];
+  const parts = [
+    `id: ${place.id}`,
+    place.name,
+    place.category,
+    place.district ?? place.address.split(",")[0],
+    `vibe ${place.vibe}`,
+    place.setting,
+    `good for ${place.occasions.join("/")}`,
+    place.view ? "nice view" : null,
+    place.goodInEvening ? "good in the evening" : null,
+    place.priceLevel,
+    openStatus?.label ?? "hours unknown",
+    `rating ${place.rating}`,
+    firstSentence,
+    `pros: ${place.pros.slice(0, 2).join("; ")}`,
+    place.cons.length ? `cons: ${place.cons[0]}` : null,
+  ];
+  return "- " + parts.filter(Boolean).join(" | ");
+}
+
+// ---------- The answer's shape (JSON Schema) ----------
+
+const ANSWER_SCHEMA = {
+  type: "object",
+  properties: {
+    userLanguage: { type: "string" }, // first, so the AI decides the language before writing anything
+    offTopic: { type: "boolean" },
+    preferences: {
+      type: "object",
+      properties: {
+        occasion: { type: "string", enum: ["work", "friends", "date", "relax", "fun", "unknown"] },
+        vibe: { type: "string", enum: ["calm", "moderate", "lively", "unknown"] },
+        setting: { type: "string", enum: ["indoor", "outdoor", "any"] },
+        wantsView: { type: "boolean" },
+        wantsFood: { type: "boolean" },
+      },
+      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood"],
+    },
+    followUpQuestion: {
+      type: ["object", "null"],
+      properties: {
+        text: { type: "string" },
+        options: { type: "array", items: { type: "string" } },
+      },
+      required: ["text", "options"],
+    },
+    mainPick: {
+      type: ["object", "null"],
+      properties: {
+        placeId: { type: "string" },
+        why: { type: "string" },
+      },
+      required: ["placeId", "why"],
+    },
+    alternatives: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          placeId: { type: "string" },
+          difference: { type: "string" },
+        },
+        required: ["placeId", "difference"],
+      },
+    },
+    reply: { type: "string" },
+  },
+  required: ["userLanguage", "offTopic", "preferences", "followUpQuestion", "mainPick", "alternatives", "reply"],
+};
+
+// ---------- Checking the answer ----------
+
+const OCCASIONS = ["work", "friends", "date", "relax", "fun"] as const;
+const VIBES = ["calm", "moderate", "lively"] as const;
+const SETTINGS = ["indoor", "outdoor"] as const;
+
+/**
+ * Checks the AI's JSON by hand. Returns null if the basic shape is wrong.
+ * Place IDs that aren't in our candidate list are dropped: the AI can't sneak in a place.
+ * Exported for tests.
+ */
+export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer | null {
+  if (!isObject(raw)) return null;
+  if (typeof raw.reply !== "string" || typeof raw.offTopic !== "boolean") return null;
+
+  const prefs = isObject(raw.preferences) ? raw.preferences : {};
+  const preferences: AiAnswer["preferences"] = {
+    occasion: oneOf(prefs.occasion, OCCASIONS),
+    vibe: oneOf(prefs.vibe, VIBES),
+    setting: oneOf(prefs.setting, SETTINGS),
+    wantsView: prefs.wantsView === true,
+    wantsFood: prefs.wantsFood === true,
+  };
+
+  let followUpQuestion: AiAnswer["followUpQuestion"] = null;
+  const q = raw.followUpQuestion;
+  if (isObject(q) && typeof q.text === "string" && q.text.trim() && Array.isArray(q.options)) {
+    const options = q.options.filter((o): o is string => typeof o === "string" && o.trim() !== "").slice(0, 4);
+    followUpQuestion = { text: q.text.trim(), options };
+  }
+
+  let mainPick: AiAnswer["mainPick"] = null;
+  const m = raw.mainPick;
+  if (isObject(m) && typeof m.placeId === "string" && typeof m.why === "string" && candidateIds.has(m.placeId)) {
+    mainPick = { placeId: m.placeId, why: m.why.trim() };
+  }
+
+  const alternatives: AiAnswer["alternatives"] = [];
+  if (Array.isArray(raw.alternatives)) {
+    for (const a of raw.alternatives) {
+      if (!isObject(a) || typeof a.placeId !== "string" || typeof a.difference !== "string") continue;
+      if (!candidateIds.has(a.placeId)) continue; // not from our list
+      if (a.placeId === mainPick?.placeId) continue;
+      if (alternatives.some((x) => x.placeId === a.placeId)) continue; // duplicate
+      alternatives.push({ placeId: a.placeId, difference: a.difference.trim() });
+      if (alternatives.length === 2) break;
+    }
+  }
+
+  return { offTopic: raw.offTopic, preferences, followUpQuestion, mainPick, alternatives, reply: raw.reply.trim() };
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** The value if it's one of the allowed strings, otherwise undefined ("unknown", "any", junk). */
+function oneOf<T extends string>(value: unknown, allowed: readonly T[]): T | undefined {
+  return allowed.includes(value as T) ? (value as T) : undefined;
+}

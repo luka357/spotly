@@ -3,17 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isEvening, rankPlaces, type WeatherNow } from "./rules.ts";
 import type { Place } from "./places.ts";
-
-// Fake places for tests: only the fields a test cares about are set, the rest get defaults.
-function makePlace(id: string, fields: Partial<Place> = {}): Place {
-  return {
-    id, name: id, category: "Cafe", district: null, address: "", lat: 0, lng: 0, mapsUrl: "",
-    rating: 4.5, reviewCount: 100, priceLevel: null, hours: null, busyPattern: "", amenities: [], photos: [],
-    setting: "indoor", occasions: ["friends"], vibe: "moderate", view: false, dirtPath: false,
-    goodInEvening: false, summary: "", pros: [], cons: [], collectedAt: "",
-    ...fields,
-  };
-}
+import { makePlace } from "./test-places.ts";
 
 const afternoon = new Date("2026-11-06T15:00+04:00"); // Friday 15:00 in Tbilisi
 const evening = new Date("2026-11-06T20:00+04:00");

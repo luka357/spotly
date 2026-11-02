@@ -1,0 +1,22 @@
+import { Suspense } from "react";
+import { ChatScreen } from "@/components/ChatScreen";
+import { WeatherChip } from "@/components/WeatherChip";
+
+// /chat?q=<message from Home>
+export default function ChatPage({ searchParams }: PageProps<"/chat">) {
+  return (
+    // The search params are only known per request, so that part waits inside <Suspense>.
+    <Suspense>
+      <Chat searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function Chat({ searchParams }: Pick<PageProps<"/chat">, "searchParams">) {
+  const { q } = await searchParams;
+  const message = typeof q === "string" ? q.trim().slice(0, 500) : "";
+
+  // `key`: a new message from Home starts a fresh conversation (React forgets the old state).
+  // The weather chip is a server component, so it's made here and handed to the client screen.
+  return <ChatScreen key={message} initialMessage={message || undefined} weather={<WeatherChip variant="chat" />} />;
+}

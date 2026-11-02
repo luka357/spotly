@@ -1,8 +1,11 @@
+import Link from "next/link";
+
 // The "spotly" logo: Inter Tight text followed by an orange accent dot.
+// Like on most sites, clicking the logo takes you back to the Home page.
 export function Wordmark() {
   return (
-    <span className="font-display text-2xl font-bold tracking-tight">
+    <Link href="/" aria-label="Spotly, back to Home" className="rounded-md font-display text-2xl font-bold tracking-tight">
       spotly<span className="text-accent">.</span>
-    </span>
+    </Link>
   );
 }
