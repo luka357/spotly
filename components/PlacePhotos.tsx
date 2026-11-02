@@ -1,59 +1,112 @@
 "use client";
 // "use client" = this component runs in the browser too, because it reacts to
-// scrolling (photo counter) and to images that fail to load.
+// scrolling (which photo you're on), arrow clicks and images that fail to load.
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { photoUrl } from "@/lib/photos";
+import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 
 type Props = { photos: string[]; name: string; badge?: React.ReactNode };
 
-// Phones / narrow cards: one photo at a time, swipe sideways, "1 / 3" counter.
-// Wide cards (@2xl, see PlaceCard): one big photo and two small ones in a grid.
+// One big photo at a time. Swipe sideways to see the next one (phones, trackpads),
+// or use the arrows (wide cards, `@2xl`, see PlaceCard). Dots show which photo you're on.
+// Phones get a tall 4:3 photo; wide cards a 2:1 one, so the text still fits on screen.
 export function PlacePhotos({ photos, name, badge }: Props) {
+  const stripRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   // Always show at least one tile, so a place with no photos still gets a placeholder.
   const tiles = photos.length > 0 ? photos : [""];
 
-  function handleScroll(event: React.UIEvent<HTMLDivElement>) {
-    const strip = event.currentTarget;
-    setCurrent(Math.round(strip.scrollLeft / strip.clientWidth));
+  // Scrolling (by swipe or by the arrows) updates the dots.
+  function handleScroll() {
+    const strip = stripRef.current;
+    if (strip) setCurrent(Math.round(strip.scrollLeft / strip.clientWidth));
+  }
+
+  // Arrows: scroll one photo width left (-1) or right (+1). The browser animates it.
+  function go(step: -1 | 1) {
+    const strip = stripRef.current;
+    if (strip) strip.scrollBy({ left: step * strip.clientWidth, behavior: "smooth" });
   }
 
   return (
     <div className="relative">
-      {/* Narrow: horizontal strip that snaps to one photo at a time */}
       <div
+        ref={stripRef}
         onScroll={handleScroll}
-        className="flex aspect-[350/188] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] @2xl:hidden"
+        className="flex aspect-[4/3] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] @2xl:aspect-[2/1]"
       >
         {tiles.map((src, i) => (
-          <Photo key={i} src={src} width={900} alt={`${name}, photo ${i + 1}`} className="w-full shrink-0 snap-center" />
+          <Photo
+            key={i}
+            src={src}
+            alt={`${name}, photo ${i + 1} of ${tiles.length}`}
+            eager={i === 0}
+            className="w-full shrink-0 snap-center"
+          />
         ))}
-      </div>
-
-      {/* Wide: big photo + two small ones */}
-      <div className="hidden h-[304px] grid-cols-[2fr_1fr] grid-rows-2 gap-1 @2xl:grid">
-        <Photo src={tiles[0]} width={1200} alt={`${name}, photo 1`} className="row-span-2" />
-        <Photo src={tiles[1] ?? ""} width={600} alt={`${name}, photo 2`} />
-        <Photo src={tiles[2] ?? ""} width={600} alt={`${name}, photo 3`} />
       </div>
 
       {badge && <div className="absolute left-3 top-3">{badge}</div>}
 
       {tiles.length > 1 && (
-        <span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-xs font-medium text-card @2xl:hidden">
-          {current + 1} / {tiles.length}
-        </span>
+        <>
+          {/* Arrows: only on wide cards; on phones you swipe */}
+          <ArrowButton label="Previous photo" onClick={() => go(-1)} hidden={current === 0} className="left-3">
+            <ArrowLeftIcon className="size-5" />
+          </ArrowButton>
+          <ArrowButton label="Next photo" onClick={() => go(1)} hidden={current >= tiles.length - 1} className="right-3">
+            <ArrowRightIcon className="size-5" />
+          </ArrowButton>
+
+          {/* Dots: the current one is wider. A soft dark pill behind them keeps them visible on bright photos. */}
+          <div
+            className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-ink/35 px-2 py-1.5"
+            aria-hidden="true"
+          >
+            {tiles.map((_, i) => (
+              <span
+                key={i}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === current ? "w-4 bg-card" : "w-1.5 bg-card/60"
+                }`}
+              />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
 }
 
-// One photo. Google photo URLs can expire; if loading fails we show a neutral placeholder.
-// `width`: how many pixels wide to ask Google for (about 2× the size on screen, for sharp phone screens).
-type PhotoProps = { src: string; width: number; alt: string; className?: string };
+type ArrowProps = {
+  label: string;
+  onClick: () => void;
+  hidden: boolean; // no photo in that direction
+  className: string;
+  children: React.ReactNode;
+};
 
-function Photo({ src, width, alt, className = "" }: PhotoProps) {
+function ArrowButton({ label, onClick, hidden, className, children }: ArrowProps) {
+  if (hidden) return null;
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={`absolute top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-ink shadow-soft transition hover:bg-card @2xl:grid ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+// One photo. Google photo URLs can expire; if loading fails we show a neutral placeholder.
+// `srcSet` offers the photo in 3 widths; the browser downloads the one that fits the screen
+// (a phone takes the small one, a big screen the large one), so it's sharp without being slow.
+type PhotoProps = { src: string; alt: string; eager: boolean; className?: string };
+
+function Photo({ src, alt, eager, className = "" }: PhotoProps) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -65,9 +118,12 @@ function Photo({ src, width, alt, className = "" }: PhotoProps) {
     // our server for resizing, which costs Vercel usage and isn't needed for a proof of concept.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={photoUrl(src, width)}
+      src={photoUrl(src, 1200)}
+      srcSet={[800, 1200, 1600].map((w) => `${photoUrl(src, w)} ${w}w`).join(", ")}
+      sizes="(min-width: 1024px) 830px, 100vw"
       alt={alt}
-      loading="lazy"
+      // The first photo loads right away; the others only when you get close to them.
+      loading={eager ? "eager" : "lazy"}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={`h-full w-full bg-line object-cover ${className}`}
