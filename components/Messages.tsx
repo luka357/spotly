@@ -4,7 +4,13 @@ export type ChatMessage =
   | { role: "user"; text: string }
   | { role: "assistant"; text: string; question?: string; options?: string[] };
 
-export function Messages({ messages }: { messages: ChatMessage[] }) {
+type Props = {
+  messages: ChatMessage[];
+  thinking?: boolean; // show "Spotly is typing" dots at the end
+  onOption?: (option: string) => void; // a quick reply was tapped
+};
+
+export function Messages({ messages, thinking = false, onOption }: Props) {
   return (
     <ol className="flex flex-col gap-5" aria-label="Conversation">
       {messages.map((message, i) => {
@@ -17,13 +23,19 @@ export function Messages({ messages }: { messages: ChatMessage[] }) {
               <AssistantMessage
                 text={message.text}
                 question={message.question}
-                // Quick replies only make sense on the newest message.
-                options={isLast ? message.options : undefined}
+                // Quick replies only make sense on the newest message, and not while Spotly is thinking.
+                options={isLast && !thinking ? message.options : undefined}
+                onOption={onOption}
               />
             )}
           </li>
         );
       })}
+      {thinking && (
+        <li>
+          <Thinking />
+        </li>
+      )}
     </ol>
   );
 }
@@ -36,13 +48,17 @@ function UserBubble({ text }: { text: string }) {
   );
 }
 
-function AssistantMessage({ text, question, options }: { text: string; question?: string; options?: string[] }) {
+type AssistantProps = {
+  text: string;
+  question?: string;
+  options?: string[];
+  onOption?: (option: string) => void;
+};
+
+function AssistantMessage({ text, question, options, onOption }: AssistantProps) {
   return (
     <div className="flex gap-3">
-      {/* Spotly's avatar: a small orange circle with "s" */}
-      <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent font-display text-sm font-bold">
-        s
-      </span>
+      <Avatar />
       <div className="min-w-0 flex-1 pt-0.5 leading-snug">
         <p>
           <span className="sr-only">Spotly: </span>
@@ -54,9 +70,9 @@ function AssistantMessage({ text, question, options }: { text: string; question?
           <ul className="mt-3 flex flex-wrap gap-2" aria-label="Quick replies">
             {options.map((option) => (
               <li key={option}>
-                {/* Not wired up yet: in section 4 tapping sends this as your answer. */}
                 <button
                   type="button"
+                  onClick={() => onOption?.(option)}
                   className="h-11 rounded-full border border-line bg-chip px-4 text-[15px] transition hover:border-ink"
                 >
                   {option}
@@ -66,6 +82,34 @@ function AssistantMessage({ text, question, options }: { text: string; question?
           </ul>
         )}
       </div>
+    </div>
+  );
+}
+
+// Spotly's avatar: a small orange circle with "s"
+function Avatar() {
+  return (
+    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent font-display text-sm font-bold">
+      s
+    </span>
+  );
+}
+
+// Three dots that pulse one after another while Spotly is thinking.
+function Thinking() {
+  return (
+    <div className="flex items-center gap-3" role="status">
+      <Avatar />
+      <span className="sr-only">Spotly is thinking</span>
+      <span aria-hidden="true" className="flex gap-1">
+        {[0, 150, 300].map((delay) => (
+          <span
+            key={delay}
+            className="size-2 animate-pulse rounded-full bg-muted"
+            style={{ animationDelay: `${delay}ms` }}
+          />
+        ))}
+      </span>
     </div>
   );
 }

@@ -129,16 +129,18 @@ async function callGemini(model: string, apiKey: string, input: AiInput): Promis
 // ---------- The prompt ----------
 
 function buildSystemPrompt(input: AiInput): string {
+  const lastUserText = input.messages.findLast((m) => m.role === "user")?.text ?? "";
+  const language = guessLanguage(lastUserText);
   const placeList = input.candidates.map(describeCandidate).join("\n");
   const questionRule =
     input.questionsLeft > 0
-      ? `You may ask at most ${input.questionsLeft} more follow-up question(s) in this conversation, but only if the answer would really change which place you pick (for example "with friends or on a date?" when the message doesn't say). If the user already said it, or any of the places would fit anyway, don't ask: pick.`
+      ? `You may ask at most ${input.questionsLeft} more follow-up question(s) in this conversation, but only if the answer would really change which place you pick (for example "with friends or on a date?" when the message doesn't say). If the user already said it, or any of the places would fit anyway, don't ask: pick. Never ask about something the list already decides (e.g. don't ask "inside or outside?" if the list has almost only indoor places, like when it rains). Never ask about price.`
       : "You may NOT ask any more questions. Pick now with what you know (followUpQuestion must be null).";
 
   return `You are Spotly, a friendly local who helps young people in Tbilisi, Georgia decide where to go right now.
 You only help with that. If the latest message is not about going somewhere in Tbilisi (homework, code, politics, anything else), set offTopic to true, write one short friendly sentence in "reply" that steers back to finding a place, and set followUpQuestion and mainPick to null.
 
-LANGUAGE: write reply, why, difference, the question and its options in the language of the user's latest message (Georgian in, Georgian out). Keep place names exactly as written in the list.
+LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" first, then reply, why, difference, the question and its options in ${language}. Being in Tbilisi is not a reason to switch to Georgian. Keep place names exactly as written in the list.
 
 RIGHT NOW: ${input.timeText}. Weather: ${input.weatherText ?? "unknown"}.
 
@@ -149,9 +151,19 @@ ${placeList}
 HOW TO ANSWER
 - preferences: what the user wants, based on the whole conversation. Use "unknown" / "any" / false when not said.
 - ${questionRule}
-- A question: one short question in followUpQuestion.text, 2 to 4 short tap-to-answer options (1 to 4 words each). Set mainPick to null and alternatives to [] and write a short friendly lead-in in "reply" (not the question itself).
-- A pick: mainPick is the one place you'd really recommend, like a friend would. "why": 1 to 2 short sentences, specific to what the user asked and to now (time, weather). Then up to 2 alternatives that are different from the main pick in a useful way; "difference": a few words on how it differs (e.g. "livelier, with food"). "reply": one short sentence introducing the pick. followUpQuestion is null.
+- A question: one short question in followUpQuestion.text, 2 to 4 short tap-to-answer options (1 to 4 words each). Set mainPick to null and alternatives to [] and write a very short friendly lead-in in "reply" (a few words, e.g. "Nice, a date!"), with no question in it: the question goes only in followUpQuestion.
+- A pick: only choose places whose "good for" includes what the user is going out for (friends, date, work...), and indoor/outdoor as asked. mainPick is the one place you'd really recommend, like a friend would. "why": 1 to 2 short sentences, specific to what the user asked and to now (time, weather). Then up to 2 alternatives that are different from the main pick in a useful way; "difference": a few words on how it differs (e.g. "livelier, with food"). "reply": one short sentence introducing the pick. followUpQuestion is null.
 - Keep it short and warm. No lists, no emoji.`;
+}
+
+/**
+ * Guesses the language from the alphabet, so even the smaller fallback model gets it right.
+ * Georgian and Russian have their own letters; anything else we leave to the AI.
+ */
+export function guessLanguage(text: string): string {
+  if (/[\u10A0-\u10FF]/.test(text)) return "Georgian";
+  if (/[\u0400-\u04FF]/.test(text)) return "Russian";
+  return "the same language as that message (most likely English)";
 }
 
 /** One line per place: only the fields that help choose, so the prompt stays short. */
@@ -182,6 +194,7 @@ function describeCandidate({ place, openStatus }: AiCandidate): string {
 const ANSWER_SCHEMA = {
   type: "object",
   properties: {
+    userLanguage: { type: "string" }, // first, so the AI decides the language before writing anything
     offTopic: { type: "boolean" },
     preferences: {
       type: "object",
@@ -223,7 +236,7 @@ const ANSWER_SCHEMA = {
     },
     reply: { type: "string" },
   },
-  required: ["offTopic", "preferences", "followUpQuestion", "mainPick", "alternatives", "reply"],
+  required: ["userLanguage", "offTopic", "preferences", "followUpQuestion", "mainPick", "alternatives", "reply"],
 };
 
 // ---------- Checking the answer ----------

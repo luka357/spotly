@@ -45,8 +45,14 @@ test("a good pick is kept, alternatives filled up to 2", async () => {
   assert.equal(result.pick?.alternatives.length, 2);
 });
 
-test("a pick that breaks our rules (work café for a date) is replaced by our best fit", async () => {
+test("a pick that breaks our rules (work café for a date): the AI's fitting alternative takes its place", async () => {
   const result = await turn(hello, fakeAi({ mainPick: { placeId: "work-cafe", why: "..." } }).ask);
+  assert.equal(result.pick?.main.place.id, "date-wine-bar");
+  assert.equal(result.pick?.main.why, "cozier"); // the AI's text, in the user's language
+});
+
+test("nothing the AI chose fits: our best fit is used", async () => {
+  const result = await turn(hello, fakeAi({ mainPick: { placeId: "work-cafe", why: "..." }, alternatives: [] }).ask);
   assert.notEqual(result.pick?.main.place.id, "work-cafe");
   assert.ok(result.pick?.main.place.occasions.includes("date"));
 });

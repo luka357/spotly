@@ -1,7 +1,7 @@
 // Tests for checking the AI's answer (lib/ai.ts). No real AI call here. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseAiAnswer } from "./ai.ts";
+import { guessLanguage, parseAiAnswer } from "./ai.ts";
 
 const ours = new Set(["cafe", "park", "bar"]);
 
@@ -57,4 +57,10 @@ test("the wrong shape is discarded", () => {
   assert.equal(parseAiAnswer("just some text", ours), null);
   assert.equal(parseAiAnswer(answer({ reply: 42 }), ours), null);
   assert.equal(parseAiAnswer(null, ours), null);
+});
+
+test("language is guessed from the alphabet", () => {
+  assert.equal(guessLanguage("სად წავიდე?"), "Georgian");
+  assert.equal(guessLanguage("Куда пойти?"), "Russian");
+  assert.match(guessLanguage("Something fun with friends"), /English/);
 });

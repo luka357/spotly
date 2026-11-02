@@ -43,7 +43,9 @@ weather- and occasion-aware, local details (muddy paths after rain, closures), h
 - Data: `data/places.json` (48 places, no database)
 - Weather: Open-Meteo forecast API (free, no key). Footer must show "Weather data by Open-Meteo.com" with a link.
 - AI: Google Gemini API, free tier. Key in `.env.local` as `GEMINI_API_KEY`. Check the current official JS SDK
-  and model names in Google's docs before writing the AI code; `gemini-2.5-flash` is confirmed available on this key.
+  and model names in Google's docs before changing the AI code. We call the REST API with plain `fetch` (no SDK).
+  Models (checked 2026-11-02): `gemini-3.5-flash` first, `gemini-3.5-flash-lite` as fallback when it's busy.
+  `gemini-2.5-flash` is no longer available on this key. Free tier: ~5 requests per minute, so one AI call per turn.
 - Hosting: Vercel Hobby (free). The same `GEMINI_API_KEY` is set as an environment variable there.
 
 ## Architecture rules (do not break these)

@@ -101,12 +101,19 @@ export function checkPick(
 
   const byId = new Map(fitting.map((r) => [r.place.id, r]));
 
-  const aiMain = answer.mainPick && byId.get(answer.mainPick.placeId);
-  const mainRanked = aiMain ?? fitting[0];
+  // The main pick, in order of preference:
+  //   the AI's main pick → the AI's first alternative that fits → our best fit.
+  // The AI's texts are in the user's language, so we use them whenever we can.
+  const aiOptions = [
+    ...(answer.mainPick ? [{ placeId: answer.mainPick.placeId, text: answer.mainPick.why }] : []),
+    ...answer.alternatives.map((a) => ({ placeId: a.placeId, text: a.difference })),
+  ];
+  const aiMain = aiOptions.find((option) => byId.has(option.placeId));
+  const mainRanked = aiMain ? byId.get(aiMain.placeId)! : fitting[0];
   const main: MainPick = {
     place: mainRanked.place,
     openStatus: mainRanked.openStatus,
-    why: aiMain && answer.mainPick ? answer.mainPick.why : fallbackWhy(mainRanked),
+    why: aiMain ? aiMain.text : fallbackWhy(mainRanked),
   };
 
   const alternatives: Alternative[] = [];
@@ -126,7 +133,7 @@ export function checkPick(
   return { main, alternatives };
 }
 
-/** Used only if we had to replace the AI's pick: the place's own first sentence. */
+/** Used only if none of the AI's places fit: the place's own first sentence (in English). */
 function fallbackWhy(ranked: RankedPlace): string {
   return ranked.place.summary.split(/(?<=\.)\s/)[0];
 }

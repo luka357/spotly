@@ -5,10 +5,13 @@ import { NavigationIcon, StarIcon } from "./icons";
 
 type Props = {
   place: Place;
-  // "Why this place": later written by the AI from the rules that matched.
+  // "Why this place": written by the AI
   reason: string;
-  // Open/closed info: later computed from `place.hours` and the current time (PLAN section 2).
+  // Open/closed info, from `place.hours` and the current time (lib/hours.ts)
   openStatus?: { isOpen: boolean; label: string };
+  // "Show another" button: asks Spotly for a different place
+  onShowAnother?: () => void;
+  busy?: boolean; // Spotly is thinking: the button waits
 };
 
 // The pick: one place, shown as a card with the actions under it.
@@ -30,13 +33,13 @@ export function PlacePick(props: Props) {
 
       {/* On narrow cards the buttons sit under the card; on wide cards they're inside it. */}
       <div className="mt-3 @2xl:hidden">
-        <PlaceActions place={props.place} />
+        <PlaceActions place={props.place} onShowAnother={props.onShowAnother} busy={props.busy} />
       </div>
     </div>
   );
 }
 
-function CardBody({ place, reason, openStatus }: Props) {
+function CardBody({ place, reason, openStatus, onShowAnother, busy }: Props) {
   const location = place.district ?? place.address.split(",")[0];
   const tags = getTags(place);
 
@@ -87,14 +90,16 @@ function CardBody({ place, reason, openStatus }: Props) {
       <div className="mt-4 flex flex-col gap-3 @2xl:mt-0">
         <MapPreview href={place.mapsUrl} label={location} />
         <div className="hidden @2xl:block">
-          <PlaceActions place={place} stacked />
+          <PlaceActions place={place} onShowAnother={onShowAnother} busy={busy} stacked />
         </div>
       </div>
     </div>
   );
 }
 
-function PlaceActions({ place, stacked = false }: { place: Place; stacked?: boolean }) {
+type ActionsProps = { place: Place; onShowAnother?: () => void; busy?: boolean; stacked?: boolean };
+
+function PlaceActions({ place, onShowAnother, busy = false, stacked = false }: ActionsProps) {
   // Google Maps "directions" link (works on phones and desktop, opens the Maps app if installed).
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
 
@@ -109,10 +114,11 @@ function PlaceActions({ place, stacked = false }: { place: Place; stacked?: bool
         <NavigationIcon className="size-[18px]" />
         Directions
       </a>
-      {/* Not wired up yet: in section 4 this asks for the next-best pick. */}
       <button
         type="button"
-        className="h-[52px] rounded-full border border-ink/70 bg-card font-semibold transition hover:bg-chip"
+        onClick={onShowAnother}
+        disabled={busy}
+        className="h-[52px] rounded-full border border-ink/70 bg-card font-semibold transition hover:bg-chip disabled:opacity-40"
       >
         Show another
       </button>
