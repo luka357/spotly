@@ -12,6 +12,7 @@ export type Preferences = {
   setting?: "indoor" | "outdoor";
   wantsView?: boolean;
   wantsFood?: boolean;
+  wantsDrinks?: boolean; // the user wants a drink (beer, wine, cocktails): drinking is the point of going
   lowBudget?: boolean; // the user said money is tight ("something cheap", "not expensive")
   excludeIds?: string[]; // places already shown ("Show another")
 };
@@ -74,6 +75,10 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   // Asked for inside / outside: "both" fits either
   if (prefs.setting === "indoor" && place.setting === "outdoor") return false;
   if (prefs.setting === "outdoor" && place.setting === "indoor") return false;
+
+  // Wants a drink → only places where drinking is the point (bars, pubs, beer gardens, wine places,
+  // big hangout spaces). A billiard club that also sells beer doesn't count.
+  if (prefs.wantsDrinks && !servesDrinks(place)) return false;
 
   // Money is tight → no pricey places. Places with an unknown price stay (scored a bit lower).
   if (prefs.lowBudget && getBudget(place)?.level === "pricey") return false;
@@ -163,6 +168,12 @@ function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
 }
 
 /** Only facts from places.json: restaurant category or a food amenity. */
+/** A place you go to for drinks: a bar-type category, or Google lists beer/cocktails/wine for it. Exported for tests. */
+export function servesDrinks(place: Place): boolean {
+  if (/\b(bar|pub|beer|wine|brewery|cocktail|lounge)/i.test(place.category)) return true;
+  return (place.offers ?? []).some((o) => o === "beer" || o === "cocktails" || o === "wine");
+}
+
 function servesFood(place: Place): boolean {
   return (
     place.category.toLowerCase().includes("restaurant") ||

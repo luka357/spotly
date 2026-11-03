@@ -10,6 +10,8 @@ type Props = {
   reason: string;
   // "Good to know": one honest downside the AI picked from the place's cons because it matters now
   goodToKnow?: string;
+  // Big spaces with venues inside (Zeche, Fabrika...): the venue the AI suggests heading to
+  spot?: string | null;
   // Open/closed info, from `place.hours` and the current time (lib/hours.ts)
   openStatus?: { isOpen: boolean; label: string };
   // "Show another" button: asks Spotly for a different place
@@ -46,7 +48,7 @@ export function PlacePick(props: Props) {
   );
 }
 
-function CardBody({ place, reason, goodToKnow, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false }: Props) {
+function CardBody({ place, reason, goodToKnow, spot, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false }: Props) {
   const location = place.district ?? place.address.split(",")[0];
   const tags = getTags(place);
   const budget = getBudget(place); // null: no source tells us the price, so we show none
@@ -96,6 +98,9 @@ function CardBody({ place, reason, goodToKnow, openStatus, onShowAnother, busy, 
             <p className="mt-1 leading-relaxed">{reason}</p>
           </>
         )}
+
+        {/* Several venues under one roof: list them, the one that fits the request first and highlighted */}
+        {place.spots && place.spots.length > 0 && <InsideSpots spots={place.spots} chosen={spot ?? null} />}
 
         {/* An honest downside that matters right now (picked by the AI from the place's cons).
             Hidden when nothing matters now. */}
@@ -174,4 +179,26 @@ function getTags(place: Place): string[] {
   if (place.setting === "both") tags.push("Indoor & outdoor");
   if (place.goodInEvening) tags.push("Good in the evening");
   return tags.slice(0, 3);
+}
+
+/** "Inside": the venues of a big space as small chips. The AI's choice comes first, in the accent colour. */
+function InsideSpots({ spots, chosen }: { spots: NonNullable<Place["spots"]>; chosen: string | null }) {
+  const ordered = chosen ? [...spots].sort((a, b) => Number(b.name === chosen) - Number(a.name === chosen)) : spots;
+  return (
+    <div>
+      <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Inside</h3>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {ordered.map((s) => (
+          <li
+            key={s.name}
+            title={s.kind}
+            className={`rounded-full px-3 py-1.5 text-sm ${s.name === chosen ? "bg-accent font-medium text-ink" : "bg-chip text-ink"}`}
+          >
+            {s.name}
+            {s.name === chosen && <span className="font-normal"> · {s.kind}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }

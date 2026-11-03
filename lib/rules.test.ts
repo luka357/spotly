@@ -138,3 +138,14 @@ test("late at night: parks that are 'Open 24 hours' are skipped, outdoor bars wi
   const at11pm = new Date("2026-11-06T23:00+04:00");
   assert.ok(ids(rankPlaces(list, {}, { now: at11pm })).includes("park"));
 });
+
+test("wants a drink: only bars, pubs, wine places and spaces that serve drinks; billiards are dropped", () => {
+  const places = [
+    makePlace("craft-beer", { category: "Craft beer bar" }),
+    makePlace("hangout", { category: "Courtyard with bars, cafés & shops", offers: ["beer", "food"] }),
+    makePlace("billiards", { category: "Pool billiard club" }),
+    makePlace("coffee", { category: "Cafe", offers: ["coffee"] }),
+  ];
+  const result = rankPlaces(places, { wantsDrinks: true }, { now: evening, weather: clear });
+  assert.deepEqual(ids(result).sort(), ["craft-beer", "hangout"]);
+});
