@@ -81,7 +81,7 @@ function CardBody({ place, reason, goodToKnow, openStatus, onShowAnother, busy, 
             </li>
           ))}
           {openStatus && (
-            <li className="hidden rounded-full bg-chip px-3 py-1.5 text-[13px] font-medium @2xl:block">
+            <li className="rounded-full bg-chip px-3 py-1.5 text-[13px] font-medium">
               {openStatus.label}
             </li>
           )}
@@ -96,9 +96,9 @@ function CardBody({ place, reason, goodToKnow, openStatus, onShowAnother, busy, 
         )}
 
         {/* An honest downside that matters right now (picked by the AI from the place's cons).
-            Only on wide cards, to keep phones short. Hidden when nothing matters now. */}
+            Hidden when nothing matters now. */}
         {goodToKnow && (
-          <div className="hidden @2xl:block">
+          <div>
             <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Good to know</h3>
             <p className="mt-1 text-sm leading-relaxed text-muted">
               {goodToKnow}
