@@ -2,6 +2,19 @@
 
 Newest entry at the top.
 
+## 2026-11-03 (late) — Polish after Luka's review
+
+**Done** (small branches, all merged)
+- Photo arrows: soft white chevrons, no background.
+- Pick scroll box rounded like the card (no hard straight cut), scrollbar hidden.
+- "That's everything that fits..." and Spotly's line above the card (phones) are centered.
+- "Good to know": the AI picks at most one downside from the place's cons, only if it matters now
+  (e.g. steep walk on a date), in the user's language; usually none. Before, the first two cons always showed.
+- Phones show the same content as computers: Good to know, hours chip, all 5 Home chips, "in Tbilisi".
+
+**Next step**
+- Luka has more things to check/clarify (tomorrow). Then section 5 (voice).
+
 ## 2026-11-03 — 4c: budget and night rule
 
 **Done** (branch `feature/budget`)
