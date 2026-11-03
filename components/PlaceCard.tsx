@@ -8,6 +8,8 @@ type Props = {
   place: Place;
   // "Why this place": written by the AI
   reason: string;
+  // "Good to know": one honest downside the AI picked from the place's cons because it matters now
+  goodToKnow?: string;
   // Open/closed info, from `place.hours` and the current time (lib/hours.ts)
   openStatus?: { isOpen: boolean; label: string };
   // "Show another" button: asks Spotly for a different place
@@ -42,7 +44,7 @@ export function PlacePick(props: Props) {
   );
 }
 
-function CardBody({ place, reason, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false }: Props) {
+function CardBody({ place, reason, goodToKnow, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false }: Props) {
   const location = place.district ?? place.address.split(",")[0];
   const tags = getTags(place);
   const budget = getBudget(place); // null: no source tells us the price, so we show none
@@ -93,12 +95,13 @@ function CardBody({ place, reason, openStatus, onShowAnother, busy, noMoreLeft, 
           </>
         )}
 
-        {/* Honest downsides, from the place's `cons`. Only on wide cards, to keep phones short. */}
-        {place.cons.length > 0 && (
+        {/* An honest downside that matters right now (picked by the AI from the place's cons).
+            Only on wide cards, to keep phones short. Hidden when nothing matters now. */}
+        {goodToKnow && (
           <div className="hidden @2xl:block">
             <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Good to know</h3>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              {place.cons.slice(0, 2).join(". ")}.
+              {goodToKnow}
             </p>
           </div>
         )}

@@ -23,7 +23,7 @@ export type TurnMessage =
   | { role: "assistant"; text: string; question?: string };
 
 export type ShownPlace = { place: Place; openStatus: OpenStatus | null };
-export type MainPick = ShownPlace & { why: string };
+export type MainPick = ShownPlace & { why: string; goodToKnow: string }; // goodToKnow "" = nothing to warn about now
 export type Alternative = ShownPlace & { difference: string };
 
 /** What /api/chat sends back to the browser. */
@@ -72,7 +72,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
       role: m.role,
       text: m.role === "assistant" && m.question ? `${m.text} ${m.question}` : m.text,
     })),
-    candidates: possible.map((r) => ({ place: r.place, openStatus: r.openStatus })),
+    candidates: possible.map((r) => ({ place: r.place, openStatus: r.openStatus, warnings: r.warnings })),
     questionsLeft,
     languageText,
     timeText: describeTime(input.now),
@@ -139,6 +139,8 @@ export function checkPick(
     place: mainRanked.place,
     openStatus: mainRanked.openStatus,
     why: aiMain ? aiMain.text : fallbackWhy(mainRanked),
+    // The AI's note only belongs to its own main pick; for a swapped-in place we show none.
+    goodToKnow: aiMain && aiMain.placeId === answer.mainPick?.placeId ? (answer.mainPick.goodToKnow ?? "") : "",
   };
 
   const alternatives: Alternative[] = [];

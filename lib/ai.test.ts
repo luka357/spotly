@@ -65,3 +65,12 @@ test("language is guessed from the alphabet", () => {
   assert.equal(guessLanguage("Куда пойти?"), "Russian");
   assert.match(guessLanguage("Something fun with friends"), /English/);
 });
+
+test("goodToKnow is kept (trimmed), and is empty when missing", () => {
+  const ids = new Set(["cafe"]);
+  const base = { offTopic: false, reply: "Hi", preferences: {}, followUpQuestion: null, alternatives: [] };
+  const withNote = parseAiAnswer({ ...base, mainPick: { placeId: "cafe", why: "Nice.", goodToKnow: "  Cash only. " } }, ids);
+  assert.equal(withNote?.mainPick?.goodToKnow, "Cash only.");
+  const without = parseAiAnswer({ ...base, mainPick: { placeId: "cafe", why: "Nice." } }, ids);
+  assert.equal(without?.mainPick?.goodToKnow, "");
+});
