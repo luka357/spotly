@@ -41,6 +41,12 @@ returns lists and ignores weather. Spotly wins by being a friend for young peopl
 (plus two alternatives, not a long list),
 weather- and occasion-aware, local details (muddy paths after rain, closures), honest "good to know" notes.
 
+**Which places belong in Spotly** (decided 2026-11-03): places you can walk into tonight, without a ticket or a plan,
+and have a good time. An event there is a bonus, never the reason the place is listed. So: Fabrika, Zeche, Wine
+Factory yes; ticketed clubs like Bassiani or KHIDI no (people check their own sites and Instagram for line-ups).
+Big spaces with several venues inside (Fabrika, Zeche: a bar, a pizza place, a stage, shops...) list those venues,
+so Spotly can say which one inside fits the request best.
+
 ## Stack
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS
 - Data: `data/places.json` (48 places, no database)
