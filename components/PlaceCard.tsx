@@ -28,7 +28,9 @@ export function PlacePick(props: Props) {
   return (
     <div className="@container">
       <article className="overflow-hidden rounded-[28px] bg-card shadow-soft">
+        {/* key: a new place gets a fresh photo strip, so it starts again at photo 1 */}
         <PlacePhotos
+          key={props.place.id}
           photos={props.place.photos}
           name={props.place.name}
           badge={<OpenBadge isOpen={props.openStatus?.isOpen} />}
