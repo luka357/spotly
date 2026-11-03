@@ -9,13 +9,13 @@ import { WeatherChip } from "@/components/WeatherChip";
 import { ArrowRightIcon, MicIcon } from "@/components/icons";
 
 // Example prompts shown as chips under the input.
-// `wideOnly` chips are hidden on phones to keep the screen short (as in the design).
+// The same chips on phones and computers (Luka, 2026-11-03: phone and computer should match).
 const suggestions = [
   { text: "Quiet spot to work" },
   { text: "First date, nice view" },
   { text: "Cheap date idea" }, // shows off that Spotly thinks about budget
   { text: "Something fun with friends" },
-  { text: "Rainy day, somewhere cozy", wideOnly: true },
+  { text: "Rainy day, somewhere cozy" },
 ];
 
 // Layout notes:
@@ -45,8 +45,7 @@ export default function Home() {
           </Suspense>
 
           <p className="mt-3 max-w-md text-lg leading-snug text-muted">
-            Tell me how you feel or what you need. I&apos;ll find the right place
-            <span className="hidden sm:inline"> in Tbilisi</span>.
+            Tell me how you feel or what you need. I&apos;ll find the right place in Tbilisi.
           </p>
 
           {/*
@@ -87,8 +86,8 @@ export default function Home() {
           </Form>
 
           <ul className="mt-6 flex flex-wrap gap-2 sm:max-w-[620px] sm:justify-center sm:gap-2.5" aria-label="Suggestions">
-            {suggestions.map(({ text, wideOnly }) => (
-              <li key={text} className={wideOnly ? "hidden sm:block" : undefined}>
+            {suggestions.map(({ text }) => (
+              <li key={text}>
                 {/* A chip is a ready-made message: it opens the chat with this text. */}
                 <Link
                   href={`/chat?q=${encodeURIComponent(text)}`}
