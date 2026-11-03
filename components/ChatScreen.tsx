@@ -154,8 +154,9 @@ export function ChatScreen({ initialMessage, weather }: Props) {
                 soft round corners instead of a hard straight line. No scrollbar: it sat on top of the photo.
                 You still scroll with the wheel, trackpad or finger. */}
             <div className={`min-h-0 flex-1 overflow-y-auto rounded-[28px] pb-2 [scrollbar-width:none] transition-opacity ${thinking ? "opacity-50" : ""}`}>
-              {/* Phones: Spotly's last line above the card (on wide screens it's in the conversation) */}
-              <p className="mb-3 font-medium lg:hidden">
+              {/* Phones: Spotly's last line above the card (on wide screens it's in the conversation).
+                  Centered and kept away from the sides, so the box's round corners don't cut it. */}
+              <p className="mb-3 px-6 pt-1 text-center font-medium lg:hidden">
                 {thinking ? "Looking for another place..." : lastMessage?.role === "assistant" && lastMessage.text}
               </p>
               <PlacePick
