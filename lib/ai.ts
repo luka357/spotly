@@ -16,7 +16,7 @@ import type { Preferences } from "./rules.ts";
 export type AiMessage = { role: "user" | "assistant"; text: string };
 
 /** One place the AI may choose, with its "open now" status already worked out by our code. */
-export type AiCandidate = { place: Place; openStatus: OpenStatus | null };
+export type AiCandidate = { place: Place; openStatus: OpenStatus | null; warnings?: string[] };
 
 export type AiInput = {
   messages: AiMessage[]; // the conversation so far, oldest first; the last one is the user's
@@ -32,7 +32,8 @@ export type AiAnswer = {
   offTopic: boolean;
   preferences: Omit<Preferences, "excludeIds">;
   followUpQuestion: { text: string; options: string[] } | null;
-  mainPick: { placeId: string; why: string } | null;
+  // goodToKnow: one honest downside that matters right now (from the place's cons), or "" if none does
+  mainPick: { placeId: string; why: string; goodToKnow?: string } | null;
   alternatives: { placeId: string; difference: string }[];
   reply: string;
 };
@@ -156,11 +157,12 @@ HOW TO ANSWER
 - ${questionRule}
 - A question: one short question in followUpQuestion.text, 2 to 4 short tap-to-answer options (1 to 4 words each). Set mainPick to null and alternatives to [] and write a very short friendly lead-in in "reply" (a few words, e.g. "Nice, a date!"), with no question in it: the question goes only in followUpQuestion.
 - A pick: only choose places whose "good for" includes what the user is going out for (friends, date, work...), and indoor/outdoor as asked. mainPick is the one place you'd really recommend, like a friend would. "why": 1 to 2 short sentences, specific to what the user asked and to now (time, weather). Then exactly 2 alternatives (fewer only if the list has no other fitting place), different from the main pick in a useful way; "difference": a few words on how it differs (e.g. "livelier, with food"). "reply": one short sentence introducing the pick. followUpQuestion is null.
+- "goodToKnow" (main pick only): usually "". Write one short, honest sentence from that place's cons or warnings ONLY if it would change the user's plan right now, e.g. a steep walk on a date, muddy paths after rain, entry fees, coffee quality for coffee lovers. Complaints about crowds, queues, cleaning, slow or unfriendly service don't count, especially late at night. Never add a downside that isn't written in the list.
 - Keep it short and warm. No lists, no emoji.`;
 }
 
 /** One line per place: only the fields that help choose, so the prompt stays short. */
-function describeCandidate({ place, openStatus }: AiCandidate): string {
+function describeCandidate({ place, openStatus, warnings = [] }: AiCandidate): string {
   const firstSentence = place.summary.split(/(?<=\.)\s/)[0];
   const parts = [
     `id: ${place.id}`,
@@ -177,7 +179,8 @@ function describeCandidate({ place, openStatus }: AiCandidate): string {
     `rating ${place.rating}`,
     firstSentence,
     `pros: ${place.pros.slice(0, 2).join("; ")}`,
-    place.cons.length ? `cons: ${place.cons[0]}` : null,
+    place.cons.length ? `cons: ${place.cons.join("; ")}` : null,
+    warnings.length ? `warnings now: ${warnings.join("; ")}` : null,
   ];
   return "- " + parts.filter(Boolean).join(" | ");
 }
@@ -221,8 +224,9 @@ const ANSWER_SCHEMA = {
       properties: {
         placeId: { type: "string" },
         why: { type: "string" },
+        goodToKnow: { type: "string" },
       },
-      required: ["placeId", "why"],
+      required: ["placeId", "why", "goodToKnow"],
     },
     alternatives: {
       type: "array",
@@ -275,7 +279,8 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
   let mainPick: AiAnswer["mainPick"] = null;
   const m = raw.mainPick;
   if (isObject(m) && typeof m.placeId === "string" && typeof m.why === "string" && candidateIds.has(m.placeId)) {
-    mainPick = { placeId: m.placeId, why: m.why.trim() };
+    const goodToKnow = typeof m.goodToKnow === "string" ? m.goodToKnow.trim().slice(0, 200) : "";
+    mainPick = { placeId: m.placeId, why: m.why.trim(), goodToKnow };
   }
 
   const alternatives: AiAnswer["alternatives"] = [];

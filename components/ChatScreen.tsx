@@ -15,7 +15,7 @@ import { ArrowLeftIcon, SpeakerIcon } from "./icons";
 
 // One place on screen. `text` is "why this place" for the main pick,
 // and "how it differs" for an alternative.
-type Shown = { place: Place; openStatus: OpenStatus | null; text: string };
+type Shown = { place: Place; openStatus: OpenStatus | null; text: string; goodToKnow?: string };
 
 type Props = {
   initialMessage?: string; // the message typed on Home (/chat?q=...), sent right away
@@ -70,7 +70,7 @@ export function ChatScreen({ initialMessage, weather }: Props) {
     if (data.pick) {
       const { main, alternatives } = data.pick;
       const items = [
-        { place: main.place, openStatus: main.openStatus, text: main.why },
+        { place: main.place, openStatus: main.openStatus, text: main.why, goodToKnow: main.goodToKnow },
         ...alternatives.map((a) => ({ place: a.place, openStatus: a.openStatus, text: a.difference })),
       ];
       setPick(items);
@@ -161,6 +161,7 @@ export function ChatScreen({ initialMessage, weather }: Props) {
               <PlacePick
                 place={main.place}
                 reason={main.text}
+                goodToKnow={main.goodToKnow}
                 openStatus={main.openStatus ?? undefined}
                 busy={thinking}
                 noMoreLeft={noMoreLeft}

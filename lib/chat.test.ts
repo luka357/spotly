@@ -128,3 +128,16 @@ test("Show another with nothing left: a message instead of an unrelated place", 
   assert.equal(result.pick, undefined);
   assert.match(result.reply, /everything that fits/);
 });
+
+test("Good to know: kept for the AI's own main pick, dropped when another place takes its place", async () => {
+  const kept = await turn(hello, fakeAi({ mainPick: { placeId: "date-rooftop", why: "View.", goodToKnow: "Steep stairs." } }).ask);
+  assert.equal(kept.pick?.main.goodToKnow, "Steep stairs.");
+
+  // The AI's main pick is a work café (wrong for a date) → its alternative is used, without the café's note
+  const swapped = await turn(
+    hello,
+    fakeAi({ mainPick: { placeId: "work-cafe", why: "...", goodToKnow: "Slow service." } }).ask,
+  );
+  assert.equal(swapped.pick?.main.place.id, "date-wine-bar");
+  assert.equal(swapped.pick?.main.goodToKnow, "");
+});
