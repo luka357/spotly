@@ -148,7 +148,7 @@ LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" firs
 
 RIGHT NOW: ${input.timeText}. Weather: ${input.weatherText ?? "unknown"}.
 
-PLACES: these are the only places you may suggest. They are already open now (or hours unknown) and fit the weather.
+PLACES: these are the only places you may suggest. They are all open now (and for at least another hour) and fit the weather.
 Use only the facts written here; never invent details, prices or places. Use the exact id.
 ${placeList}
 

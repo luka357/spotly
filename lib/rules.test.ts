@@ -28,13 +28,18 @@ test("strong wind also drops outdoor-only places", () => {
   assert.equal(result.length, 0);
 });
 
-test("closed places are dropped, unknown hours are kept", () => {
+test("strict hours: closed, unknown hours and closing within the hour are all dropped", () => {
+  const every = (h: string) => ({ mon: h, tue: h, wed: h, thu: h, fri: h, sat: h, sun: h });
   const places = [
-    makePlace("night-bar", { hours: { mon: "19:00–02:00", tue: "19:00–02:00", wed: "19:00–02:00",
-      thu: "19:00–02:00", fri: "19:00–02:00", sat: "19:00–02:00", sun: "19:00–02:00" } }),
+    makePlace("night-bar", { hours: every("19:00–02:00") }),
     makePlace("unknown-hours", { hours: null }),
+    makePlace("closes-15-30", { hours: every("09:00–15:30") }),
+    makePlace("closes-17-00", { hours: every("09:00–17:00") }),
   ];
-  assert.deepEqual(ids(rankPlaces(places, {}, { now: afternoon })), ["unknown-hours"]);
+  // Friday 15:00: night bar closed, unknown skipped, 15:30 closes in 30 min, 17:00 still has 2 hours
+  assert.deepEqual(ids(rankPlaces(places, {}, { now: afternoon })), ["closes-17-00"]);
+  // 01:30 at night: the bar (open till 02:00) closes in 30 min → skipped too
+  assert.deepEqual(ids(rankPlaces(places, {}, { now: new Date("2026-11-07T01:30+04:00") })), []);
 });
 
 test("occasion filter: asking for work keeps only work places", () => {

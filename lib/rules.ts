@@ -1,4 +1,7 @@
-import { getOpenStatus, tbilisiTime, type OpenStatus } from "./hours.ts";
+import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
+
+// A place that closes sooner than this is skipped: by the time you get there, it's closing.
+const MIN_MINUTES_BEFORE_CLOSING = 60;
 import { getBudget } from "./budget.ts";
 import type { Place } from "./places.ts";
 
@@ -58,7 +61,11 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   if (prefs.excludeIds?.includes(place.id)) return false;
 
   // Closed right now → skip. Unknown hours (null) are kept: we can't say it's closed.
-  if (openStatus && !openStatus.isOpen) return false;
+  // Strict on hours (Luka, 2026-11-04): sending someone to a closed door is the worst thing Spotly can do.
+  // Unknown hours → we can't promise it's open → not suggested. Closing within the hour → not worth the trip.
+  if (!openStatus || !openStatus.isOpen) return false;
+  const minutesLeft = minutesUntilClose(place.hours, conditions.now);
+  if (minutesLeft !== null && minutesLeft < MIN_MINUTES_BEFORE_CLOSING) return false;
 
   // Rain or strong wind → no outdoor-only places
   const badWeather = conditions.weather?.isRaining || conditions.weather?.isWindy;
