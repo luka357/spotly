@@ -2533,7 +2533,7 @@
     "lat": 41.6988865,
     "lng": 44.7965247,
     "mapsUrl": "https://www.google.com/maps/place/Board+Games+Guild/@41.6988865,44.7965247,17z",
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 783,
     "priceLevel": null,
     "hours": {
@@ -3036,18 +3036,14 @@
       "Shared high tables can be uncomfortable"
     ],
     "photos": [
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QMcftgkycMCVgk4kElqY4-vWpSLpCQJ9T_rSt1xvuPAxl34HAfg96bonJYSV_PXYswww-z_uQz3qqyceQzf64mW33izG6C_BEBlwKUWxK2f9aIXfbM_RYgYXAv8S46zp93PDA7RLzlGNpg",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RdsGLSmLI8O8F12zuyVj7IU7YqgwEe8hBno8xvjo_H8nNTsKg09Gz9yG1Ss-Fwygf1PqsM2KmfYWisgEbBlvWgk7NpXGedcV4RJIRwRU5OrnIvsqkFGeVNjLCyJ_ehfBDJXNnpI0u9ezuo",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sswq1BMGwrt73HyVsKGvXyIUDtt2LnleTzyKpKelkx527yV2iEykcSglbcB2z2_GPhYFgt8gdUgivZC3rwUsf9XEYiPzavsvzZ3TAdonnPhZLvjhtctUyvM4wU0HXHQsDs4Df4xHOrviqw",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q_BD70ER5UGUtkeukKO_0YYGgsqoXC5-8qCZkFYYcq5WxQZIwZi-37dlQdLtwcUDUUSWnKF7JoIi9zoS-Gciyv65OBYviwhIql_We1S5MfD-wMmdd5ywuJZCOjm17MZj0btja4YCxh33BV",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SzINmrxCWmZWWG_IAAi-4D0clN91AP90kUfZEybHlJYOZyhYtEcZXuI9HeNnOW42g9HmdeIUDPB4ftQ4I12LvFqhH-1huU8_uD7r0S8GuguOn7OkhJp9VzegP29T21ZuJ8_v0o-OYTIyc",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RgKqdPX2FGPc1e6zcGzWqmXLhMFDyttzGoyHmsVxCDWguRCwlqZlBRX8tK-YYgzRXz6jjLRmNBoJ7zhu9O2o6KB0Wav3VWXT1Fc7efa0vj1nk6HdbzibzNJFxr7HQegAyYycaJvPOSYhk",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3_twrnPcsbQ2eRcd5CDZD0A0Kf0CMiOFj4LYun4oAhExIKMerl_RKKj89TvPsPMV6Rj00ZrhJtu8hVqODz8IIKVd2GmduSqpym0X2-o3kbbYWH5H482rG94Ox5qtgx1Oxh9GKuSvjbwKs",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RW9KXlrwc3dM4uD76mSzBXxtr9kjagcVvKjMW_xNw7RwR68z02g-yAIkGdVFElsWRFc-pk3ZZMp3KzHIiIpxOGhq6qobX0EruTlWdXro0OBjEzbJYIAMJoNOGvgW1QktLO5F-6EAeUuZ34",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SzINmrxCWmZWWG_IAAi-4D0clN91AP90kUfZEybHlJYOZyhYtEcZXuI9HeNnOW42g9HmdeIUDPB4ftQ4I12LvFqhH-1huU8_uD7r0S8GuguOn7OkhJp9VzegP29T21ZuJ8_v0o-OYTIyc",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q4Rc0_XBEubf-WuZ8z5Tma9KV5LO9xXc9cUf91tGtbewV_2IvcV9GIiq38PKY41WtP3CA2wNG3hT11-7uaMvUvITCLabCSNnWtSQZQBSDC2zFLkrFDVsf24b4-jdOnYuwGawF2J5IpMns",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RRSeRlxeur3NGbdGVPoFSk9U6XOo0nLyE9J7TP2ccZUCKHMO3AkTYUU_ZUwRFz7szIH6SKeQIAWZOFqfLd2sjtrkxXxtUySlOteGVQ_LBjdsjVhXAsp_Y-FoSDbImpr_9vVJ7g2gpvwenB",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rr2me7GbAWB7J9gz_bPnemupdppGGf-SWX5w24QhVeXoY7RwWwLgV0oJ-v_kNrO7vcTyDJjh0r8Ej-WyX4eOTbpYHJMXyeUVPyVgijwrb7eG6BjSbNIzTWsz2VRDXPXURHrJWGI7fE0FUz",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2XgqbpZuMX4nJk68NbZ4bvekKBEb9M_5cLfPCN4VO_WuRZ-bLVAlY8Evjjr5Fs6yBdNt3v101HnhakhPdZ8MexXHGAJNY83KkcybChuoCR0jmvWqkTxcthw_xlY99gaoWayoaCXzbtu9L"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2XgqbpZuMX4nJk68NbZ4bvekKBEb9M_5cLfPCN4VO_WuRZ-bLVAlY8Evjjr5Fs6yBdNt3v101HnhakhPdZ8MexXHGAJNY83KkcybChuoCR0jmvWqkTxcthw_xlY99gaoWayoaCXzbtu9L",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QMcftgkycMCVgk4kElqY4-vWpSLpCQJ9T_rSt1xvuPAxl34HAfg96bonJYSV_PXYswww-z_uQz3qqyceQzf64mW33izG6C_BEBlwKUWxK2f9aIXfbM_RYgYXAv8S46zp93PDA7RLzlGNpg",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sswq1BMGwrt73HyVsKGvXyIUDtt2LnleTzyKpKelkx527yV2iEykcSglbcB2z2_GPhYFgt8gdUgivZC3rwUsf9XEYiPzavsvzZ3TAdonnPhZLvjhtctUyvM4wU0HXHQsDs4Df4xHOrviqw",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RdsGLSmLI8O8F12zuyVj7IU7YqgwEe8hBno8xvjo_H8nNTsKg09Gz9yG1Ss-Fwygf1PqsM2KmfYWisgEbBlvWgk7NpXGedcV4RJIRwRU5OrnIvsqkFGeVNjLCyJ_ehfBDJXNnpI0u9ezuo",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RW9KXlrwc3dM4uD76mSzBXxtr9kjagcVvKjMW_xNw7RwR68z02g-yAIkGdVFElsWRFc-pk3ZZMp3KzHIiIpxOGhq6qobX0EruTlWdXro0OBjEzbJYIAMJoNOGvgW1QktLO5F-6EAeUuZ34"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3063,7 +3059,16 @@
     "rating": 4.5,
     "reviewCount": 15362,
     "priceLevel": null,
-    "hours": null,
+    "hours": {
+      "mon": "12:00–00:00",
+      "tue": "12:00–00:00",
+      "wed": "12:00–00:00",
+      "thu": "12:00–00:00",
+      "fri": "12:00–00:00",
+      "sat": "12:00–00:00",
+      "sun": "12:00–00:00"
+    },
+    "hoursNote": "Not on Google (the courtyard has no hours). From Luka: almost every venue inside is open until at least midnight. Opening time kept conservative.",
     "busyPattern": null,
     "amenities": [
       "outdoor seating"
@@ -3137,18 +3142,14 @@
       "Listed on Google Maps as a hostel, so ratings mix in hostel stays"
     ],
     "photos": [
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SttPi_FowIh3ToQBb3IHK6pvXWpqvqInyZi7RJVU77BwCz_4fG9KYa0ObjdCHNEKTaKJoggFAyam1QsGjSNZtgTx478_ErhRJu2EWhDMhh70RG-MSCMV83V1wvniqwoBx7EzwN1S9E91X-",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R12NeQCovfy2813F67pHLH1xS568Ny4-fmmpYFhvqBaURBLu_v_FmMSyrcSiXbMLJsmhZ_UpEK7C3CZ8pbCrcIsMWP2Jsf6frnCjJGNKEXrG4amKRmLSCZWsPqUQuZN8SMLo0M4pMqMGc",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TUXCeG-7Vfo0kbyrrPKqFzs7lJj5W4g0n5TuD7xEwExo6TWdQQfTLthqyvBWQVERL_A8UofO1mAyLZMR5ETy_TDvSqhfTv3W7-xtx1GCqlyPghSlVB8udIsoR6XURBmJNfjDFkMw",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RXs6mOP4ItylKaU77DOk5FiljdhGMFXuOoe-wJUfDgseIR3B1PdXB_Y9v0F-1Zu51lg_jzXPDFa6fBi_eCY1_Px755EXnJWscMvpKegBAcmrme7xTHhDuVdHC3TtJxK6qfGUEdd-gBCWmN",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SgEaHHiIs-MMz0oE_MSl2bY6z4pm9Brwcj4iWoeRIwnT6M0nVspfTMAaKcdAm1lJ_BDij9ka9usto4D87lVVxH4xopcFvgG2A9aUj8LDdTv0peqB3ULgLFF0AhT6i-aOW6Aw",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TRv8hApR0LXZXxILXbub0qwnElLy0uwY24GhhMi_SzjEmOFfTlYMx5z1sm-Ggb3Mz6E0k7c85d5jBL6_dAhtK5R45GUKpYsjvppaz_Y4CjUqz-v95HLyDf8lqA9A4c1NqEBWsd",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S1T-jHtelYhjcOH73SI-snURrvcb97lfYTZkDOYqsr_MRdBnN61ggkGDDtQt-_GS9I508XJeiZO4TIEiAMqODaa9Se-pDLWCB7XJoA5l4la2XoozwAjOxAh6MERchxScA1-8Tgg2zFcxHX",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TvH89iy8G7Uxdw2frjat5BEd2NoHoUdqJI7QXumWcK_otEe6hT17xUFFnbI3kFCkR_V2DgkDfyn6KCUGR31SF8R-cFMSG8fImlLaxrRVVKGsZaL68EF0CP45wefF9V5TVi7K16ow",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S6nOasGt6R0tgn2wZD0z0vnzHbgbaroWObgLjxGAccZm9u6jBhSM6NyZs1h3vITVf59ujUKkEmeZj-RVEJVH-vufbLQsMuXJxmM7MckOJd0XTHuxiR-ypvgxWSXSfQj0oiX3E",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TBT9uvB1KTJEoglzMVk87b3ANBhLwxIod4TIz5Y03sORFG0iGoaRifMteeGtz4ZJiEcoy6in36iOtssnV0MBoWnbycL26XCeBQTLDnKs9YNADkc-7CQqpGpJ5EUTGXgRoh",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RbkobmzElBII_5A6B5CCEvOCGvyJO8LLRV84eE0ex5H7Vo0eSEHIXSWdIIEWcPnNxDiTKYB8s1JoNGf4CDQGEt9sCqDwjTYh4-IynvfOg7ePfrjMd0mwZA-AEPKFQ0kxZ4x5Af",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S1T-jHtelYhjcOH73SI-snURrvcb97lfYTZkDOYqsr_MRdBnN61ggkGDDtQt-_GS9I508XJeiZO4TIEiAMqODaa9Se-pDLWCB7XJoA5l4la2XoozwAjOxAh6MERchxScA1-8Tgg2zFcxHX",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SttPi_FowIh3ToQBb3IHK6pvXWpqvqInyZi7RJVU77BwCz_4fG9KYa0ObjdCHNEKTaKJoggFAyam1QsGjSNZtgTx478_ErhRJu2EWhDMhh70RG-MSCMV83V1wvniqwoBx7EzwN1S9E91X-",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RhfK9GLs8lDkA_LQuuwZIXQs7JaOauWLwhtdjbpnCXEMMhUfH7A619vlNsY6GfmZm2uZctspSE-8K4C9m5lUh-7guzhyQnuUBPw1qoBceucQaolykn6nUw7w0CAFF3saVZbsvl",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RbkobmzElBII_5A6B5CCEvOCGvyJO8LLRV84eE0ex5H7Vo0eSEHIXSWdIIEWcPnNxDiTKYB8s1JoNGf4CDQGEt9sCqDwjTYh4-IynvfOg7ePfrjMd0mwZA-AEPKFQ0kxZ4x5Af"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RXs6mOP4ItylKaU77DOk5FiljdhGMFXuOoe-wJUfDgseIR3B1PdXB_Y9v0F-1Zu51lg_jzXPDFa6fBi_eCY1_Px755EXnJWscMvpKegBAcmrme7xTHhDuVdHC3TtJxK6qfGUEdd-gBCWmN",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TUXCeG-7Vfo0kbyrrPKqFzs7lJj5W4g0n5TuD7xEwExo6TWdQQfTLthqyvBWQVERL_A8UofO1mAyLZMR5ETy_TDvSqhfTv3W7-xtx1GCqlyPghSlVB8udIsoR6XURBmJNfjDFkMw",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TRv8hApR0LXZXxILXbub0qwnElLy0uwY24GhhMi_SzjEmOFfTlYMx5z1sm-Ggb3Mz6E0k7c85d5jBL6_dAhtK5R45GUKpYsjvppaz_Y4CjUqz-v95HLyDf8lqA9A4c1NqEBWsd"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3240,22 +3241,17 @@
       "Good for groups and for dates"
     ],
     "cons": [
-      "Some entrances are hard to find",
-      "Crowded at night"
+      "Some entrances are hard to find"
     ],
     "photos": [
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2GAQ-1Zsdiq7Fif4fIlsHYhfqAHvCwObph6p7Oipii0ECZgQXOAUJwHFfATVL0BRUnNWBPOtTQRggL3BUXMofctdeHxQFm09LpbfFbffJIMkHqLKLRkGwGPqNm69avam6tQnu0Q",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SdeDbF5s4gQ9-xQNkVy2jxryeDud5lkBZ29lfGupH_Wb2Amyp8LpEWNyZW7QGMv5OWErjs8OZAaPndsFkx3CnnJ7NZe26WiEzfr-LnurKjguYphEo_QfnwTa6k6vZHgr1Kyu7ThLa36R-6",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QR_pE74twCcRhVhNUowD8MFIgCxHQpKsebzHrdr5I9Imso1E3snr5y04KzqRAk6olsTAmWkYrqeo_1uRPcvVkhN0QRi7n2dvkZF5pzvlEuAgrRfFXg3TeHOuWoZOwd4kWewSl6ATXLQAWj",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T9w7yxk3rJPwWy2AmkhqQm3avChMjKZPracxs4NKan2yPDq1HtL-izzL3KhQ2CzZGyz_d-Y6PjMxf3T7Eh3I2i7c5X_XV_Op1vFNJLlvkQnwjSgFUujaiTyVV3oJVJWRIPTJbf0qGKKY8",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TStQ7cinBNopMI9Ul3oUxVT1Zfy1ZYbJ0Jt35NDwsLUga2KmSmSEVSH1VhrOHAmmBiVOL5SP-FPJ-sJ0V4ukUcfJDUpVku0gnfH8-55afM2cew3uEeSJ3eht6XmpD1IE6-i_c",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qz1uEBvLyfg8EtuOpOI2GJ5jgzi2GfIb4KE6Xd1blPT5_0zvY3ZSEeCcfot1LF1VRdDEJh5S6aU0AWaNAqztjMY2T-IqKs5O6jvJCJ5FvACqjxmio0_8TSP3J_ZCZCAn9PFUDX",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R_V-hzO_dMB1WhjdtxRCeL2GL7qowv9ZPRvMmGgUH03UNitsRCRFWtvU3H6qAMZcOJP0j1KA7knoUYC87riuhOzr6gFpIfl4GobaSxkn6Y4IAlkvt_XSwHu31m8mKHXtK8laoirK1plgRy",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S0XvuqoXA4wCiA3OCwdsXiITkAJWhVoMxnTW-apivTwDKtyCGcVS7DpnDZRHu6sNs6U4tCF0DyFpDIzmpvqCJqHxj9AqUMj-oX_m-prvvitBRco1JhOgZ-z_Xs_BXenqRUJL23yXeXllqn",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T9w7yxk3rJPwWy2AmkhqQm3avChMjKZPracxs4NKan2yPDq1HtL-izzL3KhQ2CzZGyz_d-Y6PjMxf3T7Eh3I2i7c5X_XV_Op1vFNJLlvkQnwjSgFUujaiTyVV3oJVJWRIPTJbf0qGKKY8",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q0-AcU0F7Jpl22d5cObtj0FnA9r2rGE6MjrkpMeHreLJit69dO_wYpPSZkVX_isbPtbPB0x_3uro_noiYMQrCW6_EfABfTuUpx_x5Um1Lg0zoE1pnR3CeD3Ub0vKWDE8JKJUejbA",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RKf8a76ah9Ql6j23d1TKgly4X4pSEthLEFGpX5sI9gfzQvz54S1MOskYtVKY2W_YWaV3dDTc-2TFWdrvIMZgU8qhq2YW9NGdV4w3HsJRF9-uAdVTJbQfHdiz-wTA0niFVIHIluXoAhdIby",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SX1mwxRtz5ikT8gi9IFmREHStLKcOCpKhNTuCgLAgpAhUEzPm6BLd94mIfRMK9YGkcqF2YaQAarSqOqh7vbx5rP33pqwTIPuoftugPZL2NVm0-6dMcKOEa1DmGmErJs-Z9GuM",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SwjPoYjSiK669Csn-Ddu6PLKN0KaNXroW0PIghBFhpnHXuVw3dNwz9YRsue8YrDgTu3FOWYK4prwR7v7z8Pcl-VtVU52JO2TRfG2-u1lFpIqBAUUf8oeWpOXAAJv48v6wW-axt",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SX1mwxRtz5ikT8gi9IFmREHStLKcOCpKhNTuCgLAgpAhUEzPm6BLd94mIfRMK9YGkcqF2YaQAarSqOqh7vbx5rP33pqwTIPuoftugPZL2NVm0-6dMcKOEa1DmGmErJs-Z9GuM"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S0XvuqoXA4wCiA3OCwdsXiITkAJWhVoMxnTW-apivTwDKtyCGcVS7DpnDZRHu6sNs6U4tCF0DyFpDIzmpvqCJqHxj9AqUMj-oX_m-prvvitBRco1JhOgZ-z_Xs_BXenqRUJL23yXeXllqn",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QR_pE74twCcRhVhNUowD8MFIgCxHQpKsebzHrdr5I9Imso1E3snr5y04KzqRAk6olsTAmWkYrqeo_1uRPcvVkhN0QRi7n2dvkZF5pzvlEuAgrRfFXg3TeHOuWoZOwd4kWewSl6ATXLQAWj"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3317,16 +3313,12 @@
     "photos": [
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ShL8E6evVuKONcVri3odqBs0wOkE_WqVuulDIft_AROM1l-O9DvD8vFOI-ftm9UCeM8QlOHvdkqikr9rl2Ts3WFAhfQ0AqhD3rUfP2Osd2HWITFozqUDYn92p8nFSs6JFJzvs5HrYjcToq",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RXxTGHblCat1asmJ34UDXh6c5w70X4A7kx5PX6-mCOzogl092wUrbvrNlJSoISHqEbvT4QUum_PxCYNyTJABQlX-WioTwK5Ry_ilWRDtoU3Vq8nfz25u1lGdUlYqK8SftLKOG8IfCIP6k",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RHXuc2wJLEg0CYu9UKXkAz-HLra4NwVg4Q1term0E1alHO_yD6vqjHW21g9uHgwagv_STFD-2Nryex0RC5k1hTv32a__6F394cOLINm_RRKTxmPFv890anOFrJihodo-PxDinxNr-Aj4u4",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TrChbHFEuRNMHxrHAOZubxCe06xLBau-evO2y6xOskQo5Tj8UlDY8VzhL2xtsMNpVFkdzi3r7Gf0qqq7w7VXMgQXGrnOK9kCDaJJ8H6sEbm_Yzcs58h1xLM9LOW002IYYIIPRf2h7uqJg",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TT-9yuAY4ZaMY2h5hLrH8C0KTobtmvLyycb2ifcOAaAeWVEBXNY9BEAcL-np9w9bakkenYuug2Aj8eoZ-jbY7Y32WnuPplJQq6VcfopODfE7zBL4_984rLL44E7b2wV7PxRaZ7Ou9zCEqb",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T-Ufu71bji4GOMi5c5nB5uwK18APmk-qTmxOk_TZGhptxEkig-wXikHQSTVpvKuzBzFLbZ29umgXMbUxZa0AG2HU6U3NiT4H5q9CUxcOeOpuNxqjQlY4KyVWsfPxNCuVizq25RpqLn7wr_",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TT-9yuAY4ZaMY2h5hLrH8C0KTobtmvLyycb2ifcOAaAeWVEBXNY9BEAcL-np9w9bakkenYuug2Aj8eoZ-jbY7Y32WnuPplJQq6VcfopODfE7zBL4_984rLL44E7b2wV7PxRaZ7Ou9zCEqb",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QjutK6eAkDCPSgAcU8gOVMXqakrCS_U2UCmZZE70fx7A8L89PdlDFIB_-6kzpzSuQZC6pe1XIsVwzCFFSOMBPeges0ls7vRM5MQGJYwmJRoHQe-SghdKbT--HnLbNay5nEC842",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RFVa5IpMDsDAEKVXu5Xgau9XNjSlGY-gar7rpCLduz2Is8wwawFMIF0uV_1_7eVEZchuXe88jvl86e_yh4IWumSukOwr2g1Irc59bAzZ3stzv1tAjzHyzbTy_msBVO4SJun6nZZtzQcd6Z",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QLh4x_TSxO9b8z_AfLuaCP5H3xGkj2d13qRFdmAAiFYpLG3hX3F95HlKChNkyzAubu3Ge9GQTUx9aAUYt4atnqPU68sI7KFWMmmheCCgOPLJ8KBYKpzOHZIya1jx3-yrp-wlz7To7MGLA",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Trtsjpz6ghpa8gq9NpFpMdmFDV6dEjgPrk7aX2F33ewMLtD4CpQolDZlH7WNZrxi8ZlwQiPM10tKCy3NNb9ohAqOxzK1IokG0i8oQxCaeD46zgRvMouRFtsHqGVDVEKwOFlbo87v_YIQ03",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TbtsGRO_1wuS_iahQiZqWDK3TyCJXRSJB_k9ym3tRYZ1NdqWzafKSj2NyOqcek2yt-nlIRUVsHK-OblrvNdN62YXud9Bd71-1rHXD--O6pcvGpCaIFelzFkYce2kzOu7ExcygTnKXiTuSd",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qx9oLiFgZnA5s_ytI8Pep3nSHi0_H69rsIK0K6-dIUqL3BH0r13QQcF9-KdCZK3wxURiSfYZSgKNBe9aMl7MN59no2sbYPCojNMMADtnnTFoOTD46AJOwWK_YOd4tzFrj13W-4dqHsV4Y",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TbtsGRO_1wuS_iahQiZqWDK3TyCJXRSJB_k9ym3tRYZ1NdqWzafKSj2NyOqcek2yt-nlIRUVsHK-OblrvNdN62YXud9Bd71-1rHXD--O6pcvGpCaIFelzFkYce2kzOu7ExcygTnKXiTuSd"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Trtsjpz6ghpa8gq9NpFpMdmFDV6dEjgPrk7aX2F33ewMLtD4CpQolDZlH7WNZrxi8ZlwQiPM10tKCy3NNb9ohAqOxzK1IokG0i8oQxCaeD46zgRvMouRFtsHqGVDVEKwOFlbo87v_YIQ03"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3383,18 +3375,14 @@
       "Very loud on music nights"
     ],
     "photos": [
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RSkyjmQf00yOYnbtT-Gfy36ojh2qoEIYccE2HkyuqUFln-u8nwRWWTiVdZH4FCDaoivt9sJDtvfK92upeGsyhz_qE3MAYAdvunOoGdyce7m9AJZCiB5wgUTZEnXzHVLjpx7VOK",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T56wL52aJyAMTePXhvUBtfmv3fFad2RY18_iCQQMdqCJT8Nnhm47g76wfSE5l_BbF660On-Ks7rvWvVVHDVDPtUKB7MQzNY1aA4yYYxsU7bbvMqDa_vtO0ZvgZc17PS_LU3KgiXz5M5JfH",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R4kXRG_cojwp7mAuTNJvl0_2HLLH8SKjoU8wrqgVjs_1fYt-70v3uF295v1Cdp8154nw6glRQlYqWRyQocTZqpFXYJ6HBUC1i5At_mZLx589DwGt8bHyD1exlBRSxC9yzX6VKgd0z2w1aR",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SzNDmbF-8NNfymVAeHQNp3HQIHgLtFM2dpBZIm_EtdIsju3p1c6p1HHIzL7vZfT_w2Xm-k0IxvhqpRVP2Mhv4TzFT4MayVWlKO9YD_QCHL2tvxWVHLe_TMSVtlkEtYJOGRNvGe",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qa3WaaOHa_z-edaK9uKxM7EyRUShl0FulT-_YT6zuFFyvU0wrnNsZRySlpMseAnOuXMYT7cugKr59sTey3qnlEtE-Y1kyD3-zqREfsCHFNw2zPE3cqqfpMKn5uCj3s3aeil5Sz2Q",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQYN1DZyG1AYrZ6pgOqnMq8p87u_xnzm1E2_mJjQjyKcJ5r2z5LwEedCRFw-hzt2BEl5mPIgB06DFY_Z9y1GFytawFi-4ie7ntOhSZmwXeh5jugsx7_nj6GsYIbbJHxVkK3SI",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QSIyM8d9LED2d60xswCU6Tm1hoEjE3dRGI3bHIb_pufKIF1Zo3FRskWUBhaDaxPjs7av9ccwgx_fexDCiSCtf28QpYPFqykP84SavMxUrkHsv0Ge8zH1h4lFNYpF41JgfghkkSkHuGAvJ1",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qokl3iDIGPfGjDNNiKXQ5S6oCN3VvLHPDknrigY7llWwlEH84yb_HpEQ0nkGYxHd_RXrdtWBtUIhNJov73aPPZ82mhuErRVtYiAwa7VF5rxyliA2K76V9WTxOHxpZ_QIwx445Z98ZlrOtq",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RJeSl83_NWb0Ifd5xEWLlqJk6wssmMjj71yRufTg-WrLO00kBrwSl9Qz6cI7yxtHuBfqQCshykNd6eqa9xS8Qmknb1P1_R1k9g6fIz_jHjl-p4_1aNJKN6woPHB_CSmCxSPEAIvV615MEN",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qw-RH-SCfPaBqtW5cBNjcYzzIIBgrShHl4NLXtMoHhJJeoIQtk-7OAY7qVSOLGAttPUdCD93E-vNLV2Q48IpQ806PnatdoRBHJL5iuICgNOY5f62--eYEDRuSGOY5yagk5HgQZ",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qgydatn9TO-rNTlsPQNRIIpmp-jf2EMAIfl3S1SFuq30cI1J721V-m5oIDj2m1_ShmLXXxEpPIDu0foD1NFxHhP1vKmsc6Vz7O70GzP64nPIEyuBIRFFdIIXvmM8jB7QIlQW_Mlg65AnlF",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TE0BpgFkfd2WIgO-te4FILD2e9hevZ32o1viUDxuiC_aWOWCoyBEutb7I3JE4WpGFZi6cEFkabEHTVGAbgUOj9idCrnmSMoD095OqMFgJYu097FR15OouT9a9Mx0mTCG3PSWx0lg"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RJeSl83_NWb0Ifd5xEWLlqJk6wssmMjj71yRufTg-WrLO00kBrwSl9Qz6cI7yxtHuBfqQCshykNd6eqa9xS8Qmknb1P1_R1k9g6fIz_jHjl-p4_1aNJKN6woPHB_CSmCxSPEAIvV615MEN",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qa3WaaOHa_z-edaK9uKxM7EyRUShl0FulT-_YT6zuFFyvU0wrnNsZRySlpMseAnOuXMYT7cugKr59sTey3qnlEtE-Y1kyD3-zqREfsCHFNw2zPE3cqqfpMKn5uCj3s3aeil5Sz2Q",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R4kXRG_cojwp7mAuTNJvl0_2HLLH8SKjoU8wrqgVjs_1fYt-70v3uF295v1Cdp8154nw6glRQlYqWRyQocTZqpFXYJ6HBUC1i5At_mZLx589DwGt8bHyD1exlBRSxC9yzX6VKgd0z2w1aR",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RSkyjmQf00yOYnbtT-Gfy36ojh2qoEIYccE2HkyuqUFln-u8nwRWWTiVdZH4FCDaoivt9sJDtvfK92upeGsyhz_qE3MAYAdvunOoGdyce7m9AJZCiB5wgUTZEnXzHVLjpx7VOK",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qw-RH-SCfPaBqtW5cBNjcYzzIIBgrShHl4NLXtMoHhJJeoIQtk-7OAY7qVSOLGAttPUdCD93E-vNLV2Q48IpQ806PnatdoRBHJL5iuICgNOY5f62--eYEDRuSGOY5yagk5HgQZ",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qokl3iDIGPfGjDNNiKXQ5S6oCN3VvLHPDknrigY7llWwlEH84yb_HpEQ0nkGYxHd_RXrdtWBtUIhNJov73aPPZ82mhuErRVtYiAwa7VF5rxyliA2K76V9WTxOHxpZ_QIwx445Z98ZlrOtq"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3448,18 +3436,14 @@
       "Only 2–3 beers on tap"
     ],
     "photos": [
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RtdM--o6xGKTLpMaBWqe1F0CIXZwxX1sPQwwimHJN3UhTTAZXwffCCefeWxoLV0FfSv1Cfk3EPhRi6369XNPUmF3E3NEq-XRsF1jN-MqkhVo3m__fH6m8DO8KmIxmki5cXDS4B",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2TCpjoMiXP1XNAiLxJLn67lnQN3YdCO5Re-eRYte1WmDaqmWMJ-zSzkG-2et8ja614Eyhj_-uys1-9L2nL-3kKdGkwKHOYNqsWKNEpMhPzpNrjhxNGCVMqW2nKOVWRMe4mImE59VVeB9N",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SqxVS8eTCQwo6nmF1QkMSwTmUTUC0SCjLQ7bNCNZQsQZoF7sz3-IVLd-igTlNwIGLtH9_ZJn0PVd0-tHQCs6oQQKi7-WIfrPXxaoPA45wyedJapAjmAmk7EF3qSrsAekr9eoQ0kMyeSbCP",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ReNLHJUIZKJkCgZA_fXk4JqMG1JzHAEZhBkS5uZiTMTSQJ4ql8_KNBkjpf9aXtm3cSTydM-wCB_NbCTOJsYw4JM1hImnKAdGTGjb-xHc_k0Qxxqke_XHnvxdIYx_JA60A2CphV1A",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RrM2ZuvcIsaYKBqEBRYOMEmk3bS0l83Q0CS3AFz_6VjzrKXpnvpdly2z4IO_Bxq1--9BX7U1fvnmhO51Vu8uORKvl4TUpqhAUJ2nSzjizWRlJGuMcy1xQu6kC1Brz2lgAsv4T93A",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RlUXAmNEFwf7MrrYLlpN5fnBKS1EGlYfoLD1mI0GiwacGxLLe2jt6BJzw-wmTLuUyNVL1F3XoW2bPE1x5cJCSCSHsGjh5rW5llD0TRR3Tpfs_UYlRYoEZRJh9YVQpMno2VS6Y8UQ",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ROe9Ij0CDeTxuvupslPBowq-IMrdDR-N9p5jKVu-qQAIG-Y36_bM3mvLR4hPQdiVXKtfkwaxKuMlDlGireBiLMuOcPGVg4runVoeJNqpeY78GlPURuwZhv-yJkne4MTEkgQSZ1",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TDyDcyqaK-EFeQ5_oUFFDM4w7bZWSB5ACohnQ04FnvRpVzoTDO0fnEUaT6giJo0ujcuWksZmwVyeO4idd8wHpk_TrNJXt-7vZcHSagZgc97OOs5vMbzUPHSKi2GzepiyraojSvyo2oJuCS",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RlUXAmNEFwf7MrrYLlpN5fnBKS1EGlYfoLD1mI0GiwacGxLLe2jt6BJzw-wmTLuUyNVL1F3XoW2bPE1x5cJCSCSHsGjh5rW5llD0TRR3Tpfs_UYlRYoEZRJh9YVQpMno2VS6Y8UQ",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R5Lv2WSwbvIB-IPuugMkmNKk8L4jaPpCZ6lPOBw_LHyqLylrv2_fFgGjlaAXYgYqWq8Zxuc34hJm_rt_n29FcFBrtKXBAn7DUYPRMlp8U2NdpY3ioYiz7tmKjRrKpYiwZn21otIzvHFqxL",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ROe9Ij0CDeTxuvupslPBowq-IMrdDR-N9p5jKVu-qQAIG-Y36_bM3mvLR4hPQdiVXKtfkwaxKuMlDlGireBiLMuOcPGVg4runVoeJNqpeY78GlPURuwZhv-yJkne4MTEkgQSZ1",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RtdM--o6xGKTLpMaBWqe1F0CIXZwxX1sPQwwimHJN3UhTTAZXwffCCefeWxoLV0FfSv1Cfk3EPhRi6369XNPUmF3E3NEq-XRsF1jN-MqkhVo3m__fH6m8DO8KmIxmki5cXDS4B",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q-hEFyjnFbNjdZoW53XMJ1ssMZbDIJXcEWFXBDI5nfUqKx1hnk6h_xTVzez3sHTR8pSNU6bTKMGGiYsicFLHz1wPExh7LszG_SyoY9Crbjq0PTiSgMEHkuLXSe75iseC-KQ2Zo1XLw3u4t",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RJNEr2wn9fA9uQ60iBKNbOgiD-bTU3Zryg0O5_pdUKGcovGbT6cS_4yYS5tqhbT1JUBg4jKzUpOuFw-LJInpfOGY-qBexelC7ONHfkB_3Q1JkgjaT4syCr65IeZXcz9YqZ9THlw47h_GBc",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RfuNnKT9KEBBw5x3EvwYOEeuLurElzJl9L5oPf5Vj4a_yTqp7d2wpguM3ZgwRkEP6O_FViClvDt0grtNqxO8CZ_p_-dkSTQGXo0xwtkiULEqILY9ERP1-bqGB8A45darBliLHhIVsFhiAX"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2TCpjoMiXP1XNAiLxJLn67lnQN3YdCO5Re-eRYte1WmDaqmWMJ-zSzkG-2et8ja614Eyhj_-uys1-9L2nL-3kKdGkwKHOYNqsWKNEpMhPzpNrjhxNGCVMqW2nKOVWRMe4mImE59VVeB9N",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RrM2ZuvcIsaYKBqEBRYOMEmk3bS0l83Q0CS3AFz_6VjzrKXpnvpdly2z4IO_Bxq1--9BX7U1fvnmhO51Vu8uORKvl4TUpqhAUJ2nSzjizWRlJGuMcy1xQu6kC1Brz2lgAsv4T93A"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3515,17 +3499,11 @@
     ],
     "photos": [
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SZUtFxVf0Bd_Ca6kKmElU1mY013rkIeMGnvwFPawsJS8oXPD9tz9it4dFWtei8QL-KYr0BzML1FJcBE1gtfBMmP4SefYKf5kf0wkEZM0ocvQHLypkC_RXtuXXKT21oimFBee-V",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SBB73iCCgpj7qWUZZG98e9n23mAwLaJKMa3x5QHcHlS9sOWPQO5D5fIihr6ZZcBtZgnP3QVxBbODvOo2AociRzPNJOFF_sEGrSgQQU0BVu9OFFSw11tmDC1VT0ITF6eHleVhlf6N3k3IIp",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T4LXO3dW-VlCYdCCMGrDRIRCXDcndjB0FVo7ca-hXT2SrE-NeonlGbf0OkyjljUEpv1tQd5eyzAi5eXNUtHsGRz0JUsukTITSEaoFApc5k5a4CTyF9vpbgmlfpNC_rg8VfOdFEUQ",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TyovWOG6zyRv8arkhu0mSIZZgReSborDiadGzTK6kQ9O3t8DHud--E8U2t95zKzzqDx5G70IBPmudi37UTB83DxosxYiMnCteEDcIklYrn517klmUxfYwYuXaX6Pen4a-v-w5b6g",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RRiuC3283XIF5ujFUnePS7G1TaNbFuK-Jw0Ggh6SoESwBx_Ikt9Ta_unOayF8aGVy9rR5w7LynrzXHlYYT-kf_RIvQhu_pj87lFOZF-ycbo6KU_zzW7xvXu-2fdOhFY5WbZlN-sA",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SP-bPeUKNr_eo4TWNqn2MjAmJFmClzfEKeYu1M_UEa_z8HMVG6mVFONmHKf77Q-la8jG5kU7k52QEG6XfUjDpxDyDAlxptdVg74rW8g1IdndOjsTG1xzlSslkXaX9Cw8KcbDB4kg",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Shcrm7pkdgDWtQsOKpUgl98P3or5IQfxUt_CvoxJDHcYGbceGR_qV35Vp0iw5j15ocwtJwypNuESd8YPQUlLg9q5Uru7Vp5v2dcKGnVsa3TViqClapBLLLLDOhHW09MThY48g7Cg",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RzNM8A3qZ1IzWlL3pVjAmpn3HJEfl2fT774v5Brw7IkcZIo8DBgO-eznKi78hZrtybtic2S6Hdp5pFWQfFMSDyYnipZAjnpQP-nw2nHnEjGxKL6CAToJPOF2iNemiphcE3qr0i",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RdZHlzgnEWVNtxFUprw1mAX6BbPbQEH1piRnogLXEKpeRueG_03bi1RQv2h3jZleS_2Vokc3kmeNwh4PnLpCgdrIB9Q78Qn6-ceoSgeZYxfKDWc5zJPyvQUW0R6id-_lIDPVpoeTYL4uc",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SvXLG9du7CdG5vHJXU5XHuvVCeKX1fg5PachfNFEMnpVzFb5LBUXy9yVb9Lm7imrYRYyk7a_bLGWvDCRbgA_PL6bw0dO8OaVX81Ynl_tT80CBCT29Ulgk_7x7TYwb0qqQeaNAzDg",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TfASf14C0A1EcUYLrzAmlxf0CH13UQ5d0MuOCfRwK2EjenPgYa6O0SZvrHMGDP0TCy8ekInbQYoSnh-ScPOm-Yv46XDibOQoPYswJPIVH6-EjRjmIWRul4ged13SBEN4AV2KG_QY3BLeD8",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TFH8ko9gI8Yfhe3hXGEdvqJOdXXRIFosqCFIqNvFTV01ASE_Ug-7kiBXXHxWGsd9RMCxOF6kVM3WXW0CsJNjPcUhvTomOjl1hchlh8JToF8846koaI3N6H49Hw_JXexRlljNVC1w"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T4LXO3dW-VlCYdCCMGrDRIRCXDcndjB0FVo7ca-hXT2SrE-NeonlGbf0OkyjljUEpv1tQd5eyzAi5eXNUtHsGRz0JUsukTITSEaoFApc5k5a4CTyF9vpbgmlfpNC_rg8VfOdFEUQ",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RRiuC3283XIF5ujFUnePS7G1TaNbFuK-Jw0Ggh6SoESwBx_Ikt9Ta_unOayF8aGVy9rR5w7LynrzXHlYYT-kf_RIvQhu_pj87lFOZF-ycbo6KU_zzW7xvXu-2fdOhFY5WbZlN-sA",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SBB73iCCgpj7qWUZZG98e9n23mAwLaJKMa3x5QHcHlS9sOWPQO5D5fIihr6ZZcBtZgnP3QVxBbODvOo2AociRzPNJOFF_sEGrSgQQU0BVu9OFFSw11tmDC1VT0ITF6eHleVhlf6N3k3IIp",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TfASf14C0A1EcUYLrzAmlxf0CH13UQ5d0MuOCfRwK2EjenPgYa6O0SZvrHMGDP0TCy8ekInbQYoSnh-ScPOm-Yv46XDibOQoPYswJPIVH6-EjRjmIWRul4ged13SBEN4AV2KG_QY3BLeD8"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3582,18 +3560,13 @@
       "Seating is not great for watching the music"
     ],
     "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RPTRG7Xem7kXLzJaCPhSmQL83wouRIVXrTGvxhSLMuZZ_NbW7BlGASdVw5Ro8PbTXHoHwjf_bKEWt8zDBolxdS2MAvd6kpSlhT43wiQookd-jE3emBbMhDgWmWHGgb-g8f9dUBeoYHgqAX",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2j-GtCP2KNcc2P0uTHeJp1_nU91wwVQNJQXMsVP6bg9A3uv5VgYlbWsEiG4jn0GHq4UiIfvy4lSqbzreu4JCCfkR2YBQ6OS8bqFBfKKLCN5Kf8uELSeOWqkdPq6M6Eu5tSaJWRA",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RybeosPuW_A0a34CO__TNMToV04Nzho9csBo7Bys5itwN4sMSKAR5OHJwNdD_NRRz1kxYJh1h1Bu1u8ldXtvPv6eH4z5tqxDXf85IUJKu7oA21LaNwUJhPXqlul32qW68QWZuFWA",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TMAipgGb8CtqFSWJWsYDM5qAgWV1ic9dNQZT4d-rLg8ntsxqrwGKbT-BCChqLxzWw4In5FbLn9aEXajgQQ7uXTi5FOsESBKwyfV5wKMNVkHcBYPUgM1YkBlV8XYWTLIdsVg0hT86xg0Zn5",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SlDDKhBqCwC_kZq1widoB9A8MckXdTGMFQ0bWqv-Qm8dzwQQYEz7PBDthP3PpUpjqO5zkFv7khsrtXX43bJdrYffcbldL88RsC7v8fC0BOaVMnqe33H1PVHe_cnKLg68nQjtnfMbWwa2E",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QS7Y9M_9Tflsmxd-NVm0XxFmJZzi-2oqtLXR1o9rPakFiCRM5B1RmAUpzhTyNOtPqDoICTYOQUNKJ4NuVb-DH3reKxM9DEyEGWNw385ad1YA7MTpm6qB0pfUperIJbhpEWuBXwiQq72sBk",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TzC7Y1o5jjZRNLKoYtdmXCUSlzUnBSFjrYbkrphmQOhfCRddomvYBDvwoYzLmjLAmqEg-cVyRwnAcLAwrsHTy9a1HqMh728pPuetfmdpdKqToZNvGfl7_2yk1HQgjBIxCqA1AaAAIIzTJe",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2j-GtCP2KNcc2P0uTHeJp1_nU91wwVQNJQXMsVP6bg9A3uv5VgYlbWsEiG4jn0GHq4UiIfvy4lSqbzreu4JCCfkR2YBQ6OS8bqFBfKKLCN5Kf8uELSeOWqkdPq6M6Eu5tSaJWRA",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RPTRG7Xem7kXLzJaCPhSmQL83wouRIVXrTGvxhSLMuZZ_NbW7BlGASdVw5Ro8PbTXHoHwjf_bKEWt8zDBolxdS2MAvd6kpSlhT43wiQookd-jE3emBbMhDgWmWHGgb-g8f9dUBeoYHgqAX",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TsbUSqqMOXxeMSlPrT7ViyZ90KtMucjZxMuvmcmW72k0hNqOEeFS-QgW0kI_uilMw2ZmQ5YChXIZUM-8vt3fzx1VXnZNXl_pV6DfmhpXP8poT67Xz1eTTLTbrh6vaLC86AN8GQNQ",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RybeosPuW_A0a34CO__TNMToV04Nzho9csBo7Bys5itwN4sMSKAR5OHJwNdD_NRRz1kxYJh1h1Bu1u8ldXtvPv6eH4z5tqxDXf85IUJKu7oA21LaNwUJhPXqlul32qW68QWZuFWA",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSDMKVsQtn0oP8JyTo7T4iuvREcnhaYa8ucc2HB9vbVHmkKPmpJX-dRDHEaWsSAgWplxPSJ5spGCYy1ytFCbSSGCUkVX7iqF9EQpvDNOJwJtteOCmb5wgrf137J2hdqp73gNz1W4w4DFFV",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R-GrkxO6w5IaJQk6jrGbT6iEftH2wPr7kHBk-OONNcImcivjjMGfDsRhh9vgxyWgkz1pTZNxMn6BdlhceDvTxziZd_EA88N8Z91pMZ4qvr0TX14a7LR2ac_VP2CuP5JDXlVATKnA",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TFqNvfW3MhO943emQriSsj9NrfArK4OEoJSqfRLg1uELhjuEXmF8iXwCJWkj9-I7b_I-EM75lIMAWpYQHEZwL8ULGoBeXznEDKBbTj5hpAvujiGG1IVT23SjHCHWgPvpJUOvBs",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S1qM7bHZ8jXI7UxYUZ4f_gtXmdZUOMf_pgLKVACuFXyBNW0fail_moY8Y8s2PkswFNxqv6erYleh8XHrJfwxuOrUVVgYIREtGKs9-YLvZhHVam2KWL47l99o0bAz-uYmW2-sHjpWtYTw9N"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSDMKVsQtn0oP8JyTo7T4iuvREcnhaYa8ucc2HB9vbVHmkKPmpJX-dRDHEaWsSAgWplxPSJ5spGCYy1ytFCbSSGCUkVX7iqF9EQpvDNOJwJtteOCmb5wgrf137J2hdqp73gNz1W4w4DFFV"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3646,18 +3619,14 @@
     ],
     "cons": [],
     "photos": [
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QSkZttU2wjLVeOhykxhe7Dutn1yV0-wo3aqwj7Dxi8D7QEd-9OJFOjjLROEDK-NhuZ5MwLqyAz36FoHg3QCHxou0TkRIOAhYZJpjpMAh9INegksox9jYhz-kjBtLXYPSuEWdOA",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rw9uqmEf_4JuUeUxwTTvXO3t32kOlfCo5w_7f0lkUzY3FCadASpVxplcoHQnhqRttLfR2axa75g1lhjcH_wnuq1V3J3HTThikk44rcw5Kd6mXI26un5oMsBcERlwUx4HRwfsIW",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qt56Qq0W2m-ZeWqGTQ00BDopqI2oW_Lm9q4wSO3LR8qCXdrhpKC5ktijWFqBQONMaTZkZekMs690hINGOGRLbIgwYdwFS625ZrhbV_DXMkzuVY3l2Izb9gNVXmUx2WwaWlsE6O",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SpGccYO2Jvi_1KXLcBi4baeoOlPcPsLaIDajLUFsgRyjL_-n8Tkc6gPrPKB09L6dLXjFKAZS1fgkSn0PRIPUSiCwsHzejz6zXqD1SU6xBAnSfar_0YJ0sHxRIAVp0tkFoxCzdAiw",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R9IIWgrEYeX5yIrqHf__EIQNU7MMJQTNwpFFyNlonumYlF1KmhEaMf-a14NLZQiv6SUESVzyJUhQz1H5WtQME52WJXBTm6heQSduxrjIJgQ7hxNmM_Ks8-Fz1ZQytyTSt4e_Rm_Q",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QSkZttU2wjLVeOhykxhe7Dutn1yV0-wo3aqwj7Dxi8D7QEd-9OJFOjjLROEDK-NhuZ5MwLqyAz36FoHg3QCHxou0TkRIOAhYZJpjpMAh9INegksox9jYhz-kjBtLXYPSuEWdOA",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SpGccYO2Jvi_1KXLcBi4baeoOlPcPsLaIDajLUFsgRyjL_-n8Tkc6gPrPKB09L6dLXjFKAZS1fgkSn0PRIPUSiCwsHzejz6zXqD1SU6xBAnSfar_0YJ0sHxRIAVp0tkFoxCzdAiw",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sj4e4oacWJk-7ZFZgKCwfZE-bxCEHfF90bL8I44TJ1Nn2_0j-tEX_XxIRhh6kF30E_5Mf6HVUsWevUoAsHko0zyWaJ8XwVZmtoUAWRJVzGxlsg1GkuE1gwKvRs_C9AyzXUJPBGiA",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QNKaQ6lTJrE50AnYxAY6W4xylh13VEMNK_IzDai_XVqlGbXulbXXYxSNzuMyCe1vvQFPO-cG3mUys2ZvdRBx5Azp8bYdn-JP6f7YbuDMRtxkaxrIx_Tm8OSzzHcJT7AOEToH3pc1qAwAo",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QGjqu2tO958rCqMHOo4t8qyMrY7dFsMEd4ZZLTfmzSZp1yhUPIPSaoJLH9jNQxOgiSpuMyA6dsUuT03c-IiFk2IzsSXyDczL3diut9GMVH4lJ6m6bQgDDUkCSR286JBImv9hrofXvWS-A",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SD3IrNmrMxjl0e4E0308z6xgQSl7ks9xqoCW8JWIWc5I_0fevYOkXo33PcmeR3OAHTL7nhRdBHtEunsg3Gb-BFMqhUQXK6D0dpgkhg3mRRugs_HtwjRKc2M-Q3F-iiIunM40G1WAB8ZV7I",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RzLGw7QcQfttPlsmSriPkFy0a0cX0c9-NlcMIa1ucW760xeCJoo0AOB4VnRMuCkGQS8-Ri2CAi7Sm4O9oz6PhQtNYCYhZ7KsAkXdz5Ef7Fdn0TalR1rofhrHUTB0HhcwIkEdc",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QxQBb_X__CebEJ7wWVFSIX4HQfHaEEdPRhsnPRM8xVD6b4lG39upYfC2xtAGWLh8k718A2kWxM7uto62gcJ9q9UE6prBqYDv8rq3vmf79kSDtMKZUIzi8AGxp4vTECFTMz5O91",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sf6trfugzUFk-xQTUfdDyF2Q4ylFCJBmYy4RKO_vXwnxQcsjW0gMAwZZjQVPhf0qYd-srrdWsYLww1NmW-y--uiY13yOGIxz14FAjuPPnUC1gfr66unOLjN_z7MN5YQmtVzRUz1w"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SD3IrNmrMxjl0e4E0308z6xgQSl7ks9xqoCW8JWIWc5I_0fevYOkXo33PcmeR3OAHTL7nhRdBHtEunsg3Gb-BFMqhUQXK6D0dpgkhg3mRRugs_HtwjRKc2M-Q3F-iiIunM40G1WAB8ZV7I",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RzLGw7QcQfttPlsmSriPkFy0a0cX0c9-NlcMIa1ucW760xeCJoo0AOB4VnRMuCkGQS8-Ri2CAi7Sm4O9oz6PhQtNYCYhZ7KsAkXdz5Ef7Fdn0TalR1rofhrHUTB0HhcwIkEdc"
     ],
     "collectedAt": "2026-11-03"
   },
@@ -3670,7 +3639,7 @@
     "lat": 41.7224452,
     "lng": 44.784705,
     "mapsUrl": "https://www.google.com/maps?cid=2479967168534539260",
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 69,
     "priceLevel": null,
     "hours": {
@@ -3712,18 +3681,14 @@
       "New place; most reviews are recent and short"
     ],
     "photos": [
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TjZojU8o7mhulKxAojmlDYrqXEyCt5zduR9ocygelja-ZqiTTPer7nukDTKfEL3QBB7gd5fA2sXcI5xdDqMzDsRI6e-ZEAe21ygB8qJwLdatox1xRsul_yqmQNTR4BfqDuGu7glX3WJLmI",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tle9Pd6zdDTcCo2tsgMPBueYYrnUpu32oHOAZ5Bx5zrHfGKe-5TY13Ai8bnEa6aE6xXkdeqezpSCBLl2MOm5-RV1fea1WRQtzPhPrMMuXeF6dV_bOELvEUWxir-O8TX3YcxY6M-LZxt1zh",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RacDSJb2hVNND-R3jJEDhgCdqqwYP70G5QltJd2LQSm8byXcUPMHuOeKKD3d-GNsfTGsdyI1oWDg8raIjh1rGeFFEz8m4oRkYchSlIEwB1wOs4LGIQ0COy7cDBeMDSVv5O5HXsqtMkR-Ol",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qc1QyLOIiXGeJJtpwaVsnW_6whAsGuZeiRhT3J95MxDghhJ76nxvcjkHGFg1wI_UGahS-DhG9GDTgNSiaE8wo7Z9PbsSvAC7YZONp0DeA3-sjgtcM_sVsJCGaxM4F8INo_VCOfaPngyzWz",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TN6EiWf4rl3Mdyp0tkjrUhJYPZKOZYnWT0MnwmFlNdZMKDVSVir9lASZNDxl3IHbIrnMxF0DbDbmvIQXgW7T8-hVhzQDkjpDctfE4RHTM5vPcCMHQcfGj_U-UQDUsGhNUNlme7Jt5yhupL",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sspgr89JSfnc0e-PUq_QoHAaBYpb3a2HQ5Z2GSeFKpRxMQ1X_PXNKjZ_UwXTVDRysF9OT6XtfPh34jvX3N3jy7Z9ALqziifhzJtArugF18sTn4_ILThAHlW16bVxq5nRwOierUTTQxGB99",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7A0BQbBbGyrFRwRmD96lKsWTZORcYvNKCmHcafRbUEZAsztXio2RbyhLbiXWLhIkeWFQ9xjGmsJ71oCfOeUoSJ3EJDiu1bB9v2WyW9RUIO1EX3n7a61OIMrg-JWTimn1pW2T-1z5fW_s",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T576kGnXq57XjtBjjOeh-MKm2px4JzCL3i98Gu60jDvncu_BNxc8bKI9te-qc-1VRfOECtLhAoq4ot_qI7fBhvrSlTTSmoLDdVR6uX8piteDmmhF64ukuZ__L6aRIE_mR8DfUpMMR6kRE",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QOpGU35bsPxbBehW3rWRSpGPy1CNf5WyvKguH2c91-3Er8py84wjGNThKscrE_6sj2a05dzE973B42WArBLz93P9phn0SfIn-PjVU_5Lq3jXY7nX6jg-64DaC_yTkgJJWPyMme7U_KUVWp",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S24lZPs_0-yuUWS0YWsBwmEHnZltePHRH1q18o_Pwz9wB_nChzxEFOVQilpmjfrcjdRwUGijHu2y3b-CE9SlDcFTBVaRq3wJcl7HFh2AuMuZrNh5YbrBg1Wx8-NMwhzySbkORGWWThDBE",
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ShTP4iRe_pAVjStGiVNGIAP6V07AQMRhFN7YxUU0hyjLtrGnOQlAdtWHGVIBJssWZJdsIvJBY8MKsrE5pJD0arMaLzTfik_8uLSa6B9hGNKcCFLiaUU_aWYVzv0eaIRDNs9WlaynGs82T3",
-      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RCVuf3Y34eJrb2xWqkcKmajng7ftweftCg8W6rmjaFeek_fB_zDzGYP1ZwSIImMgqznrwfTrVCOpeIcfXzdImfeeJI30UqUC52Gf9RsjCqxYpBYXqj-yHYrdBzNRGGFe3ShtwwGiR-6XJ8"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TjZojU8o7mhulKxAojmlDYrqXEyCt5zduR9ocygelja-ZqiTTPer7nukDTKfEL3QBB7gd5fA2sXcI5xdDqMzDsRI6e-ZEAe21ygB8qJwLdatox1xRsul_yqmQNTR4BfqDuGu7glX3WJLmI",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sspgr89JSfnc0e-PUq_QoHAaBYpb3a2HQ5Z2GSeFKpRxMQ1X_PXNKjZ_UwXTVDRysF9OT6XtfPh34jvX3N3jy7Z9ALqziifhzJtArugF18sTn4_ILThAHlW16bVxq5nRwOierUTTQxGB99",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TN6EiWf4rl3Mdyp0tkjrUhJYPZKOZYnWT0MnwmFlNdZMKDVSVir9lASZNDxl3IHbIrnMxF0DbDbmvIQXgW7T8-hVhzQDkjpDctfE4RHTM5vPcCMHQcfGj_U-UQDUsGhNUNlme7Jt5yhupL",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S24lZPs_0-yuUWS0YWsBwmEHnZltePHRH1q18o_Pwz9wB_nChzxEFOVQilpmjfrcjdRwUGijHu2y3b-CE9SlDcFTBVaRq3wJcl7HFh2AuMuZrNh5YbrBg1Wx8-NMwhzySbkORGWWThDBE",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7A0BQbBbGyrFRwRmD96lKsWTZORcYvNKCmHcafRbUEZAsztXio2RbyhLbiXWLhIkeWFQ9xjGmsJ71oCfOeUoSJ3EJDiu1bB9v2WyW9RUIO1EX3n7a61OIMrg-JWTimn1pW2T-1z5fW_s",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RCVuf3Y34eJrb2xWqkcKmajng7ftweftCg8W6rmjaFeek_fB_zDzGYP1ZwSIImMgqznrwfTrVCOpeIcfXzdImfeeJI30UqUC52Gf9RsjCqxYpBYXqj-yHYrdBzNRGGFe3ShtwwGiR-6XJ8",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T576kGnXq57XjtBjjOeh-MKm2px4JzCL3i98Gu60jDvncu_BNxc8bKI9te-qc-1VRfOECtLhAoq4ot_qI7fBhvrSlTTSmoLDdVR6uX8piteDmmhF64ukuZ__L6aRIE_mR8DfUpMMR6kRE"
     ],
     "collectedAt": "2026-11-03"
   }

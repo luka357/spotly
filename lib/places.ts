@@ -21,6 +21,8 @@ export type Place = {
   reviewCount: number;
   priceLevel: string | null;
   hours: WeekHours | null;
+  // Where the hours come from when it isn't Google (e.g. Luka's own knowledge for Fabrika)
+  hoursNote?: string;
   busyPattern: string | null;
   amenities: string[];
   photos: string[];

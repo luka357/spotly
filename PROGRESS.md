@@ -2,6 +2,27 @@
 
 Newest entry at the top.
 
+## 2026-11-04 — Hangout places, drinks, venues inside, strict hours
+
+**Done** (branches `feature/hangouts`, `feature/strict-open`)
+- Alternative tapped → photos start again at photo 1.
+- 10 new walk-in hangouts (58 places now): Zeche, Fabrika, Wine Factory N1, Cafe Stamba, Dedaena Bar, Process,
+  Beer Time, Crossroads, Vuokša, ISHVI. Collected with the Chrome extension; photos ranked by Gemini, chosen by Luka.
+  Rule written in CLAUDE.md: walk-in places only, no ticketed clubs (Bassiani, KHIDI); events are a bonus.
+- `offers` (Google "Offerings") and `spots` (venues inside big spaces). The card shows "Inside" chips; the AI
+  names the one venue that fits best (checked against the list in code).
+- `wantsDrinks`: "to drink" keeps only bars/pubs/wine places/spaces serving drinks (no more billiards), max 60 candidates.
+- **Strict hours:** unknown hours → never suggested; closes within 60 min → skipped. Only code decides "open".
+- Fabrika has no hours on Google; Luka: venues are open until at least midnight → `12:00–00:00`, with `hoursNote`.
+
+**Next step**
+- Re-check all places' hours and "closed" status on Google Maps right before the demo.
+- Then section 5 (voice) or straight to section 6 (ship).
+
+**Open questions**
+- Events (`data/events.json` from Resident Advisor / venue pages): after the first deploy.
+- The lite model writes odd Georgian sometimes and doesn't always name the venue in "why".
+
 ## 2026-11-03 (late) — Polish after Luka's review
 
 **Done** (small branches, all merged)
