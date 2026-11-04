@@ -13,9 +13,16 @@ import { PlacePick } from "./PlaceCard";
 import { Wordmark } from "./Wordmark";
 import { ArrowLeftIcon, SpeakerIcon } from "./icons";
 
-// One place on screen. `text` is "why this place" for the main pick,
-// and "how it differs" for an alternative.
-type Shown = { place: Place; openStatus: OpenStatus | null; text: string; goodToKnow?: string; spot?: string | null };
+// One place on screen. `text` is "why this place" for the AI's main pick,
+// and "how it differs" for an alternative (`isAlternative`, also after it's tapped and becomes the big card).
+type Shown = {
+  place: Place;
+  openStatus: OpenStatus | null;
+  text: string;
+  isAlternative?: boolean;
+  goodToKnow?: string;
+  spot?: string | null;
+};
 
 type Props = {
   initialMessage?: string; // the message typed on Home (/chat?q=...), sent right away
@@ -71,7 +78,7 @@ export function ChatScreen({ initialMessage, weather }: Props) {
       const { main, alternatives } = data.pick;
       const items = [
         { place: main.place, openStatus: main.openStatus, text: main.why, goodToKnow: main.goodToKnow, spot: main.spot },
-        ...alternatives.map((a) => ({ place: a.place, openStatus: a.openStatus, text: a.difference })),
+        ...alternatives.map((a) => ({ place: a.place, openStatus: a.openStatus, text: a.difference, isAlternative: true })),
       ];
       setPick(items);
       setNoMoreLeft(data.pick.noMoreLeft);
@@ -162,6 +169,8 @@ export function ChatScreen({ initialMessage, weather }: Props) {
               <PlacePick
                 place={main.place}
                 reason={main.text}
+                // A tapped alternative only has a short "how it differs" line, not a full "why"
+                reasonTitle={main.isAlternative ? "In short" : undefined}
                 goodToKnow={main.goodToKnow}
                 spot={main.spot}
                 openStatus={main.openStatus ?? undefined}

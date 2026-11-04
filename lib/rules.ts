@@ -1,9 +1,9 @@
+import { getBudget } from "./budget.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
+import type { Place } from "./places.ts";
 
 // A place that closes sooner than this is skipped: by the time you get there, it's closing.
 const MIN_MINUTES_BEFORE_CLOSING = 60;
-import { getBudget } from "./budget.ts";
-import type { Place } from "./places.ts";
 
 // Plain rules that pick candidate places. The AI never invents places:
 // it only gets the top few results of rankPlaces() and chooses among them.
@@ -60,7 +60,6 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   // Already shown → skip ("Show another")
   if (prefs.excludeIds?.includes(place.id)) return false;
 
-  // Closed right now → skip. Unknown hours (null) are kept: we can't say it's closed.
   // Strict on hours (Luka, 2026-11-04): sending someone to a closed door is the worst thing Spotly can do.
   // Unknown hours → we can't promise it's open → not suggested. Closing within the hour → not worth the trip.
   if (!openStatus || !openStatus.isOpen) return false;
@@ -71,9 +70,9 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   const badWeather = conditions.weather?.isRaining || conditions.weather?.isWindy;
   if (badWeather && place.setting === "outdoor") return false;
 
-  // Late at night → no parks, lakes or viewpoints: Google lists many as "Open 24 hours" (or we don't know
-  // their hours), but a walk there at 3 a.m. isn't a good tip. Outdoor bars have real hours, so they stay.
-  const neverCloses = openStatus === null || openStatus.label === "Open 24 hours";
+  // Late at night → no parks, lakes or viewpoints: Google lists many as "Open 24 hours", but a walk there
+  // at 3 a.m. isn't a good tip. Outdoor bars have real hours, so they stay.
+  const neverCloses = openStatus.label === "Open 24 hours";
   if (isLateNight(conditions.now) && place.setting === "outdoor" && neverCloses) return false;
 
   // Wrong kind of outing (e.g. asked for "work", place isn't good for work)
@@ -174,17 +173,18 @@ function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
   return { place, score: Math.round(score * 10) / 10, reasons, warnings };
 }
 
-/** Only facts from places.json: restaurant category or a food amenity. */
 /** A place you go to for drinks: a bar-type category, or Google lists beer/cocktails/wine for it. Exported for tests. */
 export function servesDrinks(place: Place): boolean {
   if (/\b(bar|pub|beer|wine|brewery|cocktail|lounge)/i.test(place.category)) return true;
   return (place.offers ?? []).some((o) => o === "beer" || o === "cocktails" || o === "wine");
 }
 
+/** Only facts from places.json: restaurant category, a food amenity, or Google lists "food" for it. */
 function servesFood(place: Place): boolean {
   return (
     place.category.toLowerCase().includes("restaurant") ||
-    place.amenities.some((a) => a === "restaurant" || a === "late-night food")
+    place.amenities.some((a) => a === "restaurant" || a === "late-night food") ||
+    (place.offers ?? []).includes("food")
   );
 }
 
