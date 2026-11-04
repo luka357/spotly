@@ -153,3 +153,11 @@ test("spot: kept only if it's a real venue inside the main pick (any letter case
   assert.equal((await run("kaos bar")).pick?.main.spot, "KAOS Bar");
   assert.equal((await run("Made-up Bar")).pick?.main.spot, null);
 });
+
+test("Spotly's own texts (AI busy) follow the user's language", async () => {
+  const busy = async (): Promise<AiResult> => ({ ok: false, reason: "busy" });
+  const ka = await turn([{ role: "user", text: "სად წავიდე?" }], busy);
+  assert.match(ka.reply, /[Ⴀ-ჿ]/);
+  const en = await turn(hello, busy);
+  assert.match(en.reply, /overloaded/);
+});

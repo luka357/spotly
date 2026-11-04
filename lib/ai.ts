@@ -180,7 +180,7 @@ function describeCandidate({ place, openStatus, warnings = [] }: AiCandidate): s
     describePrice(place),
     place.offers?.length ? `serves: ${place.offers.join(", ")}` : null,
     place.spots?.length ? `inside: ${place.spots.map((s) => `${s.name} (${s.kind})`).join("; ")}` : null,
-    openStatus?.label ?? "hours unknown",
+    openStatus?.label, // always known: places with unknown hours never get this far (lib/rules.ts)
     `rating ${place.rating}`,
     firstSentence,
     `pros: ${place.pros.slice(0, 2).join("; ")}`,

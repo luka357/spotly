@@ -1,6 +1,6 @@
 import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
 import { tbilisiTime, type OpenStatus } from "./hours.ts";
-import { isEnglish } from "./language.ts";
+import { isEnglish, spotlyText } from "./language.ts";
 import type { Place } from "./places.ts";
 import { isEvening, rankPlaces, type Conditions, type RankedPlace } from "./rules.ts";
 import type { Weather } from "./weather-parse.ts";
@@ -52,21 +52,21 @@ export type TurnInput = {
 
 export async function runTurn(input: TurnInput): Promise<ChatReply> {
   const conditions: Conditions = { now: input.now, weather: input.weather?.now };
+  // The user's own latest words (not the button text): a Georgian chat stays Georgian after "Show another"
+  const languageText =
+    input.messages.findLast((m) => m.role === "user" && m.text !== SHOW_ANOTHER_MESSAGE)?.text ?? "";
 
   // 1. Possible places: only the hard rules (open, weather, not shown). No preferences yet:
   //    the AI works those out from the conversation.
   const possible = rankPlaces(input.places, { excludeIds: input.excludeIds }, conditions).slice(0, MAX_CANDIDATES);
   if (possible.length === 0) {
-    return { reply: "I've run out of places that are open and fit right now. Try a new search a bit later!" };
+    return { reply: spotlyText("nothingOpen", languageText) };
   }
 
   // 2. Ask the AI
   const questionsAsked = input.messages.filter((m) => m.role === "assistant" && m.question).length;
   const questionsLeft = Math.max(0, MAX_QUESTIONS - questionsAsked);
 
-  // The user's own latest words (not the button text): a Georgian chat stays Georgian after "Show another"
-  const languageText =
-    input.messages.findLast((m) => m.role === "user" && m.text !== SHOW_ANOTHER_MESSAGE)?.text ?? "";
 
   const result = await input.ask({
     messages: input.messages.map((m) => ({
@@ -82,15 +82,12 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
 
   if (!result.ok) {
     return {
-      reply:
-        result.reason === "busy"
-          ? "I'm a bit overloaded right now. Give me a minute and try again."
-          : "Something went wrong on my side. Please try again.",
+      reply: spotlyText(result.reason === "busy" ? "busy" : "error", languageText),
     };
   }
   const answer = result.answer;
 
-  if (answer.offTopic) return { reply: answer.reply || "I can only help you find a place in Tbilisi. Where to?" };
+  if (answer.offTopic) return { reply: answer.reply || spotlyText("offTopic", languageText) };
 
   if (answer.followUpQuestion && questionsLeft > 0 && answer.followUpQuestion.options.length >= 2) {
     return { reply: answer.reply, question: answer.followUpQuestion };
@@ -98,7 +95,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
 
   // 3. A pick, checked by our rules
   const pick = checkPick(answer, possible, input.excludeIds, conditions, languageText);
-  if (!pick) return { reply: noMorePlacesText(languageText) };
+  if (!pick) return { reply: spotlyText("nothingLeft", languageText) };
   return { reply: answer.reply, pick };
 }
 
@@ -173,14 +170,6 @@ export function checkPick(
 function findSpot(place: Place, name: string | undefined): string | null {
   if (!name) return null;
   return place.spots?.find((s) => s.name.toLowerCase() === name.trim().toLowerCase())?.name ?? null;
-}
-
-/** When everything that fits has been shown. Georgian chats get a Georgian message. */
-function noMorePlacesText(languageText: string): string {
-  if (/[\u10A0-\u10FF]/.test(languageText)) {
-    return "ამ წუთას ესაა ყველაფერი, რაც შენს მოთხოვნას ერგება და ღიაა. მითხარი, სხვა რა გამოგადგებოდა?";
-  }
-  return "That's everything that fits and is open right now. Tell me what else could work for you?";
 }
 
 /** Used only if none of the AI's places fit: the place's own first sentence (in English). */

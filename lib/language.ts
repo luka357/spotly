@@ -13,3 +13,40 @@ export function guessLanguage(text: string): string {
 export function isEnglish(text: string): boolean {
   return guessLanguage(text).includes("English");
 }
+
+// Texts Spotly writes itself (not the AI): errors, limits, "nothing left". Georgian chats get Georgian.
+const TEXTS = {
+  busy: {
+    en: "I'm a bit overloaded right now. Give me a minute and try again.",
+    ka: "ახლა ცოტა გადატვირთული ვარ. ერთ წუთში ისევ სცადე.",
+  },
+  error: {
+    en: "Something went wrong on my side. Please try again.",
+    ka: "ჩემს მხარეს რაღაც აირია. თავიდან სცადე, გთხოვ.",
+  },
+  tooFast: {
+    en: "Whoa, that's a lot of questions at once. Give me a minute and try again.",
+    ka: "ვაა, ბევრი კითხვაა ერთად. ერთი წუთი მაცალე და ისევ სცადე.",
+  },
+  tooLong: {
+    en: "This chat is getting long. Start a new search and tell me what you feel like now.",
+    ka: "საუბარი უკვე გრძელდება. დაიწყე ახალი ძებნა და მითხარი, ახლა რა გინდა.",
+  },
+  nothingOpen: {
+    en: "I've run out of places that are open and fit right now. Try a new search a bit later!",
+    ka: "ამ წუთას ღია და შესაფერისი ადგილი აღარ დამრჩა. ცოტა მოგვიანებით სცადე ახალი ძებნა!",
+  },
+  nothingLeft: {
+    en: "That's everything that fits and is open right now. Tell me what else could work for you?",
+    ka: "ამ წუთას ესაა ყველაფერი, რაც შენს მოთხოვნას ერგება და ღიაა. მითხარი, სხვა რა გამოგადგებოდა?",
+  },
+  offTopic: {
+    en: "I can only help you find a place in Tbilisi. Where to?",
+    ka: "მე მხოლოდ თბილისში ადგილის პოვნაში დაგეხმარები. სად წავიდეთ?",
+  },
+} as const;
+
+/** One of Spotly's own texts, in Georgian if the user writes Georgian, otherwise English. */
+export function spotlyText(key: keyof typeof TEXTS, userText: string): string {
+  return /[Ⴀ-ჿ]/.test(userText) ? TEXTS[key].ka : TEXTS[key].en;
+}

@@ -1,5 +1,6 @@
 import { askAi } from "@/lib/ai";
 import { runTurn, type ChatReply, type TurnMessage } from "@/lib/chat";
+import { spotlyText } from "@/lib/language";
 import { places } from "@/lib/places";
 import { getWeather } from "@/lib/weather";
 
@@ -11,17 +12,19 @@ const MAX_MESSAGE_LENGTH = 500; // characters per message
 const MAX_USER_TURNS = 10; // user messages per conversation
 const MAX_REQUESTS_PER_MINUTE = 5; // per visitor (Gemini's free tier allows ~5 a minute in total)
 
-export async function POST(request: Request) {
-  if (isRateLimited(clientIp(request))) {
-    return reply({ reply: "Whoa, that's a lot of questions at once. Give me a minute and try again." }, 429);
-  }
+// Up to two Gemini calls (flash, then lite) of max 25 s each. Vercel stops a function after this many seconds.
+export const maxDuration = 60;
 
+export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const messages = readMessages(body?.messages);
   if (!messages) return reply({ reply: "I couldn't read that message. Please try again." }, 400);
+  const lastText = messages[messages.length - 1].text; // our own texts follow the user's language
+
+  if (isRateLimited(clientIp(request))) return reply({ reply: spotlyText("tooFast", lastText) }, 429);
 
   if (messages.filter((m) => m.role === "user").length > MAX_USER_TURNS) {
-    return reply({ reply: "This chat is getting long. Start a new search and tell me what you feel like now." });
+    return reply({ reply: spotlyText("tooLong", lastText) });
   }
 
   const excludeIds = Array.isArray(body?.excludeIds)

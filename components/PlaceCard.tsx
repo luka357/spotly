@@ -8,6 +8,7 @@ type Props = {
   place: Place;
   // "Why this place": written by the AI
   reason: string;
+  reasonTitle?: string; // the heading above `reason` (default "Why this place")
   // "Good to know": one honest downside the AI picked from the place's cons because it matters now
   goodToKnow?: string;
   // Big spaces with venues inside (Zeche, Fabrika...): the venue the AI suggests heading to
@@ -48,7 +49,7 @@ export function PlacePick(props: Props) {
   );
 }
 
-function CardBody({ place, reason, goodToKnow, spot, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false }: Props) {
+function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, spot, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false }: Props) {
   const location = place.district ?? place.address.split(",")[0];
   const tags = getTags(place);
   const budget = getBudget(place); // null: no source tells us the price, so we show none
@@ -94,7 +95,7 @@ function CardBody({ place, reason, goodToKnow, spot, openStatus, onShowAnother, 
         {/* Can be empty when an alternative without an AI text was tapped */}
         {reason && (
           <>
-            <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Why this place</h3>
+            <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">{reasonTitle}</h3>
             <p className="mt-1 leading-relaxed">{reason}</p>
           </>
         )}
