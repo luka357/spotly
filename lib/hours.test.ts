@@ -2,7 +2,7 @@
 // Uses Node's built-in test runner (no extra library needed).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getOpenStatus, parseDayHours } from "./hours.ts";
+import { getOpenStatus, minutesUntilClose, parseDayHours } from "./hours.ts";
 import type { WeekHours } from "./places.ts";
 
 // A moment in Tbilisi time (UTC+4). 2026-11-06 is a Friday, 2026-11-07 a Saturday.
@@ -85,4 +85,13 @@ test("unknown hours → null (the card shows no badge)", () => {
 test("uses Tbilisi time, not the server's time zone", () => {
   // 20:30 UTC = 00:30 next day in Tbilisi → a 09:00–23:00 place is closed.
   assert.equal(getOpenStatus(everyDay("09:00–23:00"), new Date("2026-11-06T20:30:00Z"))?.isOpen, false);
+});
+
+test("minutesUntilClose: today, after midnight, 24 hours, closed", () => {
+  const hours = everyDay("10:00–02:00");
+  assert.equal(minutesUntilClose(hours, at("2026-11-06T23:00")), 180);
+  assert.equal(minutesUntilClose(hours, at("2026-11-07T01:30")), 30);
+  assert.equal(minutesUntilClose(hours, at("2026-11-06T05:00")), null);
+  assert.equal(minutesUntilClose(everyDay("Open 24 hours"), at("2026-11-06T05:00")), Infinity);
+  assert.equal(minutesUntilClose(null, at("2026-11-06T05:00")), null);
 });

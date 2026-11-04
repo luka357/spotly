@@ -21,7 +21,9 @@ export type Place = {
   reviewCount: number;
   priceLevel: string | null;
   hours: WeekHours | null;
-  busyPattern: string;
+  // Where the hours come from when it isn't Google (e.g. Luka's own knowledge for Fabrika)
+  hoursNote?: string;
+  busyPattern: string | null;
   amenities: string[];
   photos: string[];
   setting: "indoor" | "outdoor" | "both";
@@ -34,6 +36,10 @@ export type Place = {
   pros: string[];
   cons: string[];
   collectedAt: string;
+  // What Google lists under "Offerings", e.g. "beer", "cocktails", "wine", "food" (only some places have it)
+  offers?: string[];
+  // Big spaces with several venues inside (Fabrika, Zeche, Wine Factory), from their official sites or Google Maps
+  spots?: { name: string; kind: string }[];
 };
 
 // JSON files are typed loosely by TypeScript, so we tell it what's inside.

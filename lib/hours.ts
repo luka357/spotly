@@ -85,6 +85,27 @@ export function getOpenStatus(hours: WeekHours | null, now: Date = new Date()): 
   return { isOpen: false, label: "Closed today" };
 }
 
+/**
+ * Minutes until the place closes, if it's open now. null = closed now or hours unknown;
+ * Infinity = open 24 hours. Used to skip places that are about to close (lib/rules.ts).
+ */
+export function minutesUntilClose(hours: WeekHours | null, now: Date = new Date()): number | null {
+  if (!hours) return null;
+  const { dayIndex, minutes } = tbilisiTime(now);
+  const today = parseDayHours(hours[DAYS[dayIndex]]);
+  const yesterday = parseDayHours(hours[DAYS[(dayIndex + 6) % 7]]);
+  for (const range of yesterday ?? []) {
+    if (minutes + MINUTES_IN_DAY < range.end) return range.end - (minutes + MINUTES_IN_DAY);
+  }
+  for (const range of today ?? []) {
+    if (range.start <= minutes && minutes < range.end) {
+      if (range.start === 0 && range.end === MINUTES_IN_DAY) return Infinity;
+      return range.end - minutes;
+    }
+  }
+  return null;
+}
+
 // "09:30" → 570. Returns null for anything that isn't HH:MM.
 function toMinutes(text: string | undefined): number | null {
   const match = text?.trim().match(/^(\d{1,2}):(\d{2})$/);

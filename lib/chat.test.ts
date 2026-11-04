@@ -141,3 +141,15 @@ test("Good to know: kept for the AI's own main pick, dropped when another place 
   assert.equal(swapped.pick?.main.place.id, "date-wine-bar");
   assert.equal(swapped.pick?.main.goodToKnow, "");
 });
+
+test("spot: kept only if it's a real venue inside the main pick (any letter case)", async () => {
+  const withSpots = [
+    ...places,
+    makePlace("big-hall", { occasions: ["date"], spots: [{ name: "KAOS Bar", kind: "live music" }] }),
+  ];
+  const ask = (spot: string) =>
+    fakeAi({ mainPick: { placeId: "big-hall", why: "Music tonight.", spot } }).ask;
+  const run = (spot: string) => runTurn({ messages: hello, excludeIds: [], places: withSpots, now, weather: null, ask: ask(spot) });
+  assert.equal((await run("kaos bar")).pick?.main.spot, "KAOS Bar");
+  assert.equal((await run("Made-up Bar")).pick?.main.spot, null);
+});

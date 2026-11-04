@@ -15,7 +15,7 @@ export const MAX_QUESTIONS = 2; // CLAUDE.md: usually 0–1, hard limit 2
 
 // What the "Show another" button sends. It's always English, so we don't guess the language from it.
 export const SHOW_ANOTHER_MESSAGE = "Show me another place";
-const MAX_CANDIDATES = 30; // how many places the AI sees at most
+const MAX_CANDIDATES = 60; // how many places the AI sees at most (all 58 fit; one line each keeps the prompt small)
 
 /** A message as the browser keeps it. Spotly's messages may carry a follow-up question. */
 export type TurnMessage =
@@ -23,7 +23,8 @@ export type TurnMessage =
   | { role: "assistant"; text: string; question?: string };
 
 export type ShownPlace = { place: Place; openStatus: OpenStatus | null };
-export type MainPick = ShownPlace & { why: string; goodToKnow: string }; // goodToKnow "" = nothing to warn about now
+// goodToKnow "" = nothing to warn about now. spot: the venue inside a big space (Zeche, Fabrika...) that fits best.
+export type MainPick = ShownPlace & { why: string; goodToKnow: string; spot: string | null };
 export type Alternative = ShownPlace & { difference: string };
 
 /** What /api/chat sends back to the browser. */
@@ -135,12 +136,15 @@ export function checkPick(
   ];
   const aiMain = aiOptions.find((option) => byId.has(option.placeId));
   const mainRanked = aiMain ? byId.get(aiMain.placeId)! : fitting[0];
+  const isAiOwnMain = Boolean(aiMain && aiMain.placeId === answer.mainPick?.placeId);
   const main: MainPick = {
     place: mainRanked.place,
     openStatus: mainRanked.openStatus,
     why: aiMain ? aiMain.text : fallbackWhy(mainRanked),
     // The AI's note only belongs to its own main pick; for a swapped-in place we show none.
-    goodToKnow: aiMain && aiMain.placeId === answer.mainPick?.placeId ? (answer.mainPick.goodToKnow ?? "") : "",
+    goodToKnow: isAiOwnMain ? (answer.mainPick?.goodToKnow ?? "") : "",
+    // The AI's spot only counts if it's really one of this place's venues (exact name, any letter case).
+    spot: isAiOwnMain ? findSpot(mainRanked.place, answer.mainPick?.spot) : null,
   };
 
   const alternatives: Alternative[] = [];
@@ -163,6 +167,12 @@ export function checkPick(
   const noMoreLeft = fitting.length <= 1 + alternatives.length;
 
   return { main, alternatives, noMoreLeft, forTwo: answer.preferences.occasion === "date" };
+}
+
+/** The venue's name as written in our data, or null if the place has no venue by that name. */
+function findSpot(place: Place, name: string | undefined): string | null {
+  if (!name) return null;
+  return place.spots?.find((s) => s.name.toLowerCase() === name.trim().toLowerCase())?.name ?? null;
 }
 
 /** When everything that fits has been shown. Georgian chats get a Georgian message. */

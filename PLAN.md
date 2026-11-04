@@ -49,7 +49,10 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 
 ## 4b. Better places and photos
 - [x] 8–10 photo links per place collected from Google Maps (Claude via the Chrome extension, 472 photos)
-- [ ] New places from Luka's own experience
+- [x] New places: 10 walk-in hangouts (Zeche, Fabrika, Wine Factory N1...) with venues inside (2026-11-04)
+- [x] Drinks filter (`wantsDrinks`), venue inside named by the AI
+- [x] Strict hours: unknown hours or closing within the hour → never suggested
+- [ ] Re-check all hours and "closed" status on Google Maps right before the demo
 - [x] Script (run once, locally): Gemini looks at each place's photos and orders them, best first
       (atmosphere/view first; no menus, price boards, dark or blurry shots). Free tier, ~1 request per place
 - [x] Temporary `/preview/photos` page: tap to choose and order photos, save to `data/photo-choices.json`

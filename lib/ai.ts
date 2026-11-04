@@ -33,7 +33,8 @@ export type AiAnswer = {
   preferences: Omit<Preferences, "excludeIds">;
   followUpQuestion: { text: string; options: string[] } | null;
   // goodToKnow: one honest downside that matters right now (from the place's cons), or "" if none does
-  mainPick: { placeId: string; why: string; goodToKnow?: string } | null;
+  // spot: for big spaces with venues inside (Zeche, Fabrika...), the one venue that fits best, or ""
+  mainPick: { placeId: string; why: string; goodToKnow?: string; spot?: string } | null;
   alternatives: { placeId: string; difference: string }[];
   reply: string;
 };
@@ -147,12 +148,14 @@ LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" firs
 
 RIGHT NOW: ${input.timeText}. Weather: ${input.weatherText ?? "unknown"}.
 
-PLACES: these are the only places you may suggest. They are already open now (or hours unknown) and fit the weather.
+PLACES: these are the only places you may suggest. They are all open now (and for at least another hour) and fit the weather.
 Use only the facts written here; never invent details, prices or places. Use the exact id.
 ${placeList}
 
 HOW TO ANSWER
-- preferences: what the user wants, based on the whole conversation. Use "unknown" / "any" / false when not said. lowBudget is true only if the user says money is tight or asks for something cheap / not expensive.
+- preferences: what the user wants, based on the whole conversation. Use "unknown" / "any" / false when not said. lowBudget is true only if the user says money is tight or asks for something cheap / not expensive. wantsDrinks is true if the user wants to drink something (beer, wine, cocktails, "a drink", "დასალევად").
+- DRINKS: if wantsDrinks is true, the main pick and the alternatives must be places where drinking is the point (a bar, pub, beer garden, wine place or a big hangout space with bars), not an activity place like billiards, padel or board games. For "fun with friends and drinks", prefer a lively hangout with several venues or music.
+- INSIDE: some places list "inside: ..." (several venues under one roof). For such a main pick, set "spot" to the ONE venue inside that best fits the request, using its exact name from the list, and mention it in "why" (e.g. "head to KAOS Bar, there's live music"). Otherwise spot is "".
 - PRICE: don't bring up money unless the user did. If lowBudget is true, say the rough price in "why", using only the price written in the list. If a place says "price unknown", never call it free, cheap or affordable: just don't mention its price. On a date give the total for two and say clearly that it's for two (e.g. "about 40–60 ₾ for two"); otherwise per person.
 - ${questionRule}
 - A question: one short question in followUpQuestion.text, 2 to 4 short tap-to-answer options (1 to 4 words each). Set mainPick to null and alternatives to [] and write a very short friendly lead-in in "reply" (a few words, e.g. "Nice, a date!"), with no question in it: the question goes only in followUpQuestion.
@@ -175,6 +178,8 @@ function describeCandidate({ place, openStatus, warnings = [] }: AiCandidate): s
     place.view ? "nice view" : null,
     place.goodInEvening ? "good in the evening" : null,
     describePrice(place),
+    place.offers?.length ? `serves: ${place.offers.join(", ")}` : null,
+    place.spots?.length ? `inside: ${place.spots.map((s) => `${s.name} (${s.kind})`).join("; ")}` : null,
     openStatus?.label ?? "hours unknown",
     `rating ${place.rating}`,
     firstSentence,
@@ -208,8 +213,9 @@ const ANSWER_SCHEMA = {
         wantsView: { type: "boolean" },
         wantsFood: { type: "boolean" },
         lowBudget: { type: "boolean" },
+        wantsDrinks: { type: "boolean" },
       },
-      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood", "lowBudget"],
+      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood", "lowBudget", "wantsDrinks"],
     },
     followUpQuestion: {
       type: ["object", "null"],
@@ -225,8 +231,9 @@ const ANSWER_SCHEMA = {
         placeId: { type: "string" },
         why: { type: "string" },
         goodToKnow: { type: "string" },
+        spot: { type: "string" },
       },
-      required: ["placeId", "why", "goodToKnow"],
+      required: ["placeId", "why", "goodToKnow", "spot"],
     },
     alternatives: {
       type: "array",
@@ -267,6 +274,7 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
     wantsView: prefs.wantsView === true,
     wantsFood: prefs.wantsFood === true,
     lowBudget: prefs.lowBudget === true,
+    wantsDrinks: prefs.wantsDrinks === true,
   };
 
   let followUpQuestion: AiAnswer["followUpQuestion"] = null;
@@ -280,7 +288,9 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
   const m = raw.mainPick;
   if (isObject(m) && typeof m.placeId === "string" && typeof m.why === "string" && candidateIds.has(m.placeId)) {
     const goodToKnow = typeof m.goodToKnow === "string" ? m.goodToKnow.trim().slice(0, 200) : "";
-    mainPick = { placeId: m.placeId, why: m.why.trim(), goodToKnow };
+    // spot: only kept if it's a real venue of this place (checked in lib/chat.ts, which knows the places)
+    const spot = typeof m.spot === "string" ? m.spot.trim().slice(0, 80) : "";
+    mainPick = { placeId: m.placeId, why: m.why.trim(), goodToKnow, spot };
   }
 
   const alternatives: AiAnswer["alternatives"] = [];
