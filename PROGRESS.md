@@ -2,6 +2,32 @@
 
 Newest entry at the top.
 
+## 2026-11-05 (night) — Review, browser tests, voice research
+
+**Done** (branch `feature/review-fixes`, merged)
+- Code review of the whole project. Fixed: Spotly's own texts (busy, error, limits, nothing left) now in Georgian
+  for Georgian chats (`spotlyText` in `lib/language.ts`); "wants food" also counts Google's "food" offering;
+  `maxDuration = 60` on `/api/chat` (two 25 s model tries); a tapped alternative shows "In short", not "Why this place".
+- Browser tests at phone width (390px iframe), real AI: Georgian drinks request → Zeche + KAOS Bar named in "why";
+  alternative tap, "Show another" to the end, off-topic, work at 00:20 — all fine.
+- Night check over all 58 places: from 02:30 until morning only 2–3 places are open (Lui Coffee, Weather Report).
+
+**Voice research**
+- Chrome on Luka's Mac has no Georgian voice (199 voices, none `ka`), so `speechSynthesis` can't read Georgian.
+- `gemini-3.8-flash-lite-tts` speaks Georgian and works on our free key (~4.5 s for one sentence). Luka liked it.
+  Endpoint: `POST v1beta/interactions` (not `generateContent`, that gives 404), returns WAV 24 kHz.
+- Newer chat models exist on the key (`gemini-3.6/3.7/3.8-flash`); maybe a bigger daily limit than 3.5-flash.
+
+**Next step** (agreed with Luka)
+- `feature/voice`: mic → `MediaRecorder` → audio to `/api/chat`, Gemini hears it in the same call and returns
+  what it heard; `/api/speak` reads the reply + "why" aloud with Gemini TTS; mute button works and is remembered;
+  max 30 s recording; iPhone needs the audio unlocked on the tap. Then deploy to Vercel.
+
+**Open questions**
+- TTS free-tier limit unknown (check https://aistudio.google.com/rate-limit).
+- Tbilisi Sea has no hours → never shown. Tennis club shows in rain ("indoor & outdoor" on Google).
+- `wantsDrinks` drops restaurants ("wine with dinner on a date"): decide after AI scenario tests.
+
 ## 2026-11-04 — Hangout places, drinks, venues inside, strict hours
 
 **Done** (branches `feature/hangouts`, `feature/strict-open`)
