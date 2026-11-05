@@ -10,6 +10,7 @@ const URL =
   `?latitude=${LATITUDE}&longitude=${LONGITUDE}` +
   "&current=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day" +
   "&hourly=precipitation&past_days=2&forecast_days=1" + // last 48 h of rain, for muddy paths
+  "&daily=sunrise,sunset" + // for the waiting scene's window: morning, day, sunset, night
   "&timezone=Asia%2FTbilisi";
 
 /**

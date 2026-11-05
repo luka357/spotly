@@ -17,9 +17,14 @@ async function Chat({ searchParams }: Pick<PageProps<"/chat">, "searchParams">) 
   const { q, talk } = await searchParams;
   const message = typeof q === "string" ? q.trim().slice(0, 500) : "";
 
-  // The waiting scene's window: real day/night and weather (null if Open-Meteo is down: the scene uses the clock)
+  // The waiting scene's window: real day/night and weather (null if Open-Meteo is down: the scene uses the clock), part of the day from today's sunrise and sunset
   const weather = await getWeather();
-  const sky = { isDay: weather?.isDay ?? null, kind: weather?.kind ?? null };
+  const sky = {
+    kind: weather?.kind ?? null,
+    isDay: weather?.isDay ?? null,
+    sunrise: weather?.sunrise ?? null,
+    sunset: weather?.sunset ?? null,
+  };
 
   // `key`: a new message from Home starts a fresh conversation (React forgets the old state).
   // The weather chip is a server component, so it's made here and handed to the client screen.

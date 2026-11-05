@@ -18,6 +18,8 @@ export type OpenMeteoResponse = {
     time: string[];
     precipitation: (number | null)[]; // mm per hour
   };
+  // Today's sunrise and sunset, local time like "2026-11-05T07:31" (first entry = today)
+  daily?: { sunrise: string[]; sunset: string[] };
 };
 
 export type WeatherKind = "clear" | "partly-cloudy" | "cloudy" | "fog" | "rain" | "snow" | "storm";
@@ -27,6 +29,8 @@ export type Weather = {
   label: string; // "Sunny", "Rainy"...
   kind: WeatherKind; // which icon to show
   isDay: boolean;
+  sunrise: number | null; // minutes after midnight, Tbilisi time (e.g. 451 = 07:31), null if unknown
+  sunset: number | null;
   now: WeatherNow; // what lib/rules.ts uses
 };
 
@@ -49,6 +53,8 @@ export function parseWeather(data: OpenMeteoResponse): Weather {
     label,
     kind,
     isDay: c.is_day === 1,
+    sunrise: toMinutes(data.daily?.sunrise[0]),
+    sunset: toMinutes(data.daily?.sunset[0]),
     now: {
       isRaining,
       isWindy,
@@ -70,6 +76,12 @@ export function rainInLast48h(data: OpenMeteoResponse): number {
     if (t > from && t <= now) total += data.hourly.precipitation[i] ?? 0;
   });
   return Math.round(total * 10) / 10;
+}
+
+// "2026-11-05T07:31" → 451 (minutes after midnight). null if missing.
+function toMinutes(localTime: string | undefined): number | null {
+  const match = localTime?.match(/T(\d{2}):(\d{2})/);
+  return match ? Number(match[1]) * 60 + Number(match[2]) : null;
 }
 
 // Both times are in the same zone, so pretending they're UTC is fine for differences.
