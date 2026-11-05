@@ -133,8 +133,8 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
             <stop offset="1" stopColor="#eef0ff" stopOpacity="0" />
           </radialGradient>
           <mask id={`${uid}-moon`}>
-            <rect x="560" y="52" width="80" height="80" fill="#fff" />
-            <circle cx="610" cy="85" r="17" fill="#000" />
+            <rect x="620" y="52" width="80" height="80" fill="#fff" />
+            <circle cx="670" cy="85" r="17" fill="#000" />
           </mask>
           <radialGradient id={`${uid}-accent`}>
             <stop offset="0" stopColor={ACCENT} stopOpacity="0.9" />
@@ -154,12 +154,12 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
           )}
           {night && !overcast && (
             <g>
-              <circle cx="600" cy="92" r="60" fill={ref("halo")} />
+              <circle cx="660" cy="92" r="60" fill={ref("halo")} />
               {/* A crescent: the moon with a circle cut out of it */}
-              <circle cx="600" cy="92" r="20" fill="#f4ecd8" mask={`url(#${uid}-moon)`} />
+              <circle cx="660" cy="92" r="20" fill="#f4ecd8" mask={`url(#${uid}-moon)`} />
             </g>
           )}
-          {!overcast && part === "day" && <Sun x={604} y={96} r={24} color="#ffd98a" halo={ref("halo")} />}
+          {!overcast && part === "day" && <Sun x={664} y={96} r={24} color="#ffd98a" halo={ref("halo")} />}
           {!overcast && part === "morning" && <Sun x={150} y={196} r={26} color="#ffe2a6" halo={ref("halo")} />}
           {!overcast && part === "sunset" && <Sun x={560} y={206} r={32} color="#ffb070" halo={ref("halo")} />}
 
@@ -172,49 +172,22 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
             </g>
           )}
 
-          {/* Far: Mtatsminda ridge with the funicular station and the TV tower.
+          {/* Far: Mtatsminda with the funicular station and the TV tower, near the middle of the view
+              (Luka, 2026-11-06: the tower alone says "Tbilisi"; minimal, and a phone screen never cuts it off).
               The tower as it really is: a wide lattice base with legs curving in, two platforms,
               a thinner lattice shaft, a small top platform and a thin antenna. Softly lit white at night. */}
-          <path fill={p.far} d="M330 236 C380 214 420 206 470 210 C520 214 560 196 610 192 C660 188 700 200 760 206 L760 330 L330 330Z" />
+          <path fill={p.far} d="M250 258 C330 236 410 216 470 204 C500 198 520 195 540 195 C570 195 610 204 650 214 C700 226 735 232 760 236 L760 330 L250 330Z" />
+          <g transform="translate(-118 1)">
           <rect x="598" y="186" width="30" height="7" rx="1" fill={p.mid} />
           {towerLit && <rect x="600" y="188" width="26" height="2.4" rx="1" fill="#fff4d6" opacity={night ? 0.8 : 0.45} />}
           {towerLit && <ellipse cx="648" cy="140" rx="30" ry="70" fill={ref("tower")} opacity={night ? 1 : 0.5} />}
           <TvTower color={towerLit ? "#f1f3ff" : p.near} lit={towerLit} night={night} />
           <circle className="ws-beacon" cx="648" cy="70" r="2.2" fill="#ff4a3a" />
-
-          {/* Narikala: hill, fortress walls (floodlit at night) and Mother of Georgia */}
-          <path fill={p.far} d="M0 250 C60 236 110 214 170 206 C220 200 260 212 300 228 C320 236 340 248 360 262 L360 330 L0 330Z" />
-          {p.gold > 0 && <ellipse cx="170" cy="214" rx="120" ry="34" fill={ref("gold")} opacity={p.gold} />}
-          <path
-            fill={p.gold > 0 ? "#ffb85c" : p.mid}
-            opacity={p.gold > 0 ? p.gold : 1}
-            d="M92 228 L92 214 L98 214 L98 218 L104 218 L104 214 L110 214 L110 222 L130 214 L130 202 L136 202 L136 206 L142 206 L142 202 L148 202 L148 210 L176 206 L176 196 L183 196 L183 200 L189 200 L189 196 L196 196 L196 206 L222 208 L222 200 L228 200 L228 204 L234 204 L234 210 L246 216 L246 226 L92 236Z"
-          />
-          <g fill={p.far}>
-            <rect x="281" y="198" width="5" height="26" />
-            <circle cx="283.5" cy="195" r="3.2" />
-            <path d="M286 204 L298 196 L299 198 L287 207Z" />
-            <path d="M281 206 L272 214 L271 212 L280 204Z" />
           </g>
 
-          {/* An old town church with a Georgian conical dome, floodlit at night */}
+          {/* Soft hills on both sides */}
+          <path fill={p.far} d="M0 262 C70 248 140 236 210 240 C260 243 300 252 340 266 L340 330 L0 330Z" />
           <path fill={p.mid} d="M360 262 C420 246 470 244 520 250 C560 254 600 262 640 270 L640 330 L360 330Z" />
-          {p.gold > 0 && <ellipse cx="509" cy="214" rx="30" ry="26" fill={ref("gold")} opacity={p.gold * 0.8} />}
-          <g fill={p.mid}>
-            <rect x="490" y="228" width="38" height="30" />
-            <path d="M486 230 L509 218 L532 230Z" />
-            <rect x="502" y="204" width="14" height="22" />
-            <path d="M499 205 L509 184 L519 205Z" />
-            <rect x="508.2" y="176" width="1.6" height="9" />
-            <rect x="505.5" y="178.5" width="7" height="1.6" />
-          </g>
-          {p.gold > 0 && (
-            <g fill="#ffcf8a" opacity={p.gold * 0.7}>
-              <rect x="505" y="209" width="2" height="7" rx="1" />
-              <rect x="511" y="209" width="2" height="7" rx="1" />
-            </g>
-          )}
-
           {/* Old town in the middle, with lit windows */}
           <path
             fill={p.mid}
@@ -253,24 +226,6 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
             {[[30, 362, 80], [130, 378, 176], [520, 366, 572], [640, 382, 694], [236, 388, 280], [470, 384, 500]].map(([x1, y, x2], i) => (
               <path key={i} className="ws-shine" d={`M${x1} ${y} H${x2}`} style={{ animationDelay: `${(i * 0.7) % 2}s` }} />
             ))}
-          </g>
-
-          {/* The Bridge of Peace: a footbridge with a long, wave-shaped glass roof, lit with small lights at night */}
-          <g>
-            <path d="M296 354 C350 348 410 348 458 352" fill="none" stroke={p.bridge} strokeWidth="2.2" strokeLinecap="round" />
-            <path d="M336 351 V366 M418 350 V366" stroke={p.bridge} strokeWidth="2" opacity="0.6" />
-            <path
-              d="M296 352 C310 338 328 334 348 340 C370 347 392 330 414 330 C432 330 448 338 458 350 C440 346 420 345 400 345 C370 346 330 348 296 352Z"
-              fill={p.bridge}
-              fillOpacity={night ? 0.22 : 0.15}
-              stroke={p.bridge}
-              strokeWidth="1.4"
-            />
-            {night &&
-              [[306, 344], [322, 338], [340, 338], [358, 342], [376, 340], [394, 334], [412, 331], [430, 333], [446, 340]].map(([x, y], i) => (
-                <circle key={i} className="ws-towerlight" cx={x} cy={y} r="1.1" fill="#ffffff" style={{ animationDelay: `${i * 0.3}s` }} />
-              ))}
-            <path d="M300 372 C350 368 410 368 454 372" fill="none" stroke={p.bridge} strokeWidth="1.2" opacity="0.25" />
           </g>
 
           {/* Near: old balconied houses */}

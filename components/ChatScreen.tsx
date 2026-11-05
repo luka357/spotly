@@ -246,11 +246,11 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           </div>
         </section>
 
-        {/* The waiting scene, where the card goes: a window onto Tbilisi.
-            Wide screens: always, until there's a pick (and again while Spotly looks for another one).
-            Phones: only while Spotly is thinking, above the conversation. */}
+        {/* The waiting scene, where the card goes: a window onto Tbilisi. Shown until there's a pick, and
+            again while Spotly looks for another one. Phones (mobile first, Luka + Guja 2026-11-06): on top,
+            a fixed height, so the conversation and the input below always have room. Wide screens: the right side. */}
         {(!main || thinking) && (
-          <div className={`order-first mb-3 min-h-0 flex-1 lg:order-none lg:mb-0 ${thinking ? "flex" : "hidden lg:flex"}`}>
+          <div className="order-first mb-3 flex h-[min(40dvh,340px)] flex-none lg:order-none lg:mb-0 lg:h-auto lg:min-h-0 lg:flex-1">
             <WaitingScene stage={found ? "found" : thinking ? "thinking" : "idle"} sky={sky} />
           </div>
         )}
