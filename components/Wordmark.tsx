@@ -5,7 +5,7 @@ import Link from "next/link";
 export function Wordmark() {
   return (
     <Link href="/" aria-label="Spotly, back to Home" className="rounded-md font-display text-2xl font-bold tracking-tight">
-      spotly<span className="text-accent">.</span>
+      spotly<span className="intro-dot inline-block text-accent">.</span>
     </Link>
   );
 }
