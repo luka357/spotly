@@ -266,7 +266,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   const placeholder = pick ? "Not quite? Why..." : messages.length ? "Or type it..." : "Where to?";
 
   return (
-    <div className="one-screen mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-4 pt-5 sm:px-8 lg:pt-6">
+    <div className="mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-4 pt-5 sm:px-8 lg:pt-6">
       <ChatHeader hasPick={Boolean(pick)} weather={weather} muted={speaker.muted} onToggleMute={speaker.toggleMute} />
 
       <div className="mt-5 flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[340px_1fr] lg:gap-8">
@@ -276,7 +276,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           section (now just the input) below the card. One input on the page, in two places.
         */}
         <section className={`flex min-h-0 flex-col ${showCard ? "order-last mt-3 lg:order-none lg:mt-0" : "flex-1"}`}>
-          {/* Phones: you can scroll the messages, but no scrollbar shows (it flashed while the scene folded away).
+          {/* overscroll-contain: pulling down here scrolls the messages, it doesn't refresh the page and lose the chat.
+              Phones: you can scroll the messages, but no scrollbar shows (it flashed while the scene folded away).
               Wide screens, -mr-3 pr-3: the scrollbar gets its own strip next to the messages instead of covering them. */}
           <div className={`-mr-3 min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pr-3 [scrollbar-width:none] lg:[scrollbar-gutter:stable] lg:[scrollbar-width:thin] ${showCard ? "hidden lg:flex" : "flex"}`}>
             {/* mt-auto pushes messages to the bottom on phones (like a chat app); wide screens start at the top */}
