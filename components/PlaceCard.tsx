@@ -138,7 +138,8 @@ function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false, 
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
 
   return (
-    <div className={stacked ? "flex flex-col gap-3" : "grid grid-cols-[1.4fr_1fr] gap-2.5"}>
+    // Nothing else fits: no dead button, Directions takes the whole row (the note under the alternatives says why)
+    <div className={stacked || noMoreLeft ? "flex flex-col gap-3" : "grid grid-cols-[1.4fr_1fr] gap-2.5"}>
       <a
         href={directionsUrl}
         target="_blank"
@@ -148,14 +149,16 @@ function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false, 
         <NavigationIcon className="size-[18px]" />
         Directions
       </a>
-      <button
-        type="button"
-        onClick={onShowAnother}
-        disabled={busy || noMoreLeft}
-        className="h-[52px] rounded-full border border-ink/70 bg-card font-semibold transition hover:bg-chip disabled:opacity-40"
-      >
-        {noMoreLeft ? "No more for now" : "Show another"}
-      </button>
+      {!noMoreLeft && (
+        <button
+          type="button"
+          onClick={onShowAnother}
+          disabled={busy}
+          className="h-[52px] rounded-full border border-ink/70 bg-card font-semibold transition hover:bg-chip disabled:opacity-40"
+        >
+          Show another
+        </button>
+      )}
     </div>
   );
 }
