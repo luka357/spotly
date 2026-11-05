@@ -15,6 +15,7 @@ import { Wordmark } from "./Wordmark";
 import { ArrowLeftIcon, SpeakerIcon, SpeakerOffIcon } from "./icons";
 import { languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
 import { useRecorder, useSpeaker } from "./voice";
+import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
 // and "how it differs" for an alternative (`isAlternative`, also after it's tapped and becomes the big card).
@@ -31,6 +32,7 @@ type Props = {
   initialMessage?: string; // the message typed on Home (/chat?q=...), sent right away
   startTalking?: boolean; // the talk button on Home (/chat?talk=1): start recording right away
   weather: ReactNode; // <WeatherChip variant="chat" />, rendered on the server and passed in
+  sky: Sky; // day/night and weather for the waiting scene's window
 };
 
 // The conversation screen. "use client": it keeps the conversation in the browser's memory (state)
@@ -39,7 +41,7 @@ type Props = {
 // - Phones (below `lg`, 1024px): one thing at a time. Before a pick: the messages.
 //   After a pick: Spotly's last line + the place card + alternatives.
 // - Wide screens (`lg:`): conversation on the left, the pick on the right.
-export function ChatScreen({ initialMessage, startTalking = false, weather }: Props) {
+export function ChatScreen({ initialMessage, startTalking = false, weather, sky }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   // The current pick: [main, alternative, alternative]
   const [pick, setPick] = useState<Shown[] | null>(null);
@@ -47,6 +49,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
   const [forTwo, setForTwo] = useState(false); // a date: prices for two
   const [shownIds, setShownIds] = useState<string[]>([]); // every place shown so far
   const [thinking, setThinking] = useState(false);
+  const [found, setFound] = useState(false); // the waiting scene's short ending: Spotly found a place
   const captions = useLiveCaptions(); // speech → text live, in the browser
   const recorder = useRecorder(); // fallback: record the audio and let Gemini listen
   const speaker = useSpeaker();
@@ -100,6 +103,13 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
     if (spoke) speaker.say([data.reply, data.question?.text ?? data.pick?.main.why].filter(Boolean).join(" "));
 
     if (data.pick) {
+      // The waiting scene's ending (under a second): the orange light, then the card
+      const endingMs = foundSceneMs();
+      if (endingMs > 0) {
+        setFound(true);
+        await new Promise((resolve) => setTimeout(resolve, endingMs));
+        setFound(false);
+      }
       const { main, alternatives } = data.pick;
       const items = [
         { place: main.place, openStatus: main.openStatus, text: main.why, goodToKnow: main.goodToKnow, spot: main.spot },
@@ -236,24 +246,26 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
           </div>
         </section>
 
-        {/* Right, wide screens only: a soft placeholder until Spotly has picked a place */}
-        {!main && (
-          <div className="hidden place-items-center rounded-[28px] border-2 border-dashed border-line text-muted lg:grid">
-            Your pick will show up here.
+        {/* The waiting scene, where the card goes: a window onto Tbilisi.
+            Wide screens: always, until there's a pick (and again while Spotly looks for another one).
+            Phones: only while Spotly is thinking, above the conversation. */}
+        {(!main || thinking) && (
+          <div className={`order-first mb-3 min-h-0 flex-1 lg:order-none lg:mb-0 ${thinking ? "flex" : "hidden lg:flex"}`}>
+            <WaitingScene stage={found ? "found" : thinking ? "thinking" : "idle"} sky={sky} />
           </div>
         )}
 
         {/* Right: the pick */}
-        {main && (
+        {main && !thinking && (
           <section className="flex min-h-0 flex-1 flex-col" aria-label="Spotly's pick">
             {/* The scroll box is rounded like the card, so when you scroll the card is cut off with
                 soft round corners instead of a hard straight line. No scrollbar: it sat on top of the photo.
                 You still scroll with the wheel, trackpad or finger. */}
-            <div className={`min-h-0 flex-1 overflow-y-auto rounded-[28px] pb-2 [scrollbar-width:none] transition-opacity ${thinking ? "opacity-50" : ""}`}>
+            <div className="scene-card-in min-h-0 flex-1 overflow-y-auto rounded-[28px] pb-2 [scrollbar-width:none]">
               {/* Phones: Spotly's last line above the card (on wide screens it's in the conversation).
                   Centered and kept away from the sides, so the box's round corners don't cut it. */}
               <p className="mb-3 px-6 pt-1 text-center font-medium lg:hidden">
-                {thinking ? "Looking for another place..." : lastMessage?.role === "assistant" && lastMessage.text}
+                {lastMessage?.role === "assistant" && lastMessage.text}
               </p>
               <PlacePick
                 place={main.place}

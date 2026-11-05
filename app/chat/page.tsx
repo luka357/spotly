@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { ChatScreen } from "@/components/ChatScreen";
 import { WeatherChip } from "@/components/WeatherChip";
+import { getWeather } from "@/lib/weather";
 
 // /chat?q=<message from Home>, or /chat?talk=1 (the talk button on Home: start recording right away)
 export default function ChatPage({ searchParams }: PageProps<"/chat">) {
@@ -16,7 +17,19 @@ async function Chat({ searchParams }: Pick<PageProps<"/chat">, "searchParams">) 
   const { q, talk } = await searchParams;
   const message = typeof q === "string" ? q.trim().slice(0, 500) : "";
 
+  // The waiting scene's window: real day/night and weather (null if Open-Meteo is down: the scene uses the clock)
+  const weather = await getWeather();
+  const sky = { isDay: weather?.isDay ?? null, kind: weather?.kind ?? null };
+
   // `key`: a new message from Home starts a fresh conversation (React forgets the old state).
   // The weather chip is a server component, so it's made here and handed to the client screen.
-  return <ChatScreen key={message} initialMessage={message || undefined} startTalking={talk === "1"} weather={<WeatherChip variant="chat" />} />;
+  return (
+    <ChatScreen
+      key={message}
+      initialMessage={message || undefined}
+      startTalking={talk === "1"}
+      weather={<WeatherChip variant="chat" />}
+      sky={sky}
+    />
+  );
 }
