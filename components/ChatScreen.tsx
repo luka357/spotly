@@ -169,11 +169,23 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
   // (The ref stops React's development mode from sending it twice.)
   const sentInitial = useRef(false);
   useEffect(() => {
-    if (sentInitial.current) return;
+    if (!initialMessage || sentInitial.current) return;
     sentInitial.current = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sending the first message is what this effect is for
-    if (initialMessage) send(initialMessage);
-    else if (startTalking) talk();
+    send(initialMessage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on open
+  }, []);
+
+  // The talk button on Home (/chat?talk=1): start listening when the page opens.
+  // In development React runs this twice (start, clean up, start again) to catch bugs:
+  // the clean-up stops the microphone quietly, so the second start listens normally.
+  useEffect(() => {
+    if (!startTalking || initialMessage) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- starting the microphone is what this effect is for
+    talk();
+    return () => {
+      captions.cancel();
+      recorder.cancel();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on open
   }, []);
 

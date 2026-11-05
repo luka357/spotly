@@ -48,7 +48,8 @@ export type CaptionsHandlers = {
 export function useLiveCaptions() {
   const [listening, setListening] = useState(false);
   const [text, setText] = useState(""); // what has been heard so far, updated live
-  const finishRef = useRef<(() => void) | null>(null);
+  const finishRef = useRef<(() => void) | null>(null); // stop and send what we have
+  const cancelRef = useRef<(() => void) | null>(null); // stop quietly, send nothing (leaving the page)
 
   const supported = useCallback(() => getRecognition() !== null, []);
 
@@ -68,17 +69,19 @@ export function useLiveCaptions() {
     const noSpeechTimer = setTimeout(() => finish(), NO_SPEECH_MS);
     const maxTimer = setTimeout(() => finish(), MAX_LISTENING_MS);
 
-    function finish(failReason?: string) {
+    // quiet: stop without telling anyone (the page is closing), not "the user is done"
+    function finish(failReason?: string, quiet = false) {
       if (finished) return;
       finished = true;
       clearTimeout(quietTimer);
       clearTimeout(noSpeechTimer);
       clearTimeout(maxTimer);
-      finishRef.current = null;
+      finishRef.current = cancelRef.current = null;
       recognition.onresult = recognition.onerror = recognition.onend = null;
       recognition.abort();
       setListening(false);
       setText("");
+      if (quiet) return;
       if (failReason) onFail(failReason);
       else onDone(heard.trim() || null);
     }
@@ -100,6 +103,7 @@ export function useLiveCaptions() {
     recognition.onend = () => finish();
 
     finishRef.current = () => finish();
+    cancelRef.current = () => finish(undefined, true);
     setText("");
     setListening(true);
     try {
@@ -112,10 +116,13 @@ export function useLiveCaptions() {
   /** The user tapped the button again: send what we have right away. */
   const stop = useCallback(() => finishRef.current?.(), []);
 
-  // Leaving the page while listening: stop the microphone
-  useEffect(() => () => finishRef.current?.(), []);
+  /** Stops listening without sending anything. */
+  const cancel = useCallback(() => cancelRef.current?.(), []);
 
-  return { listening, text, supported, start, stop };
+  // Leaving the page while listening: stop the microphone, quietly
+  useEffect(() => () => cancelRef.current?.(), []);
+
+  return { listening, text, supported, start, stop, cancel };
 }
 
 /** The microphone's language from what the user typed or said last: Georgian letters → Georgian. */

@@ -80,18 +80,19 @@ export function useRecorder() {
     });
   }, []);
 
-  // Leaving the page while recording: let go of the microphone
-  useEffect(() => {
-    return () => {
-      const recorder = recorderRef.current;
-      if (recorder?.state === "recording") {
-        finishRef.current = () => {};
-        recorder.stop();
-      }
-    };
+  /** Stops recording without sending anything (e.g. leaving the page). */
+  const cancel = useCallback(() => {
+    const recorder = recorderRef.current;
+    if (recorder?.state === "recording") {
+      finishRef.current = () => {}; // nobody waits for this recording
+      recorder.stop();
+    }
   }, []);
 
-  return { state, start, stop };
+  // Leaving the page while recording: let go of the microphone
+  useEffect(() => cancel, [cancel]);
+
+  return { state, start, stop, cancel };
 }
 
 /**
