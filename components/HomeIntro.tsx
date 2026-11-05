@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import Form from "next/form";
-import Link from "next/link";
 import { connection } from "next/server";
 import { ArrowRightIcon, MicIcon } from "./icons";
+import { TalkLink } from "./TalkLink";
 
 // The top of Home: a random question as the headline, and the input below it, whose hint answers
 // that question (Luka, 2026-11-06). The conversation starts on the first screen.
@@ -75,13 +75,10 @@ function IntroContent({ intro }: { intro: (typeof INTROS)[number] }) {
           className="min-w-0 flex-1 truncate bg-transparent text-base outline-none placeholder:text-muted sm:text-lg"
         />
         {/* On wide screens the talk button sits inside the input. It opens the chat already listening. */}
-        <Link
-          href="/chat?talk=1"
-          aria-label="Talk to Spotly"
-          className="hidden size-[52px] shrink-0 place-items-center rounded-full bg-accent text-ink transition hover:brightness-95 sm:grid"
+        <TalkLink className="hidden size-[52px] shrink-0 place-items-center rounded-full bg-accent text-ink transition hover:brightness-95 sm:grid"
         >
           <MicIcon className="size-5" />
-        </Link>
+        </TalkLink>
         <button
           type="submit"
           aria-label="Send"

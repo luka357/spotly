@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Suggestions } from "@/components/Suggestions";
 import { HomeIntro } from "@/components/HomeIntro";
@@ -6,6 +5,7 @@ import { TimeOfDay } from "@/components/TimeOfDay";
 import { Wordmark } from "@/components/Wordmark";
 import { WeatherChip } from "@/components/WeatherChip";
 import { MicIcon } from "@/components/icons";
+import { TalkLink } from "@/components/TalkLink";
 
 
 // Layout notes:
@@ -43,13 +43,10 @@ export default function Home() {
 
         {/* On phones the big talk button sits at the bottom, within thumb reach. */}
         <div className="flex flex-col items-center gap-1.5 sm:hidden">
-          <Link
-            href="/chat?talk=1"
-            aria-label="Talk to Spotly"
-            className="grid size-[76px] place-items-center rounded-full bg-accent text-ink ring-8 ring-accent/15 transition active:scale-95 short:size-14 short:ring-4"
+          <TalkLink className="grid size-[76px] place-items-center rounded-full bg-accent text-ink ring-8 ring-accent/15 transition active:scale-95 short:size-14 short:ring-4"
           >
             <MicIcon className="size-7 short:size-6" />
-          </Link>
+          </TalkLink>
           <span className="mt-1 text-sm font-medium text-muted short:hidden">Tap to talk</span>
         </div>
       </main>

@@ -190,3 +190,11 @@ test("today's free limit used up: a clear message, in the microphone's language 
   });
   assert.match(voice.reply, /უფასო/);
 });
+
+test("a question: if the AI also asks it in the lead-in, the lead-in is replaced, so it isn't said twice", async () => {
+  const question = { text: "ვისთან ერთად?", options: ["მეგობრებთან", "მარტო"] };
+  const doubled = await turn([{ role: "user", text: "სად წავიდე?" }], fakeAi({ reply: "ვისთან ერთად მიდიხარ?", mainPick: null, followUpQuestion: question }).ask);
+  assert.equal(doubled.reply, "კარგი.");
+  const fine = await turn(hello, fakeAi({ reply: "Nice, a date!", mainPick: null, followUpQuestion: { text: "Calm or lively?", options: ["Calm", "Lively"] } }).ask);
+  assert.equal(fine.reply, "Nice, a date!");
+});

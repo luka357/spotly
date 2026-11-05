@@ -65,6 +65,8 @@ const STEPS = [
   "Picking the best spot...",
 ];
 
+const SLOW_AFTER_MS = 10_000;
+
 // Where the dot hops while thinking (the keyframes in globals.css use the same points)
 const HOPS: [number, number][] = [
   [168, 312], [234, 286], [300, 318], [366, 280], [432, 300], [497, 268], [562, 312], [616, 284], [668, 306],
@@ -99,10 +101,16 @@ export function WaitingScene({ stage, sky, compact = false, forcePart }: ScenePr
   }, [sky.isDay, sky.sunrise, sky.sunset]);
 
   const [step, setStep] = useState(0);
+  const [slow, setSlow] = useState(false); // waiting long: say so, so nobody thinks it's stuck
   useEffect(() => {
     if (stage !== "thinking") return;
     const timer = setInterval(() => setStep((s) => (s + 1) % STEPS.length), 2_200);
-    return () => clearInterval(timer);
+    const slowTimer = setTimeout(() => setSlow(true), SLOW_AFTER_MS);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(slowTimer);
+      setSlow(false);
+    };
   }, [stage]);
 
   const rain = sky.kind === "rain" || sky.kind === "storm";
@@ -113,7 +121,7 @@ export function WaitingScene({ stage, sky, compact = false, forcePart }: ScenePr
   const p: Palette = { ...PALETTES[part], ...(overcast ? OVERCAST[part] : {}) };
   const night = part === "night";
   const towerLit = night || part === "sunset";
-  const caption = stage === "found" ? "Found it" : STEPS[step];
+  const caption = stage === "found" ? "Found it" : slow ? "Taking longer than usual..." : STEPS[step];
 
   return (
     <div
