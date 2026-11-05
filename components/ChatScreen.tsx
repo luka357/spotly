@@ -62,6 +62,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   // `audio`: a recording (fallback). It shows as "Voice message" until Spotly says what it heard.
   async function send(text: string, { showAnother = false, audio, voice = false }: SendOptions = {}) {
     speaker.unlock(); // we're inside a tap: allow the spoken answer to play later (iPhone)
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); // phones: the keyboard folds away
     const spoke = voice || Boolean(audio);
     if (text && !showAnother) setVoiceLanguage(languageOf(text));
     const conversation: ChatMessage[] = [...messages, { role: "user", text: audio ? "" : text, voice: spoke }];
@@ -229,6 +230,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
 
   const lastMessage = messages[messages.length - 1];
   const [main, ...alternatives] = pick ?? [];
+  const showCard = Boolean(main) && !thinking; // while Spotly looks for another place, the scene takes the card's place
+  const sceneStage = found ? "found" : thinking ? "thinking" : "idle";
   // Short: on phones the box also holds the language switch and the talk button
   const placeholder = pick ? "Not quite? Why..." : messages.length ? "Or type it..." : "Where to?";
 
@@ -242,9 +245,9 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           On phones, once there's a pick, the messages hide and `order-last` moves this
           section (now just the input) below the card. One input on the page, in two places.
         */}
-        <section className={`flex min-h-0 flex-col ${pick ? "order-last mt-3 lg:order-none lg:mt-0" : "flex-1"}`}>
+        <section className={`flex min-h-0 flex-col ${showCard ? "order-last mt-3 lg:order-none lg:mt-0" : "flex-1"}`}>
           {/* -mr-3 pr-3: the scrollbar gets its own strip next to the messages instead of covering them */}
-          <div className={`-mr-3 min-h-0 flex-1 flex-col overflow-y-auto pr-3 [scrollbar-gutter:stable] [scrollbar-width:thin] ${pick ? "hidden lg:flex" : "flex"}`}>
+          <div className={`-mr-3 min-h-0 flex-1 flex-col overflow-y-auto pr-3 [scrollbar-gutter:stable] [scrollbar-width:thin] ${showCard ? "hidden lg:flex" : "flex"}`}>
             {/* mt-auto pushes messages to the bottom on phones (like a chat app); wide screens start at the top */}
             <div className="mt-auto lg:mt-0">
               {messages.length === 0 && !thinking ? (
@@ -255,7 +258,18 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
               <div ref={endRef} />
             </div>
           </div>
-          <div className={pick ? "lg:mt-4" : "mt-4"}>
+          {/* Phones: the waiting scene is the reward for waiting, not a part of the page (Luka, 2026-11-06).
+              It unfolds under the last messages while Spotly thinks, where the card will appear, and folds
+              away if Spotly asks a question instead. While you talk, nothing covers the conversation. */}
+          <div
+            className={`shrink-0 overflow-hidden transition-[height,margin,opacity] duration-500 ease-out lg:hidden ${
+              thinking ? "mt-3 h-[min(46dvh,380px)] opacity-100" : "h-0 opacity-0"
+            }`}
+            onTransitionEnd={() => endRef.current?.scrollIntoView({ block: "end" })}
+          >
+            <WaitingScene stage={sceneStage} sky={sky} compact />
+          </div>
+          <div className={showCard ? "lg:mt-4" : "mt-4"}>
             <ChatInput
               placeholder={transcribing ? "Writing it down..." : placeholder}
               disabled={thinking || transcribing}
@@ -269,17 +283,16 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           </div>
         </section>
 
-        {/* The waiting scene, where the card goes: a window onto Tbilisi. Shown until there's a pick, and
-            again while Spotly looks for another one. Phones (mobile first, Luka + Guja 2026-11-06): on top,
-            a fixed height, so the conversation and the input below always have room. Wide screens: the right side. */}
+        {/* Wide screens: the window onto Tbilisi sits where the card goes, until there's a pick
+            (and again while Spotly looks for another one). */}
         {(!main || thinking) && (
-          <div className="order-first mb-3 flex h-[min(40dvh,340px)] flex-none lg:order-none lg:mb-0 lg:h-auto lg:min-h-0 lg:flex-1">
-            <WaitingScene stage={found ? "found" : thinking ? "thinking" : "idle"} sky={sky} />
+          <div className="hidden min-h-0 flex-1 lg:flex">
+            <WaitingScene stage={sceneStage} sky={sky} />
           </div>
         )}
 
         {/* Right: the pick */}
-        {main && !thinking && (
+        {showCard && (
           <section className="flex min-h-0 flex-1 flex-col" aria-label="Spotly's pick">
             {/* The scroll box is rounded like the card, so when you scroll the card is cut off with
                 soft round corners instead of a hard straight line. No scrollbar: it sat on top of the photo.
