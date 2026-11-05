@@ -74,3 +74,8 @@ test("goodToKnow is kept (trimmed), and is empty when missing", () => {
   const without = parseAiAnswer({ ...base, mainPick: { placeId: "cafe", why: "Nice." } }, ids);
   assert.equal(without?.mainPick?.goodToKnow, "");
 });
+
+test("voice: 'heard' is kept (trimmed), missing → empty", () => {
+  assert.equal(parseAiAnswer(answer({ heard: "  სად წავიდე?  " }), ours)?.heard, "სად წავიდე?");
+  assert.equal(parseAiAnswer(answer(), ours)?.heard, "");
+});

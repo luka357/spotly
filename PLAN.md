@@ -68,10 +68,10 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [ ] Later: prices for the 15 places without one (8 parks, BNKR, billiards, tennis, padel). Left as unknown for now (2026-11-03)
 
 ## 5. Voice
-- [ ] Talk button records audio (MediaRecorder), sends it to Gemini
-- [ ] Spotly reads its reply aloud (browser `speechSynthesis`), with a mute option
+- [x] Talk button records audio (MediaRecorder), sends it to Gemini (it hears it in the same call, max 30 s)
+- [x] Spotly reads its reply aloud with Gemini TTS (`/api/speak`; browsers have no Georgian voice), with a mute option
 - [ ] Works in Chrome; check Safari on iPhone
-- [ ] Check: does Gemini understand spoken Georgian? Is there a Georgian browser voice? If not, Georgian voice → v2
+- [x] Check: Gemini understands spoken Georgian; no Georgian browser voice, so Gemini TTS speaks it
 
 ## 6. Ship
 - [ ] Delete the temporary `/preview` pages

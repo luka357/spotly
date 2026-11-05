@@ -68,14 +68,14 @@ export default function Home() {
               placeholder="Calm place with a view, me and a friend..."
               className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted sm:text-lg"
             />
-            {/* On wide screens the talk button sits inside the input. */}
-            <button
-              type="button"
+            {/* On wide screens the talk button sits inside the input. It opens the chat already listening. */}
+            <Link
+              href="/chat?talk=1"
               aria-label="Talk to Spotly"
               className="hidden size-[52px] shrink-0 place-items-center rounded-full bg-accent text-ink transition hover:brightness-95 sm:grid"
             >
               <MicIcon className="size-5" />
-            </button>
+            </Link>
             <button
               type="submit"
               aria-label="Send"
@@ -104,13 +104,13 @@ export default function Home() {
 
         {/* On phones the big talk button sits at the bottom, within thumb reach. */}
         <div className="flex flex-col items-center gap-1.5 sm:hidden">
-          <button
-            type="button"
+          <Link
+            href="/chat?talk=1"
             aria-label="Talk to Spotly"
             className="grid size-[88px] place-items-center rounded-full bg-accent text-ink ring-[10px] ring-accent/15 transition active:scale-95"
           >
             <MicIcon className="size-8" />
-          </button>
+          </Link>
           <span className="text-sm font-medium text-muted">Tap to talk</span>
         </div>
       </main>

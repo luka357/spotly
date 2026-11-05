@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRightIcon, MicIcon } from "./icons";
+import { ArrowRightIcon, MicIcon, StopIcon } from "./icons";
 
 type Props = {
   placeholder?: string;
   disabled?: boolean; // while Spotly is thinking
+  recording?: boolean; // the microphone is on: the talk button becomes "stop and send"
   onSend: (text: string) => void;
+  onTalk?: () => void; // the talk button: start recording, or stop and send
 };
 
 // The text box at the bottom of the conversation.
 // Empty box: the talk button (section 5 makes it record). Once you type: a send button.
-export function ChatInput({ placeholder = "Not quite? Tell me why...", disabled = false, onSend }: Props) {
+export function ChatInput({ placeholder = "Not quite? Tell me why...", disabled = false, recording = false, onSend, onTalk }: Props) {
   const [text, setText] = useState("");
   const hasText = text.trim() !== "";
 
@@ -36,12 +38,13 @@ export function ChatInput({ placeholder = "Not quite? Tell me why...", disabled 
         type="text"
         maxLength={500}
         autoComplete="off"
-        placeholder={placeholder}
+        placeholder={recording ? "Listening... tap the button when you're done" : placeholder}
+        disabled={recording}
         value={text}
         onChange={(event) => setText(event.target.value)}
         className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
       />
-      {hasText ? (
+      {hasText && !recording ? (
         <button
           type="submit"
           disabled={disabled}
@@ -53,10 +56,14 @@ export function ChatInput({ placeholder = "Not quite? Tell me why...", disabled 
       ) : (
         <button
           type="button"
-          aria-label="Talk to Spotly"
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-card transition hover:opacity-85 lg:bg-accent lg:text-ink"
+          onClick={onTalk}
+          disabled={disabled}
+          aria-label={recording ? "Stop and send" : "Talk to Spotly"}
+          className={`grid size-11 shrink-0 place-items-center rounded-full transition hover:opacity-85 disabled:opacity-40 ${
+            recording ? "animate-pulse bg-accent text-ink ring-4 ring-accent/25" : "bg-ink text-card lg:bg-accent lg:text-ink"
+          }`}
         >
-          <MicIcon className="size-5" />
+          {recording ? <StopIcon className="size-5" /> : <MicIcon className="size-5" />}
         </button>
       )}
     </form>

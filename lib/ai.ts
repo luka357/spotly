@@ -13,7 +13,11 @@ import type { Preferences } from "./rules.ts";
 
 // ---------- What goes in and what comes out ----------
 
-export type AiMessage = { role: "user" | "assistant"; text: string };
+/** A voice recording from the browser: base64 bytes and their type (e.g. "audio/webm"). */
+export type AudioClip = { mimeType: string; data: string };
+
+// `audio`: the user spoke instead of typing (only ever on the latest message). Gemini listens to it directly.
+export type AiMessage = { role: "user" | "assistant"; text: string; audio?: AudioClip };
 
 /** One place the AI may choose, with its "open now" status already worked out by our code. */
 export type AiCandidate = { place: Place; openStatus: OpenStatus | null; warnings?: string[] };
@@ -22,13 +26,14 @@ export type AiInput = {
   messages: AiMessage[]; // the conversation so far, oldest first; the last one is the user's
   candidates: AiCandidate[]; // the ONLY places the AI may pick from
   questionsLeft: number; // 0 → the AI must pick now
-  languageText: string; // the user's own latest words, to guess the reply language from
+  languageText: string; // the user's own latest words, to guess the reply language from ("" for a voice message)
   timeText: string; // e.g. "Sunday 21:40 (evening)"
   weatherText: string | null; // e.g. "14°C, rainy", or null if unknown
 };
 
 /** The AI's answer after we checked it. Anything that didn't fit the shape was thrown away. */
 export type AiAnswer = {
+  heard: string; // a voice message: what the user said, written out ("" if typed, or if it couldn't be understood)
   offTopic: boolean;
   preferences: Omit<Preferences, "excludeIds">;
   followUpQuestion: { text: string; options: string[] } | null;
@@ -88,7 +93,7 @@ async function callGemini(model: string, apiKey: string, input: AiInput): Promis
     // Gemini calls the assistant "model"
     contents: input.messages.map((m) => ({
       role: m.role === "user" ? "user" : "model",
-      parts: [{ text: m.text }],
+      parts: m.audio ? [{ inlineData: { mimeType: m.audio.mimeType, data: m.audio.data } }] : [{ text: m.text }],
     })),
     generationConfig: {
       responseMimeType: "application/json",
@@ -134,7 +139,8 @@ async function callGemini(model: string, apiKey: string, input: AiInput): Promis
 // ---------- The prompt ----------
 
 function buildSystemPrompt(input: AiInput): string {
-  const language = guessLanguage(input.languageText);
+  const isVoice = Boolean(input.messages[input.messages.length - 1]?.audio);
+  const language = isVoice ? "the language the user speaks in the voice message" : guessLanguage(input.languageText);
   const placeList = input.candidates.map(describeCandidate).join("\n");
   const questionRule =
     input.questionsLeft > 0
@@ -143,6 +149,12 @@ function buildSystemPrompt(input: AiInput): string {
 
   return `You are Spotly, a friendly local who helps young people in Tbilisi, Georgia decide where to go right now.
 You only help with that. If the latest message is not about going somewhere in Tbilisi (homework, code, politics, anything else), set offTopic to true, write one short friendly sentence in "reply" that steers back to finding a place, and set followUpQuestion and mainPick to null.
+
+VOICE: ${
+    isVoice
+      ? `the latest message is a voice recording. First write in "heard" exactly what the user said, in the language they spoke (Georgian in Georgian letters), then answer it like a typed message. If it's silent, noise or you really can't understand it, set "heard" to "", mainPick and followUpQuestion to null, and in "reply" ask them kindly to say it again.`
+      : `the latest message is typed, so "heard" is "".`
+  }
 
 LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" first, then reply, why, difference, the question and its options in ${language}. Being in Tbilisi is not a reason to switch to Georgian. Keep place names exactly as written in the list.
 
@@ -202,7 +214,8 @@ function describePrice(place: Place): string {
 const ANSWER_SCHEMA = {
   type: "object",
   properties: {
-    userLanguage: { type: "string" }, // first, so the AI decides the language before writing anything
+    heard: { type: "string" }, // first: for a voice message, the AI writes down what it heard before anything else
+    userLanguage: { type: "string" }, // then the language, before writing anything
     offTopic: { type: "boolean" },
     preferences: {
       type: "object",
@@ -248,7 +261,7 @@ const ANSWER_SCHEMA = {
     },
     reply: { type: "string" },
   },
-  required: ["userLanguage", "offTopic", "preferences", "followUpQuestion", "mainPick", "alternatives", "reply"],
+  required: ["heard", "userLanguage", "offTopic", "preferences", "followUpQuestion", "mainPick", "alternatives", "reply"],
 };
 
 // ---------- Checking the answer ----------
@@ -305,7 +318,8 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
     }
   }
 
-  return { offTopic: raw.offTopic, preferences, followUpQuestion, mainPick, alternatives, reply: raw.reply.trim() };
+  const heard = typeof raw.heard === "string" ? raw.heard.trim().slice(0, 500) : "";
+  return { heard, offTopic: raw.offTopic, preferences, followUpQuestion, mainPick, alternatives, reply: raw.reply.trim() };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -315,4 +329,47 @@ function isObject(value: unknown): value is Record<string, unknown> {
 /** The value if it's one of the allowed strings, otherwise undefined ("unknown", "any", junk). */
 function oneOf<T extends string>(value: unknown, allowed: readonly T[]): T | undefined {
   return allowed.includes(value as T) ? (value as T) : undefined;
+}
+
+// ---------- Voice: Spotly reads its answer aloud ----------
+
+// Gemini text-to-speech. It speaks Georgian (the browser's own voices don't, on most computers and phones).
+// Checked 2026-11-05: these models use the newer "interactions" endpoint and return a WAV file.
+const SPEECH_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"];
+const SPEECH_VOICE = "Kore";
+const SPEECH_TIMEOUT_MS = 20_000;
+
+/** Turns text into speech. Returns the WAV bytes, or null if it didn't work (then Spotly just stays quiet). */
+export async function speak(text: string): Promise<ArrayBuffer | null> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  for (const model of SPEECH_MODELS) {
+    try {
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          model,
+          input: [{ type: "user_input", content: [{ type: "text", text }] }],
+          response_format: { type: "audio" },
+          generation_config: { speech_config: [{ voice: SPEECH_VOICE }] },
+        }),
+        signal: AbortSignal.timeout(SPEECH_TIMEOUT_MS),
+      });
+      if (!response.ok) {
+        console.warn(`[ai] ${model}: HTTP ${response.status}`);
+        continue;
+      }
+      const data = await response.json();
+      // The audio is base64 inside one of the "steps" of the answer
+      const steps: { content?: { data?: string }[] }[] = Array.isArray(data?.steps) ? data.steps : [];
+      const audio = steps.flatMap((step) => step.content ?? []).find((c) => typeof c.data === "string")?.data;
+      if (audio) return new Uint8Array(Buffer.from(audio, "base64")).buffer;
+      console.warn(`[ai] ${model}: no audio in the answer`);
+    } catch (error) {
+      console.warn(`[ai] ${model}:`, error instanceof Error ? error.message : error);
+    }
+  }
+  return null;
 }

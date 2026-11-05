@@ -1,7 +1,9 @@
+import { MicIcon } from "./icons";
+
 // One message in the conversation.
 // Spotly's messages can end with a follow-up question and quick-reply options.
 export type ChatMessage =
-  | { role: "user"; text: string }
+  | { role: "user"; text: string; voice?: boolean } // voice: spoken; text is what Spotly heard ("" until then)
   | { role: "assistant"; text: string; question?: string; options?: string[] };
 
 type Props = {
@@ -18,7 +20,7 @@ export function Messages({ messages, thinking = false, onOption }: Props) {
         return (
           <li key={i}>
             {message.role === "user" ? (
-              <UserBubble text={message.text} />
+              <UserBubble text={message.text} voice={message.voice} />
             ) : (
               <AssistantMessage
                 text={message.text}
@@ -40,10 +42,12 @@ export function Messages({ messages, thinking = false, onOption }: Props) {
   );
 }
 
-function UserBubble({ text }: { text: string }) {
+function UserBubble({ text, voice = false }: { text: string; voice?: boolean }) {
   return (
     <p className="ml-auto w-fit max-w-[85%] rounded-[20px] rounded-br-md bg-ink px-4 py-3 leading-snug text-card">
-      {text}
+      {/* A spoken message: a small mic, then what Spotly heard (or "Voice message" while it listens) */}
+      {voice && <MicIcon className="mr-1.5 inline size-4 align-[-2px] opacity-70" />}
+      {text || (voice ? <span className="opacity-70">Voice message</span> : null)}
     </p>
   );
 }

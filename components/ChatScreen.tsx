@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import type { AudioClip } from "@/lib/ai";
 import type { OpenStatus } from "@/lib/hours";
 import type { Place } from "@/lib/places";
 import { SHOW_ANOTHER_MESSAGE, type ChatReply } from "@/lib/chat";
@@ -11,7 +12,8 @@ import { Footer } from "./Footer";
 import { Messages, type ChatMessage } from "./Messages";
 import { PlacePick } from "./PlaceCard";
 import { Wordmark } from "./Wordmark";
-import { ArrowLeftIcon, SpeakerIcon } from "./icons";
+import { ArrowLeftIcon, SpeakerIcon, SpeakerOffIcon } from "./icons";
+import { useRecorder, useSpeaker } from "./voice";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
 // and "how it differs" for an alternative (`isAlternative`, also after it's tapped and becomes the big card).
@@ -26,6 +28,7 @@ type Shown = {
 
 type Props = {
   initialMessage?: string; // the message typed on Home (/chat?q=...), sent right away
+  startTalking?: boolean; // the talk button on Home (/chat?talk=1): start recording right away
   weather: ReactNode; // <WeatherChip variant="chat" />, rendered on the server and passed in
 };
 
@@ -35,7 +38,7 @@ type Props = {
 // - Phones (below `lg`, 1024px): one thing at a time. Before a pick: the messages.
 //   After a pick: Spotly's last line + the place card + alternatives.
 // - Wide screens (`lg:`): conversation on the left, the pick on the right.
-export function ChatScreen({ initialMessage, weather }: Props) {
+export function ChatScreen({ initialMessage, startTalking = false, weather }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   // The current pick: [main, alternative, alternative]
   const [pick, setPick] = useState<Shown[] | null>(null);
@@ -43,9 +46,13 @@ export function ChatScreen({ initialMessage, weather }: Props) {
   const [forTwo, setForTwo] = useState(false); // a date: prices for two
   const [shownIds, setShownIds] = useState<string[]>([]); // every place shown so far
   const [thinking, setThinking] = useState(false);
+  const recorder = useRecorder();
+  const speaker = useSpeaker();
 
-  async function send(text: string, { showAnother = false } = {}) {
-    const conversation: ChatMessage[] = [...messages, { role: "user", text }];
+  // `audio`: a voice message. It shows as "Voice message" until Spotly says what it heard.
+  async function send(text: string, { showAnother = false, audio }: { showAnother?: boolean; audio?: AudioClip } = {}) {
+    speaker.unlock(); // we're inside a tap: allow the spoken answer to play later (iPhone)
+    const conversation: ChatMessage[] = [...messages, audio ? { role: "user", text: "", voice: true } : { role: "user", text }];
     setMessages(conversation);
     setThinking(true);
 
@@ -55,11 +62,15 @@ export function ChatScreen({ initialMessage, weather }: Props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: conversation.map((m) => ({
-            role: m.role,
-            text: m.text,
-            question: m.role === "assistant" ? m.question : undefined,
-          })),
+          messages: conversation
+            // Older voice messages Spotly couldn't understand have no text: leave them out
+            .filter((m, i) => m.text || i === conversation.length - 1)
+            .map((m, i, list) => ({
+              role: m.role,
+              text: m.text,
+              question: m.role === "assistant" ? m.question : undefined,
+              audio: i === list.length - 1 ? audio : undefined, // only the newest message
+            })),
           // "Show another": don't suggest anything we've already shown
           excludeIds: showAnother ? shownIds : [],
         }),
@@ -69,10 +80,14 @@ export function ChatScreen({ initialMessage, weather }: Props) {
       data = { reply: "I can't reach the server. Check your internet and try again." };
     }
 
+    // A voice message: replace "Voice message" with what Spotly heard
+    const shown = audio && data.heard ? [...conversation.slice(0, -1), { role: "user" as const, text: data.heard, voice: true }] : conversation;
     setMessages([
-      ...conversation,
+      ...shown,
       { role: "assistant", text: data.reply, question: data.question?.text, options: data.question?.options },
     ]);
+    // Spotly says its answer aloud: the reply line, then the question or why this place
+    speaker.say([data.reply, data.question?.text ?? data.pick?.main.why].filter(Boolean).join(" "));
 
     if (data.pick) {
       const { main, alternatives } = data.pick;
@@ -90,6 +105,24 @@ export function ChatScreen({ initialMessage, weather }: Props) {
     setThinking(false);
   }
 
+  // The talk button: first tap starts recording, second tap sends it. After 30 s it sends by itself.
+  async function talk() {
+    if (recorder.state === "recording") {
+      const clip = await recorder.stop();
+      if (clip) send("", { audio: clip });
+      return;
+    }
+    speaker.unlock(); // stop talking while the user speaks (and unlock sound for the answer on iPhones)
+    try {
+      await recorder.start((clip) => clip && send("", { audio: clip }));
+    } catch {
+      setMessages((list) => [
+        ...list,
+        { role: "assistant", text: "I can't use your microphone. Allow it in the browser settings, or just type." },
+      ]);
+    }
+  }
+
   // Tapping an alternative swaps it with the main pick.
   function choose(placeId: string) {
     if (!pick) return;
@@ -104,9 +137,11 @@ export function ChatScreen({ initialMessage, weather }: Props) {
   // (The ref stops React's development mode from sending it twice.)
   const sentInitial = useRef(false);
   useEffect(() => {
-    if (!initialMessage || sentInitial.current) return;
+    if (sentInitial.current) return;
     sentInitial.current = true;
-    send(initialMessage);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sending the first message is what this effect is for
+    if (initialMessage) send(initialMessage);
+    else if (startTalking) talk();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on open
   }, []);
 
@@ -122,7 +157,7 @@ export function ChatScreen({ initialMessage, weather }: Props) {
 
   return (
     <div className="mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-4 pt-5 sm:px-8 lg:pt-6">
-      <ChatHeader hasPick={Boolean(pick)} weather={weather} />
+      <ChatHeader hasPick={Boolean(pick)} weather={weather} muted={speaker.muted} onToggleMute={speaker.toggleMute} />
 
       <div className="mt-5 flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[340px_1fr] lg:gap-8">
         {/*
@@ -143,7 +178,13 @@ export function ChatScreen({ initialMessage, weather }: Props) {
             </div>
           </div>
           <div className={pick ? "lg:mt-4" : "mt-4"}>
-            <ChatInput placeholder={placeholder} disabled={thinking} onSend={(text) => send(text)} />
+            <ChatInput
+              placeholder={placeholder}
+              disabled={thinking}
+              recording={recorder.state === "recording"}
+              onSend={(text) => send(text)}
+              onTalk={talk}
+            />
           </div>
         </section>
 
@@ -192,7 +233,9 @@ export function ChatScreen({ initialMessage, weather }: Props) {
   );
 }
 
-function ChatHeader({ hasPick, weather }: { hasPick: boolean; weather: ReactNode }) {
+type HeaderProps = { hasPick: boolean; weather: ReactNode; muted: boolean; onToggleMute: () => void };
+
+function ChatHeader({ hasPick, weather, muted, onToggleMute }: HeaderProps) {
   return (
     <header className="grid grid-cols-[1fr_auto_1fr] items-center lg:flex lg:justify-between">
       {/* Phones: back button left, logo in the middle */}
@@ -207,16 +250,17 @@ function ChatHeader({ hasPick, weather }: { hasPick: boolean; weather: ReactNode
       <Wordmark />
 
       <div className="flex items-center justify-end gap-2">
-        {/* Phones: after a pick, the mute button replaces the weather (section 5 makes it work). */}
-        {hasPick ? (
-          <button
-            type="button"
-            aria-label="Mute Spotly's voice"
-            className="grid size-11 place-items-center rounded-full border border-line bg-card lg:hidden"
-          >
-            <SpeakerIcon className="size-5" />
-          </button>
-        ) : null}
+        {/* Spotly's voice on/off. Phones: it replaces the weather once there's a pick. Wide screens: always. */}
+        <button
+          type="button"
+          onClick={onToggleMute}
+          aria-label="Spotly's voice"
+          aria-pressed={!muted}
+          title={muted ? "Turn Spotly's voice on" : "Mute Spotly's voice"}
+          className={`size-11 place-items-center rounded-full border border-line bg-card transition hover:bg-chip ${hasPick ? "grid" : "hidden lg:grid"}`}
+        >
+          {muted ? <SpeakerOffIcon className="size-5 text-muted" /> : <SpeakerIcon className="size-5" />}
+        </button>
         <span className={hasPick ? "hidden lg:block" : undefined}>{weather}</span>
         <Link
           href="/"

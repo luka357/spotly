@@ -40,6 +40,10 @@ const TEXTS = {
     en: "That's everything that fits and is open right now. Tell me what else could work for you?",
     ka: "ამ წუთას ესაა ყველაფერი, რაც შენს მოთხოვნას ერგება და ღიაა. მითხარი, სხვა რა გამოგადგებოდა?",
   },
+  didntHear: {
+    en: "Sorry, I didn't catch that. Could you say it again?",
+    ka: "ბოდიში, ვერ გავიგე. კიდევ ერთხელ მეტყვი?",
+  },
   offTopic: {
     en: "I can only help you find a place in Tbilisi. Where to?",
     ka: "მე მხოლოდ თბილისში ადგილის პოვნაში დაგეხმარები. სად წავიდეთ?",

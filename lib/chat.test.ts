@@ -17,6 +17,7 @@ const now = new Date("2026-11-06T15:00+04:00");
 const hello: TurnMessage[] = [{ role: "user", text: "Somewhere for a date" }];
 
 const baseAnswer: AiAnswer = {
+  heard: "",
   offTopic: false,
   preferences: { occasion: "date" },
   followUpQuestion: null,
@@ -160,4 +161,21 @@ test("Spotly's own texts (AI busy) follow the user's language", async () => {
   assert.match(ka.reply, /[Ⴀ-ჿ]/);
   const en = await turn(hello, busy);
   assert.match(en.reply, /overloaded/);
+});
+
+test("voice message: the audio goes to the AI, what it heard comes back; not understood → ask again, no pick", async () => {
+  const audio = { mimeType: "audio/webm", data: "AAAA" };
+  const voice: TurnMessage[] = [{ role: "user", text: "", audio }];
+
+  const heardIt = fakeAi({ heard: "სად წავიდე პაემანზე?" });
+  const result = await turn(voice, heardIt.ask);
+  assert.equal(result.heard, "სად წავიდე პაემანზე?");
+  assert.ok(result.pick);
+  assert.deepEqual(heardIt.calls[0].messages[0].audio, audio);
+  assert.equal(heardIt.calls[0].languageText, ""); // the AI hears the language itself
+
+  const unclear = await turn(voice, fakeAi({ heard: "", reply: "" }).ask);
+  assert.equal(unclear.heard, "");
+  assert.equal(unclear.pick, undefined);
+  assert.match(unclear.reply, /didn't catch/);
 });
