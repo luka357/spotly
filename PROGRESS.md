@@ -5,8 +5,8 @@ Newest entry at the top.
 ## 2026-11-06 — iPhone polish and two-way talk
 
 **Done**
-- Phones: Home fits one screen and the page itself never scrolls or bounces (`.one-screen`, globals.css); the messages
-  and the place card still scroll inside. Input hints answer the random headline; chips and hints are short.
+- Phones: Home fits one screen; the messages and the place card scroll inside. Locking the page (overflow hidden) was
+  tried and removed: on phones it also kills pull-to-refresh. Input hints answer the random headline; chips are short.
 - Voice on iPhone: a recording becomes text first (`/api/transcribe`) and sends as a normal message. No live words
   while speaking in Georgian there: Gemini Live gave none either, and got more words wrong.
 - Georgian question with an English text in the answer → the next model tries (`answersInWrongLanguage`).

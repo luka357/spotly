@@ -30,17 +30,6 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Phones: Home and the chat are one screen, so the page itself never moves (Luka, 2026-11-06).
-   iPhones let a page bounce under your finger even when everything fits; this stops that too.
-   Only the parts meant to scroll (the messages, the place card) still do, inside. */
-@media (max-width: 639px) {
-  html:has(.one-screen),
-  html:has(.one-screen) body {
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
-}
-
 /* ---------- Waiting scene (components/WaitingScene.tsx) ---------- */
 
 /* Life in the view: stars twinkle, the river shines, tea steams, the TV tower's lights and beacon blink,
