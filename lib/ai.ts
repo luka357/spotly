@@ -78,6 +78,7 @@ export async function askAi(input: AiInput): Promise<AiResult> {
   const candidateIds = new Set(input.candidates.map((c) => c.place.id));
   let sawBusy = false;
   let sawLimit = false;
+  let wrongLanguageAnswer: AiAnswer | null = null;
 
   const startedAt = Date.now();
   // Models that aren't resting first. If all of them are resting, try them all anyway.
@@ -98,11 +99,36 @@ export async function askAi(input: AiInput): Promise<AiResult> {
     if (result.status === "error") continue;
 
     const answer = parseAiAnswer(result.json, candidateIds);
-    if (answer) return { ok: true, answer };
+    if (answer) {
+      if (!answersInWrongLanguage(answer, input)) return { ok: true, answer };
+      // Georgian question, English text: try the next model. If none does better, this answer still beats none.
+      console.warn(`[ai] ${model} answered a Georgian message in another language`);
+      wrongLanguageAnswer ??= answer;
+      continue;
+    }
     console.error(`[ai] ${model} returned JSON in the wrong shape, discarded`);
   }
 
+  if (wrongLanguageAnswer) return { ok: true, answer: wrongLanguageAnswer };
   return { ok: false, reason: sawBusy ? "busy" : sawLimit ? "limit" : "error" };
+}
+
+const hasGeorgian = (text: string) => /[\u10A0-\u10FF]/.test(text);
+
+/**
+ * The user wrote or spoke Georgian, but a text in the answer has no Georgian at all
+ * (the models sometimes copy the English facts into "why"). Exported for tests.
+ */
+export function answersInWrongLanguage(answer: AiAnswer, input: Pick<AiInput, "languageText">): boolean {
+  if (!hasGeorgian(input.languageText || answer.heard)) return false;
+  const texts = [
+    answer.reply,
+    answer.mainPick?.why,
+    answer.mainPick?.goodToKnow,
+    answer.followUpQuestion?.text,
+    ...answer.alternatives.map((a) => a.difference),
+  ];
+  return texts.some((text) => text && !hasGeorgian(text));
 }
 
 // ---------- Gemini ----------
@@ -186,7 +212,7 @@ VOICE: ${
       : `the latest message is typed, so "heard" is "".`
   }
 
-LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" first, then reply, why, difference, the question and its options in ${language}. Being in Tbilisi is not a reason to switch to Georgian. Keep place names exactly as written in the list.
+LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" first, then reply, why, difference, the question and its options in ${language}. Every one of these texts must be in ${language}, including "why" and "difference", even though the place facts below are in English: translate them. Being in Tbilisi is not a reason to switch to Georgian. Keep place names exactly as written in the list.
 
 RIGHT NOW: ${input.timeText}. Weather: ${input.weatherText ?? "unknown"}.
 
@@ -359,6 +385,45 @@ function isObject(value: unknown): value is Record<string, unknown> {
 /** The value if it's one of the allowed strings, otherwise undefined ("unknown", "any", junk). */
 function oneOf<T extends string>(value: unknown, allowed: readonly T[]): T | undefined {
   return allowed.includes(value as T) ? (value as T) : undefined;
+}
+
+// ---------- Voice: a recording into text ----------
+
+// Tested on real Georgian speech, 2026-11-05: 3.1-flash-lite was the fastest and got every word right on a short
+// sentence (1.4 s). The Live API gave no words while speaking, and got more of them wrong.
+const TRANSCRIBE_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash"];
+const TRANSCRIBE_TIMEOUT_MS = 8_000;
+const TRANSCRIBE_PROMPT =
+  "Write exactly what the speaker says, word for word, in the language they speak (Georgian in Georgian letters). Only their words, nothing else. If nobody is speaking, write nothing.";
+
+/** What the user said ("" if nothing), or null if no model could do it. */
+export async function transcribe(audio: AudioClip): Promise<string | null> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  for (const model of TRANSCRIBE_MODELS) {
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: TRANSCRIBE_PROMPT }] },
+          contents: [{ role: "user", parts: [{ inlineData: { mimeType: audio.mimeType, data: audio.data } }] }],
+        }),
+        signal: AbortSignal.timeout(TRANSCRIBE_TIMEOUT_MS),
+      });
+      if (!response.ok) {
+        console.warn(`[ai] ${model} (transcribe): HTTP ${response.status}`);
+        continue;
+      }
+      const data = await response.json();
+      const parts: { text?: string }[] = data?.candidates?.[0]?.content?.parts ?? [];
+      return parts.map((p) => p.text ?? "").join("").trim().slice(0, 500);
+    } catch (error) {
+      console.warn(`[ai] ${model} (transcribe):`, error instanceof Error ? error.message : error);
+    }
+  }
+  return null;
 }
 
 // ---------- Voice: Spotly reads its answer aloud ----------
