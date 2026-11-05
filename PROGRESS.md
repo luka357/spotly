@@ -14,6 +14,7 @@ Newest entry at the top.
 - Waiting scene: on phones it only unfolds while Spotly thinks (closer to the tower, no frame, small caption); no typing
   dots beside it. Soft edges tried and reverted: the rounded card looks cleaner.
 - Moon/sun next to the time on Home; no dead "No more for now" button.
+- Opening animation: the parts of Home rise in softly one after another, the logo's dot lands last (under 1 s, CSS).
 
 **Next step**
 - Luka shows the scene to the supervisor (keep or remove). Dark mode (Device / Dark / Light). Then the shorter

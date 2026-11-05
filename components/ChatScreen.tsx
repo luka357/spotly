@@ -266,7 +266,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   const placeholder = pick ? "Not quite? Why..." : messages.length ? "Or type it..." : "Where to?";
 
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-4 pt-5 sm:px-8 lg:pt-6">
+    <div className="intro-fade mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-4 pt-5 sm:px-8 lg:pt-6">
       <ChatHeader hasPick={Boolean(pick)} weather={weather} muted={speaker.muted} onToggleMute={speaker.toggleMute} />
 
       <div className="mt-5 flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[340px_1fr] lg:gap-8">

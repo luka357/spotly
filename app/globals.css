@@ -30,6 +30,23 @@ body {
   font-family: var(--font-sans);
 }
 
+/* ---------- Opening animation ---------- */
+
+/* Each part of Home rises in softly, one after another. Under a second, and you can use the page right away. */
+.intro-in { animation: intro-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes intro-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Near the bottom edge: no moving down, so the page never gets taller for a moment */
+.intro-fade { animation: intro-fade 0.6s ease-out both; }
+@keyframes intro-fade { from { opacity: 0; } }
+
+.intro-pop { animation: intro-pop 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+@keyframes intro-pop { from { opacity: 0; transform: scale(0.9); } }
+
+/* The logo's orange dot lands last, a small echo of the pin in the waiting scene */
+.intro-dot { animation: intro-dot 0.5s 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) both; }
+@keyframes intro-dot { from { opacity: 0; transform: translateY(-9px); } }
+
 /* ---------- Waiting scene (components/WaitingScene.tsx) ---------- */
 
 /* Life in the view: stars twinkle, the river shines, tea steams, the TV tower's lights and beacon blink,
@@ -108,6 +125,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [class*="ws-"],
   [class*="scene-"],
+  [class*="intro-"],
   .scene-card-in article > * {
     animation: none !important;
     transition: none !important;
