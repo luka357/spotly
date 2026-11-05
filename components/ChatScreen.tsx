@@ -210,7 +210,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
           section (now just the input) below the card. One input on the page, in two places.
         */}
         <section className={`flex min-h-0 flex-col ${pick ? "order-last mt-3 lg:order-none lg:mt-0" : "flex-1"}`}>
-          <div className={`min-h-0 flex-1 flex-col overflow-y-auto ${pick ? "hidden lg:flex" : "flex"}`}>
+          {/* -mr-3 pr-3: the scrollbar gets its own strip next to the messages instead of covering them */}
+          <div className={`-mr-3 min-h-0 flex-1 flex-col overflow-y-auto pr-3 [scrollbar-gutter:stable] [scrollbar-width:thin] ${pick ? "hidden lg:flex" : "flex"}`}>
             {/* mt-auto pushes messages to the bottom on phones (like a chat app); wide screens start at the top */}
             <div className="mt-auto lg:mt-0">
               {messages.length === 0 && !thinking ? (
