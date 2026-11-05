@@ -34,8 +34,8 @@ async function WeatherChipContent({ variant }: { variant: Variant }) {
   }
 
   return (
-    <span className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-card px-3.5 text-sm font-medium">
-      <WeatherIcon weather={weather} />
+    // No icon on Home: the sun or moon sits next to the time of day instead (components/TimeOfDay.tsx)
+    <span className="inline-flex h-9 items-center rounded-full border border-line bg-card px-3.5 text-sm font-medium">
       {weather.temperature}° {weather.label} · Tbilisi
     </span>
   );
