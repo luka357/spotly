@@ -49,6 +49,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   const [forTwo, setForTwo] = useState(false); // a date: prices for two
   const [shownIds, setShownIds] = useState<string[]>([]); // every place shown so far
   const [thinking, setThinking] = useState(false);
+  const [transcribing, setTranscribing] = useState(false); // a recording is being turned into text
   const [found, setFound] = useState(false); // the waiting scene's short ending: Spotly found a place
   const captions = useLiveCaptions(); // speech → text live, in the browser
   const recorder = useRecorder(); // fallback: record the audio and let Gemini listen
@@ -133,7 +134,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     if (captions.listening) return captions.stop();
     if (recorder.state === "recording") {
       const clip = await recorder.stop();
-      if (clip) send("", { audio: clip });
+      if (clip) sendRecording(clip);
       return;
     }
     speaker.unlock(); // stop talking while the user speaks (and unlock sound for the answer on iPhones)
@@ -148,12 +149,34 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     try {
       // Stopped by itself (the user stopped talking, or 30 s): send it. Nothing was said: say so.
       await recorder.start((clip) => {
-        if (clip) send("", { audio: clip });
+        if (clip) sendRecording(clip);
         else addSpotlyLine("I didn't hear anything. Tap the mic and try again.");
       });
     } catch {
       micBlocked();
     }
+  }
+
+  // A recording (no live captions here, like Georgian on an iPhone): turn it into text first, so it
+  // shows and sends like any other message. Only if that fails, Gemini listens to the audio in the chat call.
+  async function sendRecording(clip: AudioClip) {
+    speaker.unlock(); // inside the tap: allow the spoken answer to play later (iPhone)
+    setTranscribing(true);
+    let text: string | null = null;
+    try {
+      const response = await fetch("/api/transcribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ audio: clip }),
+      });
+      if (response.ok) text = (await response.json()).text;
+    } catch {
+      // No internet or the server is busy: the fallback below
+    }
+    setTranscribing(false);
+    if (text === null) send("", { audio: clip });
+    else if (text) send(text, { voice: true });
+    else addSpotlyLine("I didn't hear anything. Tap the mic and try again.");
   }
 
   function micBlocked() {
@@ -190,7 +213,6 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   // the clean-up stops the microphone quietly, so the second start listens normally.
   useEffect(() => {
     if (!startTalking || initialMessage) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- starting the microphone is what this effect is for
     talk();
     return () => {
       captions.cancel();
@@ -235,8 +257,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           </div>
           <div className={pick ? "lg:mt-4" : "mt-4"}>
             <ChatInput
-              placeholder={placeholder}
-              disabled={thinking}
+              placeholder={transcribing ? "Writing it down..." : placeholder}
+              disabled={thinking || transcribing}
               recording={captions.listening || recorder.state === "recording"}
               liveText={captions.text}
               voiceLanguage={voiceLanguage}
