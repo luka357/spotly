@@ -38,7 +38,7 @@ export function ChatInput({ placeholder = "Not quite? Tell me why...", disabled 
         type="text"
         maxLength={500}
         autoComplete="off"
-        placeholder={recording ? "Listening... tap the button when you're done" : placeholder}
+        placeholder={recording ? "Listening... I'll send it when you stop" : placeholder}
         disabled={recording}
         value={text}
         onChange={(event) => setText(event.target.value)}

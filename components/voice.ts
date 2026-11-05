@@ -10,6 +10,12 @@ import type { AudioClip } from "@/lib/ai";
 const MAX_RECORDING_MS = 30_000; // stop by itself after 30 seconds
 const MIN_RECORDING_BYTES = 1_000; // shorter than this is an accidental tap, not speech
 
+// End of speech: once the user has talked, this much quiet means "I'm done" → send by itself.
+const SILENCE_AFTER_SPEECH_MS = 1_500;
+const NO_SPEECH_MS = 8_000; // nothing said at all for this long → stop, send nothing
+const MIN_SPEECH_MS = 250; // loud for at least this long = real talking (not a cough or a click)
+const CALIBRATE_MS = 300; // the first moment: measure the room's background noise
+
 // The first type the browser can record. Chrome and Firefox: webm/ogg; Safari (iPhone): mp4.
 const RECORDING_TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
 
@@ -21,6 +27,7 @@ export function useRecorder() {
   const chunksRef = useRef<Blob[]>([]);
   const finishRef = useRef<((clip: AudioClip | null) => void) | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const discardRef = useRef(false); // nobody talked: throw the recording away
   // Called with the recording when it stops by itself (after 30 s)
   const onAutoStopRef = useRef<((clip: AudioClip | null) => void) | null>(null);
 
@@ -30,6 +37,7 @@ export function useRecorder() {
     const mimeType = RECORDING_TYPES.find((type) => MediaRecorder.isTypeSupported(type));
     const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
     chunksRef.current = [];
+    discardRef.current = false;
     onAutoStopRef.current = onAutoStop;
 
     recorder.ondataavailable = (event) => {
@@ -40,7 +48,7 @@ export function useRecorder() {
       if (timerRef.current) clearTimeout(timerRef.current);
       setState("idle");
       const blob = new Blob(chunksRef.current, { type: recorder.mimeType || mimeType || "audio/webm" });
-      const clip = blob.size < MIN_RECORDING_BYTES ? null : { mimeType: blob.type, data: await toBase64(blob) };
+      const clip = discardRef.current || blob.size < MIN_RECORDING_BYTES ? null : { mimeType: blob.type, data: await toBase64(blob) };
       // Stopped by the user → stop() is waiting for it; stopped by the timer → onAutoStop gets it
       const finish = finishRef.current ?? onAutoStopRef.current;
       finishRef.current = null;
@@ -53,6 +61,13 @@ export function useRecorder() {
     timerRef.current = setTimeout(() => {
       if (recorder.state === "recording") recorder.stop();
     }, MAX_RECORDING_MS);
+    // Listen to the volume and stop by itself when the user is done talking
+    const stopListening = await watchForEndOfSpeech(stream, (spoke) => {
+      if (recorder.state !== "recording") return;
+      discardRef.current = !spoke;
+      recorder.stop();
+    });
+    recorder.addEventListener("stop", stopListening);
   }, []);
 
   /** Stops recording and gives back the recording (null if it was too short). */
@@ -77,6 +92,74 @@ export function useRecorder() {
   }, []);
 
   return { state, start, stop };
+}
+
+/**
+ * Watches the microphone's volume. Calls `onDone(true)` after the user talked and then was quiet for
+ * a moment, or `onDone(false)` if nobody said anything. Returns a function that stops watching.
+ * If the browser won't let us measure (no Web Audio), it does nothing: the user taps to send instead.
+ */
+async function watchForEndOfSpeech(stream: MediaStream, onDone: (spoke: boolean) => void): Promise<() => void> {
+  let context: AudioContext;
+  try {
+    context = new AudioContext();
+    if (context.state === "suspended") await context.resume();
+    if (context.state !== "running") {
+      context.close();
+      return () => {};
+    }
+  } catch {
+    return () => {};
+  }
+
+  const analyser = context.createAnalyser();
+  analyser.fftSize = 1024;
+  context.createMediaStreamSource(stream).connect(analyser);
+  const samples = new Float32Array(analyser.fftSize);
+
+  const startedAt = performance.now();
+  let noise = 0; // the room's background loudness, measured at the start
+  let loudSince: number | null = null; // when the current loud stretch began
+  let spoke = false;
+  let quietSince = performance.now();
+
+  const timer = setInterval(() => {
+    // How loud is it right now? (RMS: the average size of the sound wave, 0 = silence)
+    analyser.getFloatTimeDomainData(samples);
+    let sum = 0;
+    for (const sample of samples) sum += sample * sample;
+    const level = Math.sqrt(sum / samples.length);
+    const now = performance.now();
+
+    if (now - startedAt < CALIBRATE_MS) {
+      noise = Math.max(noise, level);
+      return;
+    }
+    const isLoud = level > Math.max(0.015, noise * 2.5); // clearly louder than the room
+
+    if (isLoud) {
+      loudSince ??= now;
+      if (now - loudSince >= MIN_SPEECH_MS) spoke = true;
+      quietSince = now;
+    } else {
+      loudSince = null;
+      if (spoke && now - quietSince >= SILENCE_AFTER_SPEECH_MS) finish(true);
+      else if (!spoke && now - startedAt >= NO_SPEECH_MS) finish(false);
+    }
+  }, 50);
+
+  let finished = false;
+  function finish(didSpeak: boolean) {
+    if (finished) return;
+    stop();
+    onDone(didSpeak);
+  }
+  function stop() {
+    finished = true;
+    clearInterval(timer);
+    context.close().catch(() => {});
+  }
+  return stop;
 }
 
 function toBase64(blob: Blob): Promise<string> {

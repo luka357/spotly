@@ -105,7 +105,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
     setThinking(false);
   }
 
-  // The talk button: first tap starts recording, second tap sends it. After 30 s it sends by itself.
+  // The talk button: a tap starts recording. It sends by itself when the user stops talking
+  // (or after 30 s); tapping again sends it right away.
   async function talk() {
     if (recorder.state === "recording") {
       const clip = await recorder.stop();
@@ -114,7 +115,11 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
     }
     speaker.unlock(); // stop talking while the user speaks (and unlock sound for the answer on iPhones)
     try {
-      await recorder.start((clip) => clip && send("", { audio: clip }));
+      // Stopped by itself (the user stopped talking, or 30 s): send it. Nothing was said: say so.
+      await recorder.start((clip) => {
+        if (clip) send("", { audio: clip });
+        else setMessages((list) => [...list, { role: "assistant", text: "I didn't hear anything. Tap the mic and try again." }]);
+      });
     } catch {
       setMessages((list) => [
         ...list,
