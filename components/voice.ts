@@ -5,7 +5,7 @@ import type { AudioClip } from "@/lib/ai";
 
 // Voice in the browser, with what browsers already have (no library):
 // - useRecorder: the microphone → a short recording (MediaRecorder), sent to /api/chat
-// - useSpeaker: Spotly's answer → speech from /api/speak, played with an <audio> element
+// - useSpeaker: Spotly's answer → speech from /api/speak, played with one shared audio player
 
 const MAX_RECORDING_MS = 30_000; // stop by itself after 30 seconds
 const MIN_RECORDING_BYTES = 1_000; // shorter than this is an accidental tap, not speech
@@ -103,19 +103,17 @@ export function useRecorder() {
 async function watchForEndOfSpeech(stream: MediaStream, onDone: (spoke: boolean) => void): Promise<() => void> {
   let context: AudioContext;
   try {
-    context = new AudioContext();
+    context = sharedContext ??= new AudioContext();
     if (context.state === "suspended") await context.resume();
-    if (context.state !== "running") {
-      context.close();
-      return () => {};
-    }
+    if (context.state !== "running") return () => {};
   } catch {
     return () => {};
   }
 
   const analyser = context.createAnalyser();
   analyser.fftSize = 1024;
-  context.createMediaStreamSource(stream).connect(analyser);
+  const source = context.createMediaStreamSource(stream);
+  source.connect(analyser);
   const samples = new Float32Array(analyser.fftSize);
 
   const startedAt = performance.now();
@@ -158,7 +156,7 @@ async function watchForEndOfSpeech(stream: MediaStream, onDone: (spoke: boolean)
   function stop() {
     finished = true;
     clearInterval(timer);
-    context.close().catch(() => {});
+    source.disconnect();
   }
   return stop;
 }
@@ -181,10 +179,39 @@ const MUTED_KEY = "spotly-muted";
 const SILENCE =
   "data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
+// One audio player and one volume meter for the whole visit. iPhones only let them work after a tap;
+// once unlocked they stay unlocked, also on the next page and when Spotly opens the mic by itself.
+let sharedAudio: HTMLAudioElement | null = null;
+let sharedContext: AudioContext | null = null;
+
+function audio(): HTMLAudioElement {
+  sharedAudio ??= new Audio();
+  return sharedAudio;
+}
+
+/** Call during a tap: lets sound play and the volume meter work later, without another tap. */
+export function unlockSound() {
+  const element = audio();
+  element.src = SILENCE;
+  element.play().catch(() => {});
+  // Same for the browser's own voice (used for English if Gemini's voice limit is used up)
+  if ("speechSynthesis" in window) {
+    const silent = new SpeechSynthesisUtterance("");
+    silent.volume = 0;
+    speechSynthesis.speak(silent);
+  }
+  try {
+    sharedContext ??= new AudioContext();
+    sharedContext.resume().catch(() => {});
+  } catch {
+    // No Web Audio: the user taps to send instead
+  }
+}
+
 export function useSpeaker() {
   const [muted, setMuted] = useState(false);
   const [speaking, setSpeaking] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const endSpeechRef = useRef<(() => void) | null>(null); // ends the wait of the sentence being read
   const turnRef = useRef(0); // each answer gets a number; an older answer that arrives late stays quiet
 
   // Remember "muted" in this browser. Storage can be blocked (private mode), so it's only a nice extra.
@@ -198,34 +225,19 @@ export function useSpeaker() {
     if ("speechSynthesis" in window) speechSynthesis.getVoices();
   }, []);
 
-  function audio(): HTMLAudioElement {
-    if (!audioRef.current) {
-      audioRef.current = new Audio();
-      audioRef.current.onended = () => setSpeaking(false);
-    }
-    return audioRef.current;
-  }
-
   /** Stops talking right away (e.g. the user starts speaking or sends a new message). */
   const stop = useCallback(() => {
     turnRef.current++;
-    audioRef.current?.pause();
+    sharedAudio?.pause();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
+    endSpeechRef.current?.();
     setSpeaking(false);
   }, []);
 
-  /** Call during a tap (click / send): lets the answer play later on iPhones. */
+  /** Call during a tap (click / send): stops talking and lets the answer play later on iPhones. */
   const unlock = useCallback(() => {
     stop();
-    const element = audio();
-    element.src = SILENCE;
-    element.play().catch(() => {});
-    // Same for the browser's own voice (used for English): a silent, empty sentence during the tap
-    if ("speechSynthesis" in window) {
-      const silent = new SpeechSynthesisUtterance("");
-      silent.volume = 0;
-      speechSynthesis.speak(silent);
-    }
+    unlockSound();
   }, [stop]);
 
   /**
@@ -233,6 +245,7 @@ export function useSpeaker() {
    * Always Spotly's own voice first (Gemini "Kore" via /api/speak), so Georgian and English sound the same.
    * Gemini's free voice limit is small (~20 a day): when it's used up, English falls back to a female
    * browser voice; Georgian stays silent (browsers have no Georgian voice).
+   * The promise ends when Spotly has finished talking (or couldn't, or was stopped).
    */
   const say = useCallback(
     async (text: string) => {
@@ -247,7 +260,7 @@ export function useSpeaker() {
         });
         if (turn !== turnRef.current) return;
         if (!response.ok) {
-          if (!isGeorgian) sayWithBrowser(text, setSpeaking);
+          if (!isGeorgian) await sayWithBrowser(text, setSpeaking, endSpeechRef);
           return;
         }
         const url = URL.createObjectURL(await response.blob());
@@ -255,9 +268,16 @@ export function useSpeaker() {
         const element = audio();
         element.src = url;
         setSpeaking(true);
-        await element.play();
+        await new Promise<void>((resolve) => {
+          endSpeechRef.current = resolve;
+          element.onended = () => resolve();
+          element.onerror = () => resolve();
+          element.play().catch(() => resolve());
+        });
       } catch {
-        setSpeaking(false); // no sound (blocked, offline...): the text is on screen anyway
+        // No sound (blocked, offline...): the text is on screen anyway
+      } finally {
+        if (turn === turnRef.current) setSpeaking(false);
       }
     },
     [muted],
@@ -276,17 +296,20 @@ export function useSpeaker() {
 }
 
 /** The browser's built-in voice, for English answers. */
-function sayWithBrowser(text: string, setSpeaking: (speaking: boolean) => void) {
-  if (!("speechSynthesis" in window)) return;
+function sayWithBrowser(text: string, setSpeaking: (speaking: boolean) => void, endRef: { current: (() => void) | null }) {
+  if (!("speechSynthesis" in window)) return Promise.resolve();
   const sentence = new SpeechSynthesisUtterance(text);
   sentence.lang = "en-US";
   const voice = pickEnglishVoice();
   if (voice) sentence.voice = voice;
-  sentence.onend = () => setSpeaking(false);
-  sentence.onerror = () => setSpeaking(false);
   speechSynthesis.cancel();
   setSpeaking(true);
-  speechSynthesis.speak(sentence);
+  return new Promise<void>((resolve) => {
+    endRef.current = resolve;
+    sentence.onend = () => resolve();
+    sentence.onerror = () => resolve();
+    speechSynthesis.speak(sentence);
+  });
 }
 
 // Natural female English voices, closest to Spotly's own "Kore" voice first (Chrome, Mac, iPhone, Windows).

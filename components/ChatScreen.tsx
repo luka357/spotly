@@ -57,13 +57,22 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   // The language the microphone listens for. Follows the language the user types in; ქა/EN switches it.
   const [voiceLanguage, setVoiceLanguage] = useState<VoiceLanguage>("ka");
 
-  type SendOptions = { showAnother?: boolean; audio?: AudioClip; voice?: boolean };
+  // Two-way talk (Luka + Guja, 2026-11-06): once the user speaks, Spotly answers aloud, and after a question it
+  // opens the mic by itself, until there's a pick. Typing a message ends this.
+  const talkingRef = useRef(false);
+  const listenTurnRef = useRef(0); // a new message or tap cancels a mic that was about to open
+  const latest = useRef<{ talk: (options?: { auto?: boolean }) => void; muted: boolean }>({ talk: () => {}, muted: false });
+
+  type SendOptions = { showAnother?: boolean; audio?: AudioClip; voice?: boolean; keepTalking?: boolean };
   // `voice`: the user spoke (live captions turned it into `text`). Spotly then answers aloud too.
   // `audio`: a recording (fallback). It shows as "Voice message" until Spotly says what it heard.
-  async function send(text: string, { showAnother = false, audio, voice = false }: SendOptions = {}) {
+  // `keepTalking`: a chip or "Show another" isn't typing: if we were talking, Spotly keeps talking too.
+  async function send(text: string, { showAnother = false, audio, voice = false, keepTalking = false }: SendOptions = {}) {
     speaker.unlock(); // we're inside a tap: allow the spoken answer to play later (iPhone)
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); // phones: the keyboard folds away
     const spoke = voice || Boolean(audio);
+    talkingRef.current = spoke || (keepTalking && talkingRef.current);
+    const turn = ++listenTurnRef.current;
     if (text && !showAnother) setVoiceLanguage(languageOf(text));
     const conversation: ChatMessage[] = [...messages, { role: "user", text: audio ? "" : text, voice: spoke }];
     setMessages(conversation);
@@ -102,7 +111,16 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     ]);
     // The user spoke → Spotly answers aloud: the reply line, then the question or why this place.
     // (Typed messages get a typed answer only: that saves the small free voice limit for Georgian.)
-    if (spoke) speaker.say([data.reply, data.question?.text ?? data.pick?.main.why].filter(Boolean).join(" "));
+    if (talkingRef.current) {
+      speaker.say([data.reply, data.question?.text ?? data.pick?.main.why].filter(Boolean).join(" ")).then(() => {
+        // Spotly asked something and finished saying it: now it listens
+        if (data.question && turn === listenTurnRef.current && !latest.current.muted) {
+          setTimeout(() => {
+            if (turn === listenTurnRef.current) latest.current.talk({ auto: true });
+          }, 300);
+        }
+      });
+    }
 
     if (data.pick) {
       // The waiting scene's ending (under a second): the orange light, then the card
@@ -131,27 +149,34 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   // (or after 30 s), and tapping again sends right away.
   // First choice: live captions (words show while you talk). If the browser can't do that
   // (no support, or no Georgian), we record the audio and Gemini listens instead.
-  async function talk() {
+  // `auto`: Spotly opened the mic itself after a question. Then silence just closes it, with no message.
+  async function talk({ auto = false }: { auto?: boolean } = {}) {
+    if (auto && (captions.listening || recorder.state === "recording")) return;
+    if (!auto) listenTurnRef.current++;
     if (captions.listening) return captions.stop();
     if (recorder.state === "recording") {
       const clip = await recorder.stop();
-      if (clip) sendRecording(clip);
+      if (clip) sendRecording(clip, auto);
       return;
     }
     speaker.unlock(); // stop talking while the user speaks (and unlock sound for the answer on iPhones)
-    if (!captions.supported()) return startRecording();
+    if (!captions.supported()) return startRecording(auto);
     captions.start(voiceLanguage, {
-      onDone: (text) => (text ? send(text, { voice: true }) : addSpotlyLine("I didn't hear anything. Tap the mic and try again.")),
-      onFail: (reason) => (reason === "not-allowed" ? micBlocked() : startRecording()),
+      onDone: (text) => (text ? send(text, { voice: true }) : heardNothing(auto)),
+      onFail: (reason) => (reason === "not-allowed" ? micBlocked() : startRecording(auto)),
     });
   }
 
-  async function startRecording() {
+  function heardNothing(auto: boolean) {
+    if (!auto) addSpotlyLine("I didn't hear anything. Tap the mic and try again.");
+  }
+
+  async function startRecording(auto = false) {
     try {
       // Stopped by itself (the user stopped talking, or 30 s): send it. Nothing was said: say so.
       await recorder.start((clip) => {
-        if (clip) sendRecording(clip);
-        else addSpotlyLine("I didn't hear anything. Tap the mic and try again.");
+        if (clip) sendRecording(clip, auto);
+        else heardNothing(auto);
       });
     } catch {
       micBlocked();
@@ -160,7 +185,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
 
   // A recording (no live captions here, like Georgian on an iPhone): turn it into text first, so it
   // shows and sends like any other message. Only if that fails, Gemini listens to the audio in the chat call.
-  async function sendRecording(clip: AudioClip) {
+  async function sendRecording(clip: AudioClip, auto = false) {
     speaker.unlock(); // inside the tap: allow the spoken answer to play later (iPhone)
     setTranscribing(true);
     let text: string | null = null;
@@ -177,7 +202,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     setTranscribing(false);
     if (text === null) send("", { audio: clip });
     else if (text) send(text, { voice: true });
-    else addSpotlyLine("I didn't hear anything. Tap the mic and try again.");
+    else heardNothing(auto);
   }
 
   function micBlocked() {
@@ -188,6 +213,11 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   function addSpotlyLine(text: string) {
     setMessages((list) => [...list, { role: "assistant", text }]);
   }
+
+  // The newest talk() and mute setting, for the moment Spotly finishes talking (seconds after send() started)
+  useEffect(() => {
+    latest.current = { talk, muted: speaker.muted };
+  });
 
   // Tapping an alternative swaps it with the main pick.
   function choose(placeId: string) {
@@ -253,7 +283,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
               {messages.length === 0 && !thinking ? (
                 <p className="text-muted">Tell me your mood, your plans and who you&apos;re with.</p>
               ) : (
-                <Messages messages={messages} thinking={thinking} onOption={(option) => send(option)} />
+                <Messages messages={messages} thinking={thinking} onOption={(option) => send(option, { keepTalking: true })} />
               )}
               <div ref={endRef} />
             </div>
@@ -278,7 +308,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
               voiceLanguage={voiceLanguage}
               onToggleLanguage={() => setVoiceLanguage((l) => (l === "ka" ? "en" : "ka"))}
               onSend={(text) => send(text)}
-              onTalk={talk}
+              onTalk={() => talk()}
             />
           </div>
         </section>
@@ -314,7 +344,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
                 busy={thinking}
                 noMoreLeft={noMoreLeft}
                 forTwo={forTwo}
-                onShowAnother={() => send(SHOW_ANOTHER_MESSAGE, { showAnother: true })}
+                onShowAnother={() => send(SHOW_ANOTHER_MESSAGE, { showAnother: true, keepTalking: true })}
               />
               <Alternatives items={alternatives} onChoose={choose} noMoreLeft={noMoreLeft} />
             </div>

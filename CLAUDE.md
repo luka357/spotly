@@ -58,7 +58,7 @@ so Spotly can say which one inside fits the request best.
   minute. `gemini-2.5-*` is no longer available. One AI call per turn.
   Voice: live captions in the browser (Web Speech API). Where that can't work (Georgian on an iPhone), the recording
   becomes text first (`/api/transcribe`, 1-2 s) and goes on like a typed message; last resort: Gemini hears it in the chat call. Spotly answers aloud
-  only when the user spoke, always with Gemini TTS "Kore" (`/api/speak`, ~10/day per model); if that's used up,
+  once the user speaks (until they type), and after a question it opens the mic by itself (two-way talk), always with Gemini TTS "Kore" (`/api/speak`, ~10/day per model); if that's used up,
   English falls back to a female browser voice (never the Mac joke voices), Georgian stays silent.
 - Hosting: Vercel Hobby (free). The same `GEMINI_API_KEY` is set as an environment variable there.
 

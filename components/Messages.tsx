@@ -13,11 +13,12 @@ export type ChatMessage =
 
 type Props = {
   messages: ChatMessage[];
-  thinking?: boolean; // show "Spotly is typing" dots at the end
+  thinking?: boolean; // Spotly is working: quick replies wait
+  dots?: boolean; // show "Spotly is typing" dots at the end (off while the waiting scene shows it instead)
   onOption?: (option: string) => void; // a quick reply was tapped
 };
 
-export function Messages({ messages, thinking = false, onOption }: Props) {
+export function Messages({ messages, thinking = false, dots = false, onOption }: Props) {
   return (
     <ol className="flex flex-col gap-5" aria-label="Conversation">
       {messages.map((message, i) => {
@@ -38,7 +39,7 @@ export function Messages({ messages, thinking = false, onOption }: Props) {
           </li>
         );
       })}
-      {thinking && (
+      {thinking && dots && (
         <li>
           <Thinking />
         </li>

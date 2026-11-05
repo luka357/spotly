@@ -108,7 +108,9 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   if (answer.offTopic) return withHeard({ reply: answer.reply || say("offTopic", userText) });
 
   if (answer.followUpQuestion && questionsLeft > 0 && answer.followUpQuestion.options.length >= 2) {
-    return withHeard({ reply: answer.reply, question: answer.followUpQuestion });
+    // The lead-in must not ask anything itself: on screen and read aloud, the question would come twice
+    const leadIn = answer.reply.includes("?") ? say("leadIn", userText) : answer.reply;
+    return withHeard({ reply: leadIn, question: answer.followUpQuestion });
   }
 
   // 3. A pick, checked by our rules
