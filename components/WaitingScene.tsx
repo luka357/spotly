@@ -129,8 +129,8 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
             <stop offset="1" stopColor="#ffb85c" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={`${uid}-tower`}>
-            <stop offset="0" stopColor="#cfe6ff" stopOpacity="0.4" />
-            <stop offset="1" stopColor="#cfe6ff" stopOpacity="0" />
+            <stop offset="0" stopColor="#eef0ff" stopOpacity="0.28" />
+            <stop offset="1" stopColor="#eef0ff" stopOpacity="0" />
           </radialGradient>
           <mask id={`${uid}-moon`}>
             <rect x="560" y="52" width="80" height="80" fill="#fff" />
@@ -172,28 +172,15 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
             </g>
           )}
 
-          {/* Far: Mtatsminda ridge and the TV tower (softly lit in the evening and at night) */}
+          {/* Far: Mtatsminda ridge with the funicular station and the TV tower.
+              The tower as it really is: a wide lattice base with legs curving in, two platforms,
+              a thinner lattice shaft, a small top platform and a thin antenna. Softly lit white at night. */}
           <path fill={p.far} d="M330 236 C380 214 420 206 470 210 C520 214 560 196 610 192 C660 188 700 200 760 206 L760 330 L330 330Z" />
-          {towerLit && <ellipse cx="648" cy="150" rx="26" ry="70" fill={ref("tower")} opacity={night ? 1 : 0.5} />}
-          <g fill={p.far}>
-            <path d="M640 196 L646 104 L650 104 L656 196Z" />
-            <path d="M633 196 L643 150 L645 150 L637 196Z" />
-            <path d="M663 196 L653 150 L651 150 L659 196Z" />
-            <rect x="640" y="132" width="16" height="4" />
-            <rect x="642" y="118" width="12" height="3" />
-            <rect x="647" y="76" width="2" height="30" />
-          </g>
-          {towerLit && (
-            <g fill="#e6f2ff" opacity={night ? 0.75 : 0.4}>
-              {[110, 124, 138, 152, 166, 180].map((y, i) => (
-                <circle key={y} className="ws-towerlight" cx={648} cy={y} r="1.1" style={{ animationDelay: `${i * 0.25}s` }} />
-              ))}
-              <rect x="640" y="132" width="16" height="1.4" />
-              <path d="M635 195 L644 150" stroke="#e6f2ff" strokeWidth="0.8" />
-              <path d="M661 195 L652 150" stroke="#e6f2ff" strokeWidth="0.8" />
-            </g>
-          )}
-          <circle className="ws-beacon" cx="648" cy="76" r="2.4" fill="#ff4a3a" />
+          <rect x="598" y="186" width="30" height="7" rx="1" fill={p.mid} />
+          {towerLit && <rect x="600" y="188" width="26" height="2.4" rx="1" fill="#fff4d6" opacity={night ? 0.8 : 0.45} />}
+          {towerLit && <ellipse cx="648" cy="140" rx="30" ry="70" fill={ref("tower")} opacity={night ? 1 : 0.5} />}
+          <TvTower color={towerLit ? "#f1f3ff" : p.near} lit={towerLit} night={night} />
+          <circle className="ws-beacon" cx="648" cy="70" r="2.2" fill="#ff4a3a" />
 
           {/* Narikala: hill, fortress walls (floodlit at night) and Mother of Georgia */}
           <path fill={p.far} d="M0 250 C60 236 110 214 170 206 C220 200 260 212 300 228 C320 236 340 248 360 262 L360 330 L0 330Z" />
@@ -210,18 +197,23 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
             <path d="M281 206 L272 214 L271 212 L280 204Z" />
           </g>
 
-          {/* Sameba cathedral, gold dome */}
+          {/* An old town church with a Georgian conical dome, floodlit at night */}
           <path fill={p.mid} d="M360 262 C420 246 470 244 520 250 C560 254 600 262 640 270 L640 330 L360 330Z" />
+          {p.gold > 0 && <ellipse cx="509" cy="214" rx="30" ry="26" fill={ref("gold")} opacity={p.gold * 0.8} />}
           <g fill={p.mid}>
-            <rect x="488" y="218" width="40" height="34" />
-            <rect x="500" y="206" width="16" height="14" />
+            <rect x="490" y="228" width="38" height="30" />
+            <path d="M486 230 L509 218 L532 230Z" />
+            <rect x="502" y="204" width="14" height="22" />
+            <path d="M499 205 L509 184 L519 205Z" />
+            <rect x="508.2" y="176" width="1.6" height="9" />
+            <rect x="505.5" y="178.5" width="7" height="1.6" />
           </g>
-          {p.gold > 0 && <ellipse cx="508" cy="202" rx="36" ry="22" fill={ref("gold")} opacity={p.gold} />}
-          <g fill={p.gold > 0 ? "#ffb85c" : "#c9a45e"} opacity={p.gold > 0 ? p.gold : 0.8}>
-            <path d="M500 206 C500 192 516 192 516 206Z" />
-            <rect x="507" y="182" width="2" height="12" />
-            <rect x="504" y="186" width="8" height="2" />
-          </g>
+          {p.gold > 0 && (
+            <g fill="#ffcf8a" opacity={p.gold * 0.7}>
+              <rect x="505" y="209" width="2" height="7" rx="1" />
+              <rect x="511" y="209" width="2" height="7" rx="1" />
+            </g>
+          )}
 
           {/* Old town in the middle, with lit windows */}
           <path
@@ -244,16 +236,41 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
           <circle className="ws-chosen" cx="564" cy="316" r="34" fill={ref("accent")} />
           <rect className="ws-chosen" x="559" y="309" width="10" height="13" rx="2" fill={ACCENT} />
 
-          {/* The Mtkvari and the Bridge of Peace (lit at night) */}
-          <rect x="0" y="338" width="760" height="56" fill={p.river} />
-          <g stroke={p.shine} strokeWidth="1.4" strokeLinecap="round" opacity="0.7">
-            {[[40, 356, 96], [150, 370, 190], [520, 360, 580], [640, 376, 700], [250, 382, 300]].map(([x1, y, x2], i) => (
+          {/* The Mtkvari: water between two embankments, the city's lights reflected in it */}
+          <path fill={p.river} d="M0 342 C200 336 520 338 760 344 L760 398 L0 398Z" />
+          <path d="M0 342 C200 336 520 338 760 344" fill="none" stroke={p.shine} strokeWidth="1" opacity="0.35" />
+          {/* Reflections: short, broken streaks of warm light on the water */}
+          <g fill="#ffcf8a" opacity={p.win * 0.7}>
+            {CITY_WINDOWS.filter((_, i) => i % 2 === 0).map(([x], i) => (
+              <g key={x} className="ws-shine" style={{ animationDelay: `${(i * 0.45) % 2.4}s` }}>
+                <rect x={x - 1} y={350 + (i % 3) * 3} width="6" height="1.6" rx="0.8" />
+                <rect x={x} y={355 + (i % 3) * 3} width="4" height="1.4" rx="0.7" />
+                <rect x={x + 1} y={360 + (i % 3) * 3} width="3" height="1.2" rx="0.6" />
+              </g>
+            ))}
+          </g>
+          <g stroke={p.shine} strokeWidth="1.2" strokeLinecap="round" opacity="0.55">
+            {[[30, 362, 80], [130, 378, 176], [520, 366, 572], [640, 382, 694], [236, 388, 280], [470, 384, 500]].map(([x1, y, x2], i) => (
               <path key={i} className="ws-shine" d={`M${x1} ${y} H${x2}`} style={{ animationDelay: `${(i * 0.7) % 2}s` }} />
             ))}
           </g>
-          <g fill="none" stroke={p.bridge} strokeWidth="2.4" strokeLinecap="round">
-            <path d="M292 352 C306 336 320 336 334 350 C348 336 362 336 376 350 C390 336 404 336 418 350 C432 336 446 336 460 352" />
-            <path d="M292 356 H460" strokeWidth="1.6" opacity="0.7" />
+
+          {/* The Bridge of Peace: a footbridge with a long, wave-shaped glass roof, lit with small lights at night */}
+          <g>
+            <path d="M296 354 C350 348 410 348 458 352" fill="none" stroke={p.bridge} strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M336 351 V366 M418 350 V366" stroke={p.bridge} strokeWidth="2" opacity="0.6" />
+            <path
+              d="M296 352 C310 338 328 334 348 340 C370 347 392 330 414 330 C432 330 448 338 458 350 C440 346 420 345 400 345 C370 346 330 348 296 352Z"
+              fill={p.bridge}
+              fillOpacity={night ? 0.22 : 0.15}
+              stroke={p.bridge}
+              strokeWidth="1.4"
+            />
+            {night &&
+              [[306, 344], [322, 338], [340, 338], [358, 342], [376, 340], [394, 334], [412, 331], [430, 333], [446, 340]].map(([x, y], i) => (
+                <circle key={i} className="ws-towerlight" cx={x} cy={y} r="1.1" fill="#ffffff" style={{ animationDelay: `${i * 0.3}s` }} />
+              ))}
+            <path d="M300 372 C350 368 410 368 454 372" fill="none" stroke={p.bridge} strokeWidth="1.2" opacity="0.25" />
           </g>
 
           {/* Near: old balconied houses */}
@@ -339,6 +356,41 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
         </p>
       )}
     </div>
+  );
+}
+
+/** Tbilisi's TV tower on Mtatsminda, drawn as lattice lines. Lit: white lines with a soft glow. */
+function TvTower({ color, lit, night }: { color: string; lit: boolean; night: boolean }) {
+  // Left and right outer legs, inner legs, cross braces between the legs, platforms, the upper shaft, the antenna
+  const lines = [
+    "M630 194 C638 176 642 160 645 140", "M666 194 C658 176 654 160 651 140",
+    "M638 194 C642 178 644 162 646 140", "M658 194 C654 178 652 162 650 140",
+    "M630 194 L660 180 M666 194 L636 180", "M636 180 L656 166 M660 180 L640 166",
+    "M640 166 L653 152 M656 166 L643 152", "M643 152 L651 140 M653 152 L645 140",
+    "M645 140 L646.5 110 M651 140 L649.5 110", "M645.5 132 L650 120 M650.5 132 L646 120",
+    "M648 108 V68",
+  ];
+  return (
+    <g fill="none" stroke={color} strokeLinecap="round">
+      {lit && (
+        <g strokeWidth="3.2" opacity={night ? 0.18 : 0.1}>
+          {lines.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+      )}
+      <g strokeWidth="1.1" opacity={lit ? (night ? 0.85 : 0.55) : 1}>
+        {lines.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      {/* Platforms: a wide one low on the base, a smaller one higher, a little one at the top of the shaft */}
+      <g fill={color} stroke="none" opacity={lit ? (night ? 0.9 : 0.6) : 1}>
+        <rect x="634" y="170" width="28" height="3" rx="1" />
+        <rect x="640.5" y="146" width="15" height="2.6" rx="1" />
+        <rect x="644" y="107" width="8" height="3.4" rx="1" />
+      </g>
+    </g>
   );
 }
 
