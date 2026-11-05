@@ -207,7 +207,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
 
   const lastMessage = messages[messages.length - 1];
   const [main, ...alternatives] = pick ?? [];
-  const placeholder = pick ? "Not quite? Tell me why..." : messages.length ? "Or type your own answer..." : "Where to, right now?";
+  // Short: on phones the box also holds the language switch and the talk button
+  const placeholder = pick ? "Not quite? Why..." : messages.length ? "Or type it..." : "Where to?";
 
   return (
     <div className="mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-4 pt-5 sm:px-8 lg:pt-6">

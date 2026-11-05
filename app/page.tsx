@@ -1,13 +1,11 @@
-import { Suspense } from "react";
-import Form from "next/form";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Suggestions } from "@/components/Suggestions";
-import { DefaultHeadline, RandomHeadline } from "@/components/Headline";
+import { HomeIntro } from "@/components/HomeIntro";
 import { TimeOfDay } from "@/components/TimeOfDay";
 import { Wordmark } from "@/components/Wordmark";
 import { WeatherChip } from "@/components/WeatherChip";
-import { ArrowRightIcon, MicIcon } from "@/components/icons";
+import { MicIcon } from "@/components/icons";
 
 
 // Layout notes:
@@ -34,51 +32,8 @@ export default function Home() {
         <div className="flex flex-col sm:items-center">
           <TimeOfDay className="text-sm font-medium text-muted" />
 
-          <Suspense fallback={<DefaultHeadline />}>
-            <RandomHeadline />
-          </Suspense>
-
-          {/* Wide screens only: on phones the input's hint says the same, and the room goes to the chips */}
-          <p className="mt-3 hidden max-w-md text-lg leading-snug text-muted sm:block">
-            Tell me how you feel or what you need. I&apos;ll find the right place in Tbilisi.
-          </p>
-
-          {/*
-            <Form> from Next.js: on submit it opens /chat?q=<your message> without a full page reload.
-            The chat page then sends the message to Spotly.
-          */}
-          <Form
-            action="/chat"
-            className="mt-4 flex h-14 w-full sm:mt-7 sm:h-15 max-w-[720px] items-center gap-2 rounded-full border border-line bg-card pl-5 pr-2 shadow-soft sm:h-[70px] sm:pl-6 sm:pr-2.5">
-            <label htmlFor="message" className="sr-only">
-              Your mood, plans and who you&apos;re with
-            </label>
-            <input
-              id="message"
-              name="q"
-              type="text"
-              required
-              maxLength={500}
-              autoComplete="off"
-              placeholder="Calm place, me and a friend..."
-              className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted sm:text-lg"
-            />
-            {/* On wide screens the talk button sits inside the input. It opens the chat already listening. */}
-            <Link
-              href="/chat?talk=1"
-              aria-label="Talk to Spotly"
-              className="hidden size-[52px] shrink-0 place-items-center rounded-full bg-accent text-ink transition hover:brightness-95 sm:grid"
-            >
-              <MicIcon className="size-5" />
-            </Link>
-            <button
-              type="submit"
-              aria-label="Send"
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-card transition hover:opacity-85 sm:size-[52px]"
-            >
-              <ArrowRightIcon className="size-5" />
-            </button>
-          </Form>
+          {/* The headline and the input, whose hint answers the headline */}
+          <HomeIntro />
 
           {/* Chips that fit right now: time of day, weekend, weather (components/Suggestions.tsx) */}
           <Suggestions />
