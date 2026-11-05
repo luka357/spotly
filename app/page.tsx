@@ -2,21 +2,13 @@ import { Suspense } from "react";
 import Form from "next/form";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
+import { Suggestions } from "@/components/Suggestions";
 import { DefaultHeadline, RandomHeadline } from "@/components/Headline";
 import { TimeOfDay } from "@/components/TimeOfDay";
 import { Wordmark } from "@/components/Wordmark";
 import { WeatherChip } from "@/components/WeatherChip";
 import { ArrowRightIcon, MicIcon } from "@/components/icons";
 
-// Example prompts shown as chips under the input.
-// The same chips on phones and computers (Luka, 2026-11-03: phone and computer should match).
-const suggestions = [
-  { text: "Quiet spot to work" },
-  { text: "First date, nice view" },
-  { text: "Cheap date idea" }, // shows off that Spotly thinks about budget
-  { text: "Something fun with friends" },
-  { text: "Rainy day, somewhere cozy" },
-];
 
 // Layout notes:
 // - Tailwind classes without a prefix apply to phones first ("mobile-first").
@@ -85,19 +77,8 @@ export default function Home() {
             </button>
           </Form>
 
-          <ul className="mt-6 flex flex-wrap gap-2 sm:max-w-[620px] sm:justify-center sm:gap-2.5" aria-label="Suggestions">
-            {suggestions.map(({ text }) => (
-              <li key={text}>
-                {/* A chip is a ready-made message: it opens the chat with this text. */}
-                <Link
-                  href={`/chat?q=${encodeURIComponent(text)}`}
-                  className="flex h-11 items-center rounded-full border border-line bg-chip px-4 text-sm transition hover:bg-line sm:bg-transparent sm:text-base"
-                >
-                  {text}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* Chips that fit right now: time of day, weekend, weather (components/Suggestions.tsx) */}
+          <Suggestions />
         </div>
 
         <div aria-hidden="true" className="min-h-8 flex-[3]" />
