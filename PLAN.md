@@ -74,6 +74,14 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [ ] Check Safari on iPhone (after deploy: the mic needs https)
 - [x] Check: Gemini understands spoken Georgian; no Georgian browser voice, so Gemini TTS speaks it
 
+## 5b. Feel (Luka + supervisor Guja, 2026-11-05)
+- [x] Waiting scene: a window onto Tbilisi (real weather, day/night) where the card goes; lights blink while Spotly
+      looks, one turns orange when it finds the place, then the card. SVG + CSS, respects "reduce motion"
+- [x] Chat scrollbar no longer covers the messages
+- [ ] Shorter conversation: preference chips up front, max 1 question
+- [ ] Varied texts (no repeated lines)
+- [ ] Changeable options: the understood preferences as chips, tap to change the pick
+
 ## 6. Ship
 - [ ] Delete the temporary `/preview` pages
 - [ ] Recheck Google photos on the live site
