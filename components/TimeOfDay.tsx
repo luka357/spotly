@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { tbilisiTime } from "@/lib/hours";
+import { dayPart } from "@/lib/sky";
+import { getWeather } from "@/lib/weather";
+import { MoonIcon, SunIcon } from "./icons";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -13,7 +16,7 @@ export function partOfDay(minutes: number): string {
   return "night";
 }
 
-// "Saturday afternoon" on the Home screen, in Tbilisi time.
+// "Saturday afternoon" on the Home screen, in Tbilisi time, with a sun or a moon next to it.
 export function TimeOfDay({ className }: { className?: string }) {
   return (
     // Fallback keeps the line's height while the time is worked out (avoids a jump).
@@ -26,8 +29,13 @@ export function TimeOfDay({ className }: { className?: string }) {
 async function TimeOfDayText({ className }: { className?: string }) {
   await connection(); // the current time must be read per request, not at build time
   const { dayIndex, minutes } = tbilisiTime(new Date());
+  const weather = await getWeather();
+  // Dark outside (from today's real sunset and sunrise, if we have them) → moon
+  const dark = dayPart(minutes, weather?.sunrise ?? null, weather?.sunset ?? null) === "night";
+  const Icon = dark ? MoonIcon : SunIcon;
   return (
-    <p className={className}>
+    <p className={`flex items-center gap-1.5 ${className ?? ""}`}>
+      <Icon className="size-4" />
       {DAY_NAMES[dayIndex]} {partOfDay(minutes)}
     </p>
   );
