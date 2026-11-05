@@ -75,8 +75,9 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Check: Gemini understands spoken Georgian; no Georgian browser voice, so Gemini TTS speaks it
 
 ## 5b. Feel (Luka + supervisor Guja, 2026-11-05)
-- [x] Waiting scene: a window onto Tbilisi (real weather, day/night) where the card goes; lights blink while Spotly
-      looks, one turns orange when it finds the place, then the card. SVG + CSS, respects "reduce motion"
+- [x] Waiting scene v2 (designed on a Claude Design canvas, Luka approved): Tbilisi through a carved balcony window,
+      Spotly's dot hops over the city, a pin drops on the pick, the card rises in. Morning / day / sunset / night from
+      today's sunrise & sunset; clear, clouds, rain, snow, fog; TV tower softly lit. Preview: /preview/scene
 - [x] Chat scrollbar no longer covers the messages
 - [ ] Shorter conversation: preference chips up front, max 1 question
 - [ ] Varied texts (no repeated lines)
