@@ -48,6 +48,24 @@ const TEXTS = {
     en: "Got it.",
     ka: "კარგი.",
   },
+  micNothing: {
+    en: "I didn't hear anything. Tap the mic and try again.",
+    ka: "ვერაფერი გავიგე. დააჭირე მიკროფონს და თავიდან სცადე.",
+  },
+  // The browser (or the phone's settings) said no to the microphone
+  micBlocked: {
+    en: "Your microphone is blocked for this site. Allow it in your browser's site settings (and for the browser in your phone's settings), then try again. Or just type.",
+    ka: "მიკროფონი ამ საიტისთვის დაბლოკილია. დაუშვი ბრაუზერის საიტის პარამეტრებში (და ტელეფონის პარამეტრებში ამ ბრაუზერისთვის) და თავიდან სცადე. ან უბრალოდ დამიწერე.",
+  },
+  // Usually a browser inside another app (a link opened from Messenger or Instagram)
+  micNoBrowserSupport: {
+    en: "This browser can't use the microphone. Open this page in Safari or Chrome, or just type.",
+    ka: "ამ ბრაუზერში მიკროფონი არ მუშაობს. გახსენი გვერდი Safari-ში ან Chrome-ში, ან უბრალოდ დამიწერე.",
+  },
+  micNotWorking: {
+    en: "I couldn't start your microphone. Try again, or just type.",
+    ka: "მიკროფონი ვერ ჩავრთე. თავიდან სცადე, ან უბრალოდ დამიწერე.",
+  },
   didntHear: {
     en: "Sorry, I didn't catch that. Could you say it again?",
     ka: "ბოდიში, ვერ გავიგე. კიდევ ერთხელ მეტყვი?",
