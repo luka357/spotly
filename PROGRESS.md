@@ -2,6 +2,23 @@
 
 Newest entry at the top.
 
+## 2026-11-05 (late) — Live on Vercel; scene and Home chips
+
+**Done**
+- Live: https://spotly-bay.vercel.app (Vercel Hobby, every push to main redeploys). Checked on the live site: pages,
+  Tbilisi time, weather, chat in Georgian and English, speech, photos, no console errors.
+- Waiting scene: minimal view (only the real-shaped TV tower, softly lit white), morning/day/sunset/night from
+  today's sunrise and sunset, all weathers; the card rises in. On phones it shows on top from the start.
+- Home chips fit the moment: time, weekend, weather (`lib/suggestions.ts`).
+
+**Next step**
+- Luka tests on his iPhone (mic, sound, layout). Then the shorter conversation (chips up front, max 1 question,
+  varied texts, changeable options).
+
+**Open questions**
+- Answers took 20-38 s on the live site when Google was busy. Look at the model order if it stays slow.
+- `/preview` pages are still public: delete before showing it widely.
+
 ## 2026-11-05 — Voice (section 5) and free-tier fix
 
 **Done** (branch `feature/voice`)
