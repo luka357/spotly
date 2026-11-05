@@ -13,7 +13,11 @@ import type { Preferences } from "./rules.ts";
 
 // ---------- What goes in and what comes out ----------
 
-export type AiMessage = { role: "user" | "assistant"; text: string };
+/** A voice recording from the browser: base64 bytes and their type (e.g. "audio/webm"). */
+export type AudioClip = { mimeType: string; data: string };
+
+// `audio`: the user spoke instead of typing (only ever on the latest message). Gemini listens to it directly.
+export type AiMessage = { role: "user" | "assistant"; text: string; audio?: AudioClip };
 
 /** One place the AI may choose, with its "open now" status already worked out by our code. */
 export type AiCandidate = { place: Place; openStatus: OpenStatus | null; warnings?: string[] };
@@ -22,13 +26,14 @@ export type AiInput = {
   messages: AiMessage[]; // the conversation so far, oldest first; the last one is the user's
   candidates: AiCandidate[]; // the ONLY places the AI may pick from
   questionsLeft: number; // 0 → the AI must pick now
-  languageText: string; // the user's own latest words, to guess the reply language from
+  languageText: string; // the user's own latest words, to guess the reply language from ("" for a voice message)
   timeText: string; // e.g. "Sunday 21:40 (evening)"
   weatherText: string | null; // e.g. "14°C, rainy", or null if unknown
 };
 
 /** The AI's answer after we checked it. Anything that didn't fit the shape was thrown away. */
 export type AiAnswer = {
+  heard: string; // a voice message: what the user said, written out ("" if typed, or if it couldn't be understood)
   offTopic: boolean;
   preferences: Omit<Preferences, "excludeIds">;
   followUpQuestion: { text: string; options: string[] } | null;
@@ -39,14 +44,27 @@ export type AiAnswer = {
   reply: string;
 };
 
-export type AiResult = { ok: true; answer: AiAnswer } | { ok: false; reason: "busy" | "error" };
+// busy: Google is overloaded or we're over the per-minute limit (try again in a minute)
+// limit: every model's free requests for today are used up (they come back around noon Tbilisi time)
+export type AiResult = { ok: true; answer: AiAnswer } | { ok: false; reason: "busy" | "limit" | "error" };
 
 // ---------- Settings ----------
 
-// Tried in order: if the first one is overloaded or over the free limit, we try the next.
-// (Checked on our key on 2026-11-02: gemini-2.5-flash is no longer available.)
-const MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];
-const TIMEOUT_MS = 25_000; // give up on one model after 25 s
+// Tried in order: if one is overloaded or over its free limit, we try the next.
+// Each model has its OWN free daily limit (~20 a day for the flash models), so more models = more answers a day.
+// The fast lite model comes third: after two busy flash models, the user shouldn't wait any longer.
+// (Checked on our key on 2026-11-05: gemini-3.5-flash shares its limit with 3.6-flash;
+//  gemini-2.5-flash and 2.5-flash-lite are no longer available.)
+const MODELS = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.1-flash-lite"];
+const TIMEOUT_MS = 15_000; // give up on one model after 15 s (a normal answer takes 3–12 s)
+const TOTAL_TIME_MS = 45_000; // and on all of them after 45 s (the route may run 60 s on Vercel)
+const MIN_TIME_FOR_A_TRY_MS = 5_000; // less time left than this: don't start another model
+
+// A model that just failed is skipped for a while, so the next visitor doesn't wait for it again.
+// (Kept in the server's memory: on Vercel each server instance remembers on its own.)
+const REST_AFTER_BUSY_MS = 60_000; // overloaded / too slow: try it again in a minute
+const REST_AFTER_DAILY_LIMIT_MS = 30 * 60_000; // today's free requests used up: check again in 30 minutes
+const restingUntil = new Map<string, number>();
 
 // ---------- The main function ----------
 
@@ -59,11 +77,22 @@ export async function askAi(input: AiInput): Promise<AiResult> {
 
   const candidateIds = new Set(input.candidates.map((c) => c.place.id));
   let sawBusy = false;
+  let sawLimit = false;
 
-  for (const model of MODELS) {
-    const result = await callGemini(model, apiKey, input);
-    if (result.status === "busy") {
+  const startedAt = Date.now();
+  // Models that aren't resting first. If all of them are resting, try them all anyway.
+  const awake = MODELS.filter((model) => (restingUntil.get(model) ?? 0) <= startedAt);
+  for (const model of awake.length > 0 ? awake : MODELS) {
+    const timeLeft = TOTAL_TIME_MS - (Date.now() - startedAt);
+    if (timeLeft < MIN_TIME_FOR_A_TRY_MS) {
       sawBusy = true;
+      break;
+    }
+    const result = await callGemini(model, apiKey, input, Math.min(TIMEOUT_MS, timeLeft));
+    if (result.status === "busy" || result.status === "limit") {
+      if (result.status === "busy") sawBusy = true;
+      else sawLimit = true;
+      restingUntil.set(model, Date.now() + (result.status === "busy" ? REST_AFTER_BUSY_MS : REST_AFTER_DAILY_LIMIT_MS));
       continue; // try the next model
     }
     if (result.status === "error") continue;
@@ -73,14 +102,14 @@ export async function askAi(input: AiInput): Promise<AiResult> {
     console.error(`[ai] ${model} returned JSON in the wrong shape, discarded`);
   }
 
-  return { ok: false, reason: sawBusy ? "busy" : "error" };
+  return { ok: false, reason: sawBusy ? "busy" : sawLimit ? "limit" : "error" };
 }
 
 // ---------- Gemini ----------
 
-type CallResult = { status: "ok"; json: unknown } | { status: "busy" } | { status: "error" };
+type CallResult = { status: "ok"; json: unknown } | { status: "busy" } | { status: "limit" } | { status: "error" };
 
-async function callGemini(model: string, apiKey: string, input: AiInput): Promise<CallResult> {
+async function callGemini(model: string, apiKey: string, input: AiInput, timeoutMs: number): Promise<CallResult> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
   const body = {
@@ -88,7 +117,7 @@ async function callGemini(model: string, apiKey: string, input: AiInput): Promis
     // Gemini calls the assistant "model"
     contents: input.messages.map((m) => ({
       role: m.role === "user" ? "user" : "model",
-      parts: [{ text: m.text }],
+      parts: m.audio ? [{ inlineData: { mimeType: m.audio.mimeType, data: m.audio.data } }] : [{ text: m.text }],
     })),
     generationConfig: {
       responseMimeType: "application/json",
@@ -103,11 +132,17 @@ async function callGemini(model: string, apiKey: string, input: AiInput): Promis
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
-    // 429 = over the free limit, 5xx = Google is overloaded. Both are "try again later".
-    if (response.status === 429 || response.status >= 500) {
+    // 429 = over a free limit: today's ("per day" in Google's message) or this minute's
+    if (response.status === 429) {
+      const perDay = /per ?day/i.test(await response.text());
+      console.warn(`[ai] ${model}: HTTP 429 (${perDay ? "daily limit" : "per-minute limit"})`);
+      return { status: perDay ? "limit" : "busy" };
+    }
+    // 5xx = Google is overloaded right now
+    if (response.status >= 500) {
       console.warn(`[ai] ${model}: HTTP ${response.status}`);
       return { status: "busy" };
     }
@@ -134,7 +169,8 @@ async function callGemini(model: string, apiKey: string, input: AiInput): Promis
 // ---------- The prompt ----------
 
 function buildSystemPrompt(input: AiInput): string {
-  const language = guessLanguage(input.languageText);
+  const isVoice = Boolean(input.messages[input.messages.length - 1]?.audio);
+  const language = isVoice ? "the language the user speaks in the voice message" : guessLanguage(input.languageText);
   const placeList = input.candidates.map(describeCandidate).join("\n");
   const questionRule =
     input.questionsLeft > 0
@@ -143,6 +179,12 @@ function buildSystemPrompt(input: AiInput): string {
 
   return `You are Spotly, a friendly local who helps young people in Tbilisi, Georgia decide where to go right now.
 You only help with that. If the latest message is not about going somewhere in Tbilisi (homework, code, politics, anything else), set offTopic to true, write one short friendly sentence in "reply" that steers back to finding a place, and set followUpQuestion and mainPick to null.
+
+VOICE: ${
+    isVoice
+      ? `the latest message is a voice recording. First write in "heard" exactly what the user said, in the language they spoke (Georgian in Georgian letters), then answer it like a typed message. If it's silent, noise or you really can't understand it, set "heard" to "", mainPick and followUpQuestion to null, and in "reply" ask them kindly to say it again.`
+      : `the latest message is typed, so "heard" is "".`
+  }
 
 LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" first, then reply, why, difference, the question and its options in ${language}. Being in Tbilisi is not a reason to switch to Georgian. Keep place names exactly as written in the list.
 
@@ -202,7 +244,8 @@ function describePrice(place: Place): string {
 const ANSWER_SCHEMA = {
   type: "object",
   properties: {
-    userLanguage: { type: "string" }, // first, so the AI decides the language before writing anything
+    heard: { type: "string" }, // first: for a voice message, the AI writes down what it heard before anything else
+    userLanguage: { type: "string" }, // then the language, before writing anything
     offTopic: { type: "boolean" },
     preferences: {
       type: "object",
@@ -248,7 +291,7 @@ const ANSWER_SCHEMA = {
     },
     reply: { type: "string" },
   },
-  required: ["userLanguage", "offTopic", "preferences", "followUpQuestion", "mainPick", "alternatives", "reply"],
+  required: ["heard", "userLanguage", "offTopic", "preferences", "followUpQuestion", "mainPick", "alternatives", "reply"],
 };
 
 // ---------- Checking the answer ----------
@@ -305,7 +348,8 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
     }
   }
 
-  return { offTopic: raw.offTopic, preferences, followUpQuestion, mainPick, alternatives, reply: raw.reply.trim() };
+  const heard = typeof raw.heard === "string" ? raw.heard.trim().slice(0, 500) : "";
+  return { heard, offTopic: raw.offTopic, preferences, followUpQuestion, mainPick, alternatives, reply: raw.reply.trim() };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -315,4 +359,47 @@ function isObject(value: unknown): value is Record<string, unknown> {
 /** The value if it's one of the allowed strings, otherwise undefined ("unknown", "any", junk). */
 function oneOf<T extends string>(value: unknown, allowed: readonly T[]): T | undefined {
   return allowed.includes(value as T) ? (value as T) : undefined;
+}
+
+// ---------- Voice: Spotly reads its answer aloud ----------
+
+// Gemini text-to-speech. It speaks Georgian (the browser's own voices don't, on most computers and phones).
+// Checked 2026-11-05: these models use the newer "interactions" endpoint and return a WAV file.
+const SPEECH_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"];
+const SPEECH_VOICE = "Kore";
+const SPEECH_TIMEOUT_MS = 20_000;
+
+/** Turns text into speech. Returns the WAV bytes, or null if it didn't work (then Spotly just stays quiet). */
+export async function speak(text: string): Promise<ArrayBuffer | null> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  for (const model of SPEECH_MODELS) {
+    try {
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          model,
+          input: [{ type: "user_input", content: [{ type: "text", text }] }],
+          response_format: { type: "audio" },
+          generation_config: { speech_config: [{ voice: SPEECH_VOICE }] },
+        }),
+        signal: AbortSignal.timeout(SPEECH_TIMEOUT_MS),
+      });
+      if (!response.ok) {
+        console.warn(`[ai] ${model}: HTTP ${response.status}`);
+        continue;
+      }
+      const data = await response.json();
+      // The audio is base64 inside one of the "steps" of the answer
+      const steps: { content?: { data?: string }[] }[] = Array.isArray(data?.steps) ? data.steps : [];
+      const audio = steps.flatMap((step) => step.content ?? []).find((c) => typeof c.data === "string")?.data;
+      if (audio) return new Uint8Array(Buffer.from(audio, "base64")).buffer;
+      console.warn(`[ai] ${model}: no audio in the answer`);
+    } catch (error) {
+      console.warn(`[ai] ${model}:`, error instanceof Error ? error.message : error);
+    }
+  }
+  return null;
 }

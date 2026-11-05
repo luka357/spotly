@@ -1,7 +1,8 @@
-import { askAi } from "@/lib/ai";
+import { askAi, type AudioClip } from "@/lib/ai";
 import { runTurn, type ChatReply, type TurnMessage } from "@/lib/chat";
 import { spotlyText } from "@/lib/language";
 import { places } from "@/lib/places";
+import { isRateLimited } from "@/lib/rate-limit";
 import { getWeather } from "@/lib/weather";
 
 // POST /api/chat: one turn of the conversation. Runs only on the server,
@@ -11,6 +12,16 @@ import { getWeather } from "@/lib/weather";
 const MAX_MESSAGE_LENGTH = 500; // characters per message
 const MAX_USER_TURNS = 10; // user messages per conversation
 const MAX_REQUESTS_PER_MINUTE = 5; // per visitor (Gemini's free tier allows ~5 a minute in total)
+const MAX_AUDIO_BASE64 = 1_500_000; // ~1 MB of audio: far more than 30 seconds of speech
+// Recording formats browsers make → the names Gemini knows (Safari on iPhone records "audio/mp4")
+const AUDIO_TYPES: Record<string, string> = {
+  "audio/webm": "audio/webm",
+  "audio/ogg": "audio/ogg",
+  "audio/mp4": "audio/m4a",
+  "audio/m4a": "audio/m4a",
+  "audio/aac": "audio/aac",
+  "audio/wav": "audio/wav",
+};
 
 // Up to two Gemini calls (flash, then lite) of max 25 s each. Vercel stops a function after this many seconds.
 export const maxDuration = 60;
@@ -21,7 +32,7 @@ export async function POST(request: Request) {
   if (!messages) return reply({ reply: "I couldn't read that message. Please try again." }, 400);
   const lastText = messages[messages.length - 1].text; // our own texts follow the user's language
 
-  if (isRateLimited(clientIp(request))) return reply({ reply: spotlyText("tooFast", lastText) }, 429);
+  if (isRateLimited(request, "chat", MAX_REQUESTS_PER_MINUTE)) return reply({ reply: spotlyText("tooFast", lastText) }, 429);
 
   if (messages.filter((m) => m.role === "user").length > MAX_USER_TURNS) {
     return reply({ reply: spotlyText("tooLong", lastText) });
@@ -38,6 +49,7 @@ export async function POST(request: Request) {
     now: new Date(),
     weather: await getWeather(),
     ask: askAi,
+    voiceLanguage: body?.voiceLanguage === "ka" ? "ka" : "en",
   });
   return reply(result);
 }
@@ -51,14 +63,16 @@ function readMessages(raw: unknown): TurnMessage[] | null {
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_USER_TURNS * 3) return null;
 
   const messages: TurnMessage[] = [];
-  for (const m of raw) {
+  for (const [i, m] of raw.entries()) {
     if (typeof m?.text !== "string") return null;
     const text = m.text.trim();
-    if (!text) return null;
+    // Only the newest message may be a recording (older ones were already written down)
+    const audio = i === raw.length - 1 ? readAudio(m.audio) : null;
+    if (!text && !audio) return null;
 
     if (m.role === "user") {
       if (text.length > MAX_MESSAGE_LENGTH) return null;
-      messages.push({ role: "user", text });
+      messages.push(audio ? { role: "user", text: "", audio } : { role: "user", text });
     } else if (m.role === "assistant") {
       // Spotly's own earlier replies: shortened, not rejected
       const question = typeof m.question === "string" ? m.question.slice(0, MAX_MESSAGE_LENGTH) : undefined;
@@ -69,23 +83,12 @@ function readMessages(raw: unknown): TurnMessage[] | null {
   return messages[messages.length - 1].role === "user" ? messages : null;
 }
 
-// ---------- Requests per minute ----------
-// A simple counter in memory: visitor IP → times of their recent requests.
-// Good enough for a proof of concept. (On Vercel each server instance has its own memory,
-// so the limit is per instance, not perfectly global.)
-
-const recentRequests = new Map<string, number[]>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const lastMinute = (recentRequests.get(ip) ?? []).filter((time) => now - time < 60_000);
-  if (lastMinute.length >= MAX_REQUESTS_PER_MINUTE) return true;
-  lastMinute.push(now);
-  recentRequests.set(ip, lastMinute);
-  return false;
-}
-
-function clientIp(request: Request): string {
-  // Vercel puts the visitor's IP first in this header
-  return request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
+/** A voice recording from the browser, checked: a known audio type, base64, not too big. */
+function readAudio(raw: unknown): AudioClip | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const { mimeType, data } = raw as Record<string, unknown>;
+  if (typeof mimeType !== "string" || typeof data !== "string") return null;
+  const type = AUDIO_TYPES[mimeType.split(";")[0].trim().toLowerCase()]; // "audio/webm;codecs=opus" → "audio/webm"
+  if (!type || !data || data.length > MAX_AUDIO_BASE64 || !/^[A-Za-z0-9+/]+=*$/.test(data)) return null;
+  return { mimeType: type, data };
 }

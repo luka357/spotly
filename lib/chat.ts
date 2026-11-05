@@ -1,6 +1,6 @@
-import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
+import type { AiAnswer, AiInput, AiResult, AudioClip } from "./ai.ts";
 import { tbilisiTime, type OpenStatus } from "./hours.ts";
-import { isEnglish, spotlyText } from "./language.ts";
+import { isEnglish, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
 import type { Place } from "./places.ts";
 import { isEvening, rankPlaces, type Conditions, type RankedPlace } from "./rules.ts";
 import type { Weather } from "./weather-parse.ts";
@@ -18,8 +18,9 @@ export const SHOW_ANOTHER_MESSAGE = "Show me another place";
 const MAX_CANDIDATES = 60; // how many places the AI sees at most (all 58 fit; one line each keeps the prompt small)
 
 /** A message as the browser keeps it. Spotly's messages may carry a follow-up question. */
+// A user message is typed (`text`) or spoken (`audio`, then `text` is "": the AI writes down what it heard).
 export type TurnMessage =
-  | { role: "user"; text: string }
+  | { role: "user"; text: string; audio?: AudioClip }
   | { role: "assistant"; text: string; question?: string };
 
 export type ShownPlace = { place: Place; openStatus: OpenStatus | null };
@@ -37,6 +38,7 @@ export type Pick = {
 
 export type ChatReply = {
   reply: string;
+  heard?: string; // a voice message: what Spotly understood, shown as the user's message
   question?: { text: string; options: string[] };
   pick?: Pick;
 };
@@ -48,19 +50,29 @@ export type TurnInput = {
   now: Date;
   weather: Weather | null;
   ask: (input: AiInput) => Promise<AiResult>;
+  // The language picked for the microphone: for a recording, our own texts (errors...) can't read it from text
+  voiceLanguage?: "ka" | "en";
 };
 
 export async function runTurn(input: TurnInput): Promise<ChatReply> {
   const conditions: Conditions = { now: input.now, weather: input.weather?.now };
   // The user's own latest words (not the button text): a Georgian chat stays Georgian after "Show another"
-  const languageText =
-    input.messages.findLast((m) => m.role === "user" && m.text !== SHOW_ANOTHER_MESSAGE)?.text ?? "";
+  // (For a voice message it's "": the AI hears the language itself.)
+  const last = input.messages[input.messages.length - 1];
+  const isVoice = last?.role === "user" && Boolean(last.audio);
+  const languageText = isVoice
+    ? ""
+    : (input.messages.findLast((m) => m.role === "user" && m.text !== SHOW_ANOTHER_MESSAGE)?.text ?? "");
 
   // 1. Possible places: only the hard rules (open, weather, not shown). No preferences yet:
   //    the AI works those out from the conversation.
+  // Our own texts (errors, limits...) in the user's language. A recording has no text yet: use the mic's language.
+  const say = (key: TextKey, text = languageText) =>
+    isVoice && !text ? spotlyTextIn(key, input.voiceLanguage ?? "en") : spotlyText(key, text);
+
   const possible = rankPlaces(input.places, { excludeIds: input.excludeIds }, conditions).slice(0, MAX_CANDIDATES);
   if (possible.length === 0) {
-    return { reply: spotlyText("nothingOpen", languageText) };
+    return { reply: say("nothingOpen") };
   }
 
   // 2. Ask the AI
@@ -72,6 +84,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
     messages: input.messages.map((m) => ({
       role: m.role,
       text: m.role === "assistant" && m.question ? `${m.text} ${m.question}` : m.text,
+      audio: m.role === "user" ? m.audio : undefined,
     })),
     candidates: possible.map((r) => ({ place: r.place, openStatus: r.openStatus, warnings: r.warnings })),
     questionsLeft,
@@ -81,22 +94,27 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   });
 
   if (!result.ok) {
-    return {
-      reply: spotlyText(result.reason === "busy" ? "busy" : "error", languageText),
-    };
+    const key = { busy: "busy", limit: "dailyLimit", error: "error" } as const;
+    return { reply: say(key[result.reason]) };
   }
   const answer = result.answer;
+  // A voice message: send back what Spotly heard, so the browser can show it as the user's message
+  const withHeard = (reply: ChatReply): ChatReply => (isVoice ? { ...reply, heard: answer.heard } : reply);
+  const userText = isVoice ? answer.heard : languageText; // for our own texts below
 
-  if (answer.offTopic) return { reply: answer.reply || spotlyText("offTopic", languageText) };
+  // A voice message nobody could understand: ask again, don't guess a place
+  if (isVoice && !answer.heard) return withHeard({ reply: answer.reply || say("didntHear") });
+
+  if (answer.offTopic) return withHeard({ reply: answer.reply || say("offTopic", userText) });
 
   if (answer.followUpQuestion && questionsLeft > 0 && answer.followUpQuestion.options.length >= 2) {
-    return { reply: answer.reply, question: answer.followUpQuestion };
+    return withHeard({ reply: answer.reply, question: answer.followUpQuestion });
   }
 
   // 3. A pick, checked by our rules
-  const pick = checkPick(answer, possible, input.excludeIds, conditions, languageText);
-  if (!pick) return { reply: spotlyText("nothingLeft", languageText) };
-  return { reply: answer.reply, pick };
+  const pick = checkPick(answer, possible, input.excludeIds, conditions, userText);
+  if (!pick) return withHeard({ reply: say("nothingLeft", userText) });
+  return withHeard({ reply: answer.reply, pick });
 }
 
 /**

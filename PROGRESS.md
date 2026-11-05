@@ -2,6 +2,23 @@
 
 Newest entry at the top.
 
+## 2026-11-05 — Voice (section 5) and free-tier fix
+
+**Done** (branch `feature/voice`)
+- Talk to Spotly: live captions in the browser (Web Speech API, words show while you talk, ქა/EN switch),
+  sends by itself 1.5 s after you stop. Fallback when captions can't work: the recording goes to Gemini.
+- Spotly answers aloud only when the user spoke, with Gemini TTS "Kore" in both languages (`/api/speak`);
+  female browser voice for English if Gemini's voice limit is used up (never the Mac's joke voices). Mute works.
+- Free tier: 5 chat models in a row, each with its own daily limit; a failing model rests 1 min; clear
+  "today's free answers are used up" text; "Taking longer than usual..." after 8 s.
+- Fixed: Home mic → chat said "I didn't hear anything" (React dev runs effects twice; now a quiet cancel).
+- GitHub token expired; Luka made a new fine-grained token (Contents read/write, spotly only).
+
+**Next step** (from Luka + supervisor Guja)
+- Shorter, less boring conversation: preference chips up front, max 1 question, varied texts,
+  "changeable options" (the understood preferences as chips you tap to change the pick).
+- A themed waiting animation in the card area.
+
 ## 2026-11-05 (night) — Review, browser tests, voice research
 
 **Done** (branch `feature/review-fixes`, merged)
