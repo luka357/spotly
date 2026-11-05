@@ -13,6 +13,7 @@ import { Messages, type ChatMessage } from "./Messages";
 import { PlacePick } from "./PlaceCard";
 import { Wordmark } from "./Wordmark";
 import { ArrowLeftIcon, SpeakerIcon, SpeakerOffIcon } from "./icons";
+import { spotlyTextIn } from "@/lib/language";
 import { languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
 import { useRecorder, useSpeaker } from "./voice";
 import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
@@ -163,12 +164,14 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     if (!captions.supported()) return startRecording(auto);
     captions.start(voiceLanguage, {
       onDone: (text) => (text ? send(text, { voice: true }) : heardNothing(auto)),
-      onFail: (reason) => (reason === "not-allowed" ? micBlocked() : startRecording(auto)),
+      // Whatever the reason (some phones refuse captions without even asking): try the normal mic way.
+      // That shows the browser's permission question, and tells us the real reason if it fails too.
+      onFail: () => startRecording(auto),
     });
   }
 
   function heardNothing(auto: boolean) {
-    if (!auto) addSpotlyLine("I didn't hear anything. Tap the mic and try again.");
+    if (!auto) addSpotlyLine(spotlyTextIn("micNothing", voiceLanguage));
   }
 
   async function startRecording(auto = false) {
@@ -178,8 +181,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
         if (clip) sendRecording(clip, auto);
         else heardNothing(auto);
       });
-    } catch {
-      micBlocked();
+    } catch (error) {
+      micFailed(error);
     }
   }
 
@@ -205,8 +208,13 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     else heardNothing(auto);
   }
 
-  function micBlocked() {
-    addSpotlyLine("I can't use your microphone. Allow it in the browser settings, or just type.");
+  // The mic can't start: say why, and what to do about it
+  function micFailed(error: unknown) {
+    const name = error instanceof DOMException ? error.name : "";
+    const blocked = name === "NotAllowedError" || name === "SecurityError";
+    if (blocked) addSpotlyLine(spotlyTextIn("micBlocked", voiceLanguage));
+    else if (!navigator.mediaDevices) addSpotlyLine(spotlyTextIn("micNoBrowserSupport", voiceLanguage));
+    else addSpotlyLine(spotlyTextIn("micNotWorking", voiceLanguage));
   }
 
   // A line from Spotly that we write in the browser (no AI involved)

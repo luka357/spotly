@@ -42,7 +42,7 @@ function getRecognition(): RecognitionClass | null {
 
 export type CaptionsHandlers = {
   onDone: (text: string | null) => void; // the user finished talking (null: nothing was said)
-  onFail: (reason: string) => void; // captions can't work: "not-allowed" (no mic permission) or a fallback reason
+  onFail: (reason: string) => void; // captions can't work here: the chat then tries the normal mic way
 };
 
 export function useLiveCaptions() {
