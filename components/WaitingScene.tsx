@@ -324,7 +324,10 @@ export function WaitingScene({ stage, sky, compact = false, forcePart }: ScenePr
       {/* What Spotly is doing, in words */}
       {stage !== "idle" && (
         <p
-          className="absolute bottom-[22px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium backdrop-blur"
+          // Phones: small and low, over the river, so it never covers the city lights or the pin
+          className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full font-medium backdrop-blur ${
+            compact ? "bottom-1.5 px-2.5 py-0.5 text-[11px]" : "bottom-[22px] px-3.5 py-2 text-[13px]"
+          }`}
           style={{ color: p.caption, background: p.captionBg }}
           aria-live="polite"
         >
