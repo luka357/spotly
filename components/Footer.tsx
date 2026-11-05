@@ -1,8 +1,8 @@
 // Open-Meteo's free plan requires this attribution wherever we show their weather data.
 export function Footer() {
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted sm:text-sm">
-      <span>Spotly · proof of concept · Tbilisi</span>
+    <footer className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-muted sm:justify-between sm:text-sm">
+      <span className="hidden sm:inline">Spotly · proof of concept · Tbilisi</span>
       <a
         href="https://open-meteo.com/"
         target="_blank"

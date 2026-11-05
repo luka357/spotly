@@ -31,12 +31,12 @@ async function CurrentSuggestions() {
 
 function ChipList({ chips }: { chips: string[] }) {
   return (
-    <ul className="mt-6 flex flex-wrap gap-2 sm:max-w-[620px] sm:justify-center sm:gap-2.5" aria-label="Suggestions">
+    <ul className="mt-3 flex flex-wrap gap-1.5 short:[&>li:nth-child(n+5)]:hidden sm:mt-6 sm:max-w-[620px] sm:justify-center sm:gap-2.5" aria-label="Suggestions">
       {chips.map((text) => (
         <li key={text}>
           <Link
             href={`/chat?q=${encodeURIComponent(text)}`}
-            className="flex h-11 items-center rounded-full border border-line bg-chip px-4 text-sm transition hover:bg-line sm:bg-transparent sm:text-base"
+            className="flex h-11 items-center rounded-full border border-line bg-chip px-3 text-[13px] transition hover:bg-line sm:bg-transparent sm:px-4 sm:text-base"
           >
             {text}
           </Link>

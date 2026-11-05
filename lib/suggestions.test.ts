@@ -10,7 +10,7 @@ test("no rain chip when it isn't raining; a rain chip when it is", () => {
   const dry = suggestionsFor({ minutes: at(14), dayIndex: friday, weather: { kind: "cloudy", temperature: 12, isDay: true } });
   assert.ok(!dry.some((c) => /rain/i.test(c)));
   const wet = suggestionsFor({ minutes: at(14), dayIndex: friday, weather: { kind: "rain", temperature: 12, isDay: true } });
-  assert.equal(wet[0], "Rainy day, somewhere cozy");
+  assert.equal(wet[0], "Rainy day, cozy spot");
 });
 
 test("the time of day changes the chips; always five, no repeats", () => {

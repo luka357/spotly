@@ -26,15 +26,15 @@ export function suggestionsFor({ minutes, dayIndex, weather }: SuggestionInput):
 
   // 1. The weather (one chip, only when it's worth mentioning)
   const kind = weather?.kind;
-  if (kind === "rain" || kind === "storm") chips.push(dark ? "Rainy night, somewhere warm" : "Rainy day, somewhere cozy");
+  if (kind === "rain" || kind === "storm") chips.push(dark ? "Rainy night, warm spot" : "Rainy day, cozy spot");
   else if (kind === "snow") chips.push("Snowy day, warm and cozy");
   else if (kind === "fog") chips.push("Foggy out, a cozy café");
   else if (weather && kind === "clear" && !dark && weather.temperature >= 18) chips.push("Sunny terrace outside");
   else if (weather && kind === "clear" && !dark && weather.temperature < 8) chips.push("Cold out, a warm café");
-  else if (weather && kind === "clear" && dark && !lateNight) chips.push("Clear night, view over the city");
+  else if (weather && kind === "clear" && dark && !lateNight) chips.push("Clear night, city view");
 
   // 2. The time of day (and the weekend)
-  if (lateNight) chips.push("Still open, late drinks", "Late-night coffee and work");
+  if (lateNight) chips.push("Still open, late drinks", "Late coffee and work");
   else if (morning) chips.push("Coffee to start the day", "Quiet spot to work");
   else if (daytime) chips.push("Quiet spot to work", weekend ? "Weekend walk in a park" : "Lunch with a view");
   else if (evening) chips.push("Dinner date, nice view", "Drinks with friends tonight");

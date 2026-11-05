@@ -16,7 +16,7 @@ const headlines: [string, string][] = [
 ];
 
 const headlineClass =
-  "mt-3 font-display text-[44px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-7xl";
+  "mt-2 font-display text-[44px] font-bold leading-[1.02] tracking-[-0.04em] short:text-[36px] sm:mt-3 sm:text-7xl";
 
 function HeadlineText({ lines }: { lines: [string, string] }) {
   return (
