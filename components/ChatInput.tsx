@@ -18,7 +18,7 @@ type Props = {
 // The text box at the bottom of the conversation.
 // Empty box: the language switch (ქა / EN) and the talk button. Once you type: a send button.
 export function ChatInput({
-  placeholder = "Not quite? Tell me why...",
+  placeholder = "Not quite? Why...",
   disabled = false,
   recording = false,
   liveText = "",
@@ -51,11 +51,11 @@ export function ChatInput({
         type="text"
         maxLength={500}
         autoComplete="off"
-        placeholder={recording ? (voiceLanguage === "ka" ? "Listening (Georgian)..." : "Listening (English)...") : placeholder}
+        placeholder={recording ? "Listening..." : placeholder}
         readOnly={recording}
         value={recording ? liveText : text}
         onChange={(event) => setText(event.target.value)}
-        className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
+        className="min-w-0 flex-1 truncate bg-transparent text-base outline-none placeholder:text-muted"
       />
       {/* The microphone's language. Tap to switch. Hidden while typing. */}
       {(!hasText || recording) && onToggleLanguage && (
