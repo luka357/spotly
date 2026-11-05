@@ -71,7 +71,8 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] Talk button records audio (MediaRecorder), sends it to Gemini (it hears it in the same call, max 30 s)
 - [x] Spotly reads its reply aloud with Gemini TTS (`/api/speak`; browsers have no Georgian voice), with a mute option
 - [x] Works in Chrome (live captions, Georgian and English)
-- [ ] Check Safari on iPhone (after deploy: the mic needs https)
+- [x] Check Safari on iPhone: works, Luka tested (no live Georgian captions there; the recording becomes text)
+- [x] Two-way talk: Spotly reads questions aloud and opens the mic by itself
 - [x] Check: Gemini understands spoken Georgian; no Georgian browser voice, so Gemini TTS speaks it
 
 ## 5b. Feel (Luka + supervisor Guja, 2026-11-05)

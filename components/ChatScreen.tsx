@@ -266,7 +266,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   const placeholder = pick ? "Not quite? Why..." : messages.length ? "Or type it..." : "Where to?";
 
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-4 pt-5 sm:px-8 lg:pt-6">
+    <div className="one-screen mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-4 pt-5 sm:px-8 lg:pt-6">
       <ChatHeader hasPick={Boolean(pick)} weather={weather} muted={speaker.muted} onToggleMute={speaker.toggleMute} />
 
       <div className="mt-5 flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[340px_1fr] lg:gap-8">
@@ -276,8 +276,9 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           section (now just the input) below the card. One input on the page, in two places.
         */}
         <section className={`flex min-h-0 flex-col ${showCard ? "order-last mt-3 lg:order-none lg:mt-0" : "flex-1"}`}>
-          {/* -mr-3 pr-3: the scrollbar gets its own strip next to the messages instead of covering them */}
-          <div className={`-mr-3 min-h-0 flex-1 flex-col overflow-y-auto pr-3 [scrollbar-gutter:stable] [scrollbar-width:thin] ${showCard ? "hidden lg:flex" : "flex"}`}>
+          {/* Phones: you can scroll the messages, but no scrollbar shows (it flashed while the scene folded away).
+              Wide screens, -mr-3 pr-3: the scrollbar gets its own strip next to the messages instead of covering them. */}
+          <div className={`-mr-3 min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pr-3 [scrollbar-width:none] lg:[scrollbar-gutter:stable] lg:[scrollbar-width:thin] ${showCard ? "hidden lg:flex" : "flex"}`}>
             {/* mt-auto pushes messages to the bottom on phones (like a chat app); wide screens start at the top */}
             <div className="mt-auto lg:mt-0">
               {messages.length === 0 && !thinking ? (
@@ -327,7 +328,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
             {/* The scroll box is rounded like the card, so when you scroll the card is cut off with
                 soft round corners instead of a hard straight line. No scrollbar: it sat on top of the photo.
                 You still scroll with the wheel, trackpad or finger. */}
-            <div className="scene-card-in min-h-0 flex-1 overflow-y-auto rounded-[28px] pb-2 [scrollbar-width:none]">
+            <div className="scene-card-in min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[28px] pb-2 [scrollbar-width:none]">
               {/* Phones: Spotly's last line above the card (on wide screens it's in the conversation).
                   Centered and kept away from the sides, so the box's round corners don't cut it. */}
               <p className="mb-3 px-6 pt-1 text-center font-medium lg:hidden">
