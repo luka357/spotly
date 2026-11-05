@@ -13,6 +13,7 @@ import { Messages, type ChatMessage } from "./Messages";
 import { PlacePick } from "./PlaceCard";
 import { Wordmark } from "./Wordmark";
 import { ArrowLeftIcon, SpeakerIcon, SpeakerOffIcon } from "./icons";
+import { languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
 import { useRecorder, useSpeaker } from "./voice";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
@@ -46,13 +47,20 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
   const [forTwo, setForTwo] = useState(false); // a date: prices for two
   const [shownIds, setShownIds] = useState<string[]>([]); // every place shown so far
   const [thinking, setThinking] = useState(false);
-  const recorder = useRecorder();
+  const captions = useLiveCaptions(); // speech → text live, in the browser
+  const recorder = useRecorder(); // fallback: record the audio and let Gemini listen
   const speaker = useSpeaker();
+  // The language the microphone listens for. Follows the language the user types in; ქა/EN switches it.
+  const [voiceLanguage, setVoiceLanguage] = useState<VoiceLanguage>("ka");
 
-  // `audio`: a voice message. It shows as "Voice message" until Spotly says what it heard.
-  async function send(text: string, { showAnother = false, audio }: { showAnother?: boolean; audio?: AudioClip } = {}) {
+  type SendOptions = { showAnother?: boolean; audio?: AudioClip; voice?: boolean };
+  // `voice`: the user spoke (live captions turned it into `text`). Spotly then answers aloud too.
+  // `audio`: a recording (fallback). It shows as "Voice message" until Spotly says what it heard.
+  async function send(text: string, { showAnother = false, audio, voice = false }: SendOptions = {}) {
     speaker.unlock(); // we're inside a tap: allow the spoken answer to play later (iPhone)
-    const conversation: ChatMessage[] = [...messages, audio ? { role: "user", text: "", voice: true } : { role: "user", text }];
+    const spoke = voice || Boolean(audio);
+    if (text && !showAnother) setVoiceLanguage(languageOf(text));
+    const conversation: ChatMessage[] = [...messages, { role: "user", text: audio ? "" : text, voice: spoke }];
     setMessages(conversation);
     setThinking(true);
 
@@ -73,6 +81,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
             })),
           // "Show another": don't suggest anything we've already shown
           excludeIds: showAnother ? shownIds : [],
+          voiceLanguage, // for a recording: the language of Spotly's own texts (errors...)
         }),
       });
       data = await response.json();
@@ -86,8 +95,9 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
       ...shown,
       { role: "assistant", text: data.reply, question: data.question?.text, options: data.question?.options },
     ]);
-    // Spotly says its answer aloud: the reply line, then the question or why this place
-    speaker.say([data.reply, data.question?.text ?? data.pick?.main.why].filter(Boolean).join(" "));
+    // The user spoke → Spotly answers aloud: the reply line, then the question or why this place.
+    // (Typed messages get a typed answer only: that saves the small free voice limit for Georgian.)
+    if (spoke) speaker.say([data.reply, data.question?.text ?? data.pick?.main.why].filter(Boolean).join(" "));
 
     if (data.pick) {
       const { main, alternatives } = data.pick;
@@ -105,27 +115,44 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
     setThinking(false);
   }
 
-  // The talk button: a tap starts recording. It sends by itself when the user stops talking
-  // (or after 30 s); tapping again sends it right away.
+  // The talk button. A tap starts listening; it sends by itself when the user stops talking
+  // (or after 30 s), and tapping again sends right away.
+  // First choice: live captions (words show while you talk). If the browser can't do that
+  // (no support, or no Georgian), we record the audio and Gemini listens instead.
   async function talk() {
+    if (captions.listening) return captions.stop();
     if (recorder.state === "recording") {
       const clip = await recorder.stop();
       if (clip) send("", { audio: clip });
       return;
     }
     speaker.unlock(); // stop talking while the user speaks (and unlock sound for the answer on iPhones)
+    if (!captions.supported()) return startRecording();
+    captions.start(voiceLanguage, {
+      onDone: (text) => (text ? send(text, { voice: true }) : addSpotlyLine("I didn't hear anything. Tap the mic and try again.")),
+      onFail: (reason) => (reason === "not-allowed" ? micBlocked() : startRecording()),
+    });
+  }
+
+  async function startRecording() {
     try {
       // Stopped by itself (the user stopped talking, or 30 s): send it. Nothing was said: say so.
       await recorder.start((clip) => {
         if (clip) send("", { audio: clip });
-        else setMessages((list) => [...list, { role: "assistant", text: "I didn't hear anything. Tap the mic and try again." }]);
+        else addSpotlyLine("I didn't hear anything. Tap the mic and try again.");
       });
     } catch {
-      setMessages((list) => [
-        ...list,
-        { role: "assistant", text: "I can't use your microphone. Allow it in the browser settings, or just type." },
-      ]);
+      micBlocked();
     }
+  }
+
+  function micBlocked() {
+    addSpotlyLine("I can't use your microphone. Allow it in the browser settings, or just type.");
+  }
+
+  // A line from Spotly that we write in the browser (no AI involved)
+  function addSpotlyLine(text: string) {
+    setMessages((list) => [...list, { role: "assistant", text }]);
   }
 
   // Tapping an alternative swaps it with the main pick.
@@ -186,7 +213,10 @@ export function ChatScreen({ initialMessage, startTalking = false, weather }: Pr
             <ChatInput
               placeholder={placeholder}
               disabled={thinking}
-              recording={recorder.state === "recording"}
+              recording={captions.listening || recorder.state === "recording"}
+              liveText={captions.text}
+              voiceLanguage={voiceLanguage}
+              onToggleLanguage={() => setVoiceLanguage((l) => (l === "ka" ? "en" : "ka"))}
               onSend={(text) => send(text)}
               onTalk={talk}
             />

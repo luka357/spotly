@@ -179,3 +179,14 @@ test("voice message: the audio goes to the AI, what it heard comes back; not und
   assert.equal(unclear.pick, undefined);
   assert.match(unclear.reply, /didn't catch/);
 });
+
+test("today's free limit used up: a clear message, in the microphone's language for a recording", async () => {
+  const limit = async (): Promise<AiResult> => ({ ok: false, reason: "limit" });
+  const typed = await turn([{ role: "user", text: "სად წავიდე?" }], limit);
+  assert.match(typed.reply, /უფასო/);
+  const voice = await runTurn({
+    messages: [{ role: "user", text: "", audio: { mimeType: "audio/webm", data: "AAAA" } }],
+    excludeIds: [], places, now, weather: null, ask: limit, voiceLanguage: "ka",
+  });
+  assert.match(voice.reply, /უფასო/);
+});

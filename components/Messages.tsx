@@ -1,4 +1,9 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { MicIcon } from "./icons";
+
+const SLOW_AFTER_MS = 8_000; // show "Taking longer than usual..." after this
 
 // One message in the conversation.
 // Spotly's messages can end with a follow-up question and quick-reply options.
@@ -100,7 +105,14 @@ function Avatar() {
 }
 
 // Three dots that pulse one after another while Spotly is thinking.
+// After a few seconds a short line says it's still working (the free AI can be slow when it's busy).
 function Thinking() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), SLOW_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="flex items-center gap-3" role="status">
       <Avatar />
@@ -114,6 +126,7 @@ function Thinking() {
           />
         ))}
       </span>
+      {slow && <span className="text-sm text-muted">Taking longer than usual...</span>}
     </div>
   );
 }

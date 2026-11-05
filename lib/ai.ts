@@ -44,14 +44,27 @@ export type AiAnswer = {
   reply: string;
 };
 
-export type AiResult = { ok: true; answer: AiAnswer } | { ok: false; reason: "busy" | "error" };
+// busy: Google is overloaded or we're over the per-minute limit (try again in a minute)
+// limit: every model's free requests for today are used up (they come back around noon Tbilisi time)
+export type AiResult = { ok: true; answer: AiAnswer } | { ok: false; reason: "busy" | "limit" | "error" };
 
 // ---------- Settings ----------
 
-// Tried in order: if the first one is overloaded or over the free limit, we try the next.
-// (Checked on our key on 2026-11-02: gemini-2.5-flash is no longer available.)
-const MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];
-const TIMEOUT_MS = 25_000; // give up on one model after 25 s
+// Tried in order: if one is overloaded or over its free limit, we try the next.
+// Each model has its OWN free daily limit (~20 a day for the flash models), so more models = more answers a day.
+// The fast lite model comes third: after two busy flash models, the user shouldn't wait any longer.
+// (Checked on our key on 2026-11-05: gemini-3.5-flash shares its limit with 3.6-flash;
+//  gemini-2.5-flash and 2.5-flash-lite are no longer available.)
+const MODELS = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.1-flash-lite"];
+const TIMEOUT_MS = 15_000; // give up on one model after 15 s (a normal answer takes 3–12 s)
+const TOTAL_TIME_MS = 45_000; // and on all of them after 45 s (the route may run 60 s on Vercel)
+const MIN_TIME_FOR_A_TRY_MS = 5_000; // less time left than this: don't start another model
+
+// A model that just failed is skipped for a while, so the next visitor doesn't wait for it again.
+// (Kept in the server's memory: on Vercel each server instance remembers on its own.)
+const REST_AFTER_BUSY_MS = 60_000; // overloaded / too slow: try it again in a minute
+const REST_AFTER_DAILY_LIMIT_MS = 30 * 60_000; // today's free requests used up: check again in 30 minutes
+const restingUntil = new Map<string, number>();
 
 // ---------- The main function ----------
 
@@ -64,11 +77,22 @@ export async function askAi(input: AiInput): Promise<AiResult> {
 
   const candidateIds = new Set(input.candidates.map((c) => c.place.id));
   let sawBusy = false;
+  let sawLimit = false;
 
-  for (const model of MODELS) {
-    const result = await callGemini(model, apiKey, input);
-    if (result.status === "busy") {
+  const startedAt = Date.now();
+  // Models that aren't resting first. If all of them are resting, try them all anyway.
+  const awake = MODELS.filter((model) => (restingUntil.get(model) ?? 0) <= startedAt);
+  for (const model of awake.length > 0 ? awake : MODELS) {
+    const timeLeft = TOTAL_TIME_MS - (Date.now() - startedAt);
+    if (timeLeft < MIN_TIME_FOR_A_TRY_MS) {
       sawBusy = true;
+      break;
+    }
+    const result = await callGemini(model, apiKey, input, Math.min(TIMEOUT_MS, timeLeft));
+    if (result.status === "busy" || result.status === "limit") {
+      if (result.status === "busy") sawBusy = true;
+      else sawLimit = true;
+      restingUntil.set(model, Date.now() + (result.status === "busy" ? REST_AFTER_BUSY_MS : REST_AFTER_DAILY_LIMIT_MS));
       continue; // try the next model
     }
     if (result.status === "error") continue;
@@ -78,14 +102,14 @@ export async function askAi(input: AiInput): Promise<AiResult> {
     console.error(`[ai] ${model} returned JSON in the wrong shape, discarded`);
   }
 
-  return { ok: false, reason: sawBusy ? "busy" : "error" };
+  return { ok: false, reason: sawBusy ? "busy" : sawLimit ? "limit" : "error" };
 }
 
 // ---------- Gemini ----------
 
-type CallResult = { status: "ok"; json: unknown } | { status: "busy" } | { status: "error" };
+type CallResult = { status: "ok"; json: unknown } | { status: "busy" } | { status: "limit" } | { status: "error" };
 
-async function callGemini(model: string, apiKey: string, input: AiInput): Promise<CallResult> {
+async function callGemini(model: string, apiKey: string, input: AiInput, timeoutMs: number): Promise<CallResult> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
   const body = {
@@ -108,11 +132,17 @@ async function callGemini(model: string, apiKey: string, input: AiInput): Promis
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
-    // 429 = over the free limit, 5xx = Google is overloaded. Both are "try again later".
-    if (response.status === 429 || response.status >= 500) {
+    // 429 = over a free limit: today's ("per day" in Google's message) or this minute's
+    if (response.status === 429) {
+      const perDay = /per ?day/i.test(await response.text());
+      console.warn(`[ai] ${model}: HTTP 429 (${perDay ? "daily limit" : "per-minute limit"})`);
+      return { status: perDay ? "limit" : "busy" };
+    }
+    // 5xx = Google is overloaded right now
+    if (response.status >= 500) {
       console.warn(`[ai] ${model}: HTTP ${response.status}`);
       return { status: "busy" };
     }

@@ -49,6 +49,7 @@ export async function POST(request: Request) {
     now: new Date(),
     weather: await getWeather(),
     ask: askAi,
+    voiceLanguage: body?.voiceLanguage === "ka" ? "ka" : "en",
   });
   return reply(result);
 }

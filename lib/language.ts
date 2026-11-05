@@ -24,6 +24,10 @@ const TEXTS = {
     en: "Something went wrong on my side. Please try again.",
     ka: "ჩემს მხარეს რაღაც აირია. თავიდან სცადე, გთხოვ.",
   },
+  dailyLimit: {
+    en: "I've used up today's free answers. I'll be back around noon (Tbilisi time), see you then!",
+    ka: "დღევანდელი უფასო პასუხები ამოიწურა. შუადღისას (თბილისის დროით) ისევ აქ ვიქნები!",
+  },
   tooFast: {
     en: "Whoa, that's a lot of questions at once. Give me a minute and try again.",
     ka: "ვაა, ბევრი კითხვაა ერთად. ერთი წუთი მაცალე და ისევ სცადე.",
@@ -50,7 +54,14 @@ const TEXTS = {
   },
 } as const;
 
+export type TextKey = keyof typeof TEXTS;
+
 /** One of Spotly's own texts, in Georgian if the user writes Georgian, otherwise English. */
-export function spotlyText(key: keyof typeof TEXTS, userText: string): string {
-  return /[Ⴀ-ჿ]/.test(userText) ? TEXTS[key].ka : TEXTS[key].en;
+export function spotlyText(key: TextKey, userText: string): string {
+  return spotlyTextIn(key, /[\u10A0-\u10FF]/.test(userText) ? "ka" : "en");
+}
+
+/** One of Spotly's own texts in a given language (e.g. the language picked for the microphone). */
+export function spotlyTextIn(key: TextKey, language: "ka" | "en"): string {
+  return TEXTS[key][language];
 }

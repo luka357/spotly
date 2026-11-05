@@ -206,6 +206,7 @@ export function useSpeaker() {
   const stop = useCallback(() => {
     turnRef.current++;
     audioRef.current?.pause();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
     setSpeaking(false);
   }, []);
 
@@ -215,13 +216,24 @@ export function useSpeaker() {
     const element = audio();
     element.src = SILENCE;
     element.play().catch(() => {});
+    // Same for the browser's own voice (used for English): a silent, empty sentence during the tap
+    if ("speechSynthesis" in window) {
+      const silent = new SpeechSynthesisUtterance("");
+      silent.volume = 0;
+      speechSynthesis.speak(silent);
+    }
   }, [stop]);
 
-  /** Reads the text aloud with Spotly's voice (unless muted). Quietly does nothing if it fails. */
+  /**
+   * Reads the text aloud (unless muted). Quietly does nothing if it fails: the text is on screen anyway.
+   * English: the browser's own voice (free, no limit). Georgian: browsers have no Georgian voice, so
+   * Gemini makes the speech on our server (/api/speak, ~20 a day on the free tier).
+   */
   const say = useCallback(
     async (text: string) => {
       if (muted || !text.trim()) return;
       const turn = ++turnRef.current;
+      if (!/[\u10A0-\u10FF]/.test(text)) return sayWithBrowser(text, setSpeaking);
       try {
         const response = await fetch("/api/speak", {
           method: "POST",
@@ -252,4 +264,16 @@ export function useSpeaker() {
   }, [muted, stop]);
 
   return { muted, speaking, say, stop, unlock, toggleMute };
+}
+
+/** The browser's built-in voice, for English answers. */
+function sayWithBrowser(text: string, setSpeaking: (speaking: boolean) => void) {
+  if (!("speechSynthesis" in window)) return;
+  const sentence = new SpeechSynthesisUtterance(text);
+  sentence.lang = "en-US";
+  sentence.onend = () => setSpeaking(false);
+  sentence.onerror = () => setSpeaking(false);
+  speechSynthesis.cancel();
+  setSpeaking(true);
+  speechSynthesis.speak(sentence);
 }

@@ -53,8 +53,11 @@ so Spotly can say which one inside fits the request best.
 - Weather: Open-Meteo forecast API (free, no key). Footer must show "Weather data by Open-Meteo.com" with a link.
 - AI: Google Gemini API, free tier. Key in `.env.local` as `GEMINI_API_KEY`. Check the current official JS SDK
   and model names in Google's docs before changing the AI code. We call the REST API with plain `fetch` (no SDK).
-  Models (checked 2026-11-02): `gemini-3.5-flash` first, `gemini-3.5-flash-lite` as fallback when it's busy.
-  `gemini-2.5-flash` is no longer available on this key. Free tier: ~5 requests per minute, so one AI call per turn.
+  Models (checked 2026-11-05): a chain of 5 (`lib/ai.ts`), each with its own free daily limit (~20/day for flash):
+  `gemini-3.5-flash`, `3.8-flash`, `3.5-flash-lite`, `3.7-flash`, `3.1-flash-lite`. A model that fails rests for a
+  minute. `gemini-2.5-*` is no longer available. One AI call per turn.
+  Voice: live captions in the browser (Web Speech API); fallback: the recording goes to Gemini. Spotly answers aloud
+  only when the user spoke: English with the browser's voice, Georgian with Gemini TTS (`/api/speak`, 10/day per model).
 - Hosting: Vercel Hobby (free). The same `GEMINI_API_KEY` is set as an environment variable there.
 
 ## Architecture rules (do not break these)
