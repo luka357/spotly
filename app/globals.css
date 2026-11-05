@@ -67,6 +67,16 @@ body {
   90% { transform: translate(420px, 250px); }
   100% { transform: translate(168px, 312px); }
 }
+/* The phone view shows only part of the city, so the dot stays in that part */
+.scene-compact.scene-thinking .ws-dot { animation-name: ws-hop-near; }
+@keyframes ws-hop-near {
+  0% { transform: translate(366px, 280px); }
+  20% { transform: translate(432px, 300px); }
+  40% { transform: translate(497px, 268px); }
+  60% { transform: translate(616px, 284px); }
+  80% { transform: translate(668px, 306px); }
+  100% { transform: translate(366px, 280px); }
+}
 .scene-thinking .ws-cand { animation: ws-cand 4s ease-out infinite; }
 @keyframes ws-cand { 0% { opacity: 0; } 3% { opacity: 1; } 14% { opacity: 0; } 100% { opacity: 0; } }
 

@@ -75,8 +75,17 @@ const CITY_WINDOWS: [number, number][] = [
 ];
 const STARS: [number, number][] = [[62, 48], [140, 92], [228, 38], [312, 78], [404, 44], [478, 104], [702, 58], [548, 30], [96, 140]];
 
-// `forcePart`: only for the /preview/scene page, to see every part of the day at once
-export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky: Sky; forcePart?: DayPart }) {
+// Windows the dot checks on the phone view (the part of HOPS it shows; keyframes: ws-hop-near in globals.css)
+const NEAR_HOPS = HOPS.filter(([x]) => x >= 366 && x !== 562);
+
+type SceneProps = {
+  stage: SceneStage;
+  sky: Sky;
+  compact?: boolean; // phones: closer to the tower, no window frame or things on the sill (too small to read there)
+  forcePart?: DayPart; // only for the /preview/scene page, to see every part of the day at once
+};
+
+export function WaitingScene({ stage, sky, compact = false, forcePart }: SceneProps) {
   // The part of the day needs the clock, which is only read in the browser (not while the page is built)
   const [clockPart, setPart] = useState<DayPart>(sky.isDay === false ? "night" : "day");
   const part = forcePart ?? clockPart;
@@ -108,12 +117,12 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
 
   return (
     <div
-      className={`relative h-full min-h-[260px] w-full overflow-hidden rounded-[28px] scene-${stage}`}
+      className={`relative h-full w-full overflow-hidden rounded-[28px] scene-${stage} ${compact ? "scene-compact" : "min-h-[260px]"}`}
       style={{ background: p.frame }}
       role="img"
       aria-label={stage === "thinking" ? "Spotly is looking around Tbilisi for you" : "A view of Tbilisi through a window"}
     >
-      <svg viewBox="0 0 760 480" preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">
+      <svg viewBox={compact ? "365 58 346 302" : "0 0 760 480"} preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">
         <defs>
           <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={p.sky[0]} />
@@ -160,7 +169,7 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
             </g>
           )}
           {!overcast && part === "day" && <Sun x={664} y={96} r={24} color="#ffd98a" halo={ref("halo")} />}
-          {!overcast && part === "morning" && <Sun x={150} y={196} r={26} color="#ffe2a6" halo={ref("halo")} />}
+          {!overcast && part === "morning" && <Sun x={compact ? 420 : 150} y={compact ? 150 : 196} r={26} color="#ffe2a6" halo={ref("halo")} />}
           {!overcast && part === "sunset" && <Sun x={560} y={206} r={32} color="#ffb070" halo={ref("halo")} />}
 
           {/* Clouds drift slowly */}
@@ -201,8 +210,8 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
 
           {/* Windows the dot checks while thinking: each lights up orange as it lands */}
           <g fill={ACCENT}>
-            {HOPS.map(([x, y], i) => (
-              <rect key={i} className="ws-cand" x={x - 2} y={y - 3} width="6" height="8" rx="1.5" style={{ animationDelay: `${i * 0.4}s` }} />
+            {(compact ? NEAR_HOPS : HOPS).map(([x, y], i) => (
+              <rect key={i} className="ws-cand" x={x - 2} y={y - 3} width="6" height="8" rx="1.5" style={{ animationDelay: `${i * (compact ? 0.8 : 0.4)}s` }} />
             ))}
           </g>
           {/* The chosen window (found) */}
@@ -274,30 +283,34 @@ export function WaitingScene({ stage, sky, forcePart }: { stage: SceneStage; sky
           </g>
         </g>
 
-        {/* The room: a carved wooden Tbilisi balcony window */}
-        <path fill={p.frame} fillRule="evenodd" d="M0 0 H760 V480 H0Z M40 34 H720 V422 H40Z" />
-        <rect x="374" y="34" width="12" height="388" fill={p.frame} />
-        <rect x="40" y="168" width="680" height="7" fill={p.frame} />
-        <rect x="0" y="422" width="760" height="58" fill={p.rail} />
-        <path fill={p.frame} opacity="0.9" d={Array.from({ length: 14 }, (_, i) => `M${60 + i * 48} 438 l12 12 l-12 12 l-12 -12Z`).join(" ")} />
-        {/* A plant on the left, a cup of tea and a phone on the sill */}
-        <g fill={p.leaf}>
-          <path d="M70 422 C62 380 40 360 18 352 C44 352 70 372 78 410Z" />
-          <path d="M78 422 C80 372 96 338 126 318 C110 350 98 384 92 422Z" />
-          <path d="M86 422 C98 392 120 376 146 372 C126 386 108 404 100 422Z" />
-          <path d="M62 422 H104 L98 452 H68Z" />
-        </g>
-        <path d="M606 404 h26 l-3 18 h-20Z" fill={p.frame} />
-        <path d="M632 408 c8 0 8 9 0 9" fill="none" stroke={p.frame} strokeWidth="3" />
-        <g fill="none" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.6" strokeLinecap="round">
-          <path className="ws-steam" d="M614 398 c-4 -6 4 -10 0 -16" />
-          <path className="ws-steam" d="M624 398 c-4 -6 4 -10 0 -16" style={{ animationDelay: "1.4s" }} />
-        </g>
-        <ellipse cx="676" cy="418" rx="40" ry="14" fill={ref("accent")} opacity="0.45" />
-        <g transform="rotate(-6 676 417)">
-          <rect x="654" y="412" width="44" height="10" rx="3" fill="#0b0b0f" stroke="#2b2b33" strokeWidth="1" />
-          <circle cx="676" cy="416" r="2.4" fill={ACCENT} />
-        </g>
+        {!compact && (
+          <>
+          {/* The room: a carved wooden Tbilisi balcony window */}
+          <path fill={p.frame} fillRule="evenodd" d="M0 0 H760 V480 H0Z M40 34 H720 V422 H40Z" />
+          <rect x="374" y="34" width="12" height="388" fill={p.frame} />
+          <rect x="40" y="168" width="680" height="7" fill={p.frame} />
+          <rect x="0" y="422" width="760" height="58" fill={p.rail} />
+          <path fill={p.frame} opacity="0.9" d={Array.from({ length: 14 }, (_, i) => `M${60 + i * 48} 438 l12 12 l-12 12 l-12 -12Z`).join(" ")} />
+          {/* A plant on the left, a cup of tea and a phone on the sill */}
+          <g fill={p.leaf}>
+            <path d="M70 422 C62 380 40 360 18 352 C44 352 70 372 78 410Z" />
+            <path d="M78 422 C80 372 96 338 126 318 C110 350 98 384 92 422Z" />
+            <path d="M86 422 C98 392 120 376 146 372 C126 386 108 404 100 422Z" />
+            <path d="M62 422 H104 L98 452 H68Z" />
+          </g>
+          <path d="M606 404 h26 l-3 18 h-20Z" fill={p.frame} />
+          <path d="M632 408 c8 0 8 9 0 9" fill="none" stroke={p.frame} strokeWidth="3" />
+          <g fill="none" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.6" strokeLinecap="round">
+            <path className="ws-steam" d="M614 398 c-4 -6 4 -10 0 -16" />
+            <path className="ws-steam" d="M624 398 c-4 -6 4 -10 0 -16" style={{ animationDelay: "1.4s" }} />
+          </g>
+          <ellipse cx="676" cy="418" rx="40" ry="14" fill={ref("accent")} opacity="0.45" />
+          <g transform="rotate(-6 676 417)">
+            <rect x="654" y="412" width="44" height="10" rx="3" fill="#0b0b0f" stroke="#2b2b33" strokeWidth="1" />
+            <circle cx="676" cy="416" r="2.4" fill={ACCENT} />
+          </g>
+          </>
+        )}
       </svg>
 
       {/* What Spotly is doing, in words */}
