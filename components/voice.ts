@@ -229,21 +229,26 @@ export function useSpeaker() {
 
   /**
    * Reads the text aloud (unless muted). Quietly does nothing if it fails: the text is on screen anyway.
-   * English: the browser's own voice (free, no limit). Georgian: browsers have no Georgian voice, so
-   * Gemini makes the speech on our server (/api/speak, ~20 a day on the free tier).
+   * Always Spotly's own voice first (Gemini "Kore" via /api/speak), so Georgian and English sound the same.
+   * Gemini's free voice limit is small (~20 a day): when it's used up, English falls back to a female
+   * browser voice; Georgian stays silent (browsers have no Georgian voice).
    */
   const say = useCallback(
     async (text: string) => {
       if (muted || !text.trim()) return;
       const turn = ++turnRef.current;
-      if (!/[\u10A0-\u10FF]/.test(text)) return sayWithBrowser(text, setSpeaking);
+      const isGeorgian = /[\u10A0-\u10FF]/.test(text);
       try {
         const response = await fetch("/api/speak", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ text: text.slice(0, 600) }),
         });
-        if (!response.ok || turn !== turnRef.current) return;
+        if (turn !== turnRef.current) return;
+        if (!response.ok) {
+          if (!isGeorgian) sayWithBrowser(text, setSpeaking);
+          return;
+        }
         const url = URL.createObjectURL(await response.blob());
         if (turn !== turnRef.current) return URL.revokeObjectURL(url);
         const element = audio();
@@ -283,8 +288,8 @@ function sayWithBrowser(text: string, setSpeaking: (speaking: boolean) => void) 
   speechSynthesis.speak(sentence);
 }
 
-// Natural-sounding English voices, best first (Chrome, Mac, iPhone, Windows, Android).
-const GOOD_VOICES = ["Google US English", "Samantha", "Ava", "Allison", "Susan", "Karen", "Daniel", "Moira", "Microsoft Aria", "Microsoft Jenny", "Microsoft Zira"];
+// Natural female English voices, closest to Spotly's own "Kore" voice first (Chrome, Mac, iPhone, Windows).
+const GOOD_VOICES = ["Google US English", "Samantha", "Ava", "Allison", "Susan", "Karen", "Moira", "Serena", "Tessa", "Microsoft Aria", "Microsoft Jenny", "Microsoft Zira", "Google UK English Female"];
 // Joke voices that Macs list as English ("Albert", "Bad News"...). Without picking a voice,
 // Chrome on a Mac can choose one of these: that's the "dying man" voice Luka heard (2026-11-05).
 const JOKE_VOICES = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed)\b/;

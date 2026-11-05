@@ -57,7 +57,8 @@ so Spotly can say which one inside fits the request best.
   `gemini-3.5-flash`, `3.8-flash`, `3.5-flash-lite`, `3.7-flash`, `3.1-flash-lite`. A model that fails rests for a
   minute. `gemini-2.5-*` is no longer available. One AI call per turn.
   Voice: live captions in the browser (Web Speech API); fallback: the recording goes to Gemini. Spotly answers aloud
-  only when the user spoke: English with the browser's voice, Georgian with Gemini TTS (`/api/speak`, 10/day per model).
+  only when the user spoke, always with Gemini TTS "Kore" (`/api/speak`, ~10/day per model); if that's used up,
+  English falls back to a female browser voice (never the Mac joke voices), Georgian stays silent.
 - Hosting: Vercel Hobby (free). The same `GEMINI_API_KEY` is set as an environment variable there.
 
 ## Architecture rules (do not break these)
