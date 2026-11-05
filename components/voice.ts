@@ -192,6 +192,9 @@ export function useSpeaker() {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the browser after the first render
       setMuted(localStorage.getItem(MUTED_KEY) === "1");
     } catch {}
+    // Chrome loads its voice list a moment after the page opens: ask for it now, so the right
+    // English voice is known by the time the first answer arrives (otherwise Chrome picks its own)
+    if ("speechSynthesis" in window) speechSynthesis.getVoices();
   }, []);
 
   function audio(): HTMLAudioElement {
@@ -271,9 +274,26 @@ function sayWithBrowser(text: string, setSpeaking: (speaking: boolean) => void) 
   if (!("speechSynthesis" in window)) return;
   const sentence = new SpeechSynthesisUtterance(text);
   sentence.lang = "en-US";
+  const voice = pickEnglishVoice();
+  if (voice) sentence.voice = voice;
   sentence.onend = () => setSpeaking(false);
   sentence.onerror = () => setSpeaking(false);
   speechSynthesis.cancel();
   setSpeaking(true);
   speechSynthesis.speak(sentence);
+}
+
+// Natural-sounding English voices, best first (Chrome, Mac, iPhone, Windows, Android).
+const GOOD_VOICES = ["Google US English", "Samantha", "Ava", "Allison", "Susan", "Karen", "Daniel", "Moira", "Microsoft Aria", "Microsoft Jenny", "Microsoft Zira"];
+// Joke voices that Macs list as English ("Albert", "Bad News"...). Without picking a voice,
+// Chrome on a Mac can choose one of these: that's the "dying man" voice Luka heard (2026-11-05).
+const JOKE_VOICES = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed)\b/;
+
+function pickEnglishVoice(): SpeechSynthesisVoice | null {
+  const english = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en") && !JOKE_VOICES.test(v.name));
+  for (const name of GOOD_VOICES) {
+    const voice = english.find((v) => v.name.startsWith(name));
+    if (voice) return voice;
+  }
+  return english.find((v) => v.lang === "en-US") ?? english[0] ?? null;
 }
