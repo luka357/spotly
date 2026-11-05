@@ -2,6 +2,27 @@
 
 Newest entry at the top.
 
+## 2026-11-06 — iPhone polish and two-way talk
+
+**Done**
+- Phones: Home fits one screen and the page itself never scrolls or bounces (`.one-screen`, globals.css); the messages
+  and the place card still scroll inside. Input hints answer the random headline; chips and hints are short.
+- Voice on iPhone: a recording becomes text first (`/api/transcribe`) and sends as a normal message. No live words
+  while speaking in Georgian there: Gemini Live gave none either, and got more words wrong.
+- Georgian question with an English text in the answer → the next model tries (`answersInWrongLanguage`).
+- Two-way talk: once you speak, Spotly reads its questions aloud and then opens the mic by itself, until there's a pick.
+- Waiting scene: on phones it only unfolds while Spotly thinks (closer to the tower, no frame, small caption); no typing
+  dots beside it. Soft edges tried and reverted: the rounded card looks cleaner.
+- Moon/sun next to the time on Home; no dead "No more for now" button.
+
+**Next step**
+- Luka shows the scene to the supervisor (keep or remove). Dark mode (Device / Dark / Light). Then the shorter
+  conversation: chips up front, max 1 question, varied texts, changeable options.
+
+**Open questions**
+- Spoken answers come ~6 s after the text, and Gemini's voice limit is about 20 a day for everyone together.
+- Delete the `/preview` pages before showing it widely; re-check all hours before the demo.
+
 ## 2026-11-05 (late) — Live on Vercel; scene and Home chips
 
 **Done**

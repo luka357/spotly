@@ -15,7 +15,7 @@ export default function Home() {
   return (
     // Phones: everything on one screen, no scrolling (Luka, 2026-11-06). `h-dvh` is the height you can really see,
     // without Safari's bars. Very short screens (`short:`, see globals.css) shrink the headline and the talk button.
-    <div className="mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-2 pt-4 sm:h-auto sm:min-h-dvh sm:px-8 sm:pb-6 sm:pt-6">
+    <div className="one-screen mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-2 pt-4 sm:h-auto sm:min-h-dvh sm:px-8 sm:pb-6 sm:pt-6">
       <header className="flex items-center justify-between">
         <Wordmark />
         <WeatherChip />
