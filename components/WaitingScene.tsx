@@ -125,12 +125,11 @@ export function WaitingScene({ stage, sky, compact = false, forcePart }: ScenePr
 
   return (
     <div
-      className={`relative h-full w-full overflow-hidden rounded-[28px] scene-${stage} ${compact ? "scene-compact" : "min-h-[260px]"}`}
-      style={{ background: p.frame }}
+      className={`relative h-full w-full overflow-hidden scene-${stage} ${compact ? "scene-compact" : "min-h-[260px]"}`}
       role="img"
       aria-label={stage === "thinking" ? "Spotly is looking around Tbilisi for you" : "A view of Tbilisi through a window"}
     >
-      <svg viewBox={compact ? "365 58 346 302" : "0 0 760 480"} preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">
+      <svg viewBox={compact ? "365 48 346 340" : "44 38 672 432"} preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">
         <defs>
           <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={p.sky[0]} />
@@ -150,8 +149,8 @@ export function WaitingScene({ stage, sky, compact = false, forcePart }: ScenePr
             <stop offset="1" stopColor="#eef0ff" stopOpacity="0" />
           </radialGradient>
           <mask id={`${uid}-moon`}>
-            <rect x="620" y="52" width="80" height="80" fill="#fff" />
-            <circle cx="670" cy="85" r="17" fill="#000" />
+            <rect x="600" y="72" width="80" height="80" fill="#fff" />
+            <circle cx="650" cy="105" r="17" fill="#000" />
           </mask>
           <radialGradient id={`${uid}-accent`}>
             <stop offset="0" stopColor={ACCENT} stopOpacity="0.9" />
@@ -171,12 +170,12 @@ export function WaitingScene({ stage, sky, compact = false, forcePart }: ScenePr
           )}
           {night && !overcast && (
             <g>
-              <circle cx="660" cy="92" r="60" fill={ref("halo")} />
+              <circle cx="640" cy="112" r="60" fill={ref("halo")} />
               {/* A crescent: the moon with a circle cut out of it */}
-              <circle cx="660" cy="92" r="20" fill="#f4ecd8" mask={`url(#${uid}-moon)`} />
+              <circle cx="640" cy="112" r="20" fill="#f4ecd8" mask={`url(#${uid}-moon)`} />
             </g>
           )}
-          {!overcast && part === "day" && <Sun x={664} y={96} r={24} color="#ffd98a" halo={ref("halo")} />}
+          {!overcast && part === "day" && <Sun x={640} y={112} r={24} color="#ffd98a" halo={ref("halo")} />}
           {!overcast && part === "morning" && <Sun x={compact ? 420 : 150} y={compact ? 150 : 196} r={26} color="#ffe2a6" halo={ref("halo")} />}
           {!overcast && part === "sunset" && <Sun x={560} y={206} r={32} color="#ffb070" halo={ref("halo")} />}
 
@@ -321,10 +320,12 @@ export function WaitingScene({ stage, sky, compact = false, forcePart }: ScenePr
         )}
       </svg>
 
+      <div className="scene-soft-edge pointer-events-none absolute inset-0" aria-hidden="true" />
+
       {/* What Spotly is doing, in words */}
       {stage !== "idle" && (
         <p
-          className="absolute bottom-[22px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium backdrop-blur"
+          className="absolute bottom-[9%] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium backdrop-blur"
           style={{ color: p.caption, background: p.captionBg }}
           aria-live="polite"
         >
