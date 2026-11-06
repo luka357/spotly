@@ -9,6 +9,7 @@ import { ContrastIcon, MoonIcon, SunIcon } from "./icons";
 
 type Theme = "device" | "dark" | "light";
 const NEXT: Record<Theme, Theme> = { device: "dark", dark: "light", light: "device" };
+const FADE_MS = 450; // the same as .theme-fading in globals.css
 const LABEL: Record<Theme, string> = { device: "Same as device", dark: "Dark", light: "Light" };
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
@@ -32,6 +33,10 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   function change() {
     const next = NEXT[theme];
     setTheme(next);
+    // Colors fade to the new theme, only during this change (not while the page loads or hovering later)
+    const root = document.documentElement;
+    root.classList.add("theme-fading");
+    window.setTimeout(() => root.classList.remove("theme-fading"), FADE_MS);
     if (next === "device") delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = next;
     try {
