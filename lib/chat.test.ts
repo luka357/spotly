@@ -71,7 +71,7 @@ test("a follow-up question is passed on while questions are left", async () => {
   assert.equal(result.pick, undefined);
 });
 
-test("after 2 questions Spotly must pick, even if the AI asks again", async () => {
+test("after the one question Spotly must pick, even if the AI asks again", async () => {
   const messages: TurnMessage[] = [
     { role: "user", text: "hi" },
     { role: "assistant", text: "Ok!", question: "Who with?" },
@@ -197,4 +197,36 @@ test("a question: if the AI also asks it in the lead-in, the lead-in is replaced
   assert.equal(doubled.reply, "კარგი.");
   const fine = await turn(hello, fakeAi({ reply: "Nice, a date!", mainPick: null, followUpQuestion: { text: "Calm or lively?", options: ["Calm", "Lively"] } }).ask);
   assert.equal(fine.reply, "Nice, a date!");
+});
+
+test("the AI gets closed places by name and hears which open ones close soon; the nudge reaches the browser", async () => {
+  const closesAt = (time: string) => ({ mon: time, tue: time, wed: time, thu: time, fri: time, sat: time, sun: time });
+  const list = [
+    makePlace("open-long", { occasions: ["date"], hours: closesAt("09:00–23:00") }),
+    makePlace("closes-soon", { occasions: ["date"], hours: closesAt("09:00–16:30") }),
+    makePlace("closed-now", { name: "Night Bar", hours: closesAt("19:00–02:00") }),
+    makePlace("no-hours", { name: "Mystery", hours: null }),
+  ];
+  const ai = fakeAi({ preferences: {}, mainPick: { placeId: "open-long", why: "Good." }, alternatives: [], nudge: "Tell me more." });
+  const reply = await runTurn({ messages: hello, excludeIds: [], places: list, now, weather: null, ask: ai.ask });
+  const asked = ai.calls[0];
+  assert.deepEqual(asked.closedNow, [
+    { name: "Night Bar", status: "Opens at 19:00" },
+    { name: "Mystery", status: "hours unknown" },
+  ]);
+  assert.equal(asked.candidates.find((c) => c.place.id === "closes-soon")?.closesInMinutes, 90);
+  assert.equal(asked.candidates.find((c) => c.place.id === "open-long")?.closesInMinutes, undefined);
+  assert.equal(reply.pick?.nudge, "Tell me more.");
+});
+
+test("the nudge only stays while we don't know what they're going out for, and not after Show another", async () => {
+  const pick = { mainPick: { placeId: "date-rooftop", why: "Good." }, alternatives: [], nudge: "Tell me more." };
+  const known = await turn(hello, fakeAi({ ...pick, preferences: { occasion: "date" } }).ask);
+  assert.equal(known.pick?.nudge, "");
+  const open = await turn(hello, fakeAi({ ...pick, preferences: {} }).ask);
+  assert.equal(open.pick?.nudge, "Tell me more.");
+  const fun = await turn([{ role: "user", text: "something fun" }], fakeAi({ ...pick, mainPick: { placeId: "friends-billiards", why: "Good." }, preferences: { occasion: "fun" } }).ask);
+  assert.equal(fun.pick?.nudge, "Tell me more."); // "fun" is a mood: we still don't know who they're with
+  const another = await turn(hello, fakeAi({ ...pick, preferences: {} }).ask, ["work-cafe"]);
+  assert.equal(another.pick?.nudge, "");
 });

@@ -1,5 +1,5 @@
 import type { AiAnswer, AiInput, AiResult, AudioClip } from "./ai.ts";
-import { tbilisiTime, type OpenStatus } from "./hours.ts";
+import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
 import { isEnglish, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
 import type { Place } from "./places.ts";
 import { isEvening, rankPlaces, type Conditions, type RankedPlace } from "./rules.ts";
@@ -11,7 +11,7 @@ import type { Weather } from "./weather-parse.ts";
 //   3. our rules check the pick; if it doesn't fit, we swap in the best place ourselves
 // The AI call is passed in (`ask`), so tests can use a fake AI instead of the real one.
 
-export const MAX_QUESTIONS = 2; // CLAUDE.md: usually 0–1, hard limit 2
+export const MAX_QUESTIONS = 1; // CLAUDE.md: Spotly prefers to pick and nudge for more; at most one question
 
 // What the "Show another" button sends. It's always English, so we don't guess the language from it.
 export const SHOW_ANOTHER_MESSAGE = "Show me another place";
@@ -34,6 +34,7 @@ export type Pick = {
   alternatives: Alternative[];
   noMoreLeft: boolean; // true: these are the last places that fit right now ("Show another" turns off)
   forTwo: boolean; // a date: the card shows the price for two
+  nudge: string; // a short line that gets the user to say more ("" if nothing's missing)
 };
 
 export type ChatReply = {
@@ -86,7 +87,13 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
       text: m.role === "assistant" && m.question ? `${m.text} ${m.question}` : m.text,
       audio: m.role === "user" ? m.audio : undefined,
     })),
-    candidates: possible.map((r) => ({ place: r.place, openStatus: r.openStatus, warnings: r.warnings })),
+    candidates: possible.map((r) => ({
+      place: r.place,
+      openStatus: r.openStatus,
+      warnings: r.warnings,
+      closesInMinutes: closesSoon(r.place, input.now),
+    })),
+    closedNow: closedPlaces(input.places, input.now),
     questionsLeft,
     languageText,
     timeText: describeTime(input.now),
@@ -183,7 +190,36 @@ export function checkPick(
   // Nothing else fits beyond what we're showing now → the next "Show another" would have nothing to show
   const noMoreLeft = fitting.length <= 1 + alternatives.length;
 
-  return { main, alternatives, noMoreLeft, forTwo: answer.preferences.occasion === "date" };
+  return { main, alternatives, noMoreLeft, forTwo: answer.preferences.occasion === "date", nudge: keepNudge(answer, excludeIds) };
+}
+
+/**
+ * The AI likes to add a nudge to everything, so our rules decide: only while we don't know who they're with or
+ * what for ("fun" and "relax" are only a mood), and not after "Show another", when they've already seen what we have.
+ */
+function keepNudge(answer: AiAnswer, excludeIds: string[]): string {
+  const occasion = answer.preferences.occasion;
+  const known = occasion === "date" || occasion === "friends" || occasion === "work";
+  return known || excludeIds.length > 0 ? "" : (answer.nudge ?? "");
+}
+
+const CLOSES_SOON_MINUTES = 120;
+
+/** Minutes until it closes, if that's soon enough to tell the user (otherwise undefined). */
+function closesSoon(place: Place, now: Date): number | undefined {
+  const left = minutesUntilClose(place.hours, now);
+  return left !== null && left <= CLOSES_SOON_MINUTES ? left : undefined;
+}
+
+/** Places that are closed or have unknown hours: the AI never suggests them, but can answer honestly if asked. */
+function closedPlaces(places: Place[], now: Date): { name: string; status: string }[] {
+  const closed: { name: string; status: string }[] = [];
+  for (const place of places) {
+    const status = getOpenStatus(place.hours, now);
+    if (!status) closed.push({ name: place.name, status: "hours unknown" });
+    else if (!status.isOpen) closed.push({ name: place.name, status: status.label });
+  }
+  return closed;
 }
 
 /** The venue's name as written in our data, or null if the place has no venue by that name. */
