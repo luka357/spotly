@@ -51,6 +51,8 @@ export type TurnInput = {
   now: Date;
   weather: Weather | null;
   ask: (input: AiInput) => Promise<AiResult>;
+  lastPickId?: string; // the place on screen when this message was sent
+  shownIds?: string[]; // every place shown so far: left out when the user wants something different
   // The language picked for the microphone: for a recording, our own texts (errors...) can't read it from text
   voiceLanguage?: "ka" | "en";
 };
@@ -77,6 +79,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   }
 
   // 2. Ask the AI
+  const lastPick = input.places.find((place) => place.id === input.lastPickId);
   const questionsAsked = input.messages.filter((m) => m.role === "assistant" && m.question).length;
   const questionsLeft = Math.max(0, MAX_QUESTIONS - questionsAsked);
 
@@ -94,6 +97,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
       closesInMinutes: closesSoon(r.place, input.now),
     })),
     closedNow: closedPlaces(input.places, input.now),
+    lastPick: lastPick ?? null,
     questionsLeft,
     languageText,
     timeText: describeTime(input.now),
@@ -121,9 +125,9 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   }
 
   // 3. A pick, checked by our rules
-  const pick = checkPick(answer, possible, input.excludeIds, conditions, userText);
+  const pick = checkPick(answer, possible, input.excludeIds, conditions, userText, { lastPick, shownIds: input.shownIds });
   if (!pick) return withHeard({ reply: say("nothingLeft", userText) });
-  return withHeard({ reply: answer.reply, pick });
+  return withHeard({ reply: freshLine(answer.reply, input.messages, userText), pick });
 }
 
 /**
@@ -137,10 +141,22 @@ export function checkPick(
   excludeIds: string[],
   conditions: Conditions,
   languageText = "",
+  { lastPick, shownIds = [] }: { lastPick?: Place; shownIds?: string[] } = {},
 ): Pick | null {
   const places = possible.map((r) => r.place);
+  // "Something different": nothing they've already seen
+  const skip = answer.refine === "different" ? [...new Set([...excludeIds, ...shownIds])] : excludeIds;
   // Places that fit the preferences the AI understood.
-  let fitting = rankPlaces(places, { ...answer.preferences, excludeIds }, conditions);
+  let fitting = rankPlaces(places, { ...answer.preferences, excludeIds: skip }, conditions);
+  // Nothing open in that part of the city: the same wishes anywhere else (the AI says so in its text)
+  if (fitting.length === 0 && answer.preferences.area && excludeIds.length === 0) {
+    fitting = rankPlaces(places, { ...answer.preferences, area: undefined, excludeIds: skip }, conditions);
+  }
+  // "Food too": the same feel, so nothing with the opposite vibe of what's on screen (if anything else fits)
+  if (answer.refine === "add" && lastPick) {
+    const sameFeel = fitting.filter((r) => !areOppositeVibes(r.place.vibe, lastPick.vibe));
+    if (sameFeel.length > 0) fitting = sameFeel;
+  }
   if (fitting.length === 0) {
     // Nothing fits. If the user has already seen places ("Show another"), we've run out: say so
     // instead of showing something unrelated (like a bar when they asked for a place to work).
@@ -164,7 +180,7 @@ export function checkPick(
   const main: MainPick = {
     place: mainRanked.place,
     openStatus: mainRanked.openStatus,
-    why: aiMain ? aiMain.text : fallbackWhy(mainRanked),
+    why: aiMain ? aiMain.text : fallbackWhy(mainRanked, languageText),
     // The AI's note only belongs to its own main pick; for a swapped-in place we show none.
     goodToKnow: isAiOwnMain ? (answer.mainPick?.goodToKnow ?? "") : "",
     // The AI's spot only counts if it's really one of this place's venues (exact name, any letter case).
@@ -203,6 +219,17 @@ function keepNudge(answer: AiAnswer, excludeIds: string[]): string {
   return known || excludeIds.length > 0 ? "" : (answer.nudge ?? "");
 }
 
+/** The AI sometimes repeats its opening line word for word. Then use another one, so it never sounds like a machine. */
+function freshLine(reply: string, messages: TurnMessage[], userText: string): string {
+  const said = messages.filter((m) => m.role === "assistant").map((m) => m.text.trim());
+  const options = [reply, spotlyText("howAboutThis", userText), spotlyText("orThisOne", userText)];
+  return options.find((line) => !said.includes(line)) ?? reply;
+}
+
+function areOppositeVibes(a: Place["vibe"], b: Place["vibe"]): boolean {
+  return (a === "calm" && b === "lively") || (a === "lively" && b === "calm");
+}
+
 const CLOSES_SOON_MINUTES = 120;
 
 /** Minutes until it closes, if that's soon enough to tell the user (otherwise undefined). */
@@ -228,9 +255,12 @@ function findSpot(place: Place, name: string | undefined): string | null {
   return place.spots?.find((s) => s.name.toLowerCase() === name.trim().toLowerCase())?.name ?? null;
 }
 
-/** Used only if none of the AI's places fit: the place's own first sentence (in English). */
-function fallbackWhy(ranked: RankedPlace): string {
-  return ranked.place.summary.split(/(?<=\.)\s/)[0];
+/**
+ * Used only if none of the AI's places fit: the place's own first sentence, which is in English.
+ * In other chats, no text is better than an English line.
+ */
+function fallbackWhy(ranked: RankedPlace, languageText: string): string {
+  return isEnglish(languageText) ? ranked.place.summary.split(/(?<=\.)\s/)[0] : "";
 }
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

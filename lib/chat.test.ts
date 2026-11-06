@@ -230,3 +230,46 @@ test("the nudge only stays while we don't know what they're going out for, and n
   const another = await turn(hello, fakeAi({ ...pick, preferences: {} }).ask, ["work-cafe"]);
   assert.equal(another.pick?.nudge, "");
 });
+
+test("reacting to the place on screen: 'food too' keeps the feel, 'something different' drops what was shown", async () => {
+  const list = [
+    makePlace("quiet-wine", { occasions: ["date"], vibe: "calm", category: "Wine bar" }),
+    makePlace("quiet-bistro", { occasions: ["date"], vibe: "calm", category: "Restaurant" }),
+    makePlace("loud-grill", { occasions: ["date"], vibe: "lively", category: "Restaurant" }),
+  ];
+  const go = (answer: Partial<AiAnswer>) =>
+    runTurn({ messages: hello, excludeIds: [], places: list, now, weather: null, ask: fakeAi(answer).ask, lastPickId: "quiet-wine", shownIds: ["quiet-wine"] });
+
+  // The AI's pick has the opposite feel of what's on screen: the same-feel place takes over
+  const food = await go({ refine: "add", preferences: { wantsFood: true }, mainPick: { placeId: "loud-grill", why: "Food." }, alternatives: [] });
+  assert.equal(food.pick?.main.place.id, "quiet-bistro");
+
+  // Tells the AI what's on screen
+  const ai = fakeAi({ refine: "add", preferences: {}, mainPick: { placeId: "quiet-wine", why: "Yes." }, alternatives: [] });
+  await runTurn({ messages: hello, excludeIds: [], places: list, now, weather: null, ask: ai.ask, lastPickId: "quiet-wine" });
+  assert.equal(ai.calls[0].lastPick?.id, "quiet-wine");
+
+  // "Different": the shown place can't come back, even if the AI picks it
+  const other = await go({ refine: "different", preferences: {}, mainPick: { placeId: "quiet-wine", why: "Again." }, alternatives: [] });
+  assert.notEqual(other.pick?.main.place.id, "quiet-wine");
+  assert.ok(!other.pick?.alternatives.some((a) => a.place.id === "quiet-wine"));
+});
+
+test("named area: only there; nothing open there → the same wishes elsewhere", async () => {
+  const list = [
+    makePlace("in-vake", { occasions: ["date"], lat: 41.7085, lng: 44.7625 }),
+    makePlace("in-old-town", { occasions: ["date"], lat: 41.6905, lng: 44.808 }),
+  ];
+  const go = (area: "Vake" | "Isani") =>
+    runTurn({ messages: hello, excludeIds: [], places: list, now, weather: null, ask: fakeAi({ preferences: { occasion: "date", area }, mainPick: null, alternatives: [] }).ask });
+  assert.equal((await go("Vake")).pick?.main.place.id, "in-vake");
+  assert.ok(await go("Isani").then((r) => r.pick?.main.place.id));
+});
+
+test("an opening line said before isn't said again", async () => {
+  const history: TurnMessage[] = [{ role: "user", text: "a date" }, { role: "assistant", text: "Try this." }, { role: "user", text: "another" }];
+  const again = await turn(history, fakeAi({ reply: "Try this." }).ask);
+  assert.equal(again.reply, "How about this one?");
+  const fresh = await turn(history, fakeAi({ reply: "This one has a garden." }).ask);
+  assert.equal(fresh.reply, "This one has a garden.");
+});

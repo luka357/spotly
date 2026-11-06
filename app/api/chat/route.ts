@@ -29,9 +29,7 @@ export async function POST(request: Request) {
     return reply({ reply: spotlyText("tooLong", lastText) });
   }
 
-  const excludeIds = Array.isArray(body?.excludeIds)
-    ? body.excludeIds.filter((id: unknown): id is string => typeof id === "string").slice(0, 50)
-    : [];
+  const excludeIds = readIds(body?.excludeIds);
 
   const result = await runTurn({
     messages,
@@ -41,8 +39,15 @@ export async function POST(request: Request) {
     weather: await getWeather(),
     ask: askAi,
     voiceLanguage: body?.voiceLanguage === "ka" ? "ka" : "en",
+    lastPickId: typeof body?.lastPickId === "string" ? body.lastPickId : undefined,
+    shownIds: readIds(body?.shownIds),
   });
   return reply(result);
+}
+
+/** A list of place IDs from the browser. Unknown IDs do no harm: they just don't match any place. */
+function readIds(raw: unknown): string[] {
+  return Array.isArray(raw) ? raw.filter((id: unknown): id is string => typeof id === "string").slice(0, 60) : [];
 }
 
 function reply(data: ChatReply, status = 200) {

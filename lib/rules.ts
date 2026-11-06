@@ -1,3 +1,4 @@
+import { areaOf, type Area } from "./areas.ts";
 import { getBudget } from "./budget.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
 import type { Place } from "./places.ts";
@@ -17,6 +18,7 @@ export type Preferences = {
   wantsFood?: boolean;
   wantsDrinks?: boolean; // the user wants a drink (beer, wine, cocktails): drinking is the point of going
   lowBudget?: boolean; // the user said money is tight ("something cheap", "not expensive")
+  area?: Area; // the user named a part of the city
   excludeIds?: string[]; // places already shown ("Show another")
 };
 
@@ -84,7 +86,11 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
 
   // Wants a drink → only places where drinking is the point (bars, pubs, beer gardens, wine places,
   // big hangout spaces). A billiard club that also sells beer doesn't count.
-  if (prefs.wantsDrinks && !servesDrinks(place)) return false;
+  // Wanting food too opens this up: a restaurant serves wine with dinner.
+  if (prefs.wantsDrinks && !prefs.wantsFood && !servesDrinks(place)) return false;
+
+  // Named a part of the city → only there
+  if (prefs.area && areaOf(place) !== prefs.area) return false;
 
   // Wants to eat → only places that serve food
   if (prefs.wantsFood && !servesFood(place)) return false;
@@ -183,7 +189,7 @@ export function servesDrinks(place: Place): boolean {
 }
 
 /** Only facts from places.json: restaurant category, a food amenity, or Google lists "food" for it. */
-function servesFood(place: Place): boolean {
+export function servesFood(place: Place): boolean {
   return (
     place.category.toLowerCase().includes("restaurant") ||
     place.amenities.some((a) => a === "restaurant" || a === "late-night food") ||
