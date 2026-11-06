@@ -225,6 +225,8 @@ test("the nudge only stays while we don't know what they're going out for, and n
   assert.equal(known.pick?.nudge, "");
   const open = await turn(hello, fakeAi({ ...pick, preferences: {} }).ask);
   assert.equal(open.pick?.nudge, "Tell me more.");
+  const fun = await turn([{ role: "user", text: "something fun" }], fakeAi({ ...pick, mainPick: { placeId: "friends-billiards", why: "Good." }, preferences: { occasion: "fun" } }).ask);
+  assert.equal(fun.pick?.nudge, "Tell me more."); // "fun" is a mood: we still don't know who they're with
   const another = await turn(hello, fakeAi({ ...pick, preferences: {} }).ask, ["work-cafe"]);
   assert.equal(another.pick?.nudge, "");
 });

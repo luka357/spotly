@@ -194,11 +194,13 @@ export function checkPick(
 }
 
 /**
- * The AI likes to add a nudge to everything, so our rules decide: only while we don't know what they're going out for,
- * and not after "Show another", when they've already seen what we have.
+ * The AI likes to add a nudge to everything, so our rules decide: only while we don't know who they're with or
+ * what for ("fun" and "relax" are only a mood), and not after "Show another", when they've already seen what we have.
  */
 function keepNudge(answer: AiAnswer, excludeIds: string[]): string {
-  return answer.preferences.occasion || excludeIds.length > 0 ? "" : (answer.nudge ?? "");
+  const occasion = answer.preferences.occasion;
+  const known = occasion === "date" || occasion === "friends" || occasion === "work";
+  return known || excludeIds.length > 0 ? "" : (answer.nudge ?? "");
 }
 
 const CLOSES_SOON_MINUTES = 120;
