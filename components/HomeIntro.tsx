@@ -42,7 +42,7 @@ function pickIntro() {
 function IntroContent({ intro }: { intro: (typeof INTROS)[number] }) {
   return (
     <>
-      <h1 className="mt-2 font-display text-[44px] font-bold leading-[1.02] tracking-[-0.04em] short:text-[36px] sm:mt-3 sm:text-7xl">
+      <h1 className="mt-2 font-display text-[44px] font-bold leading-[1.02] tracking-[-0.018em] short:text-[36px] sm:mt-3 sm:text-7xl">
         {/* Phones break between the two lines, wide screens show one line */}
         {intro.lines[0]} <br className="sm:hidden" />
         {intro.lines[1]}
