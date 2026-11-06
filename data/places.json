@@ -2505,7 +2505,6 @@
     "setting": "indoor",
     "occasions": [
       "friends",
-      "relax",
       "fun"
     ],
     "vibe": "calm",
@@ -2690,8 +2689,7 @@
     "setting": "indoor",
     "occasions": [
       "friends",
-      "fun",
-      "date"
+      "fun"
     ],
     "vibe": "moderate",
     "view": false,
@@ -2749,8 +2747,7 @@
     "setting": "both",
     "occasions": [
       "friends",
-      "fun",
-      "relax"
+      "fun"
     ],
     "vibe": "calm",
     "view": false,
@@ -2865,8 +2862,7 @@
     "setting": "indoor",
     "occasions": [
       "friends",
-      "fun",
-      "date"
+      "fun"
     ],
     "vibe": "moderate",
     "view": false,
@@ -2925,8 +2921,7 @@
     "setting": "outdoor",
     "occasions": [
       "friends",
-      "fun",
-      "date"
+      "fun"
     ],
     "vibe": "lively",
     "view": true,

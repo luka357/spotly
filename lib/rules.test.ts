@@ -5,6 +5,9 @@ import { areaOf } from "./areas.ts";
 import { isEvening, rankPlaces, type WeatherNow } from "./rules.ts";
 import type { Place } from "./places.ts";
 import { makePlace } from "./test-places.ts";
+import realPlacesJson from "../data/places.json" with { type: "json" };
+
+const realPlaces = realPlacesJson as unknown as Place[];
 
 const afternoon = new Date("2026-11-06T15:00+04:00"); // Friday 15:00 in Tbilisi
 const evening = new Date("2026-11-06T20:00+04:00");
@@ -132,7 +135,7 @@ test("late at night: parks that are 'Open 24 hours' are skipped, outdoor bars wi
   const allDay = { mon: "Open 24 hours", tue: "Open 24 hours", wed: "Open 24 hours", thu: "Open 24 hours", fri: "Open 24 hours", sat: "Open 24 hours", sun: "Open 24 hours" };
   const bar = { mon: "19:00–05:00", tue: "19:00–05:00", wed: "19:00–05:00", thu: "19:00–05:00", fri: "19:00–05:00", sat: "19:00–05:00", sun: "19:00–05:00" };
   const list = [
-    makePlace("park", { setting: "outdoor", hours: allDay }),
+    makePlace("park", { setting: "outdoor", hours: allDay, goodInEvening: true }),
     makePlace("no-hours-lake", { setting: "outdoor", hours: null }),
     makePlace("terrace-bar", { setting: "outdoor", hours: bar }),
     makePlace("indoor-24h", { setting: "indoor", hours: allDay }),
@@ -167,4 +170,20 @@ test("drinks and food together: a restaurant fits, an activity place doesn't", (
   const places = [makePlace("bistro", { category: "Georgian restaurant" }), makePlace("billiards", { category: "Pool billiard club" })];
   assert.deepEqual(ids(rankPlaces(places, { wantsDrinks: true, wantsFood: true }, { now: evening })), ["bistro"]);
   assert.deepEqual(ids(rankPlaces(places, { wantsDrinks: true }, { now: evening })), []);
+});
+
+test("the real data: sports and games are never a date, work or relax place", () => {
+  const sports = realPlaces.filter((p) => /tennis|padel|billiard/i.test(p.category));
+  assert.ok(sports.length >= 6);
+  for (const place of sports) {
+    for (const wrong of ["date", "work", "relax"] as const) {
+      assert.ok(!place.occasions.includes(wrong), `${place.id} is tagged ${wrong}`);
+    }
+  }
+});
+
+test("dark outside: no outdoor place that's only nice in daylight; a lit-up park stays", () => {
+  const places = [makePlace("waterfall", { setting: "outdoor", goodInEvening: false }), makePlace("rike", { setting: "outdoor", goodInEvening: true })];
+  assert.deepEqual(ids(rankPlaces(places, {}, { now: evening, dark: true })), ["rike"]);
+  assert.equal(rankPlaces(places, {}, { now: evening, dark: false }).length, 2); // a long summer evening, still light
 });

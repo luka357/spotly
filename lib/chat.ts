@@ -58,7 +58,7 @@ export type TurnInput = {
 };
 
 export async function runTurn(input: TurnInput): Promise<ChatReply> {
-  const conditions: Conditions = { now: input.now, weather: input.weather?.now };
+  const conditions: Conditions = { now: input.now, weather: input.weather?.now, dark: input.weather ? !input.weather.isDay : undefined };
   // The user's own latest words (not the button text): a Georgian chat stays Georgian after "Show another"
   // (For a voice message it's "": the AI hears the language itself.)
   const last = input.messages[input.messages.length - 1];
