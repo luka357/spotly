@@ -80,6 +80,7 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  letter-spacing: 0.006em; /* Inter a little more open, so small text breathes */
 }
 
 /* ---------- Opening animation ---------- */
