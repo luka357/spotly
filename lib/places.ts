@@ -1,4 +1,5 @@
-import placesData from "@/data/places.json";
+import placesData from "../data/places.json" with { type: "json" };
+import { finalOccasions, type Kind, type Occasion } from "./occasions.ts";
 
 export type Day = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
 
@@ -27,7 +28,8 @@ export type Place = {
   amenities: string[];
   photos: string[];
   setting: "indoor" | "outdoor" | "both";
-  occasions: ("work" | "friends" | "date" | "relax" | "fun")[];
+  kind: Kind; // what sort of place it is: decides which occasions it can have (lib/occasions.ts)
+  occasions: Occasion[]; // after `places` below: the final ones
   vibe: "calm" | "moderate" | "lively";
   view: boolean;
   dirtPath: boolean;
@@ -43,7 +45,8 @@ export type Place = {
 };
 
 // JSON files are typed loosely by TypeScript, so we tell it what's inside.
-export const places = placesData as Place[];
+// Every place with its final occasions: marks ∩ what its kind allows + exceptions
+export const places: Place[] = (placesData as Place[]).map((place) => ({ ...place, occasions: finalOccasions(place) }));
 
 export function getPlace(id: string): Place | undefined {
   return places.find((place) => place.id === id);

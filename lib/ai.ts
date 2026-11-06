@@ -1,6 +1,7 @@
 import type { OpenStatus } from "./hours.ts";
 import type { Place } from "./places.ts";
 import { AREAS, areaOf } from "./areas.ts";
+import { OCCASION_MEANING, OCCASIONS as ALL_OCCASIONS } from "./occasions.ts";
 import { getBudget, priceText } from "./budget.ts";
 import { guessLanguage } from "./language.ts";
 import { servesDrinks, servesFood, type Preferences } from "./rules.ts";
@@ -241,6 +242,8 @@ ${placeList}
 
 CLOSED OR UNKNOWN RIGHT NOW (never suggest these): ${closedList}
 
+WHAT THE OCCASIONS MEAN: ${ALL_OCCASIONS.map((occasion) => `${occasion} = ${OCCASION_MEANING[occasion]}`).join("; ")}.
+
 HOW TO ANSWER
 - preferences: what the user wants, from the whole conversation. If a new message disagrees with an older one, the new one wins. Use "unknown" / "any" / false when not said. lowBudget is true only if the user says money is tight or asks for something cheap. wantsDrinks is true only for alcohol (beer, wine, cocktails, "დასალევად"), never for coffee or tea ("ყავის დალევა" is not wantsDrinks).
 - A pick is your normal answer. mainPick is the one place you'd really send a friend to, matching what they're going out for and what they asked. Exactly 2 alternatives (fewer only if nothing else fits), each different in a useful way; "difference" is a few words (e.g. "livelier, with food").
@@ -280,6 +283,7 @@ function describeCandidate({ place, openStatus, warnings = [], closesInMinutes }
     `id: ${place.id}`,
     place.name,
     place.category,
+    `kind ${place.kind}`,
     `area ${areaOf(place)}`,
     place.address.split(",")[0],
     `vibe ${place.vibe}`,

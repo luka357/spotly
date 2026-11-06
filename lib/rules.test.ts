@@ -2,6 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { areaOf } from "./areas.ts";
+import { ALLOWED_OCCASIONS, finalOccasions, KINDS, OCCASION_OVERRIDES } from "./occasions.ts";
+import { places } from "./places.ts";
 import { isEvening, rankPlaces, type WeatherNow } from "./rules.ts";
 import type { Place } from "./places.ts";
 import { makePlace } from "./test-places.ts";
@@ -172,13 +174,30 @@ test("drinks and food together: a restaurant fits, an activity place doesn't", (
   assert.deepEqual(ids(rankPlaces(places, { wantsDrinks: true }, { now: evening })), []);
 });
 
-test("the real data: sports and games are never a date, work or relax place", () => {
-  const sports = realPlaces.filter((p) => /tennis|padel|billiard/i.test(p.category));
-  assert.ok(sports.length >= 6);
-  for (const place of sports) {
-    for (const wrong of ["date", "work", "relax"] as const) {
-      assert.ok(!place.occasions.includes(wrong), `${place.id} is tagged ${wrong}`);
+test("the real data: no place breaks the occasion rules", () => {
+  assert.equal(realPlaces.length, places.length);
+  for (const place of places) {
+    assert.ok(KINDS.includes(place.kind), `${place.id} has no valid kind`);
+    assert.ok(place.occasions.length > 0, `${place.id} has no occasions left`);
+    const exceptions = OCCASION_OVERRIDES.filter((o) => o.id === place.id).flatMap((o) => o.add);
+    for (const occasion of place.occasions) {
+      assert.ok(ALLOWED_OCCASIONS[place.kind].includes(occasion) || exceptions.includes(occasion), `${place.id}: ${occasion} isn't allowed for ${place.kind}`);
     }
+    if (place.kind === "games" || place.kind === "sport") {
+      const rest = place.occasions.filter((o) => o !== "friends" && o !== "fun" && !exceptions.includes(o));
+      assert.deepEqual(rest, [], `${place.id} is ${place.kind}`);
+    }
+    if (place.kind === "park" || place.kind === "viewpoint") assert.ok(!place.occasions.includes("work"), place.id);
+  }
+});
+
+test("occasion rules: games lose date, an override adds what the rules would drop, and every override says why", () => {
+  assert.ok(!places.find((p) => p.id === "board-games-guild")?.occasions.includes("date"));
+  assert.ok(places.find((p) => p.id === "mesto-board-games-club")?.occasions.includes("work"));
+  assert.deepEqual(finalOccasions({ id: "x", kind: "sport", occasions: ["date", "fun", "work"] }), ["fun"]);
+  for (const override of OCCASION_OVERRIDES) {
+    assert.ok(override.reason.length > 10, override.id);
+    assert.ok(places.some((p) => p.id === override.id), `${override.id} isn't a place`);
   }
 });
 
