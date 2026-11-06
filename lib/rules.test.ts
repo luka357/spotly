@@ -137,7 +137,7 @@ test("late at night: parks that are 'Open 24 hours' are skipped, outdoor bars wi
   const list = [
     makePlace("park", { setting: "outdoor", hours: allDay, goodInEvening: true }),
     makePlace("no-hours-lake", { setting: "outdoor", hours: null }),
-    makePlace("terrace-bar", { setting: "outdoor", hours: bar }),
+    makePlace("terrace-bar", { setting: "outdoor", hours: bar, goodInEvening: true }),
     makePlace("indoor-24h", { setting: "indoor", hours: allDay }),
   ];
   const at3am = new Date("2026-11-06T03:00+04:00");
