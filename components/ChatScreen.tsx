@@ -97,6 +97,9 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
             })),
           // "Show another": don't suggest anything we've already shown
           excludeIds: showAnother ? shownIds : [],
+          // For "food too" and "something different": what's on screen, and everything shown so far
+          lastPickId: pick?.[0].place.id,
+          shownIds,
           voiceLanguage, // for a recording: the language of Spotly's own texts (errors...)
         }),
       });

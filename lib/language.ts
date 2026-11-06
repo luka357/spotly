@@ -44,6 +44,14 @@ const TEXTS = {
     en: "That's everything that fits and is open right now. Tell me what else could work for you?",
     ka: "ამ წუთას ესაა ყველაფერი, რაც შენს მოთხოვნას ერგება და ღიაა. მითხარი, სხვა რა გამოგადგებოდა?",
   },
+  howAboutThis: {
+    en: "How about this one?",
+    ka: "ეს როგორ მოგწონს?",
+  },
+  orThisOne: {
+    en: "Or this one.",
+    ka: "ან ეს.",
+  },
   leadIn: {
     en: "Got it.",
     ka: "კარგი.",

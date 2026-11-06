@@ -1,6 +1,7 @@
 // Tests for lib/rules.ts. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { areaOf } from "./areas.ts";
 import { isEvening, rankPlaces, type WeatherNow } from "./rules.ts";
 import type { Place } from "./places.ts";
 import { makePlace } from "./test-places.ts";
@@ -153,4 +154,17 @@ test("wants a drink: only bars, pubs, wine places and spaces that serve drinks; 
   ];
   const result = rankPlaces(places, { wantsDrinks: true }, { now: evening, weather: clear });
   assert.deepEqual(ids(result).sort(), ["craft-beer", "hangout"]);
+});
+
+test("areaOf: Google's district first, otherwise the nearest part of town", () => {
+  assert.equal(areaOf(makePlace("a", { district: "Saburtalo", lat: 41.7085, lng: 44.7625 })), "Saburtalo");
+  assert.equal(areaOf(makePlace("b", { district: "Abanotubani" })), "Old Tbilisi");
+  assert.equal(areaOf(makePlace("c", { district: null, lat: 41.7085, lng: 44.7625 })), "Vake");
+  assert.equal(areaOf(makePlace("dedaena-bar", { district: null, lat: 41.6975, lng: 44.793 })), "Chughureti");
+});
+
+test("drinks and food together: a restaurant fits, an activity place doesn't", () => {
+  const places = [makePlace("bistro", { category: "Georgian restaurant" }), makePlace("billiards", { category: "Pool billiard club" })];
+  assert.deepEqual(ids(rankPlaces(places, { wantsDrinks: true, wantsFood: true }, { now: evening })), ["bistro"]);
+  assert.deepEqual(ids(rankPlaces(places, { wantsDrinks: true }, { now: evening })), []);
 });

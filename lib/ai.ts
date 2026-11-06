@@ -1,8 +1,9 @@
 import type { OpenStatus } from "./hours.ts";
 import type { Place } from "./places.ts";
+import { AREAS, areaOf } from "./areas.ts";
 import { getBudget, priceText } from "./budget.ts";
 import { guessLanguage } from "./language.ts";
-import type { Preferences } from "./rules.ts";
+import { servesDrinks, servesFood, type Preferences } from "./rules.ts";
 
 // ALL AI calls live in this file (CLAUDE.md, rule 3).
 // To switch to another provider (e.g. Claude Haiku), only this file changes:
@@ -27,6 +28,7 @@ export type AiInput = {
   messages: AiMessage[]; // the conversation so far, oldest first; the last one is the user's
   candidates: AiCandidate[]; // the ONLY places the AI may pick from
   closedNow?: { name: string; status: string }[]; // so it can answer honestly when the user asks for one of them
+  lastPick?: Place | null; // the place on screen: Spotly's texts in the conversation don't name it
   questionsLeft: number; // 0 → the AI must pick now
   languageText: string; // the user's own latest words, to guess the reply language from ("" for a voice message)
   timeText: string; // e.g. "Sunday 21:40 (evening)"
@@ -44,6 +46,9 @@ export type AiAnswer = {
   mainPick: { placeId: string; why: string; goodToKnow?: string; spot?: string } | null;
   alternatives: { placeId: string; difference: string }[];
   reply: string;
+  // How the latest message relates to the place on screen: "add" = keep the feel, add a wish ("food too");
+  // "different" = they want something else entirely; "none" = neither (a first message, a new topic)
+  refine?: "none" | "add" | "different";
   nudge?: string; // with a pick: a short line that gets the user to say more, or "" (see "nudge" in the prompt)
 };
 
@@ -237,7 +242,7 @@ ${placeList}
 CLOSED OR UNKNOWN RIGHT NOW (never suggest these): ${closedList}
 
 HOW TO ANSWER
-- preferences: what the user wants, from the whole conversation. If a new message disagrees with an older one, the new one wins. Use "unknown" / "any" / false when not said. lowBudget is true only if the user says money is tight or asks for something cheap. wantsDrinks is true if they want to drink something (beer, wine, cocktails, "დასალევად").
+- preferences: what the user wants, from the whole conversation. If a new message disagrees with an older one, the new one wins. Use "unknown" / "any" / false when not said. lowBudget is true only if the user says money is tight or asks for something cheap. wantsDrinks is true only for alcohol (beer, wine, cocktails, "დასალევად"), never for coffee or tea ("ყავის დალევა" is not wantsDrinks).
 - A pick is your normal answer. mainPick is the one place you'd really send a friend to, matching what they're going out for and what they asked. Exactly 2 alternatives (fewer only if nothing else fits), each different in a useful way; "difference" is a few words (e.g. "livelier, with food").
 - "reply": one short opening line of at most 8 words, with no reason in it. "why" never repeats it.
 - "why": at most 2 short sentences, at most 140 characters: the specific reason this place fits what they asked, as a full sentence. Mention the weather or the time only if it really changes the choice, never as decoration.
@@ -245,17 +250,27 @@ HOW TO ANSWER
 - "nudge": usually "". Only when the request is so open that a different answer would change the place a lot (like "something fun", who they're with or the mood is missing), pick anyway and add one short, friendly line that gets them to say that, e.g. "With friends or on a date? Tell me and I'll fine-tune it." Never when they asked for something specific, never about the area, never about what they already said.
 - CLOSING SOON: if a place says "closes in", say when it closes in "why".
 - ASKED FOR A SPECIFIC PLACE: if it's in your list, pick it. If it's in the closed list, say so honestly with its status in "reply" or "why" and pick the closest thing that's open. If it's in neither, "reply" must say by name that you don't know that place (not that it's closed: you don't know), e.g. "Bassiani? That one I don't know, try this." or "ბასიანს არ ვიცნობ, ეს ნახე.", and you pick the closest thing to what they want. Never just change the subject. Say it once, in "reply" or in "why", not in both.
-- AREA: if they name a part of the city, pick there, using the addresses and districts in the list. If nothing there fits, say so and pick the closest. You don't know where the user is: never say something is near or close to them.
+- AREA: if they name a part of the city, set preferences.area and pick there (ვაკე = Vake, საბურთალო = Saburtalo, ვერა = Vera, მთაწმინდა or რუსთაველი = Mtatsminda, ძველი თბილისი, სოლოლაკი or აბანოთუბანი = Old Tbilisi, ავლაბარი = Avlabari, ჩუღურეთი or მარჯანიშვილი = Chughureti, დიდუბე = Didube, დიღომი = Dighomi, ლისი = Lisi, ისანი = Isani). If nothing there fits, say so and pick in the nearest part of the city. If they don't name one, area is "any". You don't know where the user is: never say something is near or close to them.
 - CAN'T BE DONE RIGHT NOW (e.g. a walk outside in the rain): say it in one short line and pick the closest thing that works now. Don't ask them to choose.
 - WITH A DOG, WORKING, PARKING, KIDS and similar: use the "has" facts. If no fact says a place allows it, don't promise it.
+- ON SCREEN NOW: ${input.lastPick ? describeLastPick(input.lastPick) : "nothing yet"}.
+- WHEN THEY REACT TO IT, set "refine":
+  "add" if they keep what they saw and add a wish ("I want food too", "საჭმელიც მინდა", "with a view as well"): stay close to that place's feel, its vibe and kind, with the new wish on top. If that place already has it, keep it and say so.
+  "different" if they reject the feel ("no, something completely different", "სულ სხვა რამე მინდა", "too loud"): pick a really different kind of place, none of what you showed.
+  "none" for a first message or a new subject.
+  Keep their earlier wishes in preferences unless they change them.
 - "Show me another place" means the same wishes, a different place.
-- FOOD: wantsFood is true if they want to eat. Then every place you name must serve food, and "why" says so.
-- DRINKS: if wantsDrinks is true, every place you name must be somewhere drinking is the point (a bar, pub, beer garden, wine place or a big hangout space with bars), not an activity place. For fun with friends, prefer a lively hangout.
+- FOOD: wantsFood is true if they want to eat. Then every place you name must say HAS FOOD, and "why" mentions the food.
+- DRINKS: if wantsDrinks is true and wantsFood is false, every place you name must say DRINKS PLACE, not an activity place. Both true: a place with food where a drink fits, like a restaurant or a bar with food. For fun with friends, prefer a lively hangout.
 - INSIDE: some places list "inside: ...". For such a main pick, set "spot" to the ONE venue inside that fits best, with its exact name, and name it in "why". Otherwise spot is "". Don't describe a venue beyond what's written.
 - PRICE: don't bring up money unless the user did. If lowBudget is true, say the rough price in "why", only from the list. If it says "price unknown", don't call it free or cheap. On a date give the total for two and say so; otherwise per person.
 - "goodToKnow" (main pick only): "" in most answers. One short honest sentence from that place's cons or warnings, only if it could change the plan right now: a steep walk, muddy paths, an entry fee, face control. Crowds, queues, parking, cleaning, service, price and wheelchair access don't count unless the user asked about them. Never add a downside that isn't written.
 
 Before you answer, check: no sales words, every text in ${language}, "reply" gives no reason, "why" is a full sentence.`;
+}
+
+function describeLastPick(place: Place): string {
+  return `${place.name}, ${place.category}, vibe ${place.vibe}, ${place.setting}, good for ${place.occasions.join("/")}`;
 }
 
 /** One line per place: only the fields that help choose, so the prompt stays short. */
@@ -265,13 +280,17 @@ function describeCandidate({ place, openStatus, warnings = [], closesInMinutes }
     `id: ${place.id}`,
     place.name,
     place.category,
-    place.district ?? place.address.split(",")[0],
+    `area ${areaOf(place)}`,
+    place.address.split(",")[0],
     `vibe ${place.vibe}`,
     place.setting,
     `good for ${place.occasions.join("/")}`,
     place.view ? "nice view" : null,
     place.goodInEvening ? "good in the evening" : null,
     describePrice(place),
+    // The same facts our rules check, so the AI and the rules agree on what has food or drinks
+    servesFood(place) ? "HAS FOOD" : null,
+    servesDrinks(place) ? "DRINKS PLACE" : null,
     place.offers?.length ? `serves: ${place.offers.join(", ")}` : null,
     place.spots?.length ? `inside: ${place.spots.map((s) => `${s.name} (${s.kind})`).join("; ")}` : null,
     openStatus?.label, // always known: places with unknown hours never get this far (lib/rules.ts)
@@ -318,8 +337,9 @@ const ANSWER_SCHEMA = {
         wantsFood: { type: "boolean" },
         lowBudget: { type: "boolean" },
         wantsDrinks: { type: "boolean" },
+        area: { type: "string", enum: [...AREAS, "any"] },
       },
-      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood", "lowBudget", "wantsDrinks"],
+      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood", "lowBudget", "wantsDrinks", "area"],
     },
     followUpQuestion: {
       type: ["object", "null"],
@@ -352,12 +372,14 @@ const ANSWER_SCHEMA = {
     },
     reply: { type: "string" },
     nudge: { type: "string" },
+    refine: { type: "string", enum: ["none", "add", "different"] },
   },
-  required: ["heard", "userLanguage", "offTopic", "preferences", "followUpQuestion", "mainPick", "alternatives", "reply", "nudge"],
+  required: ["heard", "userLanguage", "offTopic", "preferences", "refine", "followUpQuestion", "mainPick", "alternatives", "reply", "nudge"],
 };
 
 // ---------- Checking the answer ----------
 
+const REFINES = ["none", "add", "different"] as const;
 const OCCASIONS = ["work", "friends", "date", "relax", "fun"] as const;
 const VIBES = ["calm", "moderate", "lively"] as const;
 const SETTINGS = ["indoor", "outdoor"] as const;
@@ -380,6 +402,7 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
     wantsFood: prefs.wantsFood === true,
     lowBudget: prefs.lowBudget === true,
     wantsDrinks: prefs.wantsDrinks === true,
+    area: oneOf(prefs.area, AREAS),
   };
 
   let followUpQuestion: AiAnswer["followUpQuestion"] = null;
@@ -412,7 +435,7 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
 
   const nudge = typeof raw.nudge === "string" ? raw.nudge.trim().slice(0, 140) : "";
   const heard = typeof raw.heard === "string" ? raw.heard.trim().slice(0, 500) : "";
-  return { heard, offTopic: raw.offTopic, preferences, followUpQuestion, mainPick, alternatives, reply: raw.reply.trim(), nudge };
+  return { heard, offTopic: raw.offTopic, preferences, followUpQuestion, mainPick, alternatives, reply: raw.reply.trim(), nudge, refine: oneOf(raw.refine, REFINES) ?? "none" };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
