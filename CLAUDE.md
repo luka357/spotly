@@ -41,6 +41,11 @@ returns lists and ignores weather. Spotly wins by being a friend for young peopl
 (plus two alternatives, not a long list),
 weather- and occasion-aware, local details (muddy paths after rain, closures), honest "good to know" notes.
 
+**What the occasions mean** (decided 2026-11-06): date = two people, talking face to face; fun = an activity or lively
+entertainment; relax = calm; work = a laptop, sitting for a long time; friends = a group. Each place has a `kind`
+(`lib/occasions.ts`) that limits its occasions: games and sport are only friends/fun; park and viewpoint never work.
+Exceptions go in `data/occasion-overrides.json`, each with its reason.
+
 **Which places belong in Spotly** (decided 2026-11-03): places you can walk into tonight, without a ticket or a plan,
 and have a good time. An event there is a bonus, never the reason the place is listed. So: Fabrika, Zeche, Wine
 Factory yes; ticketed clubs like Bassiani or KHIDI no (people check their own sites and Instagram for line-ups).
@@ -83,7 +88,7 @@ so Spotly can say which one inside fits the request best.
 Array of places. Key fields: `id`, `name`, `category`, `district` (often null), `address`, `lat`, `lng`, `mapsUrl`,
 `rating`, `reviewCount`, `priceLevel` (text like "20–30 ₾" or null), `hours` (mon–sun strings or null),
 `busyPattern`, `amenities[]`, `photos[]` (Google image URLs, may expire), `setting` (indoor|outdoor|both),
-`occasions[]` (work|friends|date|relax|fun), `vibe` (calm|moderate|lively), `view`, `dirtPath`, `goodInEvening`,
+`kind` (cafe|restaurant|bar|hangout|park|viewpoint|games|sport|amusement), `occasions[]` (work|friends|date|relax|fun; final ones = marks ∩ kind's rules + overrides), `vibe` (calm|moderate|lively), `view`, `dirtPath`, `goodInEvening`,
 `summary`, `pros[]`, `cons[]`, `collectedAt`.
 Never add facts to this file that didn't come from the source. If a photo URL fails, show a neutral placeholder.
 Prices: Google's `priceLevel`, plus `data/budget.json` for places without one (from menu photos, reviews or

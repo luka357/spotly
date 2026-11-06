@@ -27,6 +27,8 @@ Newest entry at the top.
   drops what was shown. Food + drinks includes restaurants. AI and rules see the same HAS FOOD / DRINKS PLACE facts.
 - Open: the small models sometimes mix facts between places (18th floor for a 37th-floor bar).
 
+- Occasion rules: each place has a `kind`; final occasions = marks ∩ `lib/occasions.ts` + `data/occasion-overrides.json`. Eval: 18/20.
+
 **Next step**
 - Luka shows the scene to the supervisor (keep or remove). Then changeable options (with the area as a chip), later GPS with a walking/driving range. Earlier note: the shorter
   conversation: chips up front, max 1 question, varied texts, changeable options.
