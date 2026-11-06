@@ -4,7 +4,7 @@ import Link from "next/link";
 // Like on most sites, clicking the logo takes you back to the Home page.
 export function Wordmark() {
   return (
-    <Link href="/" aria-label="Spotly, back to Home" className="rounded-md font-display text-2xl font-bold tracking-[0.002em]">
+    <Link href="/" aria-label="Spotly, back to Home" className="rounded-md font-display text-2xl font-bold tracking-[0.03em]">
       spotly<span className="intro-dot inline-block text-accent">.</span>
     </Link>
   );
