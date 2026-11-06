@@ -54,7 +54,7 @@ export default function Home() {
 
         {/* On phones the big talk button sits at the bottom, within thumb reach. */}
         <div className="intro-pop flex flex-col items-center gap-1.5 [animation-delay:340ms] sm:hidden">
-          <TalkLink className="grid size-[76px] place-items-center rounded-full bg-accent text-on-accent ring-8 ring-accent/15 transition active:scale-95 short:size-14 short:ring-4"
+          <TalkLink className="grid size-[72px] place-items-center rounded-full bg-accent text-on-accent ring-8 ring-accent/15 transition active:scale-95 short:size-14 short:ring-4"
           >
             <MicIcon className="size-7 short:size-6" />
           </TalkLink>
