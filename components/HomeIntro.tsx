@@ -75,7 +75,7 @@ function IntroContent({ intro }: { intro: (typeof INTROS)[number] }) {
           className="min-w-0 flex-1 truncate bg-transparent text-base outline-none placeholder:text-muted sm:text-lg"
         />
         {/* On wide screens the talk button sits inside the input. It opens the chat already listening. */}
-        <TalkLink className="hidden size-[52px] shrink-0 place-items-center rounded-full bg-accent text-ink transition hover:brightness-95 sm:grid"
+        <TalkLink className="hidden size-[52px] shrink-0 place-items-center rounded-full bg-accent text-on-accent transition hover:brightness-95 sm:grid"
         >
           <MicIcon className="size-5" />
         </TalkLink>

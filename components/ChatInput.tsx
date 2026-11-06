@@ -85,7 +85,7 @@ export function ChatInput({
           disabled={disabled}
           aria-label={recording ? "Stop and send" : "Talk to Spotly"}
           className={`grid size-11 shrink-0 place-items-center rounded-full transition hover:opacity-85 disabled:opacity-40 ${
-            recording ? "animate-pulse bg-accent text-ink ring-4 ring-accent/25" : "bg-ink text-card lg:bg-accent lg:text-ink"
+            recording ? "animate-pulse bg-accent text-on-accent ring-4 ring-accent/25" : "bg-ink text-card lg:bg-accent lg:text-on-accent"
           }`}
         >
           {recording ? <StopIcon className="size-5" /> : <MicIcon className="size-5" />}

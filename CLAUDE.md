@@ -94,6 +94,8 @@ Mobile-first, minimal, modern, youthful but not childish. Designs exist for phon
 and browser (Home, Conversation + Pick side by side).
 - Background `#F5F5F3`, text `#121212`, muted text `#5C5C58`, borders `#E2E1DC`, cards `#FFFFFF`,
   chip background `#F0EFEB`, accent `#FF6A3D` (text on the accent is dark, never white).
+- Dark theme (Device / Dark / Light, button on Home): background `#0F0F10`, text `#F2F2EF`, muted `#A6A69F`, borders `#2C2C2F`,
+  cards `#1B1B1D`, chips `#252528`. Colors live in `app/globals.css`; never write a color in a component.
 - Fonts: Inter Tight (headings, wordmark "spotly" + accent dot), Inter (body).
 - Rounded pills (999px) for inputs, chips and buttons; cards 24–28px radius; soft shadows only.
 - Home: big "Where to, right now?", one wide input, a big talk button, suggestion chips.

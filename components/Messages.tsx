@@ -99,7 +99,7 @@ function AssistantMessage({ text, question, options, onOption }: AssistantProps)
 // Spotly's avatar: a small orange circle with "s"
 function Avatar() {
   return (
-    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent font-display text-sm font-bold">
+    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-on-accent font-display text-sm font-bold">
       s
     </span>
   );

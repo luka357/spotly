@@ -144,7 +144,7 @@ function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false, 
         href={directionsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-[52px] items-center justify-center gap-2 rounded-full bg-accent font-semibold text-ink transition hover:brightness-95"
+        className="flex h-[52px] items-center justify-center gap-2 rounded-full bg-accent font-semibold text-on-accent transition hover:brightness-95"
       >
         <NavigationIcon className="size-[18px]" />
         Directions
@@ -196,7 +196,7 @@ function InsideSpots({ spots, chosen }: { spots: NonNullable<Place["spots"]>; ch
           <li
             key={s.name}
             title={s.kind}
-            className={`rounded-full px-3 py-1.5 text-sm ${s.name === chosen ? "bg-accent font-medium text-ink" : "bg-chip text-ink"}`}
+            className={`rounded-full px-3 py-1.5 text-sm ${s.name === chosen ? "bg-accent font-medium text-on-accent" : "bg-chip text-ink"}`}
           >
             {s.name}
             {s.name === chosen && <span className="font-normal"> · {s.kind}</span>}

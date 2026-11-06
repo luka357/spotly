@@ -11,6 +11,7 @@ import { ChatInput } from "./ChatInput";
 import { Footer } from "./Footer";
 import { Messages, type ChatMessage } from "./Messages";
 import { PlacePick } from "./PlaceCard";
+import { ThemeToggle } from "./ThemeToggle";
 import { Wordmark } from "./Wordmark";
 import { ArrowLeftIcon, SpeakerIcon, SpeakerOffIcon } from "./icons";
 import { spotlyTextIn } from "@/lib/language";
@@ -398,6 +399,7 @@ function ChatHeader({ hasPick, weather, muted, onToggleMute }: HeaderProps) {
           {muted ? <SpeakerOffIcon className="size-5 text-muted" /> : <SpeakerIcon className="size-5" />}
         </button>
         <span className={hasPick ? "hidden lg:block" : undefined}>{weather}</span>
+        <ThemeToggle className="hidden lg:grid" />
         <Link
           href="/"
           className="hidden h-11 items-center rounded-full border border-ink/70 px-4 text-sm font-semibold transition hover:bg-chip lg:flex"
