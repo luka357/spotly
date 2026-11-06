@@ -18,8 +18,14 @@ Newest entry at the top.
 
 - Dark mode: Device / Dark / Light, follows the device by default, no white flash on load (`ThemeToggle`, script in layout).
 
+- AI prompt rewritten, measured with `scripts/eval-prompt.ts` (15 real requests, about 15 free requests per run): 4/15 before.
+  Friend's tone ("შენ", no sales words), picks right away, a nudge for more instead of a question (max 1 question), closed
+  places by name, closes-soon, areas named by the user, amenities (dogs, wi-fi, laptop), wants food = must serve food.
+- Open: the small models sometimes mix facts between places (18th floor for a 37th-floor bar).
+
 **Next step**
-- Luka shows the scene to the supervisor (keep or remove). Then the shorter
+- Luka shows the scene to the supervisor (keep or remove). Then changeable options, areas from coordinates (41 of 58 places
+  have no district), later GPS with a walking/driving range. Earlier note: the shorter
   conversation: chips up front, max 1 question, varied texts, changeable options.
 
 **Open questions**

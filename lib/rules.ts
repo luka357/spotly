@@ -86,6 +86,9 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   // big hangout spaces). A billiard club that also sells beer doesn't count.
   if (prefs.wantsDrinks && !servesDrinks(place)) return false;
 
+  // Wants to eat → only places that serve food
+  if (prefs.wantsFood && !servesFood(place)) return false;
+
   // Money is tight → no pricey places. Places with an unknown price stay (scored a bit lower).
   if (prefs.lowBudget && getBudget(place)?.level === "pricey") return false;
 

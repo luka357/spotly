@@ -26,8 +26,8 @@ a better pick. It should feel like talking to a friend, not filling in a form.
   (e.g. "livelier, with food"). Tapping one makes it the main pick.
 
 **Follow-up questions: as few as possible, each one on target.**
-- Ask only when the answer would really change the pick (e.g. "with friends or on a date?"). If the message
-  already says it, don't ask. Usually 0–1 questions, hard limit 2, then pick with what we know.
+- Decided 2026-11-06: Spotly picks right away whenever it can. If something important wasn't said, it still shows a
+  place and adds a short friendly line that gets the user to say more ("nudge"). A real question is rare, hard limit 1.
 - One question per message, with quick-reply chips so the user can answer with one tap.
 - Budget (decided 2026-11-03): Spotly doesn't ask about money, but if the user says money is tight it drops
   pricey places and says the rough price. Cards show the price per person; on a date, the total "for two".
