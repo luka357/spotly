@@ -61,14 +61,14 @@ export function PlacePhotos({ photos, name, badge }: Props) {
 
           {/* Dots: the current one is wider. A soft dark pill behind them keeps them visible on bright photos. */}
           <div
-            className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-ink/35 px-2 py-1.5"
+            className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/35 px-2 py-1.5"
             aria-hidden="true"
           >
             {tiles.map((_, i) => (
               <span
                 key={i}
                 className={`h-1.5 rounded-full transition-all ${
-                  i === current ? "w-4 bg-card" : "w-1.5 bg-card/60"
+                  i === current ? "w-4 bg-white" : "w-1.5 bg-white/60"
                 }`}
               />
             ))}

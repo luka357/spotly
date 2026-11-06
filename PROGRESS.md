@@ -16,8 +16,10 @@ Newest entry at the top.
 - Moon/sun next to the time on Home; no dead "No more for now" button.
 - Opening animation: the parts of Home rise in softly one after another, the logo's dot lands last (under 1 s, CSS).
 
+- Dark mode: Device / Dark / Light, follows the device by default, no white flash on load (`ThemeToggle`, script in layout).
+
 **Next step**
-- Luka shows the scene to the supervisor (keep or remove). Dark mode (Device / Dark / Light). Then the shorter
+- Luka shows the scene to the supervisor (keep or remove). Then the shorter
   conversation: chips up front, max 1 question, varied texts, changeable options.
 
 **Open questions**

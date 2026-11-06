@@ -13,12 +13,47 @@
   --color-card: #ffffff;
   --color-chip: #f0efeb;
   --color-accent: #ff6a3d;
+  --color-on-accent: #121212; /* text on the accent: dark in both themes (CLAUDE.md) */
+  --color-map: #ecebe5;
+  --color-map-line: #dcdad2;
+  --color-map-river: #c9dceb;
 
   /* The font variables are set by next/font in app/layout.tsx */
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
 
   --shadow-soft: 0 1px 2px rgb(18 18 18 / 0.04), 0 8px 24px rgb(18 18 18 / 0.06);
+}
+
+/* Dark theme: when the user picked it, or when the device is dark and they haven't picked Light.
+   Every color comes from these names, so the whole site changes with them. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0f0f10;
+  --color-ink: #f2f2ef;
+  --color-muted: #a6a69f;
+  --color-line: #2c2c2f;
+  --color-card: #1b1b1d;
+  --color-chip: #252528;
+  --color-map: #232326;
+  --color-map-line: #303034;
+  --color-map-river: #2a3a4a;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #0f0f10;
+    --color-ink: #f2f2ef;
+    --color-muted: #a6a69f;
+    --color-line: #2c2c2f;
+    --color-card: #1b1b1d;
+    --color-chip: #252528;
+    --color-map: #232326;
+    --color-map-line: #303034;
+    --color-map-river: #2a3a4a;
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  }
 }
 
 /* `short:` very short phone screens (a small iPhone with Safari's bars showing) */
