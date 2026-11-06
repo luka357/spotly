@@ -57,7 +57,7 @@ function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, s
   return (
     <div className="p-5 @2xl:grid @2xl:grid-cols-[1fr_minmax(0,360px)] @2xl:gap-6 @2xl:p-6">
       <div>
-        <h2 className="font-display text-2xl font-bold leading-tight tracking-[0.02em] @2xl:text-3xl">
+        <h2 className="font-display text-2xl font-bold leading-tight tracking-[0.05em] @2xl:text-3xl">
           {place.name}
         </h2>
 
