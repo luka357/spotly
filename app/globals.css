@@ -80,7 +80,7 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  letter-spacing: 0.032em; /* Open, airy text: Luka wants clearly more room between letters */
+  letter-spacing: 0.04em; /* Open, airy text: Luka wants clearly more room between letters */
 }
 
 /* ---------- Opening animation ---------- */
