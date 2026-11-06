@@ -33,6 +33,7 @@ export type WeatherNow = {
 export type Conditions = {
   now: Date;
   weather?: WeatherNow; // if missing, weather rules are skipped
+  dark?: boolean; // the sun is down right now (from the real sunset; if missing, evening hours count as dark)
 };
 
 export type RankedPlace = {
@@ -76,6 +77,10 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   // at 3 a.m. isn't a good tip. Outdoor bars have real hours, so they stay.
   const neverCloses = openStatus.label === "Open 24 hours";
   if (isLateNight(conditions.now) && place.setting === "outdoor" && neverCloses) return false;
+
+  // Dark outside → no outdoor places that are only nice in daylight (a waterfall, a nature park)
+  const dark = conditions.dark ?? isEvening(conditions.now);
+  if (dark && place.setting === "outdoor" && !place.goodInEvening) return false;
 
   // Wrong kind of outing (e.g. asked for "work", place isn't good for work)
   if (prefs.occasion && !place.occasions.includes(prefs.occasion)) return false;
