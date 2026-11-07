@@ -45,6 +45,11 @@ weather- and occasion-aware, local details (muddy paths after rain, closures), h
 entertainment; relax = calm; work = a laptop, sitting for a long time; friends = a group. Each place has a `kind`
 (`lib/occasions.ts`) that limits its occasions: games and sport are only friends/fun; park and viewpoint never work.
 Exceptions go in `data/occasion-overrides.json`, each with its reason.
+How WELL a place fits is a score 0–3 (decided 2026-11-07): the kind's starting score + vibe/view, exceptions in
+`data/occasion-scores.json`. It only decides when the user didn't say what they want to do: a date → a calm cafe
+before a park. A said activity (coffee, a walk, games, sport) beats the occasion, even its rules ("board games on a
+date" → yes). "Coffee, then a walk": the main pick is the cafe, and our code adds the nearest open park within a
+20-minute walk under the card ("After this") and in the reply. The AI never names that second place.
 
 **Which places belong in Spotly** (decided 2026-11-03): places you can walk into tonight, without a ticket or a plan,
 and have a good time. An event there is a bonus, never the reason the place is listed. So: Fabrika, Zeche, Wine

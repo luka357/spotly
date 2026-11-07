@@ -1,7 +1,8 @@
 // Tests for checking the AI's answer (lib/ai.ts). No real AI call here. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { answersInWrongLanguage, parseAiAnswer } from "./ai.ts";
+import { answersInWrongLanguage, mixesUpFacts, parseAiAnswer, whyTooThin, type AiInput } from "./ai.ts";
+import { makePlace } from "./test-places.ts";
 import { guessLanguage } from "./language.ts";
 
 const ours = new Set(["cafe", "park", "bar"]);
@@ -22,7 +23,7 @@ test("a correct answer is kept, 'unknown' and 'any' become empty", () => {
   const result = parseAiAnswer(answer(), ours);
   assert.equal(result?.mainPick?.placeId, "cafe");
   assert.deepEqual(result?.preferences, {
-    occasion: "date", vibe: undefined, setting: undefined, wantsView: true, wantsFood: false, lowBudget: false, wantsDrinks: false, area: undefined,
+    occasion: "date", vibe: undefined, setting: undefined, wantsView: true, wantsFood: false, lowBudget: false, wantsDrinks: false, area: undefined, activity: undefined,
   });
 });
 
@@ -89,4 +90,40 @@ test("Georgian message, a text with no Georgian in the answer: caught (English m
   // A voice message: the language comes from what the AI heard
   assert.equal(answersInWrongLanguage({ ...base, heard: "სად წავიდე?", reply: "Here you go." }, { languageText: "" }), true);
   assert.equal(answersInWrongLanguage({ ...base, reply: "Here you go." }, { languageText: "Where to?" }), false);
+});
+
+test("activity and 'after' are kept when they're known values, junk and 'none' become empty", () => {
+  const good = parseAiAnswer(answer({ preferences: { occasion: "date", activity: "walk" }, after: "drinks" }), ours);
+  assert.equal(good?.preferences.activity, "walk");
+  assert.equal(good?.after, "drinks");
+  const junk = parseAiAnswer(answer({ preferences: { activity: "swimming" }, after: "none" }), ours);
+  assert.equal(junk?.preferences.activity, undefined);
+  assert.equal(junk?.after, undefined);
+});
+
+test("mixed-up facts: a floor or a part of town from another place is caught", () => {
+  // Weather Report-like bar in Vake on the 37th floor (coordinates near Vake's middle)
+  const sky = makePlace("sky", { name: "Sky Bar", lat: 41.7085, lng: 44.7625, summary: "A sky bar on the 37th floor." });
+  const input: Pick<AiInput, "candidates" | "messages"> = {
+    candidates: [{ place: sky, openStatus: null }],
+    messages: [{ role: "user", text: "სად დავლიო?" }],
+  };
+  const withWhy = (why: string) => parseAiAnswer(answer({ mainPick: { placeId: "sky", why }, alternatives: [] }), new Set(["sky"]))!;
+
+  assert.equal(mixesUpFacts(withWhy("ვაკეში, 37-ე სართულზეა, ქალაქი ხელისგულზეა."), input), null);
+  assert.match(mixesUpFacts(withWhy("მე-18 სართულზეა და ხედი აქვს."), input) ?? "", /floor 18/);
+  assert.match(mixesUpFacts(withWhy("On the 18th floor with a view."), input) ?? "", /floor 18/);
+  assert.match(mixesUpFacts(withWhy("ვერაზე მდებარე ბარია ხედით."), input) ?? "", /ვერაზე/);
+  // "ვერა" alone also means "can't": not a part of town here
+  assert.equal(mixesUpFacts(withWhy("ვერაფერი აჯობებს ამ ხედს."), input), null);
+  // The user named Vera themselves (nothing open there, so Spotly says so): fine
+  const askedVera = { ...input, messages: [{ role: "user" as const, text: "ვერაზე მინდა" }] };
+  assert.equal(mixesUpFacts(withWhy("ვერაზე ღია არაფერია, ეს ვაკეშია."), askedVera), null);
+});
+
+test("a 'why' that's only a fragment is too thin (then the next model tries)", () => {
+  const withWhy = (why: string) => parseAiAnswer(answer({ mainPick: { placeId: "cafe", why } }), ours)!;
+  assert.equal(whyTooThin(withWhy("ღია ტერასა ხედით")), true);
+  assert.equal(whyTooThin(withWhy("ღია ტერასაა ქალაქის ხედით, ამიტომ საღამოს ცოცხალი გარემოა.")), false);
+  assert.equal(whyTooThin(parseAiAnswer(answer({ mainPick: null }), ours)!), false); // a question, no pick
 });

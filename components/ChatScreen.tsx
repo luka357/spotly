@@ -5,7 +5,8 @@ import Link from "next/link";
 import type { AudioClip } from "@/lib/ai";
 import type { OpenStatus } from "@/lib/hours";
 import type { Place } from "@/lib/places";
-import { SHOW_ANOTHER_MESSAGE, type ChatReply } from "@/lib/chat";
+import { SHOW_ANOTHER_MESSAGE, type AfterPlace, type ChatReply } from "@/lib/chat";
+import { AfterThis } from "./AfterThis";
 import { Alternatives } from "./Alternatives";
 import { ChatInput } from "./ChatInput";
 import { Footer } from "./Footer";
@@ -49,6 +50,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   const [pick, setPick] = useState<Shown[] | null>(null);
   const [noMoreLeft, setNoMoreLeft] = useState(false); // nothing else fits right now
   const [forTwo, setForTwo] = useState(false); // a date: prices for two
+  // "Coffee, then a walk": the nearest place for afterwards, and the pick it's near (only shown with that pick)
+  const [after, setAfter] = useState<(AfterPlace & { fromId: string }) | null>(null);
   const [shownIds, setShownIds] = useState<string[]>([]); // every place shown so far
   const [thinking, setThinking] = useState(false);
   const [transcribing, setTranscribing] = useState(false); // a recording is being turned into text
@@ -114,7 +117,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       ...shown,
       {
         role: "assistant",
-        text: [data.reply, data.pick?.nudge].filter(Boolean).join(" "),
+        text: [data.reply, data.pick?.after?.line, data.pick?.nudge].filter(Boolean).join(" "),
         question: data.question?.text,
         options: data.question?.options,
       },
@@ -122,7 +125,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     // The user spoke → Spotly answers aloud: the reply line, then the question or why this place.
     // (Typed messages get a typed answer only: that saves the small free voice limit for Georgian.)
     if (talkingRef.current) {
-      speaker.say([data.reply, data.question?.text ?? data.pick?.main.why, data.pick?.nudge].filter(Boolean).join(" ")).then(() => {
+      const spoken = [data.reply, data.question?.text ?? data.pick?.main.why, data.pick?.after?.line, data.pick?.nudge];
+      speaker.say(spoken.filter(Boolean).join(" ")).then(() => {
         // Spotly asked something or invited more, and finished saying it: now it listens
         if ((data.question || data.pick?.nudge) && turn === listenTurnRef.current && !latest.current.muted) {
           setTimeout(() => {
@@ -142,12 +146,13 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       }
       const { main, alternatives } = data.pick;
       const items = [
-        { place: main.place, openStatus: main.openStatus, text: main.why, goodToKnow: main.goodToKnow, spot: main.spot },
+        { place: main.place, openStatus: main.openStatus, text: main.why, goodToKnow: main.goodToKnow, spot: main.spot, isAlternative: main.whyIsShort },
         ...alternatives.map((a) => ({ place: a.place, openStatus: a.openStatus, text: a.difference, isAlternative: true })),
       ];
       setPick(items);
       setNoMoreLeft(data.pick.noMoreLeft);
       setForTwo(data.pick.forTwo);
+      setAfter(data.pick.after ? { ...data.pick.after, fromId: main.place.id } : null);
       setShownIds((ids) => [...new Set([...ids, ...items.map((item) => item.place.id)])]);
     } else if (data.question) {
       setPick(null); // a new question: show the conversation again (phones)
@@ -365,6 +370,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
                 forTwo={forTwo}
                 onShowAnother={() => send(SHOW_ANOTHER_MESSAGE, { showAnother: true, keepTalking: true })}
               />
+              {after && after.fromId === main.place.id && <AfterThis from={main.place} place={after.place} minutes={after.minutes} />}
               <Alternatives items={alternatives} onChoose={choose} noMoreLeft={noMoreLeft} />
             </div>
           </section>

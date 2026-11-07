@@ -1,11 +1,13 @@
 // Tests the AI prompt on real questions, with the real rules and the real AI. Local tool, run by hand:
 //   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/eval-prompt.ts
-// Uses about 15 free Gemini requests, one every 14 s (the free limit is ~5 a minute).
+// Uses about 25 free Gemini requests, one every 14 s (the free limit is ~5 a minute).
 // Hard checks are counted; the texts are printed too, because tone needs a human eye.
 
 import { askAi } from "../lib/ai.ts";
 import { runTurn, type ChatReply, type TurnMessage } from "../lib/chat.ts";
+import { occasionScore } from "../lib/occasions.ts";
 import { places, type Place } from "../lib/places.ts";
+import { servesDrinks, servesFood } from "../lib/rules.ts";
 import type { Weather } from "../lib/weather-parse.ts";
 
 const GEORGIAN = /[Ⴀ-ჿ]/;
@@ -17,6 +19,7 @@ const clear: Weather = {
   temperature: 12, label: "Cloudy", kind: "cloudy", isDay: false, sunrise: 450, sunset: 1060,
   now: { isRaining: false, isWindy: false, isSunnyAndWarm: false, rainedInLast48h: false },
 };
+const daytime: Weather = { ...clear, isDay: true };
 const rainy: Weather = { ...clear, label: "Rainy", kind: "rain", now: { ...clear.now, isRaining: true, rainedInLast48h: true } };
 
 const user = (text: string): TurnMessage => ({ role: "user", text });
@@ -53,6 +56,12 @@ const CASES: Case[] = [
   { name: "something different (ka)", messages: [user("მშვიდი ბარი პაემნისთვის"), { role: "assistant", text: "ეს ნახე." }, user("არა, სულ სხვა ატმოსფერო მინდა, უფრო ცოცხალი")], lastPickId: "oxygen-bar", check: (r) => (!r.pick ? "no place" : place(r)?.id === "oxygen-bar" ? "same place again" : place(r)?.vibe === "calm" ? "still calm" : null) },
   { name: "area: Saburtalo (ka)", messages: [user("საბურთალოზე ლუდის დასალევი ადგილი მინდა")], check: (r) => (!r.pick ? "no place" : place(r)?.id !== "beer-time" && !/saburtalo|საბურთალო/i.test(r.reply + r.pick.main.why) ? `not there: ${place(r)?.name}` : null) },
   { name: "late night 02:40 (ka)", messages: [user("კიდევ სად შეიძლება დალევა?")], now: "2026-11-07T02:40+04:00", check: (r) => (r.pick && /Open till 03:|Open till 02:/.test(r.pick.main.openStatus?.label ?? "") && !/დაიკეტ|იკეტება|საათ|03:|02:/.test(r.pick.main.why + r.reply + r.pick.main.goodToKnow) ? "closes soon, doesn't say" : null) },
+  // Occasion scores and "what they want to do" (Luka, 2026-11-07)
+  { name: "date, nothing else said (ka)", messages: [user("პაემანზე მივდივარ, სად წავიდეთ?")], check: (r) => (!r.pick ? "no place" : occasionScore(place(r)!, "date") < 2 ? `weak date fit (${occasionScore(place(r)!, "date")}): ${place(r)?.name}` : null) },
+  { name: "date + a walk (ka)", messages: [user("პაემანზე ვართ და გასეირნება გვინდა")], now: "2026-11-06T15:00+04:00", weather: daytime, check: (r) => (!r.pick ? "no place" : !["park", "viewpoint", "amusement"].includes(place(r)!.kind) ? `not a place to walk: ${place(r)?.name}` : null) },
+  { name: "coffee, then a walk (ka)", messages: [user("ყავა დავლიოთ და მერე გავისეირნოთ")], now: "2026-11-06T14:00+04:00", weather: daytime, check: (r) => (!r.pick ? "no place" : place(r)?.kind !== "cafe" ? `not a cafe: ${place(r)?.name}` : !r.pick.after ? "no place for the walk afterwards" : null) },
+  { name: "dinner, then drinks (en)", messages: [user("Dinner first and then drinks somewhere after")], check: (r) => (!r.pick ? "no place" : !servesFood(place(r)!) ? `no food: ${place(r)?.name}` : r.pick.after && !servesDrinks(r.pick.after.place) ? "after isn't a drinks place" : null) },
+  { name: "board games on a date (en)", messages: [user("Board games on a date tonight?")], check: (r) => (!r.pick ? "no place" : place(r)?.kind !== "games" ? `not games: ${place(r)?.name}` : null) },
   { name: "show another (ka)", messages: [user("მეგობრებთან დასალევად"), { role: "assistant", text: "აი ეს ადგილი." }, user("Show me another place")], excludeIds: ["zeche", "wine-factory-n1", "fabrika"], check: (r) => (r.pick && !GEORGIAN.test(r.pick.main.why) ? "lost the language" : !r.pick ? "no place" : null) },
 ];
 
@@ -71,7 +80,8 @@ function generalProblems(c: Case, r: ChatReply): string[] {
   if (texts.some((t) => t.includes("₾"))) problems.push("₾ sign in spoken text");
   if (r.pick && r.pick.main.why.length > 170) problems.push(`why too long (${r.pick.main.why.length})`);
   if (r.reply.length > 90) problems.push(`reply too long (${r.reply.length})`);
-  if (r.pick && r.pick.main.why.length < 25) problems.push(`why too thin: "${r.pick.main.why}"`);
+  if (r.pick && !r.pick.main.whyIsShort && r.pick.main.why.length < 25) problems.push(`why too thin: "${r.pick.main.why}"`);
+  if (r.pick?.alternatives.some((a) => !a.difference.trim())) problems.push("an alternative without a difference");
   if (r.pick && /°C|degrees|გრადუს|cloudy|მოღრუბლ/i.test(r.pick.main.why) && !c.weather) problems.push("weather padding");
   return problems;
 }
@@ -106,9 +116,10 @@ for (const [i, c] of cases.entries()) {
   if (r.question) console.log(`  question: ${r.question.text} [${r.question.options.join(" / ")}]`);
   if (r.pick) {
     console.log(`  pick: ${r.pick.main.place.name}${r.pick.main.spot ? ` → ${r.pick.main.spot}` : ""} (${r.pick.main.openStatus?.label})`);
-    console.log(`  why: ${r.pick.main.why}`);
+    console.log(`  ${r.pick.main.whyIsShort ? "in short (the AI's alternative took its place)" : "why"}: ${r.pick.main.why}`);
     if (r.pick.main.goodToKnow) console.log(`  good to know: ${r.pick.main.goodToKnow}`);
     if (r.pick.nudge) console.log(`  nudge: ${r.pick.nudge}`);
+    if (r.pick.after) console.log(`  after: ${r.pick.after.line}`);
     console.log(`  alts: ${r.pick.alternatives.map((a) => `${a.place.name}: ${a.difference}`).join(" | ")}`);
   }
   for (const p of problems) console.log(`  PROBLEM: ${p}`);

@@ -29,6 +29,22 @@ const CORRECTIONS: Record<string, Area> = {
   "ishvi-brewery-beer-garden": "Chughureti", // Mushtaidi Garden
 };
 
+type Point = { lat: number; lng: number };
+
+const WALKING_KMH = 4.5;
+const STREETS_DETOUR = 1.3; // streets aren't a straight line: about 30% longer
+
+/** Rough minutes on foot between two places, from their coordinates (at least 1). */
+export function walkMinutes(from: Point, to: Point): number {
+  // Distance on the globe ("haversine" formula), in km
+  const rad = Math.PI / 180;
+  const dLat = (to.lat - from.lat) * rad;
+  const dLng = (to.lng - from.lng) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * Math.sin(dLng / 2) ** 2;
+  const km = 2 * 6371 * Math.asin(Math.sqrt(a));
+  return Math.max(1, Math.round(((km * STREETS_DETOUR) / WALKING_KMH) * 60));
+}
+
 /** Google's district if it's one of ours, otherwise the part of town nearest to the place's coordinates. */
 export function areaOf(place: Pick<Place, "id" | "lat" | "lng" | "district">): Area {
   if (CORRECTIONS[place.id]) return CORRECTIONS[place.id];

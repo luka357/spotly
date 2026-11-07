@@ -2,7 +2,7 @@
 
 Newest entry at the top.
 
-## 2026-11-07 — Bigger logo, more letter spacing, no preview pages
+## 2026-11-07 — Bigger logo, no preview pages, occasion scores and "After this"
 
 **Done**
 - Letter spacing: logo 28px with 0.05em, place name 0.05em, Home headline 0.037em, body text 0.04em. Home still fits one
@@ -10,8 +10,22 @@ Newest entry at the top.
 - Deleted the temporary `/preview` pages (`/preview`, `/preview/rules`, `/preview/scene`, `/preview/photos`), the photo
   save route and `PhotoReview`. `data/photo-choices.json` stays as the record of the chosen photos.
 
+- Occasion scores 0–3 (`occasionScore`, `data/occasion-scores.json`): the kind's starting score + vibe/view. With no
+  activity said, only the best-fitting places stay (`bestForOccasion`): a date → a calm cafe, restaurant or rooftop
+  bar, not a park.
+- What they want to do (`activity`: coffee, walk, games, sport) beats the occasion and its rules: a walk on a date →
+  parks; board games on a date → board games.
+- "Coffee, then a walk" (`after`): the main pick is a place with a park within 20 min on foot; our code finds the
+  nearest one (`findAfterPlace`, `walkMinutes`), shows "After this: Mziuri Park · 4 min walk" under the card (walking
+  directions on tap) and adds the line to the reply and the spoken answer. The AI never names that place.
+- Facts from another place (a floor, a part of town) → the next model tries (`mixesUpFacts`). So does a "why" that's
+  only a fragment. Empty alternative lines get a few words from the place's facts ("მშვიდი კაფე, ხედით").
+  An AI alternative that takes the main spot shows "In short", not "Why this place".
+- Eval: 22/25 on the first run; the 3 misses fixed and re-run: all pass. Google was slow today (timeouts, 503s).
+
 **Next step**
-- Changeable options under the pick (cheaper, with food, another area). Re-check all hours before the demo.
+- Luka checks the 0–3 score table (scratchpad script prints it). Then changeable options under the pick (cheaper,
+  with food, another area). Re-check all hours before the demo.
 
 ## 2026-11-06 — iPhone polish and two-way talk
 
