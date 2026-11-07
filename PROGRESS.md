@@ -27,8 +27,13 @@ Newest entry at the top.
 - Changeable options (chips above the card) built and tried, then removed (Luka: not for now, keep it light).
   It's in git history (`feature/refine-chips`) if we want it back.
 
+- Two new places from Luka, collected from Google Maps with the Chrome extension: cafe Madeleine (calm Sololaki cafe,
+  homemade cakes; "Wine" left out so it doesn't count as a drinks place) and GG Spot (beer, homemade cognac, khinkali,
+  BBQ; kind bar). 60 places. 8 photos each for now. Internet Cafe (listening bar, Uznadze 54) is "Temporarily
+  closed" on Google with no hours and no reason found online: not added until Luka knows it's open.
+
 **Next step**
-- Two new places from Luka, then the presentation and the MVP. Re-check all hours before the demo.
+- The presentation and the MVP. Re-check all hours before the demo.
 
 ## 2026-11-06 — iPhone polish and two-way talk
 
