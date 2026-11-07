@@ -64,7 +64,10 @@
       "Service can be slow or short-staffed at busy times",
       "Some regulars feel the food got worse after menu changes"
     ],
-    "collectedAt": "2026-10-31"
+    "collectedAt": "2026-10-31",
+    "offers": [
+      "food"
+    ]
   },
   {
     "id": "coffeeshop-company-garden",
@@ -707,7 +710,10 @@
       "Hookah service and drink waits criticised by some",
       "View is the main draw; food/drinks feel pricey to some"
     ],
-    "collectedAt": "2026-10-31"
+    "collectedAt": "2026-10-31",
+    "offers": [
+      "food"
+    ]
   },
   {
     "id": "sky7-terrace-lounge-bar",
@@ -772,7 +778,10 @@
       "Service and food can be slow",
       "Somewhat pricey and limited menu for some"
     ],
-    "collectedAt": "2026-10-31"
+    "collectedAt": "2026-10-31",
+    "offers": [
+      "food"
+    ]
   },
   {
     "id": "rolling-stone-rooftop-bar",
@@ -833,7 +842,10 @@
       "Some guests refused entry at the door",
       "A few found it mediocre for the price of the experience"
     ],
-    "collectedAt": "2026-10-31"
+    "collectedAt": "2026-10-31",
+    "offers": [
+      "food"
+    ]
   },
   {
     "id": "oxygen-bar",
@@ -1082,7 +1094,10 @@
       "Dishes sometimes arrive cold",
       "Strong sun on the terrace during the day"
     ],
-    "collectedAt": "2026-10-31"
+    "collectedAt": "2026-10-31",
+    "offers": [
+      "food"
+    ]
   },
   {
     "id": "see360-restaurant",
