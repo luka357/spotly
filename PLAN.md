@@ -78,14 +78,14 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 ## 5b. Feel (Luka + supervisor Guja, 2026-11-05)
 - [x] Waiting scene v2 (designed on a Claude Design canvas, Luka approved): Tbilisi through a carved balcony window,
       Spotly's dot hops over the city, a pin drops on the pick, the card rises in. Morning / day / sunset / night from
-      today's sunrise & sunset; clear, clouds, rain, snow, fog; TV tower softly lit. Preview: /preview/scene
+      today's sunrise & sunset; clear, clouds, rain, snow, fog; TV tower softly lit.
 - [x] Chat scrollbar no longer covers the messages
 - [ ] Shorter conversation: preference chips up front, max 1 question
 - [ ] Varied texts (no repeated lines)
 - [ ] Changeable options: the understood preferences as chips, tap to change the pick
 
 ## 6. Ship
-- [ ] Delete the temporary `/preview` pages
+- [x] Delete the temporary `/preview` pages
 - [ ] Recheck Google photos on the live site
 - [ ] Test with 2–3 people, fix the worst issues
 - [ ] Ask testers: "Next time, would you open Spotly or Google Maps?"

@@ -84,13 +84,11 @@ type SceneProps = {
   stage: SceneStage;
   sky: Sky;
   compact?: boolean; // phones: closer to the tower, no window frame or things on the sill (too small to read there)
-  forcePart?: DayPart; // only for the /preview/scene page, to see every part of the day at once
 };
 
-export function WaitingScene({ stage, sky, compact = false, forcePart }: SceneProps) {
+export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
   // The part of the day needs the clock, which is only read in the browser (not while the page is built)
-  const [clockPart, setPart] = useState<DayPart>(sky.isDay === false ? "night" : "day");
-  const part = forcePart ?? clockPart;
+  const [part, setPart] = useState<DayPart>(sky.isDay === false ? "night" : "day");
   // Unique names for this scene's gradients (two scenes on one page must not share them)
   const uid = useId().replace(/:/g, "");
   const ref = (name: string) => `url(#${uid}-${name})`;
