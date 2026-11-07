@@ -36,9 +36,14 @@ Newest entry at the top.
   Kazbegi, Terrace Bar, Sky7, Rum Roof, Rolling Stone); every kind "bar" is now a drinks place (Cloud 9); score
   exceptions with reasons: Wine Factory date 2, Mtatsminda Park date 2, Dighomi Park relax 1.
 
+- Luka: Stamba date 3, Le Marais stays 3.
+- Card: "What people say" (closed by default): rating, 3 pros and 2 cons from the reviews in our own words, and
+  "All reviews on Google Maps". Google's terms don't allow copying review texts, and the Places API needs a card.
+- Real map: OpenStreetMap tiles (free, no key, no library) with our pin in the middle, darkened in the dark theme,
+  "© OpenStreetMap" credit; tap still opens Google Maps.
+
 **Next step**
-- Luka decides: Stamba date 3?, Padel Academy (recent bad reviews), Le Marais (quality less consistent lately).
-  Then the presentation and the MVP. Re-check all hours before the demo.
+- Luka decides on Padel Academy (recent bad reviews). Then the presentation and the MVP. Re-check all hours.
 
 ## 2026-11-06 — iPhone polish and two-way talk
 
