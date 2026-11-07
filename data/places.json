@@ -3744,5 +3744,143 @@
       "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T576kGnXq57XjtBjjOeh-MKm2px4JzCL3i98Gu60jDvncu_BNxc8bKI9te-qc-1VRfOECtLhAoq4ot_qI7fBhvrSlTTSmoLDdVR6uX8piteDmmhF64ukuZ__L6aRIE_mR8DfUpMMR6kRE"
     ],
     "collectedAt": "2026-11-03"
+  },
+  {
+    "id": "cafe-madeleine",
+    "name": "cafe Madeleine",
+    "category": "Cafe",
+    "kind": "cafe",
+    "district": "Old Tbilisi",
+    "address": "17 Paolo Iashvili Street, Sololaki, Tbilisi 0108",
+    "lat": 41.6913164,
+    "lng": 44.7971408,
+    "mapsUrl": "https://www.google.com/maps/place/cafe+Madeleine/data=!4m2!3m1!1s0x404475ad02653f83:0x860d4ced3b661888",
+    "rating": 4.9,
+    "reviewCount": 270,
+    "priceLevel": "10–20 ₾",
+    "hours": {
+      "mon": "09:00–21:00",
+      "tue": "09:00–21:00",
+      "wed": "09:00–21:00",
+      "thu": "09:00–21:00",
+      "fri": "09:00–21:00",
+      "sat": "09:00–21:00",
+      "sun": "09:00–21:00"
+    },
+    "busyPattern": null,
+    "amenities": [
+      "free wi-fi",
+      "outdoor seating",
+      "toilet",
+      "accepts reservations",
+      "good for kids",
+      "vegan options",
+      "vegetarian options",
+      "takeaway",
+      "delivery"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RPPWc8cGAgOteWH-uQTL74Gfz_FeTdp6Niw-p7dPJ6xb0PxmGhTBt1ZwRDkjKOiENo0JxG8Y62aXH3Qqji5WMonzQSXUJ_epj-Xms1uad04bD1NOPC4W-EYjptqVEfTONLHtVHGpE19M6S",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sf6VYhfZZtIbSdkvWJIc_0rnRXdXnDpBHplfVSz0FBuTT_lGdw_JqimD_yq_YTrksUPN6kYl5GwQOAK8rooF5A3-xLWfLdmLe_KBEYli-g3B_W7hfACZ_USf5nhwpjcmADKsyQMIqHHFUE",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TcA83FsHjr7uKAYdPznFPK14wJH4ee_YtbnR1tkDjnAHd7Be-0UdogURR2Z_xXxoW4dUEExnGGm_-YBI6xMbM2OCuJ6mM-pSOC0BmCg_ZOe-snSDZwN1dHEm9uYK_dMT805VxV2uQ4LYU",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RySe6_HPw8LfHDHB15GUXr_Oxw2xiI-m01bX-cpKBXDHrYO2qKgWIcpdC1xr2BEVHgNomKQuIr2zCtHwoROVn8V8bNAo48phN0QQvPZaWbsVryqRNOWzDXy9LxiUt3eagzr_-LR8hP3-mO",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TBzWx2LJ2RVXXre2G0WEH7DliD_Wqu4SBw-YhMZpEh6Lrnl2Xu7vaCApBVieCB_gDe6pUZf6LyuZxV6rdgqOGJlIiq-QgMwLIkGbg1vTNcBnvm39uSlWquR7ur4P-XwY3wDVcJnBaM9oMe",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RDRWtR5PsD7-GFCoY-EFbWRmfAJunEdHL80ORZaGzbnhVLx2hWK1mMBZaCoplz3UepUQtIEJ12KKOsdX5ldWhIvVCoul8xcv1GQC6M0H5Cb5cRoGSI31XEOSNWwbgeCnBOfdO0aXa_xXnS",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qcx6sJSDUXN9ceNKUOVVA2uDbSDLekUYzM5jZ8zAedm5fWRzUmvWBUwIecJvRUWv-DYFivH-y8Jt19Wrxt-BLrFgxf9In2EssW1GZDTlQVPUtMj9tVa3Oz2qnPEZVvx2jHadK5kWYthZc",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SwnSPctUftadSDoWOCyQokIZhBZSZhaqErf8I9UOjz8cZdte4tcKyQBK_o1JJLCf3B4rh6GTyKqNp_M7ZP2-TjM493RNQk3r0z7NcMpXrNPzLh37VSMGFfc0x2bgi-WLzYGwA2ifA1UsO5"
+    ],
+    "setting": "both",
+    "occasions": [
+      "work",
+      "relax",
+      "date",
+      "friends"
+    ],
+    "vibe": "calm",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": false,
+    "summary": "A small, cosy café in an old building on a quiet Sololaki street, known for its homemade cakes and freshly baked pastries (honey cake, carrot cake, cheesecakes), cottage cheese pancakes and breakfasts. Calm and casual, with a few tables outside.",
+    "pros": [
+      "Homemade desserts and fresh pastries are the highlight",
+      "Warm, beautiful and cosy interior on a quiet street",
+      "Friendly staff, indoor and outdoor seating"
+    ],
+    "cons": [
+      "The space inside is small",
+      "Some reviewers found the coffee and cakes overrated",
+      "Prices on the outside chalkboard have not always matched the bill"
+    ],
+    "collectedAt": "2026-11-07",
+    "offers": [
+      "coffee",
+      "food"
+    ]
+  },
+  {
+    "id": "gg-spot",
+    "name": "GG Spot",
+    "category": "Restaurant",
+    "kind": "bar",
+    "district": "Old Tbilisi",
+    "address": "19 Paolo Iashvili St, Sololaki, Tbilisi 0105",
+    "lat": 41.6908434,
+    "lng": 44.7971995,
+    "mapsUrl": "https://www.google.com/maps/place/GG+Spot/data=!4m2!3m1!1s0x40440de8b83dfc95:0x5eff16975660ced8",
+    "rating": 4.9,
+    "reviewCount": 359,
+    "priceLevel": "10–50 ₾",
+    "hours": {
+      "mon": "10:00–02:00",
+      "tue": "10:00–02:00",
+      "wed": "10:00–02:00",
+      "thu": "10:00–02:00",
+      "fri": "10:00–02:00",
+      "sat": "10:00–02:00",
+      "sun": "10:00–02:00"
+    },
+    "busyPattern": null,
+    "amenities": [
+      "bar",
+      "outdoor seating",
+      "toilet",
+      "good for kids",
+      "card & NFC payments"
+    ],
+    "photos": [
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QvevHiM7lHQK80IPU2UfHx6EigOfpGjUhqSFHvH3yMOmnIx3X-8GMrEAujsMj2oNYVRqg8Az_-LuighUfmnuDJeOQytFn91a_ikTUWvUqcCEiW31ZXfqxjpWKRjbG1ENxONttQtQ9P9bzJ",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQ7rafNqO2BGf3yR_nELZ_rAyH7jlQjFIO5O-Vee_YyXOyByVkZzJ96jr59HIWahGagnrEqw90U9k7tnZOlPXjRIpQV7Saa9P8vUqQLC7HZaJlq4JIjSZlMPbREpe8pBdOz6TWUQXCc5Q9",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QgAsZeGyjEN1Oxw6uGe0Fd9BBLbMHFy7IqpQtr4lcYcM_iDBsKNyjbA1r4rgsoBiACi22Ykb54G1BAqZrizEBhqGoci4-yGnwWsIbwgh1POZIxQ9p7sFC8W92E_JvWGiQwr1Ke-GZAYINz",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R03ZfdNjIhNGF8JgWeOH8_ZoGp62gBUGsv78DDqt69NlQq8agmkQXPE0p9ddHEkAf3wj75uYIutEZ2xAA7a9TebL0QtnVDoRoSFrbnOfPxaJE97U-eYyhh8mTXulUVpoKOl-zoFs7vUKWt",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SK0GZ6iRGVA1fit50VEwjO5ZkooiczX5DKSGf1dcsiivyypf94v9BQOS9EaPcgi_mqocZdxEZmVIEfXAc0Ce7HuaXnTOOovJtoJd2rBZvD4czqqEHfx02OGOxSmseHtlj5GZAq2UNlDj0",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QC8hRsQdkjoZCq5oCKdrKVshVLhMqDeZAGTrS1G-7aohUP5p6rvAvPcOa1uHSfsYVww5BaxIZAIdF5xjfMGtZBlU0AxbzdWmKMVnyaOR2WqZgtNIgOfARFwo16LvAVT8LWqJp96YkAEeQ",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RBHnjTtr0iMIlfXl8nh_IRqLWUtxOxUDF4oXxhh1uHwyofhfqQUvD-5vvICU1uhge0g-0sWXZRsEgQ4Uupv3H6DvGaW_PGN46Tp38JJ98sc99s3DHGSCqneqxBSEHuBEnlzDMo071JxSY",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TFRRV3r_O8OrpFE7ns9PACi79Wu8P1zCNGZ4r1pYVV_yMKz2rUMIE2fex3jFTFoUP66M1d8kgOX1TDlwyL-zwlFElfuCcB_AGJz0mdJyZfYFFiNepBbYTAixQJxcQIXq_hod6dF9oXQzjG"
+    ],
+    "setting": "both",
+    "occasions": [
+      "friends",
+      "fun"
+    ],
+    "vibe": "moderate",
+    "view": false,
+    "dirtPath": false,
+    "goodInEvening": true,
+    "summary": "A cosy, casual beer place in Sololaki with cold draft beer, its own homemade cognac and food well beyond usual bar snacks: khinkali, BBQ ribs, pulled beef sandwiches in Georgian bread. Open until 2 a.m., with a little outdoor seating.",
+    "pros": [
+      "Good draft beer and a homemade cognac guests are offered to taste",
+      "Hearty food, often called a great hangover cure",
+      "Very friendly staff who speak English"
+    ],
+    "cons": [
+      "Some reviewers found it overpriced for the portion",
+      "A few found the BBQ dishes too saucy or the sausages poor"
+    ],
+    "collectedAt": "2026-11-07",
+    "offers": [
+      "beer",
+      "food",
+      "coffee"
+    ]
   }
 ]

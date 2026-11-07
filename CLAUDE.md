@@ -59,7 +59,7 @@ so Spotly can say which one inside fits the request best.
 
 ## Stack
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS
-- Data: `data/places.json` (58 places, no database)
+- Data: `data/places.json` (60 places, no database)
 - Weather: Open-Meteo forecast API (free, no key). Footer must show "Weather data by Open-Meteo.com" with a link.
 - AI: Google Gemini API, free tier. Key in `.env.local` as `GEMINI_API_KEY`. Check the current official JS SDK
   and model names in Google's docs before changing the AI code. We call the REST API with plain `fetch` (no SDK).
