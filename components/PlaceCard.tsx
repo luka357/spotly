@@ -2,7 +2,7 @@ import { getBudget, priceText } from "@/lib/budget";
 import type { Place } from "@/lib/places";
 import { MapPreview } from "./MapPreview";
 import { PlacePhotos } from "./PlacePhotos";
-import { NavigationIcon, StarIcon } from "./icons";
+import { ChevronRightIcon, NavigationIcon, StarIcon } from "./icons";
 
 type Props = {
   place: Place;
@@ -113,10 +113,12 @@ function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, s
             </p>
           </div>
         )}
+
+        <WhatPeopleSay place={place} />
       </div>
 
       <div className="mt-4 flex flex-col gap-3 @2xl:mt-0">
-        <MapPreview href={place.mapsUrl} label={location} />
+        <MapPreview href={place.mapsUrl} label={location} lat={place.lat} lng={place.lng} />
         <div className="hidden @2xl:block">
           <PlaceActions place={place} onShowAnother={onShowAnother} busy={busy} noMoreLeft={noMoreLeft} stacked />
         </div>
@@ -204,5 +206,50 @@ function InsideSpots({ spots, chosen }: { spots: NonNullable<Place["spots"]>; ch
         ))}
       </ul>
     </div>
+  );
+}
+
+/**
+ * "What people say": closed by default, so the card stays light. The good and the bad from the place's reviews,
+ * in our own words (pros/cons in places.json; Google's terms don't allow copying review texts), and a link to
+ * read them all on Google Maps.
+ */
+function WhatPeopleSay({ place }: { place: Place }) {
+  if (place.pros.length === 0 && place.cons.length === 0) return null;
+  return (
+    <details className="group mt-4 border-t border-line">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 pt-3 [&::-webkit-details-marker]:hidden">
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted">What people say</span>
+        <span className="flex items-center gap-1 text-sm">
+          <StarIcon className="size-3.5" />
+          <span className="font-semibold">{place.rating}</span>
+          <span className="text-muted">· {place.reviewCount} reviews</span>
+        </span>
+        <ChevronRightIcon className="ml-auto size-4 text-muted transition group-open:rotate-90" />
+      </summary>
+      <ul className="mt-2 space-y-1.5 text-sm leading-relaxed">
+        {place.pros.slice(0, 3).map((text) => (
+          <li key={text} className="flex gap-2">
+            <span aria-label="Good:" className="font-semibold text-ink">+</span>
+            <span>{text}</span>
+          </li>
+        ))}
+        {place.cons.slice(0, 2).map((text) => (
+          <li key={text} className="flex gap-2 text-muted">
+            <span aria-label="Not so good:" className="font-semibold">−</span>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+      <a
+        href={place.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
+      >
+        All reviews on Google Maps
+        <ChevronRightIcon className="size-4" />
+      </a>
+    </details>
   );
 }

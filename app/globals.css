@@ -14,9 +14,7 @@
   --color-chip: #f0efeb;
   --color-accent: #ff6a3d;
   --color-on-accent: #121212; /* text on the accent: dark in both themes (CLAUDE.md) */
-  --color-map: #ecebe5;
-  --color-map-line: #dcdad2;
-  --color-map-river: #c9dceb;
+  --color-map: #ecebe5; /* behind the map while it loads, or if it can't */
 
   /* The font variables are set by next/font in app/layout.tsx */
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -27,8 +25,12 @@
 
 /* Dark theme: when the user picked it, or when the device is dark and they haven't picked Light.
    Every color comes from these names, so the whole site changes with them. */
+:root {
+  --map-filter: none; /* the OpenStreetMap tiles are light: in the dark theme they're turned dark (below) */
+}
 html[data-theme="dark"] {
   color-scheme: dark;
+  --map-filter: invert(0.92) hue-rotate(180deg) brightness(0.9) contrast(0.9);
   --color-bg: #0f0f10;
   --color-ink: #f2f2ef;
   --color-muted: #a6a69f;
@@ -36,13 +38,12 @@ html[data-theme="dark"] {
   --color-card: #1b1b1d;
   --color-chip: #252528;
   --color-map: #232326;
-  --color-map-line: #303034;
-  --color-map-river: #2a3a4a;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
     color-scheme: dark;
+    --map-filter: invert(0.92) hue-rotate(180deg) brightness(0.9) contrast(0.9);
     --color-bg: #0f0f10;
     --color-ink: #f2f2ef;
     --color-muted: #a6a69f;
@@ -50,9 +51,7 @@ html[data-theme="dark"] {
     --color-card: #1b1b1d;
     --color-chip: #252528;
     --color-map: #232326;
-    --color-map-line: #303034;
-    --color-map-river: #2a3a4a;
-    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+        --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
   }
 }
 
