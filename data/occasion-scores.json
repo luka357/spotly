@@ -10,5 +10,23 @@
     "occasion": "date",
     "score": 3,
     "reason": "Luka: an art-filled, unusual place, feels special for a date."
+  },
+  {
+    "id": "wine-factory-n1",
+    "occasion": "date",
+    "score": 2,
+    "reason": "Its own reviews call it good for romantic evenings, with wine tastings in the old cellar; lively, but a date fits."
+  },
+  {
+    "id": "mtatsminda-park",
+    "occasion": "date",
+    "score": 2,
+    "reason": "The Ferris wheel and the city lights at night are a classic date; its reviews name dates too."
+  },
+  {
+    "id": "dighomi-park",
+    "occasion": "relax",
+    "score": 1,
+    "reason": "Recent reviewers say it is poorly maintained: not a first pick for a calm walk."
   }
 ]

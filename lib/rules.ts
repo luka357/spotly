@@ -237,6 +237,7 @@ function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
 
 /** A place you go to for drinks: a bar-type category, or Google lists beer/cocktails/wine for it. Exported for tests. */
 export function servesDrinks(place: Place): boolean {
+  if (place.kind === "bar") return true; // e.g. Cloud 9: Google calls it a "Cafe", but it's a rooftop bar
   if (/\b(bar|pub|beer|wine|brewery|cocktail|lounge)/i.test(place.category)) return true;
   return (place.offers ?? []).some((o) => o === "beer" || o === "cocktails" || o === "wine");
 }

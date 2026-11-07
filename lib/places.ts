@@ -38,7 +38,8 @@ export type Place = {
   pros: string[];
   cons: string[];
   collectedAt: string;
-  // What Google lists under "Offerings", e.g. "beer", "cocktails", "wine", "food" (only some places have it)
+  // What Google lists under "Offerings", e.g. "beer", "cocktails", "wine", "food" (only some places have it).
+  // "food" is also set where the place's own summary names its food (a full menu, grill dishes, brunch).
   offers?: string[];
   // Big spaces with several venues inside (Fabrika, Zeche, Wine Factory), from their official sites or Google Maps
   spots?: { name: string; kind: string }[];

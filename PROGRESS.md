@@ -32,8 +32,13 @@ Newest entry at the top.
   BBQ; kind bar). 60 places. 8 photos each for now. Internet Cafe (listening bar, Uznadze 54) is "Temporarily
   closed" on Google with no hours and no reason found online: not added until Luka knows it's open.
 
+- Review of all 60 places against their own summaries: 5 places that serve food weren't marked HAS FOOD (Coffee Lab
+  Kazbegi, Terrace Bar, Sky7, Rum Roof, Rolling Stone); every kind "bar" is now a drinks place (Cloud 9); score
+  exceptions with reasons: Wine Factory date 2, Mtatsminda Park date 2, Dighomi Park relax 1.
+
 **Next step**
-- The presentation and the MVP. Re-check all hours before the demo.
+- Luka decides: Stamba date 3?, Padel Academy (recent bad reviews), Le Marais (quality less consistent lately).
+  Then the presentation and the MVP. Re-check all hours before the demo.
 
 ## 2026-11-06 — iPhone polish and two-way talk
 
