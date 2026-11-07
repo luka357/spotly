@@ -2,6 +2,17 @@
 
 Newest entry at the top.
 
+## 2026-11-07 — Bigger logo, more letter spacing, no preview pages
+
+**Done**
+- Letter spacing: logo 28px with 0.05em, place name 0.05em, Home headline 0.037em, body text 0.04em. Home still fits one
+  phone screen (checked 320–430 px wide). Only at 320 px with the longest weather label does the logo touch the chip.
+- Deleted the temporary `/preview` pages (`/preview`, `/preview/rules`, `/preview/scene`, `/preview/photos`), the photo
+  save route and `PhotoReview`. `data/photo-choices.json` stays as the record of the chosen photos.
+
+**Next step**
+- Changeable options under the pick (cheaper, with food, another area). Re-check all hours before the demo.
+
 ## 2026-11-06 — iPhone polish and two-way talk
 
 **Done**
@@ -35,7 +46,7 @@ Newest entry at the top.
 
 **Open questions**
 - Spoken answers come ~6 s after the text, and Gemini's voice limit is about 20 a day for everyone together.
-- Delete the `/preview` pages before showing it widely; re-check all hours before the demo.
+- Re-check all hours before the demo.
 
 ## 2026-11-05 (late) — Live on Vercel; scene and Home chips
 
