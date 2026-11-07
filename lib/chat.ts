@@ -3,7 +3,6 @@ import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "
 import { walkMinutes } from "./areas.ts";
 import { afterLine, isEnglish, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
 import type { Place } from "./places.ts";
-import { refineChips, type RefineChip } from "./refine.ts";
 import {
   bestForOccasion,
   fitsActivity,
@@ -52,7 +51,6 @@ export type Pick = {
   noMoreLeft: boolean; // true: these are the last places that fit right now ("Show another" turns off)
   forTwo: boolean; // a date: the card shows the price for two
   nudge: string; // a short line that gets the user to say more ("" if nothing's missing)
-  chips: RefineChip[]; // changeable options: tap to change the pick (lib/refine.ts)
 };
 
 const MAX_WALK_AFTER_MINUTES = 20; // farther than this isn't "nearby": then we show nothing
@@ -244,8 +242,7 @@ export function checkPick(
 
   const after = answer.after ? findAfterPlace(main.place, answer.after, possible, answer.preferences.occasion, languageText) : null;
 
-  const chips = refineChips(answer.preferences, main.place, languageText);
-  return { main, alternatives, after, noMoreLeft, forTwo: answer.preferences.occasion === "date", nudge: keepNudge(answer, excludeIds), chips };
+  return { main, alternatives, after, noMoreLeft, forTwo: answer.preferences.occasion === "date", nudge: keepNudge(answer, excludeIds) };
 }
 
 /**

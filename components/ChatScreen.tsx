@@ -8,8 +8,6 @@ import type { Place } from "@/lib/places";
 import { SHOW_ANOTHER_MESSAGE, type AfterPlace, type ChatReply } from "@/lib/chat";
 import { AfterThis } from "./AfterThis";
 import { Alternatives } from "./Alternatives";
-import { RefineChips } from "./RefineChips";
-import type { RefineChip } from "@/lib/refine";
 import { ChatInput } from "./ChatInput";
 import { Footer } from "./Footer";
 import { Messages, type ChatMessage } from "./Messages";
@@ -54,7 +52,6 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   const [forTwo, setForTwo] = useState(false); // a date: prices for two
   // "Coffee, then a walk": the nearest place for afterwards, and the pick it's near (only shown with that pick)
   const [after, setAfter] = useState<(AfterPlace & { fromId: string }) | null>(null);
-  const [chips, setChips] = useState<RefineChip[]>([]); // changeable options for the current pick (on trial)
   const [shownIds, setShownIds] = useState<string[]>([]); // every place shown so far
   const [thinking, setThinking] = useState(false);
   const [transcribing, setTranscribing] = useState(false); // a recording is being turned into text
@@ -156,7 +153,6 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       setNoMoreLeft(data.pick.noMoreLeft);
       setForTwo(data.pick.forTwo);
       setAfter(data.pick.after ? { ...data.pick.after, fromId: main.place.id } : null);
-      setChips(data.pick.chips ?? []);
       setShownIds((ids) => [...new Set([...ids, ...items.map((item) => item.place.id)])]);
     } else if (data.question) {
       setPick(null); // a new question: show the conversation again (phones)
@@ -361,7 +357,6 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
               <p className="mb-3 px-6 pt-1 text-center font-medium lg:hidden">
                 {lastMessage?.role === "assistant" && lastMessage.text}
               </p>
-              <RefineChips chips={chips} busy={thinking} onChoose={(message) => send(message, { keepTalking: true })} />
               <PlacePick
                 place={main.place}
                 reason={main.text}
