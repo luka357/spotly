@@ -2,7 +2,7 @@
 
 Newest entry at the top.
 
-## 2026-11-07 — Bigger logo, no preview pages, occasion scores and "After this"
+## 2026-11-07 — Bigger logo, no preview pages, occasion scores, "After this", chips on trial
 
 **Done**
 - Letter spacing: logo 28px with 0.05em, place name 0.05em, Home headline 0.037em, body text 0.04em. Home still fits one
@@ -23,9 +23,14 @@ Newest entry at the top.
   An AI alternative that takes the main spot shows "In short", not "Why this place".
 - Eval: 22/25 on the first run; the 3 misses fixed and re-run: all pass. Google was slow today (timeouts, 503s).
 
+- Van Goghi: date score 3 (Luka: art, feels special).
+- Changeable options, ON TRIAL (`lib/refine.ts`, `components/RefineChips.tsx`): one row of chips above the card.
+  Dark chips with an x = what Spotly understood (area, cheap, food, view, inside/outside), tap = it no longer matters;
+  "+" chips = up to 3 things the place doesn't have (food, cheaper, livelier/calmer, view). A tap sends a short
+  message like typing it, so the AI writes a new "why" in the user's language. Easy to remove (see the file's top).
+
 **Next step**
-- Luka checks the 0–3 score table (scratchpad script prints it). Then changeable options under the pick (cheaper,
-  with food, another area). Re-check all hours before the demo.
+- Luka tries the chips on the phone: keep or remove. Re-check all hours before the demo.
 
 ## 2026-11-06 — iPhone polish and two-way talk
 

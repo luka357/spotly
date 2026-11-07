@@ -83,7 +83,7 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [ ] Shorter conversation: preference chips up front, max 1 question
 - [ ] Varied texts (no repeated lines)
 - [x] Occasion scores 0–3, "what they want to do" beats the occasion, "After this" place nearby (2026-11-07)
-- [ ] Changeable options: the understood preferences as chips, tap to change the pick
+- [x] Changeable options: the understood preferences as chips, tap to change the pick (on trial, 2026-11-07)
 
 ## 6. Ship
 - [x] Delete the temporary `/preview` pages
