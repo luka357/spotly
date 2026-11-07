@@ -4,5 +4,11 @@
     "occasion": "work",
     "score": 2,
     "reason": "Board game club and coworking space: people work there on laptops."
+  },
+  {
+    "id": "van-goghi",
+    "occasion": "date",
+    "score": 3,
+    "reason": "Luka: an art-filled, unusual place, feels special for a date."
   }
 ]
