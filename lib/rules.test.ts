@@ -2,9 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { areaOf } from "./areas.ts";
-import { ALLOWED_OCCASIONS, finalOccasions, KINDS, OCCASION_OVERRIDES } from "./occasions.ts";
+import { ALLOWED_OCCASIONS, finalOccasions, KINDS, OCCASION_OVERRIDES, OCCASIONS, occasionScore, SCORE_OVERRIDES } from "./occasions.ts";
 import { places } from "./places.ts";
-import { isEvening, rankPlaces, type WeatherNow } from "./rules.ts";
+import { bestForOccasion, isEvening, rankPlaces, type WeatherNow } from "./rules.ts";
 import type { Place } from "./places.ts";
 import { makePlace } from "./test-places.ts";
 import realPlacesJson from "../data/places.json" with { type: "json" };
@@ -205,4 +205,39 @@ test("dark outside: no outdoor place that's only nice in daylight; a lit-up park
   const places = [makePlace("waterfall", { setting: "outdoor", goodInEvening: false }), makePlace("rike", { setting: "outdoor", goodInEvening: true })];
   assert.deepEqual(ids(rankPlaces(places, {}, { now: evening, dark: true })), ["rike"]);
   assert.equal(rankPlaces(places, {}, { now: evening, dark: false }).length, 2); // a long summer evening, still light
+});
+
+test("occasion scores 0–3: on a date a calm cafe beats a park; the real data keeps every score between 0 and 3", () => {
+  const cafe = makePlace("calm-cafe", { kind: "cafe", vibe: "calm", occasions: ["date", "relax"] });
+  const park = makePlace("park", { kind: "park", setting: "both", occasions: ["date", "relax"] });
+  const loudBar = makePlace("loud-bar", { kind: "bar", vibe: "lively", occasions: ["date", "friends"] });
+  assert.equal(occasionScore(cafe, "date"), 3);
+  assert.equal(occasionScore(park, "date"), 1);
+  assert.equal(occasionScore(loudBar, "date"), 1);
+  assert.equal(occasionScore(park, "work"), 0); // not marked for it
+  assert.ok(occasionScore(park, "relax") > occasionScore(cafe, "date") - 1);
+
+  const ranked = rankPlaces([park, cafe, loudBar], { occasion: "date" }, { now: afternoon });
+  assert.equal(ranked[0].place.id, "calm-cafe");
+  assert.deepEqual(bestForOccasion(ranked, "date").map((r) => r.place.id), ["calm-cafe"]);
+
+  for (const place of places) {
+    for (const occasion of OCCASIONS) {
+      const score = occasionScore(place, occasion);
+      assert.ok(score >= 0 && score <= 3, `${place.id} ${occasion}: ${score}`);
+    }
+  }
+  for (const o of SCORE_OVERRIDES) assert.ok(o.reason.length > 10, `${o.id} needs a reason`);
+});
+
+test("what they want to do beats the occasion: a walk on a date → parks; board games on a date → yes", () => {
+  const cafe = makePlace("calm-cafe", { kind: "cafe", vibe: "calm", occasions: ["date"] });
+  const park = makePlace("park", { kind: "park", setting: "both", occasions: ["date", "relax"] });
+  const games = makePlace("games", { kind: "games", occasions: ["friends", "fun"] }); // the rules took "date" away
+  const walk = rankPlaces([cafe, park, games], { occasion: "date", activity: "walk" }, { now: afternoon });
+  assert.deepEqual(walk.map((r) => r.place.id), ["park"]);
+  const play = rankPlaces([cafe, park, games], { occasion: "date", activity: "games" }, { now: afternoon });
+  assert.deepEqual(play.map((r) => r.place.id), ["games"]);
+  // Without an activity, the occasion rule still keeps games away from a date
+  assert.ok(!rankPlaces([cafe, park, games], { occasion: "date" }, { now: afternoon }).some((r) => r.place.id === "games"));
 });

@@ -1,6 +1,7 @@
 import { areaOf, type Area } from "./areas.ts";
 import { getBudget } from "./budget.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
+import { occasionScore } from "./occasions.ts";
 import type { Place } from "./places.ts";
 
 // A place that closes sooner than this is skipped: by the time you get there, it's closing.
@@ -19,8 +20,47 @@ export type Preferences = {
   wantsDrinks?: boolean; // the user wants a drink (beer, wine, cocktails): drinking is the point of going
   lowBudget?: boolean; // the user said money is tight ("something cheap", "not expensive")
   area?: Area; // the user named a part of the city
+  // What the user said they want to DO there ("a walk", "coffee", "board games"). It beats the occasion:
+  // a walk on a date → parks, even though a cafe is the usual date; board games on a date → yes, why not.
+  activity?: Activity;
   excludeIds?: string[]; // places already shown ("Show another")
 };
+
+// Things to do that point to a kind of place. Food and drinks have their own fields (wantsFood, wantsDrinks).
+export const ACTIVITIES = ["coffee", "walk", "games", "sport"] as const;
+export type Activity = (typeof ACTIVITIES)[number];
+// What they want to do AFTER the first place ("coffee and then a walk"): Spotly finds the nearest one (lib/chat.ts)
+export const AFTER_ACTIVITIES = ["coffee", "food", "drinks", "walk", "games", "sport"] as const;
+export type AfterActivity = (typeof AFTER_ACTIVITIES)[number];
+
+/** Can you do this there? Only from facts in places.json (kind, food, drinks). */
+export function fitsActivity(place: Place, activity: AfterActivity): boolean {
+  switch (activity) {
+    case "coffee":
+      return place.kind === "cafe";
+    case "walk":
+      return place.kind === "park" || place.kind === "viewpoint" || place.kind === "amusement";
+    case "games":
+      return place.kind === "games";
+    case "sport":
+      return place.kind === "sport";
+    case "food":
+      return servesFood(place);
+    case "drinks":
+      return servesDrinks(place);
+  }
+}
+
+/**
+ * Keeps the places that fit the occasion best (Luka, 2026-11-07): if a 3 is open, the 2s and 3s stay and the
+ * 0s and 1s go, so a date gets a calm cafe before a park. If nothing fits well, everything stays.
+ */
+export function bestForOccasion(ranked: RankedPlace[], occasion: Preferences["occasion"]): RankedPlace[] {
+  if (!occasion || ranked.length === 0) return ranked;
+  const scores = ranked.map((r) => occasionScore(r.place, occasion));
+  const best = Math.max(...scores);
+  return ranked.filter((_, i) => scores[i] >= best - 1);
+}
 
 /** The weather right now, simplified. Section 3 fills this in from Open-Meteo. */
 export type WeatherNow = {
@@ -82,8 +122,12 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
   const dark = conditions.dark ?? isEvening(conditions.now);
   if (dark && place.setting === "outdoor" && !place.goodInEvening) return false;
 
-  // Wrong kind of outing (e.g. asked for "work", place isn't good for work)
-  if (prefs.occasion && !place.occasions.includes(prefs.occasion)) return false;
+  // Said what they want to do → only places where you can do it. That beats the occasion rule below.
+  if (prefs.activity && !fitsActivity(place, prefs.activity)) return false;
+
+  // Wrong kind of outing (e.g. asked for "work", place isn't good for work). Not when they said what they
+  // want to do: a couple who wants board games gets board games.
+  if (prefs.occasion && !prefs.activity && !place.occasions.includes(prefs.occasion)) return false;
 
   // Asked for inside / outside: "both" fits either
   if (prefs.setting === "indoor" && place.setting === "outdoor") return false;
@@ -109,6 +153,7 @@ function passesFilters(place: Place, prefs: Preferences, conditions: Conditions,
 // ---------- Score: how well does it fit? ----------
 
 const POINTS = {
+  occasionPerStep: 2, // per step of the 0–3 occasion score
   vibeMatch: 3,
   vibeOpposite: -2, // asked calm, got lively (or the other way round)
   view: 3,
@@ -130,6 +175,9 @@ function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
 
   // Small tie-breaker from the Google rating: 4.0 → 0, 4.5 → 1, 5.0 → 2
   score += (place.rating - 4) * 2;
+
+  // How well it fits the occasion, 0–3 (lib/occasions.ts)
+  if (prefs.occasion) score += occasionScore(place, prefs.occasion) * POINTS.occasionPerStep;
 
   if (prefs.vibe) {
     if (place.vibe === prefs.vibe) {

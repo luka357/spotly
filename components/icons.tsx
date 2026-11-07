@@ -168,3 +168,13 @@ export function ChevronRightIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function WalkIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="13" cy="4" r="2" />
+      <path d="M10 22l2-6 3 3v3M8 12l2-4 4 1 2 4 3 1M11 9l-1 5 2 2" />
+    </svg>
+  );
+}

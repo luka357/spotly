@@ -1,8 +1,19 @@
 import type { AiAnswer, AiInput, AiResult, AudioClip } from "./ai.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
-import { isEnglish, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
+import { walkMinutes } from "./areas.ts";
+import { afterLine, isEnglish, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
 import type { Place } from "./places.ts";
-import { isEvening, rankPlaces, type Conditions, type RankedPlace } from "./rules.ts";
+import {
+  bestForOccasion,
+  fitsActivity,
+  isEvening,
+  rankPlaces,
+  servesFood,
+  type AfterActivity,
+  type Conditions,
+  type Preferences,
+  type RankedPlace,
+} from "./rules.ts";
 import type { Weather } from "./weather-parse.ts";
 
 // One turn of the conversation, from the user's message to Spotly's answer:
@@ -25,17 +36,24 @@ export type TurnMessage =
 
 export type ShownPlace = { place: Place; openStatus: OpenStatus | null };
 // goodToKnow "" = nothing to warn about now. spot: the venue inside a big space (Zeche, Fabrika...) that fits best.
-export type MainPick = ShownPlace & { why: string; goodToKnow: string; spot: string | null };
+// whyIsShort: the AI's own main pick didn't fit our rules, so `why` is the short "how it differs" line of the
+// AI alternative that took its place (the card then says "In short", not "Why this place")
+export type MainPick = ShownPlace & { why: string; goodToKnow: string; spot: string | null; whyIsShort?: boolean };
 export type Alternative = ShownPlace & { difference: string };
+// "Coffee, then a walk": the nearest place for the second part, a short walk from the main pick
+export type AfterPlace = ShownPlace & { minutes: number; line: string };
 
 /** What /api/chat sends back to the browser. */
 export type Pick = {
   main: MainPick;
   alternatives: Alternative[];
+  after: AfterPlace | null; // only when the user said what they want to do afterwards, and something is close
   noMoreLeft: boolean; // true: these are the last places that fit right now ("Show another" turns off)
   forTwo: boolean; // a date: the card shows the price for two
   nudge: string; // a short line that gets the user to say more ("" if nothing's missing)
 };
+
+const MAX_WALK_AFTER_MINUTES = 20; // farther than this isn't "nearby": then we show nothing
 
 export type ChatReply = {
   reply: string;
@@ -95,6 +113,8 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
       openStatus: r.openStatus,
       warnings: r.warnings,
       closesInMinutes: closesSoon(r.place, input.now),
+      // So the AI can choose a cafe with a park close by for "coffee, then a walk"
+      walkNearby: fitsActivity(r.place, "walk") ? undefined : findAfterPlace(r.place, "walk", possible, undefined, "")?.minutes,
     })),
     closedNow: closedPlaces(input.places, input.now),
     lastPick: lastPick ?? null,
@@ -152,6 +172,18 @@ export function checkPick(
   if (fitting.length === 0 && answer.preferences.area && excludeIds.length === 0) {
     fitting = rankPlaces(places, { ...answer.preferences, area: undefined, excludeIds: skip }, conditions);
   }
+  // What they want to do can't be done now (a walk in the rain): the rest of their wishes, without it
+  if (fitting.length === 0 && answer.preferences.activity) {
+    fitting = rankPlaces(places, { ...answer.preferences, activity: undefined, excludeIds: skip }, conditions);
+  }
+  // Only the places that fit the occasion best (a calm cafe before a park on a date)
+  fitting = bestForOccasion(fitting, answer.preferences.occasion);
+  // "Coffee, then a walk": only places with something for afterwards close by (if any have it)
+  if (answer.after) {
+    const after = answer.after;
+    const withAfter = fitting.filter((r) => findAfterPlace(r.place, after, possible, answer.preferences.occasion, "") !== null);
+    if (withAfter.length > 0) fitting = withAfter;
+  }
   // "Food too": the same feel, so nothing with the opposite vibe of what's on screen (if anything else fits)
   if (answer.refine === "add" && lastPick) {
     const sameFeel = fitting.filter((r) => !areOppositeVibes(r.place.vibe, lastPick.vibe));
@@ -181,6 +213,7 @@ export function checkPick(
     place: mainRanked.place,
     openStatus: mainRanked.openStatus,
     why: aiMain ? aiMain.text : fallbackWhy(mainRanked, languageText),
+    whyIsShort: Boolean(aiMain) && !isAiOwnMain,
     // The AI's note only belongs to its own main pick; for a swapped-in place we show none.
     goodToKnow: isAiOwnMain ? (answer.mainPick?.goodToKnow ?? "") : "",
     // The AI's spot only counts if it's really one of this place's venues (exact name, any letter case).
@@ -191,22 +224,49 @@ export function checkPick(
   for (const alt of answer.alternatives) {
     const ranked = byId.get(alt.placeId);
     if (ranked && ranked.place.id !== main.place.id) {
-      alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: alt.difference });
+      // The AI sometimes leaves the line empty: then a few words from the place's own facts
+      const difference = alt.difference || shortFacts(ranked.place, languageText);
+      alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference });
     }
   }
-  // Fewer than 2 good alternatives from the AI → fill up with our next best places.
-  // We have no AI text for those: in English chats we show the category, otherwise no text
-  // (better no line than an English line in a Georgian chat).
+  // Fewer than 2 good alternatives from the AI → fill up with our next best places,
+  // with a few words from their own facts in the user's language ("calm cafe, with a view").
   for (const ranked of fitting) {
     if (alternatives.length >= 2) break;
     if (ranked.place.id === main.place.id || alternatives.some((a) => a.place.id === ranked.place.id)) continue;
-    alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: isEnglish(languageText) ? ranked.place.category : "" });
+    alternatives.push({ place: ranked.place, openStatus: ranked.openStatus, difference: shortFacts(ranked.place, languageText) });
   }
 
   // Nothing else fits beyond what we're showing now → the next "Show another" would have nothing to show
   const noMoreLeft = fitting.length <= 1 + alternatives.length;
 
-  return { main, alternatives, noMoreLeft, forTwo: answer.preferences.occasion === "date", nudge: keepNudge(answer, excludeIds) };
+  const after = answer.after ? findAfterPlace(main.place, answer.after, possible, answer.preferences.occasion, languageText) : null;
+
+  return { main, alternatives, after, noMoreLeft, forTwo: answer.preferences.occasion === "date", nudge: keepNudge(answer, excludeIds) };
+}
+
+/**
+ * "Coffee, then a walk": the place for the second part nearest to the main pick, if it's a short walk away.
+ * From `possible`, so it's open now and fits the weather. Exported for tests.
+ */
+export function findAfterPlace(
+  main: Place,
+  activity: AfterActivity,
+  possible: RankedPlace[],
+  occasion: Preferences["occasion"],
+  languageText: string,
+): AfterPlace | null {
+  let options = possible.filter((r) => r.place.id !== main.id && fitsActivity(r.place, activity));
+  // A walk on a date: rather the nice park than the sports ground (if one is close too)
+  options = bestForOccasion(options, occasion);
+  let nearest: { ranked: RankedPlace; minutes: number } | null = null;
+  for (const ranked of options) {
+    const minutes = walkMinutes(main, ranked.place);
+    if (minutes <= MAX_WALK_AFTER_MINUTES && (!nearest || minutes < nearest.minutes)) nearest = { ranked, minutes };
+  }
+  if (!nearest) return null;
+  const { place, openStatus } = nearest.ranked;
+  return { place, openStatus, minutes: nearest.minutes, line: afterLine(place.name, nearest.minutes, languageText) };
 }
 
 /**
@@ -253,6 +313,35 @@ function closedPlaces(places: Place[], now: Date): { name: string; status: strin
 function findSpot(place: Place, name: string | undefined): string | null {
   if (!name) return null;
   return place.spots?.find((s) => s.name.toLowerCase() === name.trim().toLowerCase())?.name ?? null;
+}
+
+// Words for a place's kind and vibe, for shortFacts()
+const KIND_WORDS: Record<Place["kind"], { en: string; ka: string }> = {
+  cafe: { en: "cafe", ka: "კაფე" },
+  restaurant: { en: "restaurant", ka: "რესტორანი" },
+  bar: { en: "bar", ka: "ბარი" },
+  hangout: { en: "space with several bars", ka: "სივრცე რამდენიმე ბარით" },
+  park: { en: "park", ka: "პარკი" },
+  viewpoint: { en: "viewpoint", ka: "ხედის წერტილი" },
+  games: { en: "games place", ka: "სათამაშო ადგილი" },
+  sport: { en: "sports place", ka: "სპორტული ადგილი" },
+  amusement: { en: "amusement park", ka: "გასართობი პარკი" },
+};
+const VIBE_WORDS = { calm: { en: "calm", ka: "მშვიდი" }, lively: { en: "lively", ka: "ცოცხალი" } } as const;
+
+/**
+ * A few words about a place from its own facts, in the user's language: "calm cafe, with a view",
+ * "ცოცხალი ბარი, საჭმლითაც". For alternatives without an AI line. Exported for tests.
+ */
+export function shortFacts(place: Place, userText: string): string {
+  const lang = /[\u10A0-\u10FF]/.test(userText) ? "ka" : "en";
+  const vibe = place.vibe === "moderate" ? null : VIBE_WORDS[place.vibe][lang];
+  const parts = [[vibe, KIND_WORDS[place.kind][lang]].filter(Boolean).join(" ")];
+  if (place.view) parts.push(lang === "ka" ? "ხედით" : "with a view");
+  if (servesFood(place) && place.kind !== "restaurant") parts.push(lang === "ka" ? "საჭმლითაც" : "with food");
+  const text = parts.join(", ");
+  // Capital letter only in English: toUpperCase() turns Georgian "კ" into Mtavruli "Კ", which looks wrong
+  return lang === "en" ? text.charAt(0).toUpperCase() + text.slice(1) : text;
 }
 
 /**

@@ -3,7 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
-import { runTurn, SHOW_ANOTHER_MESSAGE, type TurnMessage } from "./chat.ts";
+import { findAfterPlace, runTurn, shortFacts, SHOW_ANOTHER_MESSAGE, type TurnMessage } from "./chat.ts";
+import { rankPlaces } from "./rules.ts";
 import { makePlace } from "./test-places.ts";
 
 const places = [
@@ -50,6 +51,7 @@ test("a pick that breaks our rules (work café for a date): the AI's fitting alt
   const result = await turn(hello, fakeAi({ mainPick: { placeId: "work-cafe", why: "..." } }).ask);
   assert.equal(result.pick?.main.place.id, "date-wine-bar");
   assert.equal(result.pick?.main.why, "cozier"); // the AI's text, in the user's language
+  assert.equal(result.pick?.main.whyIsShort, true); // the card says "In short", not "Why this place"
 });
 
 test("nothing the AI chose fits: our best fit is used", async () => {
@@ -108,13 +110,19 @@ test("after 'Show another' the language comes from the user's own words, not the
   assert.equal(ai.calls[0].languageText, "მშვიდი ადგილი სამუშაოდ");
 });
 
-test("filled-up alternatives: category text in English chats, no text in Georgian chats", async () => {
+test("filled-up alternatives and empty AI lines: a few words from the place's facts, in the user's language", async () => {
   const onlyMain = { alternatives: [] };
   const english = await turn(hello, fakeAi(onlyMain).ask);
-  assert.equal(english.pick?.alternatives[0].difference, "Cafe");
+  assert.ok(english.pick?.alternatives.every((a) => /cafe/i.test(a.difference)));
 
   const georgian = await turn([{ role: "user", text: "პაემნისთვის ადგილი" }], fakeAi(onlyMain).ask);
-  assert.equal(georgian.pick?.alternatives[0].difference, "");
+  assert.ok(georgian.pick?.alternatives.every((a) => /კაფე/.test(a.difference)));
+
+  const emptyLine = await turn(hello, fakeAi({ alternatives: [{ placeId: "date-wine-bar", difference: "" }] }).ask);
+  assert.equal(emptyLine.pick?.alternatives[0].difference, "Cafe");
+
+  assert.equal(shortFacts(makePlace("x", { kind: "bar", vibe: "calm", view: true, category: "Restaurant" }), "ბარი"), "მშვიდი ბარი, ხედით, საჭმლითაც");
+  assert.equal(shortFacts(makePlace("y", { kind: "park", vibe: "lively" }), "a park"), "Lively park");
 });
 
 test("last places that fit: noMoreLeft is true", async () => {
@@ -272,4 +280,45 @@ test("an opening line said before isn't said again", async () => {
   assert.equal(again.reply, "How about this one?");
   const fresh = await turn(history, fakeAi({ reply: "This one has a garden." }).ask);
   assert.equal(fresh.reply, "This one has a garden.");
+});
+
+test("on a date with no activity, a 1-out-of-3 place is swapped for a better fit; a walk picks the park", async () => {
+  const datePlaces = [
+    makePlace("calm-cafe", { kind: "cafe", vibe: "calm", occasions: ["date"] }),
+    makePlace("park", { kind: "park", setting: "both", occasions: ["date", "relax"] }),
+  ];
+  const run = (answer: Partial<AiAnswer>) =>
+    runTurn({ messages: hello, excludeIds: [], places: datePlaces, now, weather: null, ask: fakeAi(answer).ask });
+
+  const plain = await run({ mainPick: { placeId: "park", why: "Green." }, alternatives: [] });
+  assert.equal(plain.pick?.main.place.id, "calm-cafe");
+  const walk = await run({ preferences: { occasion: "date", activity: "walk" }, mainPick: { placeId: "park", why: "Green." }, alternatives: [] });
+  assert.equal(walk.pick?.main.place.id, "park");
+});
+
+test("'coffee, then a walk': the nearest open park within 20 minutes, with a line in the user's language", async () => {
+  const near = { lat: 41.7085, lng: 44.7625 };
+  const afterPlaces = [
+    makePlace("cafe", { kind: "cafe", occasions: ["date"], ...near }),
+    makePlace("park-close", { kind: "park", setting: "both", occasions: ["relax"], lat: 41.7105, lng: 44.7625 }), // ~200 m
+    makePlace("park-far", { kind: "park", setting: "both", occasions: ["relax"], lat: 41.75, lng: 44.80 }), // ~6 km
+  ];
+  const run = (text: string, after?: AiAnswer["after"]) =>
+    runTurn({
+      messages: [{ role: "user", text }], excludeIds: [], places: afterPlaces, now, weather: null,
+      ask: fakeAi({ preferences: { occasion: "date", activity: "coffee" }, after, mainPick: { placeId: "cafe", why: "ყავა." }, alternatives: [] }).ask,
+    });
+
+  const ka = await run("ყავა და მერე გასეირნება", "walk");
+  assert.equal(ka.pick?.after?.place.id, "park-close");
+  assert.ok(ka.pick!.after!.minutes <= 5);
+  assert.match(ka.pick!.after!.line, /park-close.*წუთის სავალზეა/);
+
+  const en = await run("Coffee then a walk", "walk");
+  assert.match(en.pick!.after!.line, /park-close is about a \d+-minute walk/);
+
+  // Nothing said about afterwards → no line. Only far parks → no line either.
+  assert.equal((await run("Coffee")).pick?.after, null);
+  const onlyFar = findAfterPlace(afterPlaces[0], "walk", rankPlaces([afterPlaces[2]], {}, { now }), "date", "");
+  assert.equal(onlyFar, null);
 });

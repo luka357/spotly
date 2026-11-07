@@ -86,6 +86,13 @@ const TEXTS = {
 
 export type TextKey = keyof typeof TEXTS;
 
+/** The line about the place for afterwards ("coffee, then a walk"). Written by us, so the AI can't get it wrong. */
+export function afterLine(name: string, minutes: number, userText: string): string {
+  return /[Ⴀ-ჿ]/.test(userText)
+    ? `მერე კი ${name} აქედან დაახლოებით ${minutes} წუთის სავალზეა.`
+    : `For afterwards, ${name} is about a ${minutes}-minute walk from there.`;
+}
+
 /** One of Spotly's own texts, in Georgian if the user writes Georgian, otherwise English. */
 export function spotlyText(key: TextKey, userText: string): string {
   return spotlyTextIn(key, /[\u10A0-\u10FF]/.test(userText) ? "ka" : "en");
