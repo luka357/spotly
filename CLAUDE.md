@@ -74,6 +74,7 @@ so Spotly can say which one inside fits the request best.
   with plain `fetch` from the server only (`lib/usage-log.ts`, `SUPABASE_URL` + `SUPABASE_SECRET_KEY`), and only on the
   live site. Saved: what they say, what Spotly showed (place IDs), and taps marked `data-track` (`lib/track.ts`,
   `components/UsageTracker.tsx`). A visit is a random ID: no names, IP or device details. Read it in Supabase's Table Editor.
+  `?notrack=1` once switches the notes off in that browser (Luka's own tests), `?notrack=0` back on.
 - Hosting: Vercel Hobby (free). The same `GEMINI_API_KEY` is set as an environment variable there.
 
 ## Architecture rules (do not break these)

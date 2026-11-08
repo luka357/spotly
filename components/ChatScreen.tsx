@@ -106,7 +106,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           shownIds,
           voiceLanguage, // for a recording: the language of Spotly's own texts (errors...)
           voice: spoke,
-          visit: visitId(), // usage notes for the friends' tests (lib/track.ts)
+          visit: visitId() ?? undefined, // usage notes for the friends' tests (lib/track.ts)
         }),
       });
       data = await response.json();
