@@ -19,6 +19,7 @@ import { spotlyTextIn } from "@/lib/language";
 import { languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
 import { useRecorder, useSpeaker } from "./voice";
 import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
+import { visitId } from "@/lib/track";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
 // and "how it differs" for an alternative (`isAlternative`, also after it's tapped and becomes the big card).
@@ -104,6 +105,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           lastPickId: pick?.[0].place.id,
           shownIds,
           voiceLanguage, // for a recording: the language of Spotly's own texts (errors...)
+          voice: spoke,
+          visit: visitId(), // usage notes for the friends' tests (lib/track.ts)
         }),
       });
       data = await response.json();

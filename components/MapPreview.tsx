@@ -30,7 +30,7 @@ export function MapPreview({ href, label, lat, lng }: Props) {
 
   return (
     <div className="relative h-[92px] overflow-hidden rounded-2xl bg-map @2xl:h-[196px]">
-      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${label} in Google Maps`} className="absolute inset-0">
+      <a href={href} data-track="map" target="_blank" rel="noopener noreferrer" aria-label={`Open ${label} in Google Maps`} className="absolute inset-0">
         <span
           aria-hidden="true"
           className="absolute [filter:var(--map-filter)]"

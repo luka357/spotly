@@ -29,7 +29,8 @@ type Props = {
 // in a narrow column, or in the wide right side of the browser layout.
 export function PlacePick(props: Props) {
   return (
-    <div className="@container">
+    // data-track-place: taps inside the card are noted with this place (components/UsageTracker.tsx)
+    <div className="@container" data-track-place={props.place.id}>
       <article className="overflow-hidden rounded-[28px] bg-card shadow-soft">
         {/* key: a new place gets a fresh photo strip, so it starts again at photo 1 */}
         <PlacePhotos
@@ -152,6 +153,7 @@ function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false, 
     <div className={stacked || noMoreLeft ? "flex flex-col gap-3" : "grid grid-cols-[1.4fr_1fr] gap-2.5"}>
       <a
         href={directionsUrl}
+        data-track="directions"
         target="_blank"
         rel="noopener noreferrer"
         className="flex h-[52px] items-center justify-center gap-2 rounded-full bg-accent font-semibold text-on-accent transition hover:brightness-95"
@@ -226,7 +228,7 @@ function WhatPeopleSay({ place }: { place: Place }) {
   if (place.pros.length === 0 && place.cons.length === 0) return null;
   return (
     <details className="group mt-4 border-t border-line">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 pt-3 [&::-webkit-details-marker]:hidden">
+      <summary data-track="reviews" className="flex min-h-11 cursor-pointer list-none items-center gap-2 pt-3 [&::-webkit-details-marker]:hidden">
         <span className="text-xs font-semibold uppercase tracking-wider text-muted">What people say</span>
         <span className="flex items-center gap-1 text-sm">
           <StarIcon className="size-3.5" />
@@ -251,6 +253,7 @@ function WhatPeopleSay({ place }: { place: Place }) {
       </ul>
       <a
         href={place.mapsUrl}
+        data-track="google_reviews"
         target="_blank"
         rel="noopener noreferrer"
         className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"

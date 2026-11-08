@@ -70,6 +70,10 @@ so Spotly can say which one inside fits the request best.
   becomes text first (`/api/transcribe`, 1-2 s) and goes on like a typed message; last resort: Gemini hears it in the chat call. Spotly answers aloud
   once the user speaks (until they type), and after a question it opens the mic by itself (two-way talk), always with Gemini TTS "Kore" (`/api/speak`, ~10/day per model); if that's used up,
   English falls back to a female browser voice (never the Mac joke voices), Georgian stays silent.
+- Usage notes for friends' tests (decided 2026-11-08): Supabase free tier, table `events` (visit, type, data), written
+  with plain `fetch` from the server only (`lib/usage-log.ts`, `SUPABASE_URL` + `SUPABASE_SECRET_KEY`), and only on the
+  live site. Saved: what they say, what Spotly showed (place IDs), and taps marked `data-track` (`lib/track.ts`,
+  `components/UsageTracker.tsx`). A visit is a random ID: no names, IP or device details. Read it in Supabase's Table Editor.
 - Hosting: Vercel Hobby (free). The same `GEMINI_API_KEY` is set as an environment variable there.
 
 ## Architecture rules (do not break these)

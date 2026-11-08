@@ -36,6 +36,7 @@ function ChipList({ chips }: { chips: string[] }) {
         <li key={text}>
           <Link
             href={`/chat?q=${encodeURIComponent(text)}`}
+            data-track="suggestion"
             className="flex h-11 items-center rounded-full border border-line bg-chip px-3 text-[13px] transition hover:bg-line sm:bg-transparent sm:px-4 sm:text-base"
           >
             {text}
