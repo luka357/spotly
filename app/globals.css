@@ -133,6 +133,31 @@ body {
 .ws-snow { animation: ws-fall 6s linear infinite; }
 @keyframes ws-fall { from { transform: translateY(-40px); } to { transform: translateY(520px); } }
 
+/* The black cat on the sill: slow and calm. It breathes, its head sways a little, it blinks, an ear twitches,
+   the tail tip swings. Different lengths, so it never repeats the same way. */
+.ws-cat-body { transform-box: fill-box; transform-origin: 50% 100%; animation: ws-cat-breathe 4.2s ease-in-out infinite; }
+@keyframes ws-cat-breathe { 50% { transform: scale(1.012, 1.035); } }
+.ws-cat-head { transform-box: fill-box; transform-origin: 45% 95%; animation: ws-cat-head 11s ease-in-out infinite; }
+@keyframes ws-cat-head {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(-3deg) translateY(0.6px); }
+  55% { transform: rotate(-3deg) translateY(0.6px); }
+  75% { transform: rotate(1.5deg) translateY(0); }
+}
+.ws-cat-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: ws-cat-blink 6.5s infinite; }
+@keyframes ws-cat-blink {
+  0%, 90%, 96%, 100% { transform: scaleY(1); }
+  92.5%, 93.5% { transform: scaleY(0.08); }
+}
+.ws-cat-ear { transform-box: fill-box; transform-origin: 70% 100%; animation: ws-cat-ear 9s infinite; }
+@keyframes ws-cat-ear {
+  0%, 84%, 88%, 91%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(-12deg); }
+  89.5% { transform: rotate(-7deg); }
+}
+.ws-cat-tail { transform-box: fill-box; transform-origin: 55% 0%; /* the tail's base, on the sill */ animation: ws-cat-tail 5s ease-in-out infinite alternate; }
+@keyframes ws-cat-tail { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+
 /* Thinking: Spotly's dot hops across the city; each window it lands on lights up */
 .ws-dot, .ws-cand, .ws-pin, .ws-ring, .ws-chosen { opacity: 0; }
 .scene-thinking .ws-dot { opacity: 1; animation: ws-hop 4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
@@ -191,7 +216,8 @@ body {
    doesn't look broken. (Luka's PC, 2026-11-08: before this, the logo's dot and the waiting scene looked dead.) */
 @media (prefers-reduced-motion: reduce) {
   /* Things that move across the screen: stand still */
-  .ws-steam, .ws-cloud, .ws-fog, .ws-rain, .ws-snow, .ws-ring, .scene-found .ws-world {
+  .ws-steam, .ws-cloud, .ws-fog, .ws-rain, .ws-snow, .ws-ring, .scene-found .ws-world,
+  .ws-cat-body, .ws-cat-head, .ws-cat-ear, .ws-cat-tail {
     animation: none !important;
   }
   /* Opening, the logo's dot, the card arriving: a soft fade instead of rising or bouncing */

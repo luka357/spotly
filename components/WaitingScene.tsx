@@ -158,8 +158,14 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
             <stop offset="0" stopColor={ACCENT} stopOpacity="0.9" />
             <stop offset="1" stopColor={ACCENT} stopOpacity="0" />
           </radialGradient>
+          <clipPath id={`${uid}-view`}>
+            {/* A little inside the frame's outer edge (no hairline seam there); the phone view sits inside it too */}
+            <rect x="20" y="20" width="720" height="440" />
+          </clipPath>
         </defs>
 
+        {/* The view never spills past the picture, even while it leans in (found) on a box taller than the window */}
+        <g clipPath={ref("view")}>
         <g className="ws-world">
           {/* Sky, stars, moon or sun */}
           <rect width="760" height="480" fill={ref("sky")} />
@@ -196,8 +202,6 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
               a thinner lattice shaft, a small top platform and a thin antenna. Softly lit white at night. */}
           <path fill={p.far} d="M250 258 C330 236 410 216 470 204 C500 198 520 195 540 195 C570 195 610 204 650 214 C700 226 735 232 760 236 L760 330 L250 330Z" />
           <g transform="translate(-118 1)">
-          <rect x="594" y="186" width="30" height="7" rx="1" fill={p.mid} />
-          {towerLit && <rect x="596" y="188" width="26" height="2.4" rx="1" fill="#fff4d6" opacity={night ? 0.8 : 0.45} />}
           {towerLit && <ellipse cx="648" cy="132" rx="30" ry="72" fill={ref("tower")} opacity={night ? 1 : 0.5} />}
           <TvTower color={towerLit ? "#f1f3ff" : p.near} lit={towerLit} night={night} />
           <circle className="ws-beacon" cx="654" cy="63" r="2.2" fill="#ff4a3a" />
@@ -291,6 +295,7 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
             <circle cx="0" cy="-24" r="4" fill="#121212" />
           </g>
         </g>
+        </g>
 
         {!compact && (
           <>
@@ -318,6 +323,7 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
             <rect x="654" y="412" width="44" height="10" rx="3" fill="#0b0b0f" stroke="#2b2b33" strokeWidth="1" />
             <circle cx="676" cy="416" r="2.4" fill={ACCENT} />
           </g>
+          <BlackCat part={part} rim={`${uid}-cat-rim`} />
           </>
         )}
       </svg>
@@ -389,6 +395,82 @@ function TvTower({ color, lit, night }: { color: string; lit: boolean; night: bo
       </g>
       <g fill={color} stroke="none" opacity={opacity}>
         {shapes}
+      </g>
+    </g>
+  );
+}
+
+/**
+ * A black cat lying on the left of the sill (Luka, 2026-11-08), next to the plant: front paws stretched out neatly
+ * side by side, head turned to us, tail hanging over the sill's edge. Slow and calm: it breathes, its head sways a
+ * little, it blinks, an ear twitches now and then, the tail tip swings. (Keyframes: ws-cat-* in globals.css.)
+ * A thin rim of light around it so a black cat still shows against the night sky.
+ */
+const CAT = "#0b0b0e";
+const CAT_RIM: Record<DayPart, string> = { night: "#4b5590", sunset: "#b0705a", morning: "#6a6058", day: "#6a6058" };
+const CAT_EYES: Record<DayPart, string> = { night: "#ffc65a", sunset: "#ffc65a", morning: "#d9c45c", day: "#d9c45c" };
+
+function BlackCat({ part, rim }: { part: DayPart; rim: string }) {
+  return (
+    <g>
+      <defs>
+        {/* The rim: light from the window catching the top edges only (the cat's shape minus itself moved down) */}
+        <filter id={rim} x="-10%" y="-10%" width="120%" height="120%">
+          <feOffset in="SourceAlpha" dy="1.4" result="down" />
+          <feComposite in="SourceAlpha" in2="down" operator="out" result="edge" />
+          <feFlood floodColor={CAT_RIM[part]} floodOpacity="0.9" />
+          <feComposite in2="edge" operator="in" result="light" />
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="light" />
+          </feMerge>
+        </filter>
+      </defs>
+      {/* A bit bigger than drawn, growing from where it lies on the sill */}
+      <g filter={`url(#${rim})`} transform="translate(150 424) scale(1.2) translate(-150 -424)">
+        {/* The tail, hanging over the front of the sill */}
+        <path className="ws-cat-tail" d="M156 420 C146 430 143 446 150 456 C155 463 164 463 167 457" fill="none" stroke={CAT} strokeWidth="6.5" strokeLinecap="round" />
+        {/* Body, breathing slowly */}
+        <g className="ws-cat-body" fill={CAT}>
+          {/* The back: round hip, a soft dip, the shoulder blades rising behind the head */}
+          <path d="M150 424 C147 402 158 384 178 381 C194 379 206 386 218 385 C230 384 238 377 247 381 C256 387 260 404 258 424Z" />
+          <ellipse cx="174" cy="405" rx="25" ry="19" /> {/* the curled back leg */}
+          <ellipse cx="248" cy="404" rx="14" ry="18" /> {/* the chest */}
+          {/* Front paws, side by side, stretched out on the sill: the far one a little higher and shorter */}
+          <path d="M240 411 H276 C281 411 283.5 413.5 283.5 415.5 C283.5 417.5 281 419 276 419 H240Z" />
+          <path d="M236 416 H280 C285.5 416 288 418.5 288 420.5 C288 422.8 285.5 424 280 424 H236Z" />
+        </g>
+        {/* Where the paws meet, and the toes: faint lines of light */}
+        <g className="ws-cat-body" fill="none" stroke={CAT_RIM[part]} strokeOpacity="0.45" strokeWidth="0.6" strokeLinecap="round">
+          <path d="M252 416 H279" />
+          <path d="M279.5 412.5 V414.5 M281.8 413.2 V415" />
+          <path d="M283.5 417.5 V419.8 M285.8 418.2 V420.4" />
+        </g>
+        {/* Head, turned to us, swaying a little */}
+        <g className="ws-cat-head" fill={CAT}>
+          <path className="ws-cat-ear" d="M241 367 L243 345 L257 357Z" />
+          <path d="M260 357 L274 345 L276 367Z" />
+          <ellipse cx="258" cy="371" rx="19" ry="16" />
+          <ellipse cx="258" cy="377" rx="20.5" ry="11.5" /> {/* cheeks */}
+          {/* Inside the ears */}
+          <path d="M245 362 L246 350 L253 357Z" fill="#2a1c22" />
+          <path d="M263 357 L271 350 L272 362Z" fill="#2a1c22" />
+          {/* Eyes: round, with slit pupils; they blink */}
+          <g className="ws-cat-eyes">
+            <ellipse cx="251" cy="371" rx="3" ry="2.6" fill={CAT_EYES[part]} />
+            <ellipse cx="265" cy="371" rx="3" ry="2.6" fill={CAT_EYES[part]} />
+            <ellipse cx="251" cy="371" rx="0.8" ry="2.1" fill={CAT} />
+            <ellipse cx="265" cy="371" rx="0.8" ry="2.1" fill={CAT} />
+            <circle cx="252.1" cy="370" r="0.55" fill="#fff" opacity="0.85" />
+            <circle cx="266.1" cy="370" r="0.55" fill="#fff" opacity="0.85" />
+          </g>
+          <path d="M256.3 378.5 H259.7 L258 380.6Z" fill="#3a2a30" /> {/* the nose */}
+          {/* Whiskers */}
+          <g stroke="#ffffff" strokeOpacity="0.28" strokeWidth="0.45" strokeLinecap="round">
+            <path d="M252 381 L234 378 M252 382.5 L235 383.5" />
+            <path d="M264 381 L282 378 M264 382.5 L281 383.5" />
+          </g>
+        </g>
       </g>
     </g>
   );
