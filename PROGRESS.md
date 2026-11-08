@@ -16,6 +16,13 @@ Newest entry at the top.
   Tested locally (curl + Chrome), test rows deleted. No notice on the site (Luka); he tells friends himself.
 - Luka's own tests stay out: open the site once with `?notrack=1` and that browser is never noted (`?notrack=0` undoes it).
 
+- First real use (a friend, by voice): "მოიცა" (wait) got "I'm listening" AND a wine bar, then a second nudge. Fixed:
+  - Not a request yet ("wait", "hmm", "მოიცა", just "hi"): no place, a short "I'm listening" line, and in a voice
+    chat the mic opens again. Our word list catches the usual ones without an AI call (`isNotARequestYet`);
+    the AI's new `listening` field catches the rest ("ერთი წამით, ვფიქრობ").
+  - One nudge or question per conversation: once Spotly has asked anything, no more nudges.
+  - 4 tests, 3 eval cases; all pass on real Gemini (one re-run after a Google timeout).
+
 **Next step**
 - Send the link to friends, read `events` in Supabase after a few days. Then the presentation and the MVP.
   Re-check all hours.

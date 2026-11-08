@@ -131,7 +131,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       const spoken = [data.reply, data.question?.text ?? data.pick?.main.why, data.pick?.after?.line, data.pick?.nudge];
       speaker.say(spoken.filter(Boolean).join(" ")).then(() => {
         // Spotly asked something or invited more, and finished saying it: now it listens
-        if ((data.question || data.pick?.nudge) && turn === listenTurnRef.current && !latest.current.muted) {
+        if ((data.question || data.pick?.nudge || data.listening) && turn === listenTurnRef.current && !latest.current.muted) {
           setTimeout(() => {
             if (turn === listenTurnRef.current) latest.current.talk({ auto: true });
           }, 300);

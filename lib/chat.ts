@@ -57,6 +57,7 @@ const MAX_WALK_AFTER_MINUTES = 20; // farther than this isn't "nearby": then we 
 
 export type ChatReply = {
   reply: string;
+  listening?: boolean; // not a request yet ("wait", "hmm"): no place; in a voice chat the mic opens again
   heard?: string; // a voice message: what Spotly understood, shown as the user's message
   question?: { text: string; options: string[] };
   pick?: Pick;
@@ -90,6 +91,9 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   // Our own texts (errors, limits...) in the user's language. A recording has no text yet: use the mic's language.
   const say = (key: TextKey, text = languageText) =>
     isVoice && !text ? spotlyTextIn(key, input.voiceLanguage ?? "en") : spotlyText(key, text);
+
+  // "Wait", "hmm", just "hi": not a request yet. No place, and no AI call needed (saves the small free limit).
+  if (!isVoice && isNotARequestYet(languageText)) return { reply: say("listening"), listening: true };
 
   const possible = rankPlaces(input.places, { excludeIds: input.excludeIds }, conditions).slice(0, MAX_CANDIDATES);
   if (possible.length === 0) {
@@ -138,6 +142,11 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
 
   if (answer.offTopic) return withHeard({ reply: answer.reply || say("offTopic", userText) });
 
+  // Not a request yet (the AI noticed, or a recording turned out to be just "wait"): no place, keep listening
+  if (answer.listening || (isVoice && isNotARequestYet(answer.heard))) {
+    return withHeard({ reply: answer.reply || say("listening", userText), listening: true });
+  }
+
   if (answer.followUpQuestion && questionsLeft > 0 && answer.followUpQuestion.options.length >= 2) {
     // The lead-in must not ask anything itself: on screen and read aloud, the question would come twice
     const leadIn = answer.reply.includes("?") ? say("leadIn", userText) : answer.reply;
@@ -147,7 +156,27 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   // 3. A pick, checked by our rules
   const pick = checkPick(answer, possible, input.excludeIds, conditions, userText, { lastPick, shownIds: input.shownIds });
   if (!pick) return withHeard({ reply: say("nothingLeft", userText) });
+  // One nudge (or question) per conversation is enough: asking again sounds like a form, not a friend
+  const alreadyAsked = input.messages.some((m) => m.role === "assistant" && (m.question || m.text.includes("?")));
+  if (alreadyAsked) pick.nudge = "";
   return withHeard({ reply: freshLine(answer.reply, input.messages, userText), pick });
+}
+
+// Words that only fill a pause or say hi. The whole message must be one of these (after dropping punctuation),
+// so "wait, I want coffee" is a real request.
+const NOT_A_REQUEST = new Set([
+  "მოიცა", "მოიცადე", "მოიცა რა", "ერთი წუთი", "ერთი წამი", "ერთი წუთით", "წამით", "აბა", "ანუ", "ალო",
+  "სალამი", "გამარჯობა", "ჰეი",
+  "wait", "wait a sec", "hold on", "one sec", "one second", "just a sec", "hi", "hello", "hey", "hi there",
+]);
+
+/** true = the message is only a filler ("wait", "hmm", "მოიცა") or a greeting, with no wish in it. Exported for tests. */
+export function isNotARequestYet(text: string): boolean {
+  const words = text.toLowerCase().replace(/[.,!?…:;"'«»„“”-]/g, " ").replace(/\s+/g, " ").trim();
+  if (!words) return false;
+  // Sounds: "hmm", "umm", "uh", "ჰმმ", "ეეე", "ააა", "მმმ"
+  if (/^(h+m+|u+m+|u+h+|e+r+m*|ჰ+მ+|ე+|ა+|მ+)$/.test(words)) return true;
+  return NOT_A_REQUEST.has(words);
 }
 
 /**
