@@ -402,6 +402,18 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
         {/* Right: the pick */}
         {showCard && (
           <section className="flex min-h-0 flex-1 flex-col" aria-label="Spotly's pick">
+            {/* Outside the scroll box below: inside, its round corner cut the button's edge */}
+            {earlier.length > 0 && (
+              <button
+                type="button"
+                onClick={goBack}
+                data-track="back"
+                className="mb-3 inline-flex h-11 max-w-full shrink-0 items-center gap-2 self-start rounded-full border border-line bg-card px-4 text-sm font-semibold transition hover:bg-chip"
+              >
+                <ArrowLeftIcon className="size-4 shrink-0" />
+                <span className="truncate">Back to {earlier[earlier.length - 1].pick[0].place.name}</span>
+              </button>
+            )}
             {/* The scroll box is rounded like the card, so when you scroll the card is cut off with
                 soft round corners instead of a hard straight line. No scrollbar: it sat on top of the photo.
                 You still scroll with the wheel, trackpad or finger. */}
@@ -411,17 +423,6 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
               <p className="mb-3 px-6 pt-1 text-center font-medium lg:hidden">
                 {lastMessage?.role === "assistant" && lastMessage.text}
               </p>
-              {earlier.length > 0 && (
-                <button
-                  type="button"
-                  onClick={goBack}
-                  data-track="back"
-                  className="mb-3 inline-flex h-11 max-w-full items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-semibold shadow-soft transition hover:bg-chip"
-                >
-                  <ArrowLeftIcon className="size-4 shrink-0" />
-                  <span className="truncate">Back to {earlier[earlier.length - 1].pick[0].place.name}</span>
-                </button>
-              )}
               <PlacePick
                 place={main.place}
                 reason={main.text}
