@@ -20,6 +20,10 @@ Newest entry at the top.
 - Home scrolled on laptops with a low window (needed ~648 px; a 1366×768 screen leaves ~625). New `low:` variant
   (wide and under 700 px tall): less empty space, a slightly smaller headline. Measured in frames of many sizes:
   no scroll from 1280×580 to 1536×730, phones unchanged.
+- Luka's iPhone screenshots (Safari, larger page zoom): the whole pick slid left, title and buttons cut, an empty
+  strip on the right. Cause: an "Also worth a look" card with a long name was wider than the screen (a grid item
+  grows to its text), so the card's box could scroll sideways and swiping photos carried on into it. Fixed: those
+  cards shrink and cut the name with "...", and the box never scrolls sideways. Checked at 314 px wide.
 
 ## 2026-11-08 — Big screens: animations with "less motion" on, the real TV tower, the whole window
 
