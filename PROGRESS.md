@@ -23,6 +23,15 @@ Newest entry at the top.
   - One nudge or question per conversation: once Spotly has asked anything, no more nudges.
   - 4 tests, 3 eval cases; all pass on real Gemini (one re-run after a Google timeout).
 
+- More friends (14:30–14:51, 9 on phones): 6 of 8 chats started with a Home chip; one tapped Directions (144 Stairs);
+  one tried the mic with "hello hello გამარჯობა" (the fix above worked: no place). Found a bug: back from Google
+  Maps, the iPhone reloaded the page, the chat sent its first message again and showed a different place.
+  - Fixed: the chat is remembered in the tab (`lib/chat-memory.ts`, sessionStorage). A reload brings back the same
+    chat and place with no new AI call; Home forgets it (`<ForgetChat />`), so a chip there starts fresh.
+    Checked in Chrome: reload → same place, one AI call in total.
+  - A greeting ("hello hello გამარჯობა", "hey there spotly") gets one back: "გამარჯობა! მე Spotly ვარ. მითხარი…"
+    (`notARequestYet`: "greeting" or "filler"; our text for a recording too, the AI greets back otherwise).
+
 **Next step**
 - Send the link to friends, read `events` in Supabase after a few days. Then the presentation and the MVP.
   Re-check all hours.

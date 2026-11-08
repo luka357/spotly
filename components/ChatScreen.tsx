@@ -20,6 +20,7 @@ import { languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
 import { useRecorder, useSpeaker } from "./voice";
 import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
 import { visitId } from "@/lib/track";
+import { loadChat, saveChat } from "@/lib/chat-memory";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
 // and "how it differs" for an alternative (`isAlternative`, also after it's tapped and becomes the big card).
@@ -254,11 +255,37 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     setPick(swapped);
   }
 
-  // Send the message from Home once, when the page opens.
+  // A reload (e.g. coming back from Google Maps on an iPhone): bring back the same chat and the same place,
+  // instead of sending the first message again (lib/chat-memory.ts).
+  type Saved = { messages: ChatMessage[]; pick: Shown[] | null; noMoreLeft: boolean; forTwo: boolean; after: typeof after; shownIds: string[] };
+  const restored = useRef<boolean | null>(null);
+  function restoreOnce(): boolean {
+    if (restored.current === null) {
+      const saved = loadChat<Saved>(location.pathname + location.search);
+      restored.current = Boolean(saved && saved.messages.length > 0);
+      if (saved && restored.current) {
+        setMessages(saved.messages);
+        setPick(saved.pick);
+        setNoMoreLeft(saved.noMoreLeft);
+        setForTwo(saved.forTwo);
+        setAfter(saved.after);
+        setShownIds(saved.shownIds);
+      }
+    }
+    return restored.current;
+  }
+
+  // Save after every finished answer (not while Spotly is thinking: a reload then starts from the last answer)
+  useEffect(() => {
+    if (thinking || messages.length === 0) return;
+    saveChat<Saved>(location.pathname + location.search, { messages, pick, noMoreLeft, forTwo, after, shownIds });
+  }, [thinking, messages, pick, noMoreLeft, forTwo, after, shownIds]);
+
+  // Send the message from Home once, when the page opens (unless the chat came back from a reload).
   // (The ref stops React's development mode from sending it twice.)
   const sentInitial = useRef(false);
   useEffect(() => {
-    if (!initialMessage || sentInitial.current) return;
+    if (restoreOnce() || !initialMessage || sentInitial.current) return;
     sentInitial.current = true;
     send(initialMessage);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on open
@@ -268,7 +295,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   // In development React runs this twice (start, clean up, start again) to catch bugs:
   // the clean-up stops the microphone quietly, so the second start listens normally.
   useEffect(() => {
-    if (!startTalking || initialMessage) return;
+    if (!startTalking || initialMessage || restoreOnce()) return;
     talk();
     return () => {
       captions.cancel();

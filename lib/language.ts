@@ -78,7 +78,12 @@ const TEXTS = {
     en: "Sorry, I didn't catch that. Could you say it again?",
     ka: "ბოდიში, ვერ გავიგე. კიდევ ერთხელ მეტყვი?",
   },
-  // "Wait", "hmm", just "hi": not a request yet, so no place, just this
+  // Just "hi" / "გამარჯობა": greet back, then say what to tell us
+  greeting: {
+    en: "Hi! I'm Spotly. Tell me what you're in the mood for, or who you're going with, and I'll find you a place.",
+    ka: "გამარჯობა! მე Spotly ვარ. მითხარი, რის ხასიათზე ხარ ან ვისთან ერთად მიდიხარ, და ადგილს მოგიძებნი.",
+  },
+  // "Wait", "hmm": not a request yet, so no place, just this
   listening: {
     en: "Sure, I'm listening. Tell me what you're in the mood for, or who you're going with.",
     ka: "კი, გისმენ. მითხარი, რის ხასიათზე ხარ ან ვისთან ერთად მიდიხარ.",
