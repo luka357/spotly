@@ -24,6 +24,9 @@ Newest entry at the top.
   strip on the right. Cause: an "Also worth a look" card with a long name was wider than the screen (a grid item
   grows to its text), so the card's box could scroll sideways and swiping photos carried on into it. Fixed: those
   cards shrink and cut the name with "...", and the box never scrolls sideways. Checked at 314 px wide.
+- Phones (Luka): the map is taller (92 → 140 px), easier to see where the place is at a glance. "Show another"
+  broke into two lines on a narrow card: below a 352 px card it says just "Another" (a container query, so it
+  follows the card, not the screen). Checked at 314 px ("Another") and 393 px ("Show another").
 
 ## 2026-11-08 — Big screens: animations with "less motion" on, the real TV tower, the whole window
 

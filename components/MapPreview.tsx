@@ -29,7 +29,8 @@ export function MapPreview({ href, label, lat, lng }: Props) {
   const tiles = [-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx) => ({ x: tileX + dx, y: tileY + dy, dx, dy })));
 
   return (
-    <div className="relative h-[92px] overflow-hidden rounded-2xl bg-map @2xl:h-[196px]">
+    // Phones: 140 px tall (was 92; Luka: tall enough to see at a glance where it is)
+    <div className="relative h-[140px] overflow-hidden rounded-2xl bg-map @2xl:h-[196px]">
       <a href={href} data-track="map" target="_blank" rel="noopener noreferrer" aria-label={`Open ${label} in Google Maps`} className="absolute inset-0">
         <span
           aria-hidden="true"

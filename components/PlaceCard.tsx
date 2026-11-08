@@ -169,9 +169,12 @@ function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false, 
           type="button"
           onClick={onShowAnother}
           disabled={busy}
+          aria-label="Show another place"
           className="h-[52px] rounded-full border border-ink/70 bg-card font-semibold transition hover:bg-chip disabled:opacity-40"
         >
-          Show another
+          {/* A narrow card (small phone, bigger text): just "Another", so it never breaks into two lines (Luka) */}
+          <span className="hidden @min-[22rem]:inline">Show another</span>
+          <span className="@min-[22rem]:hidden">Another</span>
         </button>
       )}
     </div>
