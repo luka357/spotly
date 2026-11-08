@@ -14,6 +14,8 @@ export function AfterThis({ from, place, minutes }: Props) {
   return (
     <a
       href={url}
+      data-track="after"
+      data-track-place={place.id}
       target="_blank"
       rel="noopener noreferrer"
       className="mt-3 flex min-h-11 items-center gap-3 rounded-full bg-chip px-4 py-2 text-sm transition hover:brightness-95"

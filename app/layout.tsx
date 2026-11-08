@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
+import { UsageTracker } from "@/components/UsageTracker";
 import "./globals.css";
 
 // next/font downloads the fonts at build time and serves them from our own site.
@@ -36,7 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Applies the saved theme before the first paint, so a dark page never flashes white */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        {children}
+        <UsageTracker />
+      </body>
     </html>
   );
 }

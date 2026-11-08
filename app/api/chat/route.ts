@@ -1,9 +1,11 @@
+import { after } from "next/server";
 import { askAi } from "@/lib/ai";
 import { readAudio } from "@/lib/audio";
 import { runTurn, type ChatReply, type TurnMessage } from "@/lib/chat";
 import { spotlyText } from "@/lib/language";
 import { places } from "@/lib/places";
 import { isRateLimited } from "@/lib/rate-limit";
+import { logUsage, readVisit } from "@/lib/usage-log";
 import { getWeather } from "@/lib/weather";
 
 // POST /api/chat: one turn of the conversation. Runs only on the server,
@@ -17,16 +19,36 @@ const MAX_REQUESTS_PER_MINUTE = 5; // per visitor (Gemini's free tier allows ~5 
 // Several models in a row, at most 45 s in total (lib/ai.ts). Vercel stops a function after this many seconds.
 export const maxDuration = 60;
 
+// What the browser sends. Everything is `unknown` until we've checked it.
+type ChatBody = {
+  messages?: unknown;
+  excludeIds?: unknown;
+  shownIds?: unknown;
+  lastPickId?: unknown;
+  voiceLanguage?: unknown;
+  voice?: unknown; // the user spoke (live captions)
+  visit?: unknown; // random visit ID for the usage notes
+} | null;
+
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
+  const body: ChatBody = await request.json().catch(() => null);
   const messages = readMessages(body?.messages);
   if (!messages) return reply({ reply: "I couldn't read that message. Please try again." }, 400);
+
+  const result = await answer(request, body, messages);
+  // Usage notes for the friends' tests (lib/usage-log.ts), saved after the answer is sent, so nobody waits
+  const visit = readVisit(body?.visit);
+  if (visit) after(() => logUsage({ visit, type: "turn", data: describeTurn(body, messages, result.data) }));
+  return reply(result.data, result.status);
+}
+
+async function answer(request: Request, body: ChatBody, messages: TurnMessage[]): Promise<{ data: ChatReply; status: number }> {
   const lastText = messages[messages.length - 1].text; // our own texts follow the user's language
 
-  if (isRateLimited(request, "chat", MAX_REQUESTS_PER_MINUTE)) return reply({ reply: spotlyText("tooFast", lastText) }, 429);
+  if (isRateLimited(request, "chat", MAX_REQUESTS_PER_MINUTE)) return { data: { reply: spotlyText("tooFast", lastText) }, status: 429 };
 
   if (messages.filter((m) => m.role === "user").length > MAX_USER_TURNS) {
-    return reply({ reply: spotlyText("tooLong", lastText) });
+    return { data: { reply: spotlyText("tooLong", lastText) }, status: 200 };
   }
 
   const excludeIds = readIds(body?.excludeIds);
@@ -42,7 +64,25 @@ export async function POST(request: Request) {
     lastPickId: typeof body?.lastPickId === "string" ? body.lastPickId : undefined,
     shownIds: readIds(body?.shownIds),
   });
-  return reply(result);
+  return { data: result, status: 200 };
+}
+
+/** One turn for the usage notes: what they said and what Spotly showed (place IDs only). */
+function describeTurn(body: ChatBody, messages: TurnMessage[], data: ChatReply) {
+  const last = messages[messages.length - 1];
+  const recorded = last.role === "user" && Boolean(last.audio);
+  return {
+    turn: messages.filter((m) => m.role === "user").length,
+    text: (recorded ? data.heard ?? "" : last.text).slice(0, MAX_MESSAGE_LENGTH),
+    voice: recorded || body?.voice === true,
+    showAnother: Array.isArray(body?.excludeIds) && body.excludeIds.length > 0,
+    reply: data.reply,
+    question: data.question?.text ?? null,
+    main: data.pick?.main.place.id ?? null,
+    alternatives: data.pick?.alternatives.map((a) => a.place.id) ?? [],
+    after: data.pick?.after?.place.id ?? null,
+    nudge: data.pick?.nudge || null,
+  };
 }
 
 /** A list of place IDs from the browser. Unknown IDs do no harm: they just don't match any place. */

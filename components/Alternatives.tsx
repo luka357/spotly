@@ -32,6 +32,8 @@ export function Alternatives({ items, onChoose, noMoreLeft = false }: Props) {
             <button
               type="button"
               onClick={() => onChoose(place.id)}
+              data-track="alternative"
+              data-track-place={place.id}
               className="flex w-full items-center gap-3 rounded-[20px] bg-card p-2.5 pr-4 text-left shadow-soft transition hover:ring-1 hover:ring-line"
             >
               <Thumbnail src={place.photos[0]} />
