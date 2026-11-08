@@ -402,8 +402,9 @@ function TvTower({ color, lit, night }: { color: string; lit: boolean; night: bo
 
 /**
  * A black cat lying on the left of the sill (Luka, 2026-11-08), next to the plant: front paws stretched out neatly
- * side by side, head turned to us, tail hanging over the sill's edge. Slow and calm: it breathes, its head sways a
- * little, it blinks, an ear twitches now and then, the tail tip swings. (Keyframes: ws-cat-* in globals.css.)
+ * side by side, head turned to us, tail hanging over the sill's edge. Slow and calm: it breathes, blinks, an ear
+ * twitches now and then, the tail tip swings; and in a slow routine it looks out of the window, lowers its head to
+ * wash its ear with a front paw, glances the other way. (Keyframes and the routine: ws-cat-* in globals.css.)
  * A thin rim of light around it so a black cat still shows against the night sky.
  */
 const CAT = "#0b0b0e";
@@ -437,7 +438,8 @@ function BlackCat({ part, rim }: { part: DayPart; rim: string }) {
           <ellipse cx="174" cy="405" rx="25" ry="19" /> {/* the curled back leg */}
           <ellipse cx="248" cy="404" rx="14" ry="18" /> {/* the chest */}
           {/* Front paws, side by side, stretched out on the sill: the far one a little higher and shorter */}
-          <path d="M240 411 H276 C281 411 283.5 413.5 283.5 415.5 C283.5 417.5 281 419 276 419 H240Z" />
+          {/* (this one lifts to wash the ear: it hides while the lifted paw below is shown) */}
+          <path className="ws-cat-farpaw" d="M240 411 H276 C281 411 283.5 413.5 283.5 415.5 C283.5 417.5 281 419 276 419 H240Z" />
           <path d="M236 416 H280 C285.5 416 288 418.5 288 420.5 C288 422.8 285.5 424 280 424 H236Z" />
         </g>
         {/* Where the paws meet, and the toes: faint lines of light */}
@@ -455,21 +457,39 @@ function BlackCat({ part, rim }: { part: DayPart; rim: string }) {
           {/* Inside the ears */}
           <path d="M245 362 L246 350 L253 357Z" fill="#2a1c22" />
           <path d="M263 357 L271 350 L272 362Z" fill="#2a1c22" />
-          {/* Eyes: round, with slit pupils; they blink */}
-          <g className="ws-cat-eyes">
-            <ellipse cx="251" cy="371" rx="3" ry="2.6" fill={CAT_EYES[part]} />
-            <ellipse cx="265" cy="371" rx="3" ry="2.6" fill={CAT_EYES[part]} />
-            <ellipse cx="251" cy="371" rx="0.8" ry="2.1" fill={CAT} />
-            <ellipse cx="265" cy="371" rx="0.8" ry="2.1" fill={CAT} />
-            <circle cx="252.1" cy="370" r="0.55" fill="#fff" opacity="0.85" />
-            <circle cx="266.1" cy="370" r="0.55" fill="#fff" opacity="0.85" />
+          {/* The face: shifts a little to the side when the head turns away */}
+          <g className="ws-cat-face">
+            {/* Eyes: round, with slit pupils. They close while washing, blink, and look around */}
+            <g className="ws-cat-lids">
+              <g className="ws-cat-eyes">
+                <ellipse cx="251" cy="371" rx="3" ry="2.6" fill={CAT_EYES[part]} />
+                <ellipse cx="265" cy="371" rx="3" ry="2.6" fill={CAT_EYES[part]} />
+                <g className="ws-cat-gaze">
+                  <ellipse cx="251" cy="371" rx="0.8" ry="2.1" fill={CAT} />
+                  <ellipse cx="265" cy="371" rx="0.8" ry="2.1" fill={CAT} />
+                  <circle cx="252.1" cy="370" r="0.55" fill="#fff" opacity="0.85" />
+                  <circle cx="266.1" cy="370" r="0.55" fill="#fff" opacity="0.85" />
+                </g>
+              </g>
+            </g>
+            <path d="M256.3 378.5 H259.7 L258 380.6Z" fill="#3a2a30" /> {/* the nose */}
+            {/* Whiskers */}
+            <g stroke="#ffffff" strokeOpacity="0.28" strokeWidth="0.45" strokeLinecap="round">
+              <path d="M252 381 L234 378 M252 382.5 L235 383.5" />
+              <path d="M264 381 L282 378 M264 382.5 L281 383.5" />
+            </g>
           </g>
-          <path d="M256.3 378.5 H259.7 L258 380.6Z" fill="#3a2a30" /> {/* the nose */}
-          {/* Whiskers */}
-          <g stroke="#ffffff" strokeOpacity="0.28" strokeWidth="0.45" strokeLinecap="round">
-            <path d="M252 381 L234 378 M252 382.5 L235 383.5" />
-            <path d="M264 381 L282 378 M264 382.5 L281 383.5" />
+        </g>
+        {/* The washing paw: a front leg from the shoulder, lifted to the lowered head and rubbed over the ear */}
+        {/* (a thin line of light around it, so the black paw shows in front of the black head) */}
+        <g className="ws-cat-paw">
+          <g fill="none" stroke={CAT_RIM[part]} strokeOpacity="0.7" strokeLinecap="round">
+            <path d="M250 388 V369" strokeWidth="10" /> {/* only the upper leg: lower down it melts into the chest */}
+            <ellipse cx="250" cy="366.5" rx="5.2" ry="4.4" strokeWidth="1.5" />
           </g>
+          <path d="M250 401 V369" stroke={CAT} strokeWidth="8.5" strokeLinecap="round" />
+          <ellipse cx="250" cy="366.5" rx="5.2" ry="4.4" fill={CAT} />
+          <path d="M247.5 363.5 V365.5 M250 362.8 V364.8 M252.5 363.5 V365.5" stroke={CAT_RIM[part]} strokeOpacity="0.5" strokeWidth="0.5" strokeLinecap="round" />
         </g>
       </g>
     </g>

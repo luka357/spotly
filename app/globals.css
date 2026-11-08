@@ -133,16 +133,68 @@ body {
 .ws-snow { animation: ws-fall 6s linear infinite; }
 @keyframes ws-fall { from { transform: translateY(-40px); } to { transform: translateY(520px); } }
 
-/* The black cat on the sill: slow and calm. It breathes, its head sways a little, it blinks, an ear twitches,
-   the tail tip swings. Different lengths, so it never repeats the same way. */
+/* The black cat on the sill: slow and calm. Always: it breathes, blinks, an ear twitches, the tail swings
+   (different lengths, so it never repeats the same way). And one slow 24 s routine (Luka, 2026-11-08):
+     0–22%   looks at you, the head swaying a little
+     24–42%  turns its head to look out of the window, then back
+     48–78%  lowers its head, closes its eyes, lifts a front paw and rubs it over its ear a few times
+     86–94%  a short glance the other way */
 .ws-cat-body { transform-box: fill-box; transform-origin: 50% 100%; animation: ws-cat-breathe 4.2s ease-in-out infinite; }
 @keyframes ws-cat-breathe { 50% { transform: scale(1.012, 1.035); } }
-.ws-cat-head { transform-box: fill-box; transform-origin: 45% 95%; animation: ws-cat-head 11s ease-in-out infinite; }
+.ws-cat-head { transform-box: fill-box; transform-origin: 45% 95%; animation: ws-cat-head 24s ease-in-out infinite; }
 @keyframes ws-cat-head {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  30% { transform: rotate(-3deg) translateY(0.6px); }
-  55% { transform: rotate(-3deg) translateY(0.6px); }
-  75% { transform: rotate(1.5deg) translateY(0); }
+  0%, 100% { transform: none; }
+  12% { transform: rotate(-2deg) translateY(0.4px); }
+  22% { transform: none; }
+  27%, 39% { transform: rotate(-8deg) translate(-2.5px, -1px); } /* looking out */
+  44% { transform: none; }
+  52%, 72% { transform: rotate(-14deg) translate(-2px, 5px); } /* head down, washing */
+  55%, 61%, 67% { transform: rotate(-17deg) translate(-2px, 5.5px); } /* pressing into each rub */
+  58%, 64%, 70% { transform: rotate(-12deg) translate(-2px, 4.6px); }
+  78% { transform: none; }
+  88%, 93% { transform: rotate(3deg) translateX(1px); } /* glancing the other way */
+  97% { transform: none; }
+}
+/* The face slides toward where the head turns, so it reads as turning, not just tilting */
+.ws-cat-face { animation: ws-cat-face 24s ease-in-out infinite; }
+@keyframes ws-cat-face {
+  0%, 22%, 44%, 84%, 97%, 100% { transform: none; }
+  27%, 39% { transform: translateX(-3.6px); }
+  88%, 93% { transform: translateX(2.4px); }
+}
+.ws-cat-gaze { animation: ws-cat-gaze 24s ease-in-out infinite; }
+@keyframes ws-cat-gaze {
+  0%, 22%, 44%, 84%, 97%, 100% { transform: none; }
+  27%, 39% { transform: translate(-1.9px, -0.7px); }
+  33% { transform: translate(-1.4px, -1px); } /* following something outside */
+  88%, 93% { transform: translateX(1.8px); }
+}
+/* Eyes shut while washing (the blink, below, works inside this) */
+.ws-cat-lids { transform-box: fill-box; transform-origin: 50% 60%; animation: ws-cat-lids 24s ease-in-out infinite; }
+@keyframes ws-cat-lids {
+  0%, 49%, 76%, 100% { transform: none; }
+  52%, 73% { transform: scaleY(0.1); }
+}
+/* The washing paw: hidden, lying where the far paw lies; up to the ear, rubbing, back down */
+.ws-cat-paw {
+  opacity: 0;
+  transform-box: fill-box; transform-origin: 50% 100%; /* the shoulder */
+  transform: rotate(100deg);
+  animation: ws-cat-paw 24s ease-in-out infinite;
+}
+@keyframes ws-cat-paw {
+  0%, 48.5% { opacity: 0; transform: rotate(100deg); }
+  49.5% { opacity: 1; transform: rotate(100deg); }
+  53% { opacity: 1; transform: rotate(-8deg); }
+  56%, 62%, 68% { opacity: 1; transform: rotate(-20deg); }
+  59%, 65%, 71% { opacity: 1; transform: rotate(-5deg); }
+  76% { opacity: 1; transform: rotate(100deg); }
+  77%, 100% { opacity: 0; transform: rotate(100deg); }
+}
+.ws-cat-farpaw { animation: ws-cat-farpaw 24s infinite; }
+@keyframes ws-cat-farpaw {
+  0%, 48.5%, 77%, 100% { opacity: 1; }
+  49.5%, 76% { opacity: 0; }
 }
 .ws-cat-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: ws-cat-blink 6.5s infinite; }
 @keyframes ws-cat-blink {
@@ -217,7 +269,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   /* Things that move across the screen: stand still */
   .ws-steam, .ws-cloud, .ws-fog, .ws-rain, .ws-snow, .ws-ring, .scene-found .ws-world,
-  .ws-cat-body, .ws-cat-head, .ws-cat-ear, .ws-cat-tail {
+  .ws-cat-body, .ws-cat-head, .ws-cat-ear, .ws-cat-tail, .ws-cat-face, .ws-cat-gaze, .ws-cat-lids,
+  .ws-cat-paw, .ws-cat-farpaw {
     animation: none !important;
   }
   /* Opening, the logo's dot, the card arriving: a soft fade instead of rising or bouncing */
