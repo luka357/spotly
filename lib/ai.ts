@@ -346,7 +346,7 @@ HOW TO ANSWER
 - DRINKS: if wantsDrinks is true and wantsFood is false, every place you name must say DRINKS PLACE, not an activity place. Both true: a place with food where a drink fits, like a restaurant or a bar with food. For fun with friends, prefer a lively hangout.
 - INSIDE: some places list "inside: ...". For such a main pick, set "spot" to the ONE venue inside that fits best, with its exact name, and name it in "why". Otherwise spot is "". Don't describe a venue beyond what's written.
 - PRICE: don't bring up money unless the user did. If lowBudget is true, say the rough price in "why", only from the list. If it says "price unknown", don't call it free or cheap. On a date give the total for two and say so; otherwise per person.
-- "goodToKnow" (main pick only): "" in most answers. One short honest sentence from that place's cons or warnings, only if it could change the plan right now: a steep walk, muddy paths, an entry fee, face control. Crowds, queues, parking, cleaning, service, price and wheelchair access don't count unless the user asked about them. Never add a downside that isn't written.
+- "goodToKnow" (main pick only): "" in most answers. One short honest sentence from that place's cons or warnings, only if it could change the plan right now: a steep walk, muddy paths, an entry fee, face control. Crowds, queues, parking, cleaning, service, price and wheelchair access don't count unless the user asked about them. Never add a downside that isn't written. The card already shows "recent reviews", so goodToKnow never repeats it, but "why" never praises what those reviews complain about.
 
 Before you answer, check: no sales words, every text in ${language}, "reply" gives no reason, "why" is a full sentence.`;
 }
@@ -386,6 +386,7 @@ function describeCandidate({ place, openStatus, warnings = [], closesInMinutes, 
     `pros: ${place.pros.slice(0, 2).join("; ")}`,
     place.cons.length ? `cons: ${place.cons.join("; ")}` : null,
     warnings.length ? `warnings now: ${warnings.join("; ")}` : null,
+    place.recentReviews ? `recent reviews: ${place.recentReviews}` : null,
   ];
   return "- " + parts.filter(Boolean).join(" | ");
 }

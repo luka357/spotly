@@ -114,6 +114,14 @@ function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, s
           </div>
         )}
 
+        {/* The latest reviews are worse than the rating: always shown, so people know before they go */}
+        {place.recentReviews && (
+          <div>
+            <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Recent reviews</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted">{place.recentReviews}</p>
+          </div>
+        )}
+
         <WhatPeopleSay place={place} />
       </div>
 

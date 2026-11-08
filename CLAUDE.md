@@ -94,7 +94,7 @@ Array of places. Key fields: `id`, `name`, `category`, `district` (often null), 
 `rating`, `reviewCount`, `priceLevel` (text like "20–30 ₾" or null), `hours` (mon–sun strings or null),
 `busyPattern`, `amenities[]`, `photos[]` (Google image URLs, may expire), `setting` (indoor|outdoor|both),
 `kind` (cafe|restaurant|bar|hangout|park|viewpoint|games|sport|amusement), `occasions[]` (work|friends|date|relax|fun; final ones = marks ∩ kind's rules + overrides), `vibe` (calm|moderate|lively), `view`, `dirtPath`, `goodInEvening`,
-`summary`, `pros[]`, `cons[]`, `collectedAt`.
+`summary`, `pros[]`, `cons[]`, `recentReviews` (optional: latest reviews clearly worse than the rating, always shown on the card), `collectedAt`.
 Never add facts to this file that didn't come from the source. If a photo URL fails, show a neutral placeholder.
 Prices: Google's `priceLevel`, plus `data/budget.json` for places without one (from menu photos, reviews or
 Luka himself; each entry names its source). `lib/budget.ts` combines both.
