@@ -322,3 +322,47 @@ test("'coffee, then a walk': the nearest open park within 20 minutes, with a lin
   const onlyFar = findAfterPlace(afterPlaces[0], "walk", rankPlaces([afterPlaces[2]], {}, { now }), "date", "");
   assert.equal(onlyFar, null);
 });
+
+test("'wait', 'hmm' or just 'hi' is not a request yet: no place and no AI call", async () => {
+  for (const text of ["მოიცა", "მოიცა...", "ჰმმ", "Wait!", "hmm", "სალამი", "hi"]) {
+    const ai = fakeAi({});
+    const result = await turn([{ role: "user", text }], ai.ask);
+    assert.equal(result.pick, undefined, text);
+    assert.equal(result.listening, true, text);
+    assert.equal(ai.calls.length, 0, text);
+  }
+  const georgian = await turn([{ role: "user", text: "მოიცა" }], fakeAi({}).ask);
+  assert.match(georgian.reply, /გისმენ/);
+});
+
+test("a real wish with a filler in it is still a request", async () => {
+  const ai = fakeAi({});
+  const result = await turn([{ role: "user", text: "მოიცა, ყავა მინდა" }], ai.ask);
+  assert.equal(ai.calls.length, 1);
+  assert.ok(result.pick);
+});
+
+test("the AI says it's not a request yet (or a recording was just 'wait'): no place", async () => {
+  const flagged = await turn(hello, fakeAi({ listening: true, mainPick: null, alternatives: [], reply: "I'm listening." }).ask);
+  assert.equal(flagged.pick, undefined);
+  assert.equal(flagged.reply, "I'm listening.");
+  const audio = { data: "AAAA", mimeType: "audio/webm" };
+  const recorded = await turn([{ role: "user", text: "", audio }], fakeAi({ heard: "მოიცა" }).ask);
+  assert.equal(recorded.pick, undefined);
+  assert.equal(recorded.listening, true);
+});
+
+test("one nudge per conversation: after Spotly already asked something, no second nudge", async () => {
+  const nudging = { preferences: {}, mainPick: { placeId: "date-rooftop", why: "Good." }, alternatives: [], nudge: "Work or rest?" };
+  const first = await turn([{ role: "user", text: "Somewhere nice" }], fakeAi(nudging).ask);
+  assert.equal(first.pick?.nudge, "Work or rest?");
+  const second = await turn(
+    [
+      { role: "user", text: "Somewhere nice" },
+      { role: "assistant", text: "Try this. Coffee, food or a drink?" },
+      { role: "user", text: "More coffee" },
+    ],
+    fakeAi(nudging).ask,
+  );
+  assert.equal(second.pick?.nudge, "");
+});

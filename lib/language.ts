@@ -78,6 +78,11 @@ const TEXTS = {
     en: "Sorry, I didn't catch that. Could you say it again?",
     ka: "ბოდიში, ვერ გავიგე. კიდევ ერთხელ მეტყვი?",
   },
+  // "Wait", "hmm", just "hi": not a request yet, so no place, just this
+  listening: {
+    en: "Sure, I'm listening. Tell me what you're in the mood for, or who you're going with.",
+    ka: "კი, გისმენ. მითხარი, რის ხასიათზე ხარ ან ვისთან ერთად მიდიხარ.",
+  },
   offTopic: {
     en: "I can only help you find a place in Tbilisi. Where to?",
     ka: "მე მხოლოდ თბილისში ადგილის პოვნაში დაგეხმარები. სად წავიდეთ?",

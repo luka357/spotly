@@ -61,6 +61,10 @@ const CASES: Case[] = [
   { name: "date + a walk (ka)", messages: [user("პაემანზე ვართ და გასეირნება გვინდა")], now: "2026-11-06T15:00+04:00", weather: daytime, check: (r) => (!r.pick ? "no place" : !["park", "viewpoint", "amusement"].includes(place(r)!.kind) ? `not a place to walk: ${place(r)?.name}` : null) },
   { name: "coffee, then a walk (ka)", messages: [user("ყავა დავლიოთ და მერე გავისეირნოთ")], now: "2026-11-06T14:00+04:00", weather: daytime, check: (r) => (!r.pick ? "no place" : place(r)?.kind !== "cafe" ? `not a cafe: ${place(r)?.name}` : !r.pick.after ? "no place for the walk afterwards" : null) },
   { name: "dinner, then drinks (en)", messages: [user("Dinner first and then drinks somewhere after")], check: (r) => (!r.pick ? "no place" : !servesFood(place(r)!) ? `no food: ${place(r)?.name}` : r.pick.after && !servesDrinks(r.pick.after.place) ? "after isn't a drinks place" : null) },
+  // Not a request yet (a friend's first try, 2026-11-08): the AI must notice what our word list doesn't
+  { name: "thinking aloud (ka)", messages: [user("ერთი წამით, ვფიქრობ")], check: (r) => (r.pick ? `showed a place: ${place(r)?.name}` : null) },
+  { name: "just a greeting (en)", messages: [user("hey there spotly")], check: (r) => (r.pick ? `showed a place: ${place(r)?.name}` : null) },
+  { name: "second turn: no second nudge (ka)", messages: [user("რაღაც სახალისო მინდა"), { role: "assistant", text: "ეს ნახე. მეგობრებთან ხარ თუ პაემანზე?" }, user("უფრო ყავით")], check: (r) => (!r.pick ? "no place" : r.pick.nudge ? `nudged again: ${r.pick.nudge}` : null) },
   { name: "board games on a date (en)", messages: [user("Board games on a date tonight?")], check: (r) => (!r.pick ? "no place" : place(r)?.kind !== "games" ? `not games: ${place(r)?.name}` : null) },
   { name: "show another (ka)", messages: [user("მეგობრებთან დასალევად"), { role: "assistant", text: "აი ეს ადგილი." }, user("Show me another place")], excludeIds: ["zeche", "wine-factory-n1", "fabrika"], check: (r) => (r.pick && !GEORGIAN.test(r.pick.main.why) ? "lost the language" : !r.pick ? "no place" : null) },
 ];
