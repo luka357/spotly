@@ -26,9 +26,11 @@ export function Alternatives({ items, onChoose, noMoreLeft = false }: Props) {
       <h3 id="alternatives-title" className="text-xs font-semibold uppercase tracking-wider text-muted">
         Also worth a look
       </h3>
-      <ul className="mt-2 grid gap-2.5 sm:grid-cols-2">
+      {/* grid-cols-1 + min-w-0: a long name ("BNKR specialty coffee roasters") is cut with "...", it never makes the
+          card wider than the screen (it did on an iPhone, 2026-11-08: the whole pick slid sideways) */}
+      <ul className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {items.map(({ place, text }) => (
-          <li key={place.id}>
+          <li key={place.id} className="min-w-0">
             <button
               type="button"
               onClick={() => onChoose(place.id)}

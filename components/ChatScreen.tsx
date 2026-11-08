@@ -417,7 +417,9 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
             {/* The scroll box is rounded like the card, so when you scroll the card is cut off with
                 soft round corners instead of a hard straight line. No scrollbar: it sat on top of the photo.
                 You still scroll with the wheel, trackpad or finger. */}
-            <div className="scene-card-in min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[28px] pb-2 [scrollbar-width:none]">
+            {/* overflow-x-hidden: it only ever scrolls up and down, never sideways (swiping the photos on an iPhone
+                used to carry on into this box and slide the whole card off to the side) */}
+            <div className="scene-card-in min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain rounded-[28px] pb-2 [scrollbar-width:none]">
               {/* Phones: Spotly's last line above the card (on wide screens it's in the conversation).
                   Centered and kept away from the sides, so the box's round corners don't cut it. */}
               <p className="mb-3 px-6 pt-1 text-center font-medium lg:hidden">
