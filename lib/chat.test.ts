@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
-import { findAfterPlace, runTurn, shortFacts, SHOW_ANOTHER_MESSAGE, type TurnMessage } from "./chat.ts";
+import { findAfterPlace, notARequestYet, runTurn, shortFacts, SHOW_ANOTHER_MESSAGE, type TurnMessage } from "./chat.ts";
 import { rankPlaces } from "./rules.ts";
 import { makePlace } from "./test-places.ts";
 
@@ -333,6 +333,21 @@ test("'wait', 'hmm' or just 'hi' is not a request yet: no place and no AI call",
   }
   const georgian = await turn([{ role: "user", text: "მოიცა" }], fakeAi({}).ask);
   assert.match(georgian.reply, /გისმენ/);
+});
+
+test("a greeting gets a greeting back", async () => {
+  assert.equal(notARequestYet("hello hello გამარჯობა hello"), "greeting");
+  assert.equal(notARequestYet("hey there spotly"), "greeting");
+  assert.equal(notARequestYet("ერთი წუთი"), "filler");
+  assert.equal(notARequestYet("hi, somewhere for a date"), null);
+  const ka = await turn([{ role: "user", text: "გამარჯობა" }], fakeAi({}).ask);
+  assert.match(ka.reply, /^გამარჯობა!/);
+  const en = await turn([{ role: "user", text: "Hello!" }], fakeAi({}).ask);
+  assert.match(en.reply, /^Hi!/);
+  const audio = { data: "AAAA", mimeType: "audio/webm" };
+  const spoken = await turn([{ role: "user", text: "", audio }], fakeAi({ heard: "hello hello გამარჯობა", reply: "კი, გისმენ." }).ask);
+  assert.match(spoken.reply, /^გამარჯობა!/);
+  assert.equal(spoken.pick, undefined);
 });
 
 test("a real wish with a filler in it is still a request", async () => {

@@ -93,7 +93,8 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
     isVoice && !text ? spotlyTextIn(key, input.voiceLanguage ?? "en") : spotlyText(key, text);
 
   // "Wait", "hmm", just "hi": not a request yet. No place, and no AI call needed (saves the small free limit).
-  if (!isVoice && isNotARequestYet(languageText)) return { reply: say("listening"), listening: true };
+  const notYet = isVoice ? null : notARequestYet(languageText);
+  if (notYet) return { reply: say(notYet === "greeting" ? "greeting" : "listening"), listening: true };
 
   const possible = rankPlaces(input.places, { excludeIds: input.excludeIds }, conditions).slice(0, MAX_CANDIDATES);
   if (possible.length === 0) {
@@ -143,9 +144,10 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   if (answer.offTopic) return withHeard({ reply: answer.reply || say("offTopic", userText) });
 
   // Not a request yet (the AI noticed, or a recording turned out to be just "wait"): no place, keep listening
-  if (answer.listening || (isVoice && isNotARequestYet(answer.heard))) {
-    return withHeard({ reply: answer.reply || say("listening", userText), listening: true });
-  }
+  // For a recording that turned out to be just "hello hello" or "wait", our own line (always greets back)
+  const heardNotYet = isVoice ? notARequestYet(answer.heard) : null;
+  if (heardNotYet) return withHeard({ reply: say(heardNotYet === "greeting" ? "greeting" : "listening", userText), listening: true });
+  if (answer.listening) return withHeard({ reply: answer.reply || say("listening", userText), listening: true });
 
   if (answer.followUpQuestion && questionsLeft > 0 && answer.followUpQuestion.options.length >= 2) {
     // The lead-in must not ask anything itself: on screen and read aloud, the question would come twice
@@ -162,21 +164,28 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   return withHeard({ reply: freshLine(answer.reply, input.messages, userText), pick });
 }
 
-// Words that only fill a pause or say hi. The whole message must be one of these (after dropping punctuation),
-// so "wait, I want coffee" is a real request.
-const NOT_A_REQUEST = new Set([
-  "მოიცა", "მოიცადე", "მოიცა რა", "ერთი წუთი", "ერთი წამი", "ერთი წუთით", "წამით", "აბა", "ანუ", "ალო",
-  "სალამი", "გამარჯობა", "ჰეი",
-  "wait", "wait a sec", "hold on", "one sec", "one second", "just a sec", "hi", "hello", "hey", "hi there",
+// Words that only say hi, or only fill a pause. A message made ONLY of these isn't a request yet,
+// so "wait, I want coffee" or "hi, somewhere for a date" are real requests.
+const GREETING_WORDS = new Set([
+  "გამარჯობა", "სალამი", "ჰეი", "ჰაი", "ჰელო", "მოგესალმები", "სპოტლი", "სფოთლი",
+  "hello", "hi", "hey", "hiya", "yo", "there", "spotly",
 ]);
+const FILLER_WORDS = new Set([
+  "მოიცა", "მოიცადე", "რა", "ერთი", "წუთი", "წამი", "წუთით", "წამით", "აბა", "ანუ", "ალო",
+  "wait", "hold", "on", "one", "sec", "second", "just", "a",
+]);
+// Sounds: "hmm", "umm", "uh", "ჰმმ", "ეეე", "ააა", "მმმ"
+const SOUND = /^(h+m+|u+m+|u+h+|e+r+m*|ჰ+მ+|ე+|ა+|მ+)$/;
 
-/** true = the message is only a filler ("wait", "hmm", "მოიცა") or a greeting, with no wish in it. Exported for tests. */
-export function isNotARequestYet(text: string): boolean {
-  const words = text.toLowerCase().replace(/[.,!?…:;"'«»„“”-]/g, " ").replace(/\s+/g, " ").trim();
-  if (!words) return false;
-  // Sounds: "hmm", "umm", "uh", "ჰმმ", "ეეე", "ააა", "მმმ"
-  if (/^(h+m+|u+m+|u+h+|e+r+m*|ჰ+მ+|ე+|ა+|მ+)$/.test(words)) return true;
-  return NOT_A_REQUEST.has(words);
+/**
+ * "greeting" = only says hi ("hello hello გამარჯობა"), "filler" = only fills a pause ("მოიცა", "hmm"),
+ * null = a real request. Exported for tests.
+ */
+export function notARequestYet(text: string): "greeting" | "filler" | null {
+  const words = text.toLowerCase().replace(/[.,!?…:;"'«»„“”-]/g, " ").split(/\s+/).filter(Boolean);
+  if (words.length === 0) return null;
+  if (!words.every((w) => GREETING_WORDS.has(w) || FILLER_WORDS.has(w) || SOUND.test(w))) return null;
+  return words.some((w) => GREETING_WORDS.has(w)) ? "greeting" : "filler";
 }
 
 /**
