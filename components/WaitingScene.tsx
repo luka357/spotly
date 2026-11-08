@@ -124,7 +124,8 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
   return (
     <div
       className={`relative h-full w-full overflow-hidden rounded-[28px] scene-${stage} ${compact ? "scene-compact" : "min-h-[260px]"}`}
-      style={{ background: p.frame }}
+      // Bigger screens: wall above the window, the sill's wood continuing below it (the space the whole window leaves)
+      style={{ background: compact ? p.frame : `linear-gradient(${p.frame} 50%, ${p.rail} 50%)` }}
       role="img"
       aria-label={stage === "thinking" ? "Spotly is looking around Tbilisi for you" : "A view of Tbilisi through a window"}
     >
