@@ -5,7 +5,7 @@ import { runTurn, type ChatReply, type TurnMessage } from "@/lib/chat";
 import { spotlyText } from "@/lib/language";
 import { places } from "@/lib/places";
 import { isRateLimited } from "@/lib/rate-limit";
-import { logUsage, readVisit } from "@/lib/usage-log";
+import { isRobot, logUsage, readVisit } from "@/lib/usage-log";
 import { getWeather } from "@/lib/weather";
 
 // POST /api/chat: one turn of the conversation. Runs only on the server,
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   const result = await answer(request, body, messages);
   // Usage notes for the friends' tests (lib/usage-log.ts), saved after the answer is sent, so nobody waits
   const visit = readVisit(body?.visit);
-  if (visit) after(() => logUsage({ visit, type: "turn", data: describeTurn(body, messages, result.data) }));
+  if (visit && !isRobot(request)) after(() => logUsage({ visit, type: "turn", data: describeTurn(body, messages, result.data) }));
   return reply(result.data, result.status);
 }
 

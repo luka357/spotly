@@ -32,6 +32,9 @@ Newest entry at the top.
   - A greeting ("hello hello გამარჯობა", "hey there spotly") gets one back: "გამარჯობა! მე Spotly ვარ. მითხარი…"
     (`notARequestYet`: "greeting" or "filler"; our text for a recording too, the AI greets back otherwise).
 
+- The mystery desktop pairs (two "open"s in the same second) came ~20 s after every deploy: Vercel's screenshot
+  robot, not Luka. Robots (headless browsers, bots, previews, no user agent) are no longer noted (`isRobot`).
+
 **Next step**
 - Send the link to friends, read `events` in Supabase after a few days. Then the presentation and the MVP.
   Re-check all hours.
