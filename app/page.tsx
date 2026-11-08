@@ -17,7 +17,8 @@ export default function Home() {
   return (
     // Phones: everything on one screen, no scrolling (Luka, 2026-11-06). `h-dvh` is the height you can really see,
     // without Safari's bars. Very short screens (`short:`, see globals.css) shrink the headline and the talk button.
-    <div className="mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-2 pt-4 sm:h-auto sm:min-h-dvh sm:px-8 sm:pb-6 sm:pt-6">
+    <div className="mx-auto flex h-dvh w-full max-w-[1264px] flex-col px-5 pb-2 pt-4 sm:h-auto sm:min-h-dvh sm:px-8 sm:pb-6 sm:pt-6 low:pb-3 low:pt-4">
+      {/* `low:` (globals.css): a laptop with a low window gets less empty space, so Home still fits without scrolling */}
       {/* Opening animation (globals.css): each part rises in softly, a moment after the one above it */}
       <ForgetChat />
       <header className="intro-in flex items-center justify-between">
@@ -34,7 +35,7 @@ export default function Home() {
           2 parts above, 3 parts below: the content sits slightly above the true middle
           (the "optical center"), which looks more balanced to the eye.
         */}
-        <div aria-hidden="true" className="min-h-2 flex-[2] sm:min-h-8" />
+        <div aria-hidden="true" className="min-h-2 flex-[2] sm:min-h-8 low:min-h-3" />
 
         <div className="flex flex-col sm:items-center">
           <div className="intro-in flex flex-col [animation-delay:70ms] sm:items-center">
@@ -52,7 +53,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="min-h-2 flex-[3] sm:min-h-8" />
+        <div aria-hidden="true" className="min-h-2 flex-[3] sm:min-h-8 low:min-h-3" />
 
         {/* On phones the big talk button sits at the bottom, within thumb reach. */}
         <div className="intro-pop flex flex-col items-center gap-1.5 [animation-delay:340ms] sm:hidden">
@@ -64,7 +65,7 @@ export default function Home() {
         </div>
       </main>
 
-      <div className="intro-fade mt-3 [animation-delay:420ms] sm:mt-6">
+      <div className="intro-fade mt-3 [animation-delay:420ms] sm:mt-6 low:mt-3">
         <Footer />
       </div>
     </div>

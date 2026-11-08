@@ -14,6 +14,12 @@ Newest entry at the top.
   "A first date with a view? See360, then."); generic lines are banned in the prompt. Eval: two new general
   checks (names the place, no generic line). Ran 6 cases on real Gemini, all good after fixing the check itself
   (a Georgian reply may write the name in Georgian letters). Stopped there: 3 of 5 models had hit their daily limit.
+- "Back to ..." moved out of the card's scroll box: its round corner cut the button.
+- The cat on phones too: a sill along the bottom of the phone view, the cat smaller on its left end (never over
+  the windows the dot checks); the line under the scene sits on the sill, below the cat.
+- Home scrolled on laptops with a low window (needed ~648 px; a 1366×768 screen leaves ~625). New `low:` variant
+  (wide and under 700 px tall): less empty space, a slightly smaller headline. Measured in frames of many sizes:
+  no scroll from 1280×580 to 1536×730, phones unchanged.
 
 ## 2026-11-08 — Big screens: animations with "less motion" on, the real TV tower, the whole window
 

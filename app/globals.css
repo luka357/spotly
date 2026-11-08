@@ -74,6 +74,8 @@ html[data-theme="dark"] {
 
 /* `short:` very short phone screens (a small iPhone with Safari's bars showing) */
 @custom-variant short (@media (max-width: 639px) and (max-height: 660px));
+/* `low:` laptops with a low browser window (a 1366×768 screen leaves ~625 px): Home needed ~648 px and scrolled */
+@custom-variant low (@media (min-width: 640px) and (max-height: 700px));
 
 body {
   background: var(--color-bg);
