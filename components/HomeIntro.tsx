@@ -42,7 +42,7 @@ function pickIntro() {
 function IntroContent({ intro }: { intro: (typeof INTROS)[number] }) {
   return (
     <>
-      <h1 className="mt-2 font-display text-[44px] font-bold leading-[1.12] tracking-[0.037em] short:text-[36px] sm:mt-3 sm:text-7xl">
+      <h1 className="mt-2 font-display text-[44px] font-bold leading-[1.12] tracking-[0.037em] short:text-[36px] sm:mt-3 sm:text-7xl low:text-6xl">
         {/* Phones break between the two lines, wide screens show one line */}
         {intro.lines[0]} <br className="sm:hidden" />
         {intro.lines[1]}
@@ -59,7 +59,7 @@ function IntroContent({ intro }: { intro: (typeof INTROS)[number] }) {
       */}
       <Form
         action="/chat"
-        className="mt-4 flex h-14 w-full max-w-[720px] items-center gap-2 rounded-full border border-line bg-card pl-5 pr-2 shadow-soft sm:mt-7 sm:h-[70px] sm:pl-6 sm:pr-2.5"
+        className="mt-4 flex h-14 w-full max-w-[720px] items-center gap-2 rounded-full border border-line bg-card pl-5 pr-2 shadow-soft sm:mt-7 sm:h-[70px] low:mt-5 sm:pl-6 sm:pr-2.5"
       >
         <label htmlFor="message" className="sr-only">
           Your mood, plans and who you&apos;re with

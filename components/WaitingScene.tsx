@@ -83,7 +83,7 @@ const NEAR_HOPS = HOPS.filter(([x]) => x >= 366 && x !== 562);
 type SceneProps = {
   stage: SceneStage;
   sky: Sky;
-  compact?: boolean; // phones: closer to the tower, no window frame or things on the sill (too small to read there)
+  compact?: boolean; // phones: closer to the tower, no window frame or things on the sill (too small to read there), only the cat
 };
 
 export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
@@ -323,7 +323,19 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
             <rect x="654" y="412" width="44" height="10" rx="3" fill="#0b0b0f" stroke="#2b2b33" strokeWidth="1" />
             <circle cx="676" cy="416" r="2.4" fill={ACCENT} />
           </g>
-          <BlackCat part={part} rim={`${uid}-cat-rim`} />
+          <BlackCat part={part} rim={`${uid}-cat-rim`} place="translate(150 424) scale(1.2) translate(-150 -424)" />
+          </>
+        )}
+
+        {/* Phones: no window frame, so a thin sill along the bottom of the view, and the cat on its left end,
+            smaller, so it never covers the windows the dot checks. The edges of the box may be cut (slice):
+            the cat starts a bit inside the left edge. */}
+        {compact && (
+          <>
+            {/* Tall enough that the line under the scene ("Checking what's open...") sits on it, below the cat */}
+            <rect x="365" y="334" width="346" height="32" fill={p.rail} />
+            <rect x="365" y="334" width="346" height="1.2" fill="#ffffff" opacity="0.06" />
+            <BlackCat part={part} rim={`${uid}-cat-rim`} place="translate(408 335) scale(0.65) translate(-150 -424)" />
           </>
         )}
       </svg>
@@ -411,7 +423,8 @@ const CAT = "#0b0b0e";
 const CAT_RIM: Record<DayPart, string> = { night: "#4b5590", sunset: "#b0705a", morning: "#6a6058", day: "#6a6058" };
 const CAT_EYES: Record<DayPart, string> = { night: "#ffc65a", sunset: "#ffc65a", morning: "#d9c45c", day: "#d9c45c" };
 
-function BlackCat({ part, rim }: { part: DayPart; rim: string }) {
+// `place`: where the cat lies and how big (an SVG transform): on the big window's sill, or the phone view's
+function BlackCat({ part, rim, place }: { part: DayPart; rim: string; place: string }) {
   return (
     <g>
       <defs>
@@ -427,8 +440,7 @@ function BlackCat({ part, rim }: { part: DayPart; rim: string }) {
           </feMerge>
         </filter>
       </defs>
-      {/* A bit bigger than drawn, growing from where it lies on the sill */}
-      <g filter={`url(#${rim})`} transform="translate(150 424) scale(1.2) translate(-150 -424)">
+      <g filter={`url(#${rim})`} transform={place}>
         {/* The tail, hanging over the front of the sill */}
         <path className="ws-cat-tail" d="M156 420 C146 430 143 446 150 456 C155 463 164 463 167 457" fill="none" stroke={CAT} strokeWidth="6.5" strokeLinecap="round" />
         {/* Body, breathing slowly */}
