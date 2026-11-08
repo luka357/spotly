@@ -20,6 +20,9 @@ Newest entry at the top.
 - A black cat lies on the left of the sill (Luka's idea): paws stretched out side by side, tail over the edge.
   Slow and calm: breathes, head sways, blinks, an ear twitches, the tail swings. Window light catches its top edges
   so it shows at night. With less motion on, it lies still (it still blinks).
+- The cat doesn't always stare at you (Luka): a slow 24 s routine. It looks at you, turns to look out of the
+  window, then lowers its head, shuts its eyes and rubs a front paw over its ear a few times, and later glances
+  the other way. Checked frame by frame (animations paused at set times in Chrome).
 
 ## 2026-11-08 — Honest note for bad recent reviews, usage notes for friends' tests
 
