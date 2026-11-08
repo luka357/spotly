@@ -103,6 +103,11 @@ export function afterLine(name: string, minutes: number, userText: string): stri
     : `For afterwards, ${name} is about a ${minutes}-minute walk from there.`;
 }
 
+/** Spotly's line when the user goes back to the place shown before ("Back to ..." under the card). */
+export function backLine(name: string, language: "ka" | "en"): string {
+  return language === "ka" ? `კარგი, ისევ ${name}.` : `Sure, back to ${name}.`;
+}
+
 /** One of Spotly's own texts, in Georgian if the user writes Georgian, otherwise English. */
 export function spotlyText(key: TextKey, userText: string): string {
   return spotlyTextIn(key, /[\u10A0-\u10FF]/.test(userText) ? "ka" : "en");

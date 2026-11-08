@@ -15,7 +15,7 @@ import { PlacePick } from "./PlaceCard";
 import { ThemeToggle } from "./ThemeToggle";
 import { Wordmark } from "./Wordmark";
 import { ArrowLeftIcon, SpeakerIcon, SpeakerOffIcon } from "./icons";
-import { spotlyTextIn } from "@/lib/language";
+import { backLine, spotlyTextIn } from "@/lib/language";
 import { languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
 import { useRecorder, useSpeaker } from "./voice";
 import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
@@ -32,6 +32,9 @@ type Shown = {
   goodToKnow?: string;
   spot?: string | null;
 };
+
+// A pick shown before the one on screen, with what went with it ("Back to ...")
+type Earlier = { pick: Shown[]; after: (AfterPlace & { fromId: string }) | null; noMoreLeft: boolean };
 
 type Props = {
   initialMessage?: string; // the message typed on Home (/chat?q=...), sent right away
@@ -55,6 +58,9 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   // "Coffee, then a walk": the nearest place for afterwards, and the pick it's near (only shown with that pick)
   const [after, setAfter] = useState<(AfterPlace & { fromId: string }) | null>(null);
   const [shownIds, setShownIds] = useState<string[]>([]); // every place shown so far
+  // The picks shown before this one, newest last, so "Back to ..." can bring one back without asking the AI.
+  // (A friend, 2026-11-08: tapped "Show another", liked the first place more and typed its name to get it back.)
+  const [earlier, setEarlier] = useState<Earlier[]>([]);
   const [thinking, setThinking] = useState(false);
   const [transcribing, setTranscribing] = useState(false); // a recording is being turned into text
   const [found, setFound] = useState(false); // the waiting scene's short ending: Spotly found a place
@@ -153,6 +159,10 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
         { place: main.place, openStatus: main.openStatus, text: main.why, goodToKnow: main.goodToKnow, spot: main.spot, isAlternative: main.whyIsShort },
         ...alternatives.map((a) => ({ place: a.place, openStatus: a.openStatus, text: a.difference, isAlternative: true })),
       ];
+      // The place on screen until now goes on the "back" list (not if Spotly showed the same place again)
+      if (pick && pick[0].place.id !== main.place.id) {
+        setEarlier((list) => [...list.filter((e) => e.pick[0].place.id !== pick[0].place.id), { pick, after, noMoreLeft }]);
+      }
       setPick(items);
       setNoMoreLeft(data.pick.noMoreLeft);
       setForTwo(data.pick.forTwo);
@@ -255,9 +265,22 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     setPick(swapped);
   }
 
+  // "Back to ...": the place shown before comes back as it was (card, alternatives, "after this"), no AI call.
+  // The one on screen now goes on the list too, so you can go back and forth.
+  function goBack() {
+    const previous = earlier[earlier.length - 1];
+    if (!previous || !pick) return;
+    listenTurnRef.current++; // a mic that was about to open stays closed
+    setEarlier([...earlier.slice(0, -1).filter((e) => e.pick[0].place.id !== pick[0].place.id), { pick, after, noMoreLeft }]);
+    setPick(previous.pick);
+    setAfter(previous.after);
+    setNoMoreLeft(previous.noMoreLeft);
+    addSpotlyLine(backLine(previous.pick[0].place.name, voiceLanguage));
+  }
+
   // A reload (e.g. coming back from Google Maps on an iPhone): bring back the same chat and the same place,
   // instead of sending the first message again (lib/chat-memory.ts).
-  type Saved = { messages: ChatMessage[]; pick: Shown[] | null; noMoreLeft: boolean; forTwo: boolean; after: typeof after; shownIds: string[] };
+  type Saved = { messages: ChatMessage[]; pick: Shown[] | null; noMoreLeft: boolean; forTwo: boolean; after: typeof after; shownIds: string[]; earlier?: Earlier[] };
   const restored = useRef<boolean | null>(null);
   function restoreOnce(): boolean {
     if (restored.current === null) {
@@ -270,6 +293,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
         setForTwo(saved.forTwo);
         setAfter(saved.after);
         setShownIds(saved.shownIds);
+        setEarlier(saved.earlier ?? []);
       }
     }
     return restored.current;
@@ -278,8 +302,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   // Save after every finished answer (not while Spotly is thinking: a reload then starts from the last answer)
   useEffect(() => {
     if (thinking || messages.length === 0) return;
-    saveChat<Saved>(location.pathname + location.search, { messages, pick, noMoreLeft, forTwo, after, shownIds });
-  }, [thinking, messages, pick, noMoreLeft, forTwo, after, shownIds]);
+    saveChat<Saved>(location.pathname + location.search, { messages, pick, noMoreLeft, forTwo, after, shownIds, earlier });
+  }, [thinking, messages, pick, noMoreLeft, forTwo, after, shownIds, earlier]);
 
   // Send the message from Home once, when the page opens (unless the chat came back from a reload).
   // (The ref stops React's development mode from sending it twice.)
@@ -387,6 +411,17 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
               <p className="mb-3 px-6 pt-1 text-center font-medium lg:hidden">
                 {lastMessage?.role === "assistant" && lastMessage.text}
               </p>
+              {earlier.length > 0 && (
+                <button
+                  type="button"
+                  onClick={goBack}
+                  data-track="back"
+                  className="mb-3 inline-flex h-11 max-w-full items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-semibold shadow-soft transition hover:bg-chip"
+                >
+                  <ArrowLeftIcon className="size-4 shrink-0" />
+                  <span className="truncate">Back to {earlier[earlier.length - 1].pick[0].place.name}</span>
+                </button>
+              )}
               <PlacePick
                 place={main.place}
                 reason={main.text}
