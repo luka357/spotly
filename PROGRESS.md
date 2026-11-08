@@ -2,6 +2,20 @@
 
 Newest entry at the top.
 
+## 2026-11-08 — Honest note for places with bad recent reviews
+
+**Done**
+- Padel Academy of Georgia stays (Luka), but its card always shows "Recent reviews: mostly about booking problems
+  and unfriendly administration." New optional field `recentReviews` in `places.json` (only from the reviews).
+  The AI sees it too, doesn't repeat it in "Good to know", and never praises what those reviews complain about.
+
+**Decided**
+- No login yet. For friends' tests: anonymous usage notes (what they ask, what they tap), with a short notice.
+  Waiting for Luka's go-ahead on the tool (see the chat on 2026-11-08).
+
+**Next step**
+- Anonymous usage notes for testers (if Luka agrees), then the presentation and the MVP. Re-check all hours.
+
 ## 2026-11-07 — Bigger logo, no preview pages, occasion scores, "After this", chips tried and removed
 
 **Done**

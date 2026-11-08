@@ -38,6 +38,9 @@ export type Place = {
   pros: string[];
   cons: string[];
   collectedAt: string;
+  // When the latest reviews are clearly worse than the rating says, one honest English sentence from those reviews.
+  // The card always shows it, so people know before they go.
+  recentReviews?: string;
   // What Google lists under "Offerings", e.g. "beer", "cocktails", "wine", "food" (only some places have it).
   // "food" is also set where the place's own summary names its food (a full menu, grill dishes, brunch).
   offers?: string[];
