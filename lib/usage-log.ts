@@ -24,6 +24,15 @@ export function supabaseBase(url: string): string {
   return new URL(url).origin;
 }
 
+/**
+ * true = a robot, not a person: Vercel opens every new version of the site in a headless browser to take a
+ * screenshot (two "open"s ~20 s after each deploy), and link previews and search engines visit too.
+ */
+export function isRobot(request: Request): boolean {
+  const agent = request.headers.get("user-agent") ?? "";
+  return !agent || /headless|bot|crawl|spider|preview|vercel|lighthouse|puppeteer|playwright/i.test(agent);
+}
+
 /** A visit ID from the browser: random letters, digits and dashes only. Anything else → null. */
 export function readVisit(raw: unknown): string | null {
   return typeof raw === "string" && /^[a-z0-9-]{8,40}$/.test(raw) ? raw : null;

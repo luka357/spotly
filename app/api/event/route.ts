@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { isRateLimited } from "@/lib/rate-limit";
-import { logUsage, readVisit } from "@/lib/usage-log";
+import { isRobot, logUsage, readVisit } from "@/lib/usage-log";
 
 // POST /api/event: the browser tells us a page opened or something was tapped (lib/track.ts).
 // Only the names below are accepted, so nobody can fill our table with anything else.
@@ -17,6 +17,7 @@ const TAPS = [
 
 export async function POST(request: Request) {
   if (isRateLimited(request, "event", 60)) return new Response(null, { status: 429 });
+  if (isRobot(request)) return new Response(null, { status: 204 }); // not a person: nothing to note
   const body = await request.json().catch(() => null);
   const visit = readVisit(body?.visit);
   if (!visit) return new Response(null, { status: 400 });
