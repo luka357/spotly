@@ -15,6 +15,11 @@ Newest entry at the top.
   the space around it is the room's wall. Phones unchanged.
 - The card's info line never ends in a lone "·" when it wraps.
 - Checked: the content is already 1200 px wide on big screens; kept (wider makes the photo taller than the screen).
+- Luka: the glowing strip next to the tower (the funicular station) removed. The "found" lean-in spilled the city
+  past the window onto the wall on tall boxes; the view is now clipped to the picture.
+- A black cat lies on the left of the sill (Luka's idea): paws stretched out side by side, tail over the edge.
+  Slow and calm: breathes, head sways, blinks, an ear twitches, the tail swings. Window light catches its top edges
+  so it shows at night. With less motion on, it lies still (it still blinks).
 
 ## 2026-11-08 — Honest note for bad recent reviews, usage notes for friends' tests
 
