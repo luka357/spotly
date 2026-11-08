@@ -68,8 +68,11 @@ function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, s
           <span>({place.reviewCount})</span>
           <span aria-hidden="true">·</span>
           <span>{location}</span>
-          <span aria-hidden="true">·</span>
-          <span>{place.category}</span>
+          {/* The dot goes with the category, so a wrapped line never ends in a lone "·" */}
+          <span>
+            <span aria-hidden="true">· </span>
+            {place.category}
+          </span>
         </p>
 
         {/* Price: per person, or for two on a date. The note says what it's for (e.g. "a cocktail"). */}

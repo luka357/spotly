@@ -128,7 +128,9 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
       role="img"
       aria-label={stage === "thinking" ? "Spotly is looking around Tbilisi for you" : "A view of Tbilisi through a window"}
     >
-      <svg viewBox={compact ? "365 58 346 302" : "0 0 760 480"} preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">
+      {/* Phones: the view fills the box (its edges may be cut, there's no frame there). Bigger screens: the whole
+          window always shows, never cut at the sides; any space left around it is the room's wall (the box's color). */}
+      <svg viewBox={compact ? "365 58 346 302" : "0 0 760 480"} preserveAspectRatio={compact ? "xMidYMid slice" : "xMidYMid meet"} className="block h-full w-full" aria-hidden="true">
         <defs>
           <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={p.sky[0]} />
@@ -193,11 +195,11 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
               a thinner lattice shaft, a small top platform and a thin antenna. Softly lit white at night. */}
           <path fill={p.far} d="M250 258 C330 236 410 216 470 204 C500 198 520 195 540 195 C570 195 610 204 650 214 C700 226 735 232 760 236 L760 330 L250 330Z" />
           <g transform="translate(-118 1)">
-          <rect x="598" y="186" width="30" height="7" rx="1" fill={p.mid} />
-          {towerLit && <rect x="600" y="188" width="26" height="2.4" rx="1" fill="#fff4d6" opacity={night ? 0.8 : 0.45} />}
-          {towerLit && <ellipse cx="648" cy="140" rx="30" ry="70" fill={ref("tower")} opacity={night ? 1 : 0.5} />}
+          <rect x="594" y="186" width="30" height="7" rx="1" fill={p.mid} />
+          {towerLit && <rect x="596" y="188" width="26" height="2.4" rx="1" fill="#fff4d6" opacity={night ? 0.8 : 0.45} />}
+          {towerLit && <ellipse cx="648" cy="132" rx="30" ry="72" fill={ref("tower")} opacity={night ? 1 : 0.5} />}
           <TvTower color={towerLit ? "#f1f3ff" : p.near} lit={towerLit} night={night} />
-          <circle className="ws-beacon" cx="648" cy="70" r="2.2" fill="#ff4a3a" />
+          <circle className="ws-beacon" cx="654" cy="63" r="2.2" fill="#ff4a3a" />
           </g>
 
           {/* Soft hills on both sides */}
@@ -336,36 +338,56 @@ export function WaitingScene({ stage, sky, compact = false }: SceneProps) {
   );
 }
 
-/** Tbilisi's TV tower on Mtatsminda, drawn as lattice lines. Lit: white lines with a soft glow. */
+/**
+ * Tbilisi's TV tower on Mtatsminda, as it really looks (checked on photos, 2026-11-08: a friend said the old
+ * drawing, an Eiffel-like lattice, didn't look like it). From the ground up:
+ *   - one straight upright shaft, off to the right
+ *   - short splayed feet up to a horizontal frame (~1/5 of the height)
+ *   - two long slanted legs from that frame, leaning in to meet the shaft under the round pod
+ *   - a square platform hung on the legs (~2/5 of the height), with thin cables below it
+ *   - the round drum-shaped pod (~2/3 of the height), then a thin mast with a small ring, up to the antenna
+ * Lit (evening, night): white lines with a soft glow.
+ */
 function TvTower({ color, lit, night }: { color: string; lit: boolean; night: boolean }) {
-  // Left and right outer legs, inner legs, cross braces between the legs, platforms, the upper shaft, the antenna
-  const lines = [
-    "M630 194 C638 176 642 160 645 140", "M666 194 C658 176 654 160 651 140",
-    "M638 194 C642 178 644 162 646 140", "M658 194 C654 178 652 162 650 140",
-    "M630 194 L660 180 M666 194 L636 180", "M636 180 L656 166 M660 180 L640 166",
-    "M640 166 L653 152 M656 166 L643 152", "M643 152 L651 140 M653 152 L645 140",
-    "M645 140 L646.5 110 M651 140 L649.5 110", "M645.5 132 L650 120 M650.5 132 L646 120",
-    "M648 108 V68",
+  // [path, line width]
+  const lines: [string, number][] = [
+    ["M654 194 V108", 2.2], // the shaft
+    ["M654 101 V80", 1.3], // the mast above the pod
+    ["M654 80 V64", 0.8], // the antenna
+    ["M634 165 L651 110", 1.5], // the two slanted legs
+    ["M642 165 L652.5 110", 1.2],
+    ["M626 194 L634 165 L642 194", 1.2], // the feet
+    ["M636 194 L642 165 L648 194", 1],
+    ["M631 165 H656", 1.2], // the frame on top of the feet
   ];
+  // Thin cables between the legs and the shaft, under the platform
+  const cables = "M637 160 L654 142 M641 151 L654 162 M645 141 L654 155 M647 135 L654 120 M649 125 L654 133";
+  const shapes = (
+    <>
+      <path d="M635 136 H659 L657 141.5 H637Z" /> {/* the square platform */}
+      <rect x="645.5" y="100.5" width="17" height="7.5" rx="3.5" /> {/* the round pod */}
+      <path d="M648.5 107.5 L654 110.5 L659.5 107.5Z" /> {/* its tapered underside */}
+      <rect x="651.5" y="83" width="5" height="2.4" rx="1" /> {/* the ring on the mast */}
+    </>
+  );
+  const opacity = lit ? (night ? 0.88 : 0.6) : 1;
   return (
     <g fill="none" stroke={color} strokeLinecap="round">
       {lit && (
-        <g strokeWidth="3.2" opacity={night ? 0.18 : 0.1}>
-          {lines.map((d) => (
+        <g strokeWidth="3.4" opacity={night ? 0.18 : 0.1}>
+          {lines.map(([d]) => (
             <path key={d} d={d} />
           ))}
         </g>
       )}
-      <g strokeWidth="1.1" opacity={lit ? (night ? 0.85 : 0.55) : 1}>
-        {lines.map((d) => (
-          <path key={d} d={d} />
+      <g opacity={opacity}>
+        {lines.map(([d, width]) => (
+          <path key={d} d={d} strokeWidth={width} />
         ))}
+        <path d={cables} strokeWidth="0.45" opacity="0.7" />
       </g>
-      {/* Platforms: a wide one low on the base, a smaller one higher, a little one at the top of the shaft */}
-      <g fill={color} stroke="none" opacity={lit ? (night ? 0.9 : 0.6) : 1}>
-        <rect x="634" y="170" width="28" height="3" rx="1" />
-        <rect x="640.5" y="146" width="15" height="2.6" rx="1" />
-        <rect x="644" y="107" width="8" height="3.4" rx="1" />
+      <g fill={color} stroke="none" opacity={opacity}>
+        {shapes}
       </g>
     </g>
   );

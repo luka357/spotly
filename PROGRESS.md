@@ -2,6 +2,20 @@
 
 Newest entry at the top.
 
+## 2026-11-08 — Big screens: animations with "less motion" on, the real TV tower, the whole window
+
+**Done**
+- Luka's PC (Windows, Chrome, 1920 px): the logo's dot and the waiting scene looked dead. Cause: Windows' "Animation
+  effects" were off, so the browser asks for less motion (`prefers-reduced-motion`), and we switched off EVERY
+  animation; the hopping dot and the pin then sat in a corner. Now with less motion: nothing moves or bounces, but
+  things still fade in, lights blink, the windows Spotly checks light up one by one, the pin stands on the chosen window.
+- The TV tower redrawn from photos (a friend: "needs polishing"): one upright shaft, short splayed feet, two long
+  slanted legs leaning in to the round pod, the square platform, cables, then the mast with a ring and the antenna.
+- Bigger screens show the whole balcony window (it used to be cut at the sides on tall boxes: the plant, the tea);
+  the space around it is the room's wall. Phones unchanged.
+- The card's info line never ends in a lone "·" when it wraps.
+- Checked: the content is already 1200 px wide on big screens; kept (wider makes the photo taller than the screen).
+
 ## 2026-11-08 — Honest note for bad recent reviews, usage notes for friends' tests
 
 **Done**

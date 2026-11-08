@@ -186,13 +186,24 @@ body {
 .scene-card-in article > :nth-child(2) { animation-delay: 0.12s; }
 @keyframes scene-card-part { from { opacity: 0; transform: translateY(12px); } }
 
-/* Less motion wanted (phone or computer setting): the same picture, standing still */
+/* Less motion wanted (a phone or computer setting; on Windows "Animation effects" off, which some PCs have by
+   default): nothing moves or bounces, but things still fade in and lights still blink softly, so the page
+   doesn't look broken. (Luka's PC, 2026-11-08: before this, the logo's dot and the waiting scene looked dead.) */
 @media (prefers-reduced-motion: reduce) {
-  [class*="ws-"],
-  [class*="scene-"],
-  [class*="intro-"],
-  .scene-card-in article > * {
+  /* Things that move across the screen: stand still */
+  .ws-steam, .ws-cloud, .ws-fog, .ws-rain, .ws-snow, .ws-ring, .scene-found .ws-world {
     animation: none !important;
-    transition: none !important;
   }
+  /* Opening, the logo's dot, the card arriving: a soft fade instead of rising or bouncing */
+  [class*="intro-"],
+  .scene-card-in,
+  .scene-card-in article > * {
+    animation-name: intro-fade !important;
+  }
+  /* River light: blinks without sliding */
+  .ws-shine { animation-name: ws-twinkle; }
+  /* Thinking: no hopping dot; the windows it checks still light up one after another */
+  .scene-thinking .ws-dot { animation: none; opacity: 0; }
+  /* Found: the pin stands on the chosen window, no drop */
+  .scene-found .ws-pin { animation: none; transform: translate(564px, 308px); }
 }
