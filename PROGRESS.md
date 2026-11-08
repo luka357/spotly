@@ -14,6 +14,7 @@ Newest entry at the top.
   Directions, the map, alternatives, "What people say", Google reviews, "After this", Home chips and the talk button.
   Saved after the answer is sent (`after()`), so nobody waits; errors never break Spotly. Only the live site writes.
   Tested locally (curl + Chrome), test rows deleted. No notice on the site (Luka); he tells friends himself.
+- Luka's own tests stay out: open the site once with `?notrack=1` and that browser is never noted (`?notrack=0` undoes it).
 
 **Next step**
 - Send the link to friends, read `events` in Supabase after a few days. Then the presentation and the MVP.
