@@ -27,6 +27,9 @@ Newest entry at the top.
 - Phones (Luka): the map is taller (92 → 140 px), easier to see where the place is at a glance. "Show another"
   broke into two lines on a narrow card: below a 352 px card it says just "Another" (a container query, so it
   follows the card, not the screen). Checked at 314 px ("Another") and 393 px ("Show another").
+- Usage notes: Luka's own two iPhone visits (20:50–21:10, 18 rows) deleted with his OK; 83 friends' rows left.
+  New `scripts/usage-view.sql`: a view `friends_activity` (Tbilisi time, the action in words, what they said,
+  Spotly's reply, the place) for the Table Editor. `security_invoker` + no API access, so it stays private.
 
 ## 2026-11-08 — Big screens: animations with "less motion" on, the real TV tower, the whole window
 
