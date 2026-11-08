@@ -13,6 +13,7 @@ const TAPS = [
   "after", // "After this: ... min walk"
   "suggestion", // a suggestion chip on Home
   "talk", // the big talk button on Home
+  "back", // "Back to ...": the place shown before
 ];
 
 export async function POST(request: Request) {

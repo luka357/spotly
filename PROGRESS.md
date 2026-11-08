@@ -2,6 +2,19 @@
 
 Newest entry at the top.
 
+## 2026-11-08 — "Back to ..." and replies that answer the user
+
+**Done**
+- Friends' evening (18:51–18:57, 3 visits): one got Fabrika, tapped "Show another" (Wine Factory), then typed
+  "fabrika" to get it back. Almost every reply was the same "Check this out." / "Here it is."
+- "Back to <place>" above the card whenever a new pick replaced one: brings back the earlier card as it was
+  (alternatives, "after this"), with no AI call; Spotly says "Sure, back to Fabrika." Back and forth works; it
+  survives a reload. Tap noted as `back`.
+- The reply line now picks up what the user said and names the pick ("Fun with friends? Fabrika.",
+  "A first date with a view? See360, then."); generic lines are banned in the prompt. Eval: two new general
+  checks (names the place, no generic line). Ran 6 cases on real Gemini, all good after fixing the check itself
+  (a Georgian reply may write the name in Georgian letters). Stopped there: 3 of 5 models had hit their daily limit.
+
 ## 2026-11-08 — Big screens: animations with "less motion" on, the real TV tower, the whole window
 
 **Done**

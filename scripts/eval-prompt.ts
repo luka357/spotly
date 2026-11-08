@@ -84,6 +84,11 @@ function generalProblems(c: Case, r: ChatReply): string[] {
   if (texts.some((t) => t.includes("₾"))) problems.push("₾ sign in spoken text");
   if (r.pick && r.pick.main.why.length > 170) problems.push(`why too long (${r.pick.main.why.length})`);
   if (r.reply.length > 90) problems.push(`reply too long (${r.reply.length})`);
+  // Friends' tests (2026-11-08): almost every reply was "Check this out." The reply names the pick instead.
+  // (any real word of the name counts; a Georgian reply may write the name in Georgian letters, e.g. "ფაბრიკა")
+  const nameWords = r.pick?.main.place.name.toLowerCase().split(/[\s-]+/).filter((w) => w.length >= 3 && !/^(cafe|bar|the|and|restaurant)$/.test(w)) ?? [];
+  if (r.pick && !GEORGIAN.test(r.reply) && !nameWords.some((w) => r.reply.toLowerCase().includes(w))) problems.push(`reply doesn't name the place: "${r.reply}"`);
+  if (/check this|here it is|how about this|ეს ნახე/i.test(r.reply)) problems.push(`generic reply: "${r.reply}"`);
   if (r.pick && !r.pick.main.whyIsShort && r.pick.main.why.length < 25) problems.push(`why too thin: "${r.pick.main.why}"`);
   if (r.pick?.alternatives.some((a) => !a.difference.trim())) problems.push("an alternative without a difference");
   if (r.pick && /°C|degrees|გრადუს|cloudy|მოღრუბლ/i.test(r.pick.main.why) && !c.weather) problems.push("weather padding");
