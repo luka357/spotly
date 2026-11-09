@@ -2,6 +2,16 @@
 
 Newest entry at the top.
 
+## 2026-11-09 — The mic finds the language by itself
+
+**Done**
+- Luka: tapping the mic on Home opened the chat listening in Georgian, so English speech was misheard and he had to
+  switch ქა/EN and say it again. The browser's live captions can't guess a language, Gemini can.
+- Now: the first voice message of a chat is recorded and Gemini writes it down in whatever language it was. After that
+  the live captions listen in the language of the last message (typed or said). If they catch nothing, or Spotly can't
+  make a request of what they caught, the next voice message goes to Gemini again. The ქა/EN button is gone.
+- Cost: one extra Gemini call per chat that starts with voice (plus one after a misheard switch).
+
 ## 2026-11-09 — Honest when the pick misses a wish
 
 **Done**
