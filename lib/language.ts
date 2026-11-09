@@ -1,11 +1,32 @@
 // Small helper shared by lib/ai.ts (the prompt) and lib/chat.ts (texts we write ourselves).
 
+const GEORGIAN = /[\u10A0-\u10FF]/;
+
+/**
+ * Is the message mainly Georgian? People mix: Georgian with English slang or names ("მინდა რამე chill ადგილი",
+ * "Fabrika-ში წავიდეთ") is Georgian; an English sentence with one Georgian word ("Where to get ხაჭაპური?") is English.
+ * We count words: a word with any Georgian letter ("date-ზე") is Georgian. Georgian wins unless the Latin words are
+ * more than twice as many.
+ */
+export function isMainlyGeorgian(text: string): boolean {
+  const words = text.split(/\s+/);
+  const georgian = words.filter((w) => GEORGIAN.test(w)).length;
+  if (georgian === 0) return false;
+  const latin = words.filter((w) => !GEORGIAN.test(w) && /[a-z]/i.test(w)).length;
+  return georgian * 2 >= latin;
+}
+
+/** The message has words from both alphabets (slang, place names...). */
+export function mixesLanguages(text: string): boolean {
+  return GEORGIAN.test(text) && /[a-z]{2,}/i.test(text);
+}
+
 /**
  * Guesses the language from the alphabet, so even the smaller fallback model gets it right.
  * Georgian and Russian have their own letters; anything else we leave to the AI.
  */
 export function guessLanguage(text: string): string {
-  if (/[\u10A0-\u10FF]/.test(text)) return "Georgian";
+  if (isMainlyGeorgian(text)) return "Georgian";
   if (/[\u0400-\u04FF]/.test(text)) return "Russian";
   return "the same language as that message (most likely English)";
 }
@@ -98,7 +119,7 @@ export type TextKey = keyof typeof TEXTS;
 
 /** The line about the place for afterwards ("coffee, then a walk"). Written by us, so the AI can't get it wrong. */
 export function afterLine(name: string, minutes: number, userText: string): string {
-  return /[Ⴀ-ჿ]/.test(userText)
+  return isMainlyGeorgian(userText)
     ? `მერე კი ${name} აქედან დაახლოებით ${minutes} წუთის სავალზეა.`
     : `For afterwards, ${name} is about a ${minutes}-minute walk from there.`;
 }
@@ -110,7 +131,7 @@ export function backLine(name: string, language: "ka" | "en"): string {
 
 /** One of Spotly's own texts, in Georgian if the user writes Georgian, otherwise English. */
 export function spotlyText(key: TextKey, userText: string): string {
-  return spotlyTextIn(key, /[\u10A0-\u10FF]/.test(userText) ? "ka" : "en");
+  return spotlyTextIn(key, isMainlyGeorgian(userText) ? "ka" : "en");
 }
 
 /** One of Spotly's own texts in a given language (e.g. the language picked for the microphone). */

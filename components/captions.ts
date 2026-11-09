@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { isMainlyGeorgian } from "@/lib/language";
 
 // Live captions: the browser turns speech into text while the user talks (Web Speech API, built into
 // Chrome and Safari, free, no Gemini limit). The words show up in the input box as they're spoken,
@@ -133,5 +134,5 @@ export function guessLanguage(): VoiceLanguage {
 
 /** The microphone's language from what the user typed or said last: Georgian letters → Georgian. */
 export function languageOf(text: string): VoiceLanguage {
-  return /[\u10A0-\u10FF]/.test(text) ? "ka" : "en";
+  return isMainlyGeorgian(text) ? "ka" : "en"; // "მინდა chill ადგილი" → Georgian
 }

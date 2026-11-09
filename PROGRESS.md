@@ -2,6 +2,18 @@
 
 Newest entry at the top.
 
+## 2026-11-09 — Georgian with English words stays Georgian
+
+**Done**
+- Luka: people mix ("მინდა რამე chill ადგილი, vibe-ით, date-ზე"). Spotly should answer in the main language.
+- `isMainlyGeorgian` (`lib/language.ts`): counts words; a word with any Georgian letter ("date-ზე") is Georgian;
+  Georgian wins unless the Latin words are more than twice as many. Before, one Georgian letter anywhere meant Georgian,
+  so "Where can I get good ხაჭაპური tonight?" got a Georgian answer. Used for the prompt, the wrong-language retry,
+  Spotly's own texts and the mic's language.
+- Prompt: a mixed message gets a note (slang and names don't change the language). Transcribing keeps English words
+  in English letters.
+- Tests: 99 pass (new: mixed messages). Eval: Georgian with slang → Georgian; English with ხაჭაპური → English.
+
 ## 2026-11-09 — Live words and the right language
 
 **Done**
