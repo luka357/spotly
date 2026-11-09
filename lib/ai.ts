@@ -3,7 +3,7 @@ import type { Place } from "./places.ts";
 import { AREAS, areaOf, type Area } from "./areas.ts";
 import { OCCASION_MEANING, OCCASIONS as ALL_OCCASIONS, occasionScore } from "./occasions.ts";
 import { getBudget, priceText } from "./budget.ts";
-import { guessLanguage, isMainlyGeorgian, mixesLanguages } from "./language.ts";
+import { guessLanguage, isMainlyGeorgian, mixesLanguages, replyNamesOtherPlace } from "./language.ts";
 import { ACTIVITIES, AFTER_ACTIVITIES, servesDrinks, servesFood, type AfterActivity, type Preferences } from "./rules.ts";
 
 // ALL AI calls live in this file (CLAUDE.md, rule 3).
@@ -117,10 +117,18 @@ export async function askAi(input: AiInput): Promise<AiResult> {
       const wrongLanguage = answersInWrongLanguage(answer, input);
       const mixedUp = mixesUpFacts(answer, input);
       const thin = whyTooThin(answer);
-      if (!wrongLanguage && !mixedUp && !thin) return { ok: true, answer };
+      const mainName = input.candidates.find((c) => c.place.id === answer.mainPick?.placeId)?.place.name;
+      const wrongName = mainName ? replyNamesOtherPlace(answer.reply, mainName, input.candidates.map((c) => c.place.name)) : null;
+      if (!wrongLanguage && !mixedUp && !thin && !wrongName) return { ok: true, answer };
       // Georgian question with English text, or a fact from another place (a floor, a part of town):
       // try the next model. If none does better, this answer still beats none.
-      const problem = wrongLanguage ? "answered a Georgian message in another language" : mixedUp ? `mixed up a fact: ${mixedUp}` : "a too-short why";
+      const problem = wrongLanguage
+        ? "answered a Georgian message in another language"
+        : mixedUp
+          ? `mixed up a fact: ${mixedUp}`
+          : wrongName
+            ? `the reply names ${wrongName}, not the main pick`
+            : "a too-short why";
       console.warn(`[ai] ${model}: ${problem}`);
       backupAnswer ??= answer;
       continue;
