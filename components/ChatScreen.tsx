@@ -16,8 +16,8 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Wordmark } from "./Wordmark";
 import { ArrowLeftIcon, SpeakerIcon, SpeakerOffIcon } from "./icons";
 import { backLine, spotlyTextIn } from "@/lib/language";
-import { languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
-import { useRecorder, useSpeaker } from "./voice";
+import { guessLanguage, languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
+import { recordAlongside, useRecorder, useSpeaker, type SideRecording } from "./voice";
 import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
 import { visitId } from "@/lib/track";
 import { loadChat, saveChat } from "@/lib/chat-memory";
@@ -67,11 +67,13 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   const captions = useLiveCaptions(); // speech → text live, in the browser
   const recorder = useRecorder(); // fallback: record the audio and let Gemini listen
   const speaker = useSpeaker();
-  // The language the microphone listens for. The browser's live captions need it told in advance; they can't
-  // guess it. So until we know it (nothing typed or said yet), the mic records and Gemini listens: it hears any
-  // language. After that, live captions follow the language of the last message. (Luka, 2026-11-09: no ქა/EN button,
-  // Spotly should just follow the language you speak.)
-  const [voiceLanguage, setVoiceLanguage] = useState<VoiceLanguage>("ka");
+  // The language the microphone listens for (Luka, 2026-11-09: no ქა/EN button, Spotly follows the language you
+  // speak, and the words still show while you talk). The browser's live captions must be told the language; they
+  // can't work it out. So until we know it, the captions start with a guess (the phone's languages) and a recording
+  // runs next to them; when the user is done, Gemini listens to the recording and writes it in the right language.
+  // After that the captions alone follow the language of the last message (free, no Gemini call).
+  const [voiceLanguage, setVoiceLanguage] = useState<VoiceLanguage>(guessLanguage);
+  const sideRef = useRef<Promise<SideRecording | null> | null>(null); // the recording next to the captions
   const languageKnownRef = useRef(false);
   function learnLanguage(text: string) {
     setVoiceLanguage(languageOf(text));
@@ -201,18 +203,28 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       return;
     }
     speaker.unlock(); // stop talking while the user speaks (and unlock sound for the answer on iPhones)
-    // Language not known yet: record, and Gemini works out the language (one call from the free daily limit)
-    if (!captions.supported() || !languageKnownRef.current) return startRecording(auto);
+    if (!captions.supported()) return startRecording(auto);
+    // Language not known yet: record next to the captions, for Gemini to check (one call from the free daily limit)
+    const side = languageKnownRef.current ? null : recordAlongside();
+    sideRef.current = side;
     captions.start(voiceLanguage, {
-      onDone: (text) => {
+      onDone: async (text) => {
+        const clip = side ? await (await side)?.stop() : null;
+        sideRef.current = null;
+        // Gemini writes down what was said, in its own language. (The captions' words are the fallback.)
+        if (clip) return sendRecording(clip, auto, text);
         if (text) return send(text, { voice: true });
-        // Nothing caught: maybe another language than the captions expected. Next time, Gemini listens.
+        // Nothing caught: maybe another language than the captions expected. Next time, Gemini checks again.
         languageKnownRef.current = false;
         heardNothing(auto);
       },
       // Whatever the reason (some phones refuse captions without even asking): try the normal mic way.
       // That shows the browser's permission question, and tells us the real reason if it fails too.
-      onFail: () => startRecording(auto),
+      onFail: async () => {
+        (await side)?.cancel();
+        sideRef.current = null;
+        startRecording(auto);
+      },
     });
   }
 
@@ -234,7 +246,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
 
   // A recording (no live captions here, like Georgian on an iPhone): turn it into text first, so it
   // shows and sends like any other message. Only if that fails, Gemini listens to the audio in the chat call.
-  async function sendRecording(clip: AudioClip, auto = false) {
+  // `captionsText`: the live captions' words for the same speech, used if Gemini can't help right now.
+  async function sendRecording(clip: AudioClip, auto = false, captionsText: string | null = null) {
     speaker.unlock(); // inside the tap: allow the spoken answer to play later (iPhone)
     setTranscribing(true);
     let text: string | null = null;
@@ -249,8 +262,9 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       // No internet or the server is busy: the fallback below
     }
     setTranscribing(false);
-    if (text === null) send("", { audio: clip });
-    else if (text) send(text, { voice: true });
+    if (text) send(text, { voice: true });
+    else if (captionsText) send(captionsText, { voice: true });
+    else if (text === null) send("", { audio: clip });
     else heardNothing(auto);
   }
 
@@ -342,6 +356,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     return () => {
       captions.cancel();
       recorder.cancel();
+      sideRef.current?.then((side) => side?.cancel());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on open
   }, []);

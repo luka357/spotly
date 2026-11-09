@@ -95,6 +95,47 @@ export function useRecorder() {
   return { state, start, stop, cancel };
 }
 
+export type SideRecording = { stop: () => Promise<AudioClip | null>; cancel: () => void };
+
+/**
+ * A plain recording that runs next to the live captions: the captions show the words while the user talks, and
+ * afterwards Gemini listens to this recording to get the language right (the captions had to guess it).
+ * null if the microphone can't be shared like that (some phones): then the captions work alone.
+ */
+export async function recordAlongside(): Promise<SideRecording | null> {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mimeType = RECORDING_TYPES.find((type) => MediaRecorder.isTypeSupported(type));
+    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+    const chunks: Blob[] = [];
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) chunks.push(event.data);
+    };
+    const stopped = new Promise<Blob>((resolve) => {
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop()); // let go of the microphone
+        resolve(new Blob(chunks, { type: recorder.mimeType || mimeType || "audio/webm" }));
+      };
+    });
+    recorder.start();
+    const timer = setTimeout(() => recorder.state === "recording" && recorder.stop(), MAX_RECORDING_MS);
+    const end = () => {
+      clearTimeout(timer);
+      if (recorder.state === "recording") recorder.stop();
+      return stopped;
+    };
+    return {
+      stop: async () => {
+        const blob = await end();
+        return blob.size < MIN_RECORDING_BYTES ? null : { mimeType: blob.type, data: await toBase64(blob) };
+      },
+      cancel: () => void end(),
+    };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Watches the microphone's volume. Calls `onDone(true)` after the user talked and then was quiet for
  * a moment, or `onDone(false)` if nobody said anything. Returns a function that stops watching.

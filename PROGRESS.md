@@ -2,6 +2,16 @@
 
 Newest entry at the top.
 
+## 2026-11-09 — Live words and the right language
+
+**Done**
+- Luka wanted the words to show while talking again (the first voice message only showed "Listening...").
+- Now the captions start with a guess (Georgian if the phone or browser lists Georgian, otherwise English) and show
+  the words live, while a recording runs next to them (`recordAlongside` in `components/voice.ts`). When the user is
+  done, Gemini writes the recording down in the right language; if Gemini can't (limit, error), the captions' words go.
+- Phones that can't share the mic between the two: the captions fail, and the chat records only (Gemini listens), as before.
+- To check on Luka's phones: English and Georgian as the first voice message, on iPhone and Android.
+
 ## 2026-11-09 — The mic finds the language by itself
 
 **Done**

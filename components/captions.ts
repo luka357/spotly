@@ -125,6 +125,12 @@ export function useLiveCaptions() {
   return { listening, text, supported, start, stop, cancel };
 }
 
+/** The first guess, before the user has said anything: Georgian if the phone or browser lists Georgian. */
+export function guessLanguage(): VoiceLanguage {
+  if (typeof navigator === "undefined") return "ka";
+  return navigator.languages.some((l) => l.toLowerCase().startsWith("ka")) ? "ka" : "en";
+}
+
 /** The microphone's language from what the user typed or said last: Georgian letters → Georgian. */
 export function languageOf(text: string): VoiceLanguage {
   return /[\u10A0-\u10FF]/.test(text) ? "ka" : "en";
