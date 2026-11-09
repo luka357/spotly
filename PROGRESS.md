@@ -2,7 +2,16 @@
 
 Newest entry at the top.
 
-## 2026-11-09 — README, docs and LinkedIn carousel
+## 2026-11-09 — Honest when the pick misses a wish
+
+**Done**
+- From the usage notes: at 02:25 "First date, nice view" got Lui Coffee with no word about the view. Strong wind
+  (gusts ~86 km/h) had rightly left out the terraces and rooftops, but the AI didn't know about the wind and didn't say it.
+- The weather text for the AI now says "strong wind: terraces, rooftops and other outdoor places are left out".
+- New prompt rule "a wish the pick doesn't have": say so plainly with the real reason, then why this place anyway, from
+  its facts ("...but Lui Coffee is open all night, a quiet place to talk").
+- Eval: "view date at 02:25" in English and Georgian (windy night), both pass; older view and rain cases still pass.
+
 
 **Done**
 - README rewritten for GitHub: what Spotly does, real screenshots (`docs/screenshots/`), how it works

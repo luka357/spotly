@@ -20,6 +20,7 @@ const clear: Weather = {
   now: { isRaining: false, isWindy: false, isSunnyAndWarm: false, rainedInLast48h: false },
 };
 const daytime: Weather = { ...clear, isDay: true };
+const windy: Weather = { ...clear, now: { ...clear.now, isWindy: true } };
 const rainy: Weather = { ...clear, label: "Rainy", kind: "rain", now: { ...clear.now, isRaining: true, rainedInLast48h: true } };
 
 const user = (text: string): TurnMessage => ({ role: "user", text });
@@ -55,6 +56,8 @@ const CASES: Case[] = [
   { name: "food too: keeps the feel (ka)", messages: [user("მშვიდი ბარი პაემნისთვის"), { role: "assistant", text: "ეს ნახე." }, user("საჭმელიც მინდა")], lastPickId: "weather-report-sky-bar", check: (r) => (!r.pick ? "no place" : place(r)?.vibe === "lively" ? `lost the calm feel: ${place(r)?.name}` : !/restaurant/i.test(place(r)!.category) && !place(r)?.offers?.includes("food") && !place(r)?.amenities.some((a) => /restaurant|food/i.test(a)) ? "no food" : null) },
   { name: "something different (ka)", messages: [user("მშვიდი ბარი პაემნისთვის"), { role: "assistant", text: "ეს ნახე." }, user("არა, სულ სხვა ატმოსფერო მინდა, უფრო ცოცხალი")], lastPickId: "oxygen-bar", check: (r) => (!r.pick ? "no place" : place(r)?.id === "oxygen-bar" ? "same place again" : place(r)?.vibe === "calm" ? "still calm" : null) },
   { name: "area: Saburtalo (ka)", messages: [user("საბურთალოზე ლუდის დასალევი ადგილი მინდა")], check: (r) => (!r.pick ? "no place" : place(r)?.id !== "beer-time" && !/saburtalo|საბურთალო/i.test(r.reply + r.pick.main.why) ? `not there: ${place(r)?.name}` : null) },
+  { name: "view date at 02:25, no view open (en)", messages: [user("First date, nice view")], now: "2026-11-09T02:25+04:00", weather: windy, check: (r) => (!r.pick ? "no place" : place(r)?.view ? null : !/view|ხედ/i.test(r.pick.main.why) ? `no view, doesn't say so: ${place(r)?.name}` : null) },
+  { name: "view date at 02:25, no view open (ka)", messages: [user("პირველი პაემანი, ლამაზი ხედით")], now: "2026-11-09T02:25+04:00", weather: windy, check: (r) => (!r.pick ? "no place" : place(r)?.view ? null : !/view|ხედ/i.test(r.pick.main.why) ? `no view, doesn't say so: ${place(r)?.name}` : null) },
   { name: "late night 02:40 (ka)", messages: [user("კიდევ სად შეიძლება დალევა?")], now: "2026-11-07T02:40+04:00", check: (r) => (r.pick && /Open till 03:|Open till 02:/.test(r.pick.main.openStatus?.label ?? "") && !/დაიკეტ|იკეტება|საათ|03:|02:/.test(r.pick.main.why + r.reply + r.pick.main.goodToKnow) ? "closes soon, doesn't say" : null) },
   // Occasion scores and "what they want to do" (Luka, 2026-11-07)
   { name: "date, nothing else said (ka)", messages: [user("პაემანზე მივდივარ, სად წავიდეთ?")], check: (r) => (!r.pick ? "no place" : occasionScore(place(r)!, "date") < 2 ? `weak date fit (${occasionScore(place(r)!, "date")}): ${place(r)?.name}` : null) },
