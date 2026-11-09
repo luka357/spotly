@@ -1,5 +1,5 @@
 -- "friends_activity": the usage notes (table "events") in plain words, newest first.
--- Run this ONCE in Supabase → SQL Editor → Run. Then open Table Editor → friends_activity (it updates by itself).
+-- Run this in Supabase → SQL Editor → Run (again after it changes: new columns go at the end). Then open Table Editor → friends_activity (it updates by itself).
 --
 -- A view stores nothing: it's a saved way of looking at "events".
 -- security_invoker: it follows the table's own access rules (RLS), so the public API can't read it;
@@ -36,7 +36,12 @@ select
   coalesce(data->>'main', data->>'place') as place,
   case when type = 'turn' then array_to_string(array(select jsonb_array_elements_text(data->'alternatives')), ', ') end as alternatives,
   case when type = 'turn' then nullif(data->>'question', '') end as asked_back,
-  case when type = 'turn' then nullif(data->>'nudge', '') end as nudge
+  case when type = 'turn' then nullif(data->>'nudge', '') end as nudge,
+  -- How long the answer took and which AI model gave it (added 2026-11-09; older rows are empty).
+  -- "tries": every model tried on the way, e.g. "gemini-3.5-flash busy 15.0s, gemini-3.8-flash ok 8.2s"
+  (data->>'seconds')::numeric as seconds,
+  data->>'model' as model,
+  data->>'tries' as tries
 from public.events
 order by id desc;
 

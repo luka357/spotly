@@ -94,6 +94,12 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [x] README with screenshot, stack and how to run
 - [ ] LinkedIn + GitHub post (weekly challenge, week 1)
 
+## 7. Next, after the friends' tests (Luka, 2026-11-09)
+- [ ] Events: what's on tonight at the places we list (two friends already asked "is there an event at Fabrika?";
+      today Spotly honestly says it doesn't know the schedule). Needs a free, honest source per place.
+- [ ] My places: save a place you liked
+- [ ] History of places: the places Spotly showed you before
+
 ## Later (v2, not now)
 Gemini Live real-time voice · phone location ("12 min away") · Google Places API (live photos, hours) · history ·
 Georgian UI · Georgian font (e.g. Noto Sans Georgian) · real map (e.g. Leaflet + OpenStreetMap) ·
