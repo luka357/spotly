@@ -2,6 +2,19 @@
 
 Newest entry at the top.
 
+## 2026-11-09 — The reply names the card's place
+
+**Done**
+- From the usage notes (16:15): "A budget date? Cafe Madeleine works." above the Cafe Mziuri card. The AI mixed up the
+  two in its own answer; nothing checked the reply line.
+- `replyNamesOtherPlace` (`lib/language.ts`): the reply clearly names another place from the list (every distinctive
+  word of its name; "cafe", "bar", parts of town like "Vake" don't count) and not the main pick. Then the next model
+  tries (`lib/ai.ts`); if the final reply is still wrong, or our rules swapped the main pick, a plain "Try X." /
+  "სცადე X." with the right name (`lib/chat.ts`).
+- Checked on every real reply so far (27): only that one is caught. Tests: 100 pass.
+- Also seen: chip answers took 26-34 s today (8 s yesterday). No server logs here to say why; worth noting the model
+  and time in the usage notes.
+
 ## 2026-11-09 — Georgian with English words stays Georgian
 
 **Done**

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { answersInWrongLanguage, mixesUpFacts, parseAiAnswer, whyTooThin, type AiInput } from "./ai.ts";
 import { makePlace } from "./test-places.ts";
-import { guessLanguage, isMainlyGeorgian } from "./language.ts";
+import { guessLanguage, isMainlyGeorgian, replyNamesOtherPlace } from "./language.ts";
 
 const ours = new Set(["cafe", "park", "bar"]);
 
@@ -137,4 +137,14 @@ test("mixed Georgian and English: the main language wins", () => {
   assert.equal(isMainlyGeorgian("Where to get ხაჭაპური?"), false);
   assert.equal(isMainlyGeorgian("Something chill"), false);
   assert.equal(guessLanguage("მინდა რამე chill ადგილი"), "Georgian");
+});
+
+test("the reply names another place than the main pick", () => {
+  const names = ["Cafe Mziuri", "cafe Madeleine", "Wine Factory N1"];
+  assert.equal(replyNamesOtherPlace("A budget date? Cafe Madeleine works.", "Cafe Mziuri", names), "cafe Madeleine");
+  assert.equal(replyNamesOtherPlace("A budget date? Cafe Mziuri works.", "Cafe Mziuri", names), null);
+  assert.equal(replyNamesOtherPlace("Fun with friends: Wine Factory.", "Wine Factory N1", names), null);
+  assert.equal(replyNamesOtherPlace("A cozy cafe, then.", "Cafe Mziuri", names), null); // "cafe" alone names nothing
+  assert.equal(replyNamesOtherPlace("A quiet café in Vake.", "Coffee Lab | Paliashvili Str", ["Vake Park"]), null);
+  assert.equal(replyNamesOtherPlace("Beer with friends? Try GG Spot.", "GG Spot", ["Process Craft Beer Bar"]), null);
 });

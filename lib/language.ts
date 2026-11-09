@@ -138,3 +138,43 @@ export function spotlyText(key: TextKey, userText: string): string {
 export function spotlyTextIn(key: TextKey, language: "ka" | "en"): string {
   return TEXTS[key][language];
 }
+
+/** A plain opening line that names the main pick, when the AI's own line can't be used. */
+export function pickLine(name: string, userText: string): string {
+  return isMainlyGeorgian(userText) ? `სცადე ${name}.` : `Try ${name}.`;
+}
+
+// The reply names the wrong place.
+// Seen 2026-11-09: main pick Cafe Mziuri, but the reply said "A budget date? Cafe Madeleine works."
+
+// Words too common to tell places apart ("Cafe Mziuri" and "cafe Madeleine" both have "cafe")
+// Parts of town too: "a quiet café in Vake" doesn't name Vake Park
+const COMMON_NAME_WORDS =
+  /^(cafe|café|bar|the|and|restaurant|coffee|tbilisi|wine|club|house|spot|park|terrace|lounge|by|lake|old|vake|vera|saburtalo|mtatsminda|sololaki|abanotubani|avlabari|chughureti|didube|dighomi|lisi|isani)$/;
+
+function nameWords(name: string): string[] {
+  return name.toLowerCase().split(/[\s\-&,.()'’]+/).filter((w) => w.length >= 3 && !COMMON_NAME_WORDS.test(w));
+}
+
+/** The text names this place: a distinctive word of its name (lenient: the AI shortens names). */
+export function namesPlace(text: string, name: string): boolean {
+  const lower = text.toLowerCase();
+  return nameWords(name).some((w) => lower.includes(w));
+}
+
+/** The text clearly names this place: every distinctive word of its name, as whole words ("beer" alone isn't
+ *  "Process Craft Beer Bar"). */
+function clearlyNamesPlace(text: string, name: string): boolean {
+  const words = nameWords(name);
+  const textWords = new Set(text.toLowerCase().split(/[^\p{L}\p{N}]+/u));
+  return words.length > 0 && words.every((w) => textWords.has(w));
+}
+
+/**
+ * The reply names another place from the list, and not the main pick: it would sit above the wrong card.
+ * Returns that other place's name, or null. Exported for tests.
+ */
+export function replyNamesOtherPlace(reply: string, mainName: string, otherNames: string[]): string | null {
+  if (namesPlace(reply, mainName)) return null;
+  return otherNames.find((name) => name !== mainName && clearlyNamesPlace(reply, name)) ?? null;
+}

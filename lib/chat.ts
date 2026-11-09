@@ -1,7 +1,7 @@
 import type { AiAnswer, AiInput, AiResult, AudioClip } from "./ai.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
 import { walkMinutes } from "./areas.ts";
-import { afterLine, isEnglish, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
+import { afterLine, isEnglish, pickLine, replyNamesOtherPlace, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
 import type { Place } from "./places.ts";
 import {
   bestForOccasion,
@@ -164,7 +164,11 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   // One nudge (or question) per conversation is enough: asking again sounds like a form, not a friend
   const alreadyAsked = input.messages.some((m) => m.role === "assistant" && (m.question || m.text.includes("?")));
   if (alreadyAsked) pick.nudge = "";
-  return withHeard({ reply: freshLine(answer.reply, input.messages, userText), pick });
+  // The reply must sit above the right card: if it names another place (the AI mixed them up, or our rules
+  // swapped the AI's pick), a plain line with the main pick's name instead
+  const wrongName = replyNamesOtherPlace(answer.reply, pick.main.place.name, possible.map((r) => r.place.name));
+  const reply = wrongName ? pickLine(pick.main.place.name, userText) : answer.reply;
+  return withHeard({ reply: freshLine(reply, input.messages, userText), pick });
 }
 
 // Words that only say hi, or only fill a pause. A message made ONLY of these isn't a request yet,
