@@ -2,6 +2,26 @@
 
 Newest entry at the top.
 
+## 2026-11-09 — Why the wrong name, faster answers, model and seconds in the notes
+
+**Done**
+- Why "Cafe Madeleine" sat above the Cafe Mziuri card: Gemini writes the answer's fields in the schema's order, and
+  `reply` came after `alternatives` (Madeleine was alternative 1). So the reply was written right after the
+  alternatives and named one. Since 2026-11-08 the reply must name the place, which made this possible. Now `reply`
+  comes right after `mainPick`, and the check (reply or "why" names another place → next model; still wrong → our own
+  line) stays as a net.
+- Slow answers (26-34 s): traced locally, two models ran out of time (15 s each), the third answered in 2 s.
+  1. `thinkingLevel: "low"` (works on all five models, "minimal" doesn't): a normal answer 8 s → 6 s.
+  2. No waiting for a slow model: after 8 s without an answer the next model starts too (2 at most), first good answer
+     wins, the other is stopped ("not needed"). Tested with a fake Gemini: a stuck first model → answer in 8.1 s.
+- Usage notes: every turn now has `seconds`, `model` and `tries` ("gemini-3.5-flash busy 15.0s, ..."). The view
+  `friends_activity` has 3 new columns: Luka runs `scripts/usage-view.sql` once more.
+- Tests: 100 pass. Eval: cheap date, drinks (ka), first date with a view all pass with the new order.
+- Note: today's tests used up the daily limit of 3.5-flash and 3.8-flash; answers come from flash-lite until it resets.
+
+**Next**
+- PLAN.md section 7: events, my places, history of places (after the friends' tests).
+
 ## 2026-11-09 — The reply names the card's place
 
 **Done**

@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { askAi } from "@/lib/ai";
+import { askAi, type AiTry } from "@/lib/ai";
 import { readAudio } from "@/lib/audio";
 import { runTurn, type ChatReply, type TurnMessage } from "@/lib/chat";
 import { spotlyText } from "@/lib/language";
@@ -35,14 +35,19 @@ export async function POST(request: Request) {
   const messages = readMessages(body?.messages);
   if (!messages) return reply({ reply: "I couldn't read that message. Please try again." }, 400);
 
-  const result = await answer(request, body, messages);
+  const startedAt = Date.now();
+  const tries: AiTry[] = []; // every Gemini model tried for this answer, for the usage notes
+  const result = await answer(request, body, messages, tries);
+  const seconds = Math.round((Date.now() - startedAt) / 100) / 10;
   // Usage notes for the friends' tests (lib/usage-log.ts), saved after the answer is sent, so nobody waits
   const visit = readVisit(body?.visit);
-  if (visit && !isRobot(request)) after(() => logUsage({ visit, type: "turn", data: describeTurn(body, messages, result.data) }));
+  if (visit && !isRobot(request)) {
+    after(() => logUsage({ visit, type: "turn", data: { ...describeTurn(body, messages, result.data), seconds, ...describeTries(tries) } }));
+  }
   return reply(result.data, result.status);
 }
 
-async function answer(request: Request, body: ChatBody, messages: TurnMessage[]): Promise<{ data: ChatReply; status: number }> {
+async function answer(request: Request, body: ChatBody, messages: TurnMessage[], tries: AiTry[]): Promise<{ data: ChatReply; status: number }> {
   const lastText = messages[messages.length - 1].text; // our own texts follow the user's language
 
   if (isRateLimited(request, "chat", MAX_REQUESTS_PER_MINUTE)) return { data: { reply: spotlyText("tooFast", lastText) }, status: 429 };
@@ -59,7 +64,7 @@ async function answer(request: Request, body: ChatBody, messages: TurnMessage[])
     places,
     now: new Date(),
     weather: await getWeather(),
-    ask: askAi,
+    ask: (input) => askAi(input, tries),
     voiceLanguage: body?.voiceLanguage === "ka" ? "ka" : "en",
     lastPickId: typeof body?.lastPickId === "string" ? body.lastPickId : undefined,
     shownIds: readIds(body?.shownIds),
@@ -82,6 +87,21 @@ function describeTurn(body: ChatBody, messages: TurnMessage[], data: ChatReply) 
     alternatives: data.pick?.alternatives.map((a) => a.place.id) ?? [],
     after: data.pick?.after?.place.id ?? null,
     nudge: data.pick?.nudge || null,
+  };
+}
+
+/**
+ * Which model answered, and every try on the way ("gemini-3.5-flash busy 15.0s, gemini-3.8-flash ok 8.2s"),
+ * so slow answers can be explained in the friends_activity view.
+ */
+function describeTries(tries: AiTry[]) {
+  // The model whose answer was used: one that passed every check, or else the first that answered at all
+  // (askAi keeps that one as a backup)
+  const failed = ["busy", "limit", "error", "wrong shape"];
+  const answered = tries.find((t) => t.outcome === "ok") ?? tries.find((t) => !failed.includes(t.outcome));
+  return {
+    model: answered?.model ?? null,
+    tries: tries.map((t) => `${t.model} ${t.outcome} ${(t.ms / 1000).toFixed(1)}s`).join(", ") || null,
   };
 }
 

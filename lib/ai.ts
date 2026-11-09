@@ -73,6 +73,7 @@ const MODELS = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite",
 const TIMEOUT_MS = 15_000; // give up on one model after 15 s (a normal answer takes 3–12 s)
 const TOTAL_TIME_MS = 45_000; // and on all of them after 45 s (the route may run 60 s on Vercel)
 const MIN_TIME_FOR_A_TRY_MS = 5_000; // less time left than this: don't start another model
+const HEDGE_MS = 8_000; // no answer yet after this long: the next model starts too (a normal answer takes 3–7 s)
 
 // A model that just failed is skipped for a while, so the next visitor doesn't wait for it again.
 // (Kept in the server's memory: on Vercel each server instance remembers on its own.)
@@ -82,62 +83,127 @@ const restingUntil = new Map<string, number>();
 
 // ---------- The main function ----------
 
-export async function askAi(input: AiInput): Promise<AiResult> {
+/** One model tried for one answer, for the usage notes: which model, how it went, how long it took. */
+export type AiTry = { model: string; outcome: string; ms: number };
+
+/** What one model gave: a good answer, a usable but flawed one (kept as a backup), or nothing. */
+type Attempt = { good: AiAnswer | null; backup: AiAnswer | null; status: "ok" | "busy" | "limit" | "error" };
+
+/**
+ * `tries`: if given, every model tried is added to it (the chat route writes them into the usage notes).
+ *
+ * Models are tried in order. One that is slow doesn't make the user wait for it: after HEDGE_MS without an answer,
+ * the next model starts too (2 at most at a time), and the first good answer wins. (2026-11-09: two slow models
+ * made people wait 30 s; the third answered in 2 s.) The extra call only happens when a model is slow.
+ */
+export async function askAi(input: AiInput, tries: AiTry[] = []): Promise<AiResult> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     console.error("GEMINI_API_KEY is missing (.env.local locally, Environment Variables on Vercel)");
     return { ok: false, reason: "error" };
   }
 
-  const candidateIds = new Set(input.candidates.map((c) => c.place.id));
   let sawBusy = false;
   let sawLimit = false;
   let backupAnswer: AiAnswer | null = null;
+  const done = new AbortController(); // a good answer is in: stop the model still running
 
   const startedAt = Date.now();
   // Models that aren't resting first. If all of them are resting, try them all anyway.
   const awake = MODELS.filter((model) => (restingUntil.get(model) ?? 0) <= startedAt);
-  for (const model of awake.length > 0 ? awake : MODELS) {
+  const queue = [...(awake.length > 0 ? awake : MODELS)];
+  const running = new Set<Promise<Attempt>>();
+
+  // Starts the next model in line. false: none left, or not enough time for another try.
+  function startNext(): boolean {
+    const model = queue.shift();
+    if (!model) return false;
     const timeLeft = TOTAL_TIME_MS - (Date.now() - startedAt);
     if (timeLeft < MIN_TIME_FOR_A_TRY_MS) {
       sawBusy = true;
-      break;
+      return false;
     }
-    const result = await callGemini(model, apiKey, input, Math.min(TIMEOUT_MS, timeLeft));
-    if (result.status === "busy" || result.status === "limit") {
-      if (result.status === "busy") sawBusy = true;
-      else sawLimit = true;
-      restingUntil.set(model, Date.now() + (result.status === "busy" ? REST_AFTER_BUSY_MS : REST_AFTER_DAILY_LIMIT_MS));
-      continue; // try the next model
-    }
-    if (result.status === "error") continue;
+    const attempt: Promise<Attempt> = tryModel(model, apiKey!, input, Math.min(TIMEOUT_MS, timeLeft), tries, done.signal).then((result) => {
+      running.delete(attempt);
+      return result;
+    });
+    running.add(attempt);
+    return true;
+  }
 
-    const answer = parseAiAnswer(result.json, candidateIds);
-    if (answer) {
-      const wrongLanguage = answersInWrongLanguage(answer, input);
-      const mixedUp = mixesUpFacts(answer, input);
-      const thin = whyTooThin(answer);
-      const mainName = input.candidates.find((c) => c.place.id === answer.mainPick?.placeId)?.place.name;
-      const wrongName = mainName ? replyNamesOtherPlace(answer.reply, mainName, input.candidates.map((c) => c.place.name)) : null;
-      if (!wrongLanguage && !mixedUp && !thin && !wrongName) return { ok: true, answer };
-      // Georgian question with English text, or a fact from another place (a floor, a part of town):
-      // try the next model. If none does better, this answer still beats none.
-      const problem = wrongLanguage
-        ? "answered a Georgian message in another language"
-        : mixedUp
-          ? `mixed up a fact: ${mixedUp}`
-          : wrongName
-            ? `the reply names ${wrongName}, not the main pick`
-            : "a too-short why";
-      console.warn(`[ai] ${model}: ${problem}`);
-      backupAnswer ??= answer;
+  startNext();
+  while (running.size > 0) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const slow = new Promise<"slow">((resolve) => (timer = setTimeout(() => resolve("slow"), HEDGE_MS)));
+    const first = await Promise.race([...running, slow]);
+    clearTimeout(timer);
+    if (first === "slow") {
+      if (running.size < 2) startNext(); // still waiting: let the next model try too
       continue;
     }
-    console.error(`[ai] ${model} returned JSON in the wrong shape, discarded`);
+    if (first.good) {
+      done.abort();
+      return { ok: true, answer: first.good };
+    }
+    if (first.status === "busy") sawBusy = true;
+    if (first.status === "limit") sawLimit = true;
+    backupAnswer ??= first.backup;
+    if (running.size < 2) startNext(); // that one failed: the next one, right away
   }
 
   if (backupAnswer) return { ok: true, answer: backupAnswer };
   return { ok: false, reason: sawBusy ? "busy" : sawLimit ? "limit" : "error" };
+}
+
+/** One model, one answer, with all our checks. Slow or failing models rest for a while. */
+async function tryModel(model: string, apiKey: string, input: AiInput, timeoutMs: number, tries: AiTry[], cancelled: AbortSignal): Promise<Attempt> {
+  const startedAt = Date.now();
+  const result = await callGemini(model, apiKey, input, timeoutMs, cancelled);
+  const note = (outcome: string) => tries.push({ model, outcome, ms: Date.now() - startedAt });
+  // Stopped because another model already answered: not this model's fault, no rest
+  if (cancelled.aborted) {
+    note("not needed");
+    return { good: null, backup: null, status: "error" };
+  }
+  if (result.status !== "ok") {
+    note(result.status);
+    if (result.status === "busy" || result.status === "limit") {
+      restingUntil.set(model, Date.now() + (result.status === "busy" ? REST_AFTER_BUSY_MS : REST_AFTER_DAILY_LIMIT_MS));
+    }
+    return { good: null, backup: null, status: result.status };
+  }
+
+  const answer = parseAiAnswer(result.json, new Set(input.candidates.map((c) => c.place.id)));
+  if (!answer) {
+    console.error(`[ai] ${model} returned JSON in the wrong shape, discarded`);
+    note("wrong shape");
+    return { good: null, backup: null, status: "error" };
+  }
+  const wrongLanguage = answersInWrongLanguage(answer, input);
+  const mixedUp = mixesUpFacts(answer, input);
+  const thin = whyTooThin(answer);
+  // The reply or the "why" talks about another place than the card (seen 2026-11-09: Madeleine above Mziuri)
+  const mainName = input.candidates.find((c) => c.place.id === answer.mainPick?.placeId)?.place.name;
+  const names = input.candidates.map((c) => c.place.name);
+  const wrongName = mainName
+    ? (replyNamesOtherPlace(answer.reply, mainName, names) ?? replyNamesOtherPlace(answer.mainPick?.why ?? "", mainName, names))
+    : null;
+  if (!wrongLanguage && !mixedUp && !thin && !wrongName) {
+    note("ok");
+    return { good: answer, backup: null, status: "ok" };
+  }
+  // Georgian question with English text, or a fact from another place (a floor, a part of town):
+  // the next model tries. If none does better, this answer still beats none.
+  const problem = wrongLanguage
+    ? "answered a Georgian message in another language"
+    : mixedUp
+      ? `mixed up a fact: ${mixedUp}`
+      : wrongName
+        ? `names ${wrongName}, not the main pick`
+        : "a too-short why";
+  console.warn(`[ai] ${model}: ${problem}`);
+  note(problem);
+  return { good: null, backup: answer, status: "ok" };
 }
 
 const hasGeorgian = (text: string) => /[\u10A0-\u10FF]/.test(text);
@@ -228,7 +294,7 @@ function words(text: string): Set<string> {
 
 type CallResult = { status: "ok"; json: unknown } | { status: "busy" } | { status: "limit" } | { status: "error" };
 
-async function callGemini(model: string, apiKey: string, input: AiInput, timeoutMs: number): Promise<CallResult> {
+async function callGemini(model: string, apiKey: string, input: AiInput, timeoutMs: number, cancelled?: AbortSignal): Promise<CallResult> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
   const body = {
@@ -242,6 +308,9 @@ async function callGemini(model: string, apiKey: string, input: AiInput, timeout
       responseMimeType: "application/json",
       responseJsonSchema: ANSWER_SCHEMA, // Gemini must answer in exactly this shape
       maxOutputTokens: 2048,
+      // Less thinking: picking from a short list doesn't need much, and long thinking made answers take 15 s+
+      // (2026-11-09: two models ran out of time, 30 s in all). "low" works on all five models; "minimal" not.
+      thinkingConfig: { thinkingLevel: "low" },
     },
     // No `safetySettings`: Gemini's default safety filters stay on (CLAUDE.md, rule 4).
   };
@@ -251,7 +320,7 @@ async function callGemini(model: string, apiKey: string, input: AiInput, timeout
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: cancelled ? AbortSignal.any([AbortSignal.timeout(timeoutMs), cancelled]) : AbortSignal.timeout(timeoutMs),
     });
 
     // 429 = over a free limit: today's ("per day" in Google's message) or this minute's
@@ -470,6 +539,9 @@ const ANSWER_SCHEMA = {
       },
       required: ["placeId", "why", "goodToKnow", "spot"],
     },
+    // Right after the main pick, before the alternatives: written after them, the reply once named an alternative
+    // ("Cafe Madeleine works." above the Cafe Mziuri card, 2026-11-09)
+    reply: { type: "string" },
     alternatives: {
       type: "array",
       items: {
@@ -481,12 +553,11 @@ const ANSWER_SCHEMA = {
         required: ["placeId", "difference"],
       },
     },
-    reply: { type: "string" },
     nudge: { type: "string" },
     refine: { type: "string", enum: ["none", "add", "different"] },
     after: { type: "string", enum: [...AFTER_ACTIVITIES, "none"] },
   },
-  required: ["heard", "userLanguage", "offTopic", "listening", "preferences", "after", "refine", "followUpQuestion", "mainPick", "alternatives", "reply", "nudge"],
+  required: ["heard", "userLanguage", "offTopic", "listening", "preferences", "after", "refine", "followUpQuestion", "mainPick", "reply", "alternatives", "nudge"],
 };
 
 // ---------- Checking the answer ----------
