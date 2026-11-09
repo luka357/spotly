@@ -2,6 +2,18 @@
 
 Newest entry at the top.
 
+## 2026-11-09 — README, docs and LinkedIn carousel
+
+**Done**
+- README rewritten for GitHub: what Spotly does, real screenshots (`docs/screenshots/`), how it works
+  (rules first, AI second), guardrails, stack, how to run, tests, an honest note that it was built with AI coding tools.
+- `.env.example` added (and allowed in `.gitignore`); `.env.local` stays ignored.
+- `docs/`: MVP doc, pitch, Georgian presentation with speaker notes, LinkedIn carousel (8 slides) and post text.
+- Checked before going public: no keys in the files or the git history; 98 tests pass.
+
+**Next step**
+- Make the repo public on GitHub, push, post on LinkedIn with the carousel.
+
 ## 2026-11-08 — "Back to ..." and replies that answer the user
 
 **Done**

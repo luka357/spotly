@@ -91,7 +91,7 @@ Goal: a working site on Vercel that a friend can open, talk or type to, and get 
 - [ ] Test with 2–3 people, fix the worst issues
 - [ ] Ask testers: "Next time, would you open Spotly or Google Maps?"
 - [x] Deploy to Vercel (connect GitHub, add `GEMINI_API_KEY`): https://spotly-bay.vercel.app
-- [ ] README with screenshot, stack and how to run
+- [x] README with screenshot, stack and how to run
 - [ ] LinkedIn + GitHub post (weekly challenge, week 1)
 
 ## Later (v2, not now)
