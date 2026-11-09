@@ -63,9 +63,11 @@ so Spotly can say which one inside fits the request best.
 - Weather: Open-Meteo forecast API (free, no key). Footer must show "Weather data by Open-Meteo.com" with a link.
 - AI: Google Gemini API, free tier. Key in `.env.local` as `GEMINI_API_KEY`. Check the current official JS SDK
   and model names in Google's docs before changing the AI code. We call the REST API with plain `fetch` (no SDK).
-  Models (checked 2026-11-05): a chain of 5 (`lib/ai.ts`), each with its own free daily limit (~20/day for flash):
-  `gemini-3.5-flash`, `3.8-flash`, `3.5-flash-lite`, `3.7-flash`, `3.1-flash-lite`. A model that fails rests for a
-  minute. `gemini-2.5-*` is no longer available. One AI call per turn.
+  Models (checked 2026-11-09 in AI Studio → Rate limit): a chain of 6 (`lib/ai.ts`), each with its own free daily
+  limit: flash 20/day (`gemini-3.5-flash`, `3.8-flash`, `3.7-flash`, `3-flash-preview`), lite 500/day (`3.5-flash-lite`,
+  `3.1-flash-lite`). Thinking "low". A model silent for 8 s gets the next one started too; a failing one rests.
+  One AI call per turn (two only when one is slow). Tests: `GEMINI_MODELS=` lite models only, to spare the flash limit.
+  Voice answers: 4 TTS models × 10/day.
   Voice: live captions in the browser (Web Speech API). No language button (decided 2026-11-09): until the language is
   known, captions start with a guess (the phone's languages) and a recording runs next to them; Gemini then writes it
   down in the right language (`/api/transcribe`). After that, captions alone follow the last message's language. Where that can't work (Georgian on an iPhone), the recording

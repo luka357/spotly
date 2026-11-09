@@ -1,7 +1,7 @@
 // Tests for checking the AI's answer (lib/ai.ts). No real AI call here. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { answersInWrongLanguage, mixesUpFacts, parseAiAnswer, whyTooThin, type AiInput } from "./ai.ts";
+import { answersInWrongLanguage, mixesUpFacts, parseAiAnswer, pcmToWav, whyTooThin, type AiInput } from "./ai.ts";
 import { makePlace } from "./test-places.ts";
 import { guessLanguage, isMainlyGeorgian, replyNamesOtherPlace } from "./language.ts";
 
@@ -147,4 +147,14 @@ test("the reply names another place than the main pick", () => {
   assert.equal(replyNamesOtherPlace("A cozy cafe, then.", "Cafe Mziuri", names), null); // "cafe" alone names nothing
   assert.equal(replyNamesOtherPlace("A quiet café in Vake.", "Coffee Lab | Paliashvili Str", ["Vake Park"]), null);
   assert.equal(replyNamesOtherPlace("Beer with friends? Try GG Spot.", "GG Spot", ["Process Craft Beer Bar"]), null);
+});
+
+test("raw voice sound gets a WAV header the browser can play", () => {
+  const wav = pcmToWav(new Uint8Array([1, 0, 2, 0]), 24000);
+  const view = new DataView(wav.buffer);
+  assert.equal(new TextDecoder().decode(wav.slice(0, 4)), "RIFF");
+  assert.equal(new TextDecoder().decode(wav.slice(8, 12)), "WAVE");
+  assert.equal(view.getUint32(24, true), 24000); // samples per second
+  assert.equal(view.getUint32(40, true), 4); // sound bytes
+  assert.deepEqual([...wav.slice(44)], [1, 0, 2, 0]);
 });

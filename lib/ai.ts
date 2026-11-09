@@ -69,7 +69,18 @@ export type AiResult = { ok: true; answer: AiAnswer } | { ok: false; reason: "bu
 // The fast lite model comes third: after two busy flash models, the user shouldn't wait any longer.
 // (Checked on our key on 2026-11-05: gemini-3.5-flash shares its limit with 3.6-flash;
 //  gemini-2.5-flash and 2.5-flash-lite are no longer available.)
-const MODELS = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.1-flash-lite"];
+// Free limits per day (AI Studio, 2026-11-09): the flash models 20 each, the lite models 500 each. So the lite
+// models carry the day once the flash ones are used up. gemini-3-flash-preview added 2026-11-09 (its own 20).
+// GEMINI_MODELS (comma-separated) overrides the list, e.g. for our own tests, so they don't use up the flash
+// models' 20 a day that friends need (scripts/eval-prompt.ts).
+const MODELS = process.env.GEMINI_MODELS?.split(",").map((m) => m.trim()).filter(Boolean) ?? [
+  "gemini-3.5-flash",
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.7-flash",
+  "gemini-3-flash-preview",
+  "gemini-3.1-flash-lite",
+];
 const TIMEOUT_MS = 15_000; // give up on one model after 15 s (a normal answer takes 3–12 s)
 const TOTAL_TIME_MS = 45_000; // and on all of them after 45 s (the route may run 60 s on Vercel)
 const MIN_TIME_FOR_A_TRY_MS = 5_000; // less time left than this: don't start another model
@@ -673,8 +684,10 @@ export async function transcribe(audio: AudioClip): Promise<string | null> {
 // ---------- Voice: Spotly reads its answer aloud ----------
 
 // Gemini text-to-speech. It speaks Georgian (the browser's own voices don't, on most computers and phones).
-// Checked 2026-11-05: these models use the newer "interactions" endpoint and return a WAV file.
-const SPEECH_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"];
+// Checked 2026-11-05: these models use the newer "interactions" endpoint. The 3.8 ones return a WAV file,
+// the 3.1 and 2.5 ones raw sound (PCM), which we wrap into a WAV ourselves (`pcmToWav`).
+// Each has its own free limit of 10 a day (AI Studio, 2026-11-09), so four of them = 40 spoken answers a day.
+const SPEECH_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"];
 const SPEECH_VOICE = "Kore";
 const SPEECH_TIMEOUT_MS = 20_000;
 
@@ -702,13 +715,44 @@ export async function speak(text: string): Promise<ArrayBuffer | null> {
       }
       const data = await response.json();
       // The audio is base64 inside one of the "steps" of the answer
-      const steps: { content?: { data?: string }[] }[] = Array.isArray(data?.steps) ? data.steps : [];
-      const audio = steps.flatMap((step) => step.content ?? []).find((c) => typeof c.data === "string")?.data;
-      if (audio) return new Uint8Array(Buffer.from(audio, "base64")).buffer;
+      const steps: { content?: { data?: string; mime_type?: string }[] }[] = Array.isArray(data?.steps) ? data.steps : [];
+      const part = steps.flatMap((step) => step.content ?? []).find((c) => typeof c.data === "string");
+      if (part?.data) {
+        const bytes = new Uint8Array(Buffer.from(part.data, "base64"));
+        // Raw sound ("audio/L16;codec=pcm;rate=24000"): browsers can't play it without a WAV header
+        const pcm = /^audio\/l16/i.test(part.mime_type ?? "");
+        const rate = Number(/rate=(\d+)/.exec(part.mime_type ?? "")?.[1] ?? 24_000);
+        return (pcm ? pcmToWav(bytes, rate) : bytes).buffer as ArrayBuffer;
+      }
       console.warn(`[ai] ${model}: no audio in the answer`);
     } catch (error) {
       console.warn(`[ai] ${model}:`, error instanceof Error ? error.message : error);
     }
   }
   return null;
+}
+
+/**
+ * Puts a WAV header in front of raw sound: 16-bit samples, one channel (mono), as Gemini's voices make it.
+ * A WAV file is a 44-byte description (format, speed, size) followed by the sound itself. Exported for tests.
+ */
+export function pcmToWav(pcm: Uint8Array, sampleRate: number): Uint8Array {
+  const wav = new Uint8Array(44 + pcm.length);
+  const view = new DataView(wav.buffer);
+  const text = (offset: number, value: string) => [...value].forEach((ch, i) => (wav[offset + i] = ch.charCodeAt(0)));
+  text(0, "RIFF");
+  view.setUint32(4, 36 + pcm.length, true); // size of everything after this field
+  text(8, "WAVE");
+  text(12, "fmt ");
+  view.setUint32(16, 16, true); // size of the format part
+  view.setUint16(20, 1, true); // 1 = plain PCM
+  view.setUint16(22, 1, true); // channels: mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true); // bytes per second (2 bytes per sample)
+  view.setUint16(32, 2, true); // bytes per sample
+  view.setUint16(34, 16, true); // bits per sample
+  text(36, "data");
+  view.setUint32(40, pcm.length, true);
+  wav.set(pcm, 44);
+  return wav;
 }
