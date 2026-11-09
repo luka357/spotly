@@ -67,8 +67,16 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
   const captions = useLiveCaptions(); // speech → text live, in the browser
   const recorder = useRecorder(); // fallback: record the audio and let Gemini listen
   const speaker = useSpeaker();
-  // The language the microphone listens for. Follows the language the user types in; ქა/EN switches it.
+  // The language the microphone listens for. The browser's live captions need it told in advance; they can't
+  // guess it. So until we know it (nothing typed or said yet), the mic records and Gemini listens: it hears any
+  // language. After that, live captions follow the language of the last message. (Luka, 2026-11-09: no ქა/EN button,
+  // Spotly should just follow the language you speak.)
   const [voiceLanguage, setVoiceLanguage] = useState<VoiceLanguage>("ka");
+  const languageKnownRef = useRef(false);
+  function learnLanguage(text: string) {
+    setVoiceLanguage(languageOf(text));
+    languageKnownRef.current = true;
+  }
 
   // Two-way talk (Luka + Guja, 2026-11-06): once the user speaks, Spotly answers aloud, and after a question it
   // opens the mic by itself, until there's a pick. Typing a message ends this.
@@ -86,7 +94,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     const spoke = voice || Boolean(audio);
     talkingRef.current = spoke || (keepTalking && talkingRef.current);
     const turn = ++listenTurnRef.current;
-    if (text && !showAnother) setVoiceLanguage(languageOf(text));
+    if (text && !showAnother) learnLanguage(text);
     const conversation: ChatMessage[] = [...messages, { role: "user", text: audio ? "" : text, voice: spoke }];
     setMessages(conversation);
     setThinking(true);
@@ -123,6 +131,10 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
 
     // A voice message: replace "Voice message" with what Spotly heard
     const shown = audio && data.heard ? [...conversation.slice(0, -1), { role: "user" as const, text: data.heard, voice: true }] : conversation;
+    if (audio && data.heard) learnLanguage(data.heard);
+    // Live captions heard words, but Spotly couldn't make a request of them: maybe the user switched language
+    // and the captions misheard. The next time, Gemini listens again (it hears any language).
+    if (voice && data.listening) languageKnownRef.current = false;
     setMessages([
       ...shown,
       {
@@ -189,9 +201,15 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       return;
     }
     speaker.unlock(); // stop talking while the user speaks (and unlock sound for the answer on iPhones)
-    if (!captions.supported()) return startRecording(auto);
+    // Language not known yet: record, and Gemini works out the language (one call from the free daily limit)
+    if (!captions.supported() || !languageKnownRef.current) return startRecording(auto);
     captions.start(voiceLanguage, {
-      onDone: (text) => (text ? send(text, { voice: true }) : heardNothing(auto)),
+      onDone: (text) => {
+        if (text) return send(text, { voice: true });
+        // Nothing caught: maybe another language than the captions expected. Next time, Gemini listens.
+        languageKnownRef.current = false;
+        heardNothing(auto);
+      },
       // Whatever the reason (some phones refuse captions without even asking): try the normal mic way.
       // That shows the browser's permission question, and tells us the real reason if it fails too.
       onFail: () => startRecording(auto),
@@ -383,8 +401,6 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
               disabled={thinking || transcribing}
               recording={captions.listening || recorder.state === "recording"}
               liveText={captions.text}
-              voiceLanguage={voiceLanguage}
-              onToggleLanguage={() => setVoiceLanguage((l) => (l === "ka" ? "en" : "ka"))}
               onSend={(text) => send(text)}
               onTalk={() => talk()}
             />
