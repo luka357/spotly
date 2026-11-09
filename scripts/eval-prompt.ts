@@ -4,6 +4,7 @@
 // Hard checks are counted; the texts are printed too, because tone needs a human eye.
 
 import { askAi } from "../lib/ai.ts";
+import { isMainlyGeorgian } from "../lib/language.ts";
 import { runTurn, type ChatReply, type TurnMessage } from "../lib/chat.ts";
 import { occasionScore } from "../lib/occasions.ts";
 import { places, type Place } from "../lib/places.ts";
@@ -58,6 +59,8 @@ const CASES: Case[] = [
   { name: "area: Saburtalo (ka)", messages: [user("საბურთალოზე ლუდის დასალევი ადგილი მინდა")], check: (r) => (!r.pick ? "no place" : place(r)?.id !== "beer-time" && !/saburtalo|საბურთალო/i.test(r.reply + r.pick.main.why) ? `not there: ${place(r)?.name}` : null) },
   { name: "view date at 02:25, no view open (en)", messages: [user("First date, nice view")], now: "2026-11-09T02:25+04:00", weather: windy, check: (r) => (!r.pick ? "no place" : place(r)?.view ? null : !/view|ხედ/i.test(r.pick.main.why) ? `no view, doesn't say so: ${place(r)?.name}` : null) },
   { name: "view date at 02:25, no view open (ka)", messages: [user("პირველი პაემანი, ლამაზი ხედით")], now: "2026-11-09T02:25+04:00", weather: windy, check: (r) => (!r.pick ? "no place" : place(r)?.view ? null : !/view|ხედ/i.test(r.pick.main.why) ? `no view, doesn't say so: ${place(r)?.name}` : null) },
+  { name: "Georgian with English slang (ka)", messages: [user("მინდა რამე chill ადგილი, კარგი vibe-ით, date-ზე მივდივარ")], check: (r) => (!r.pick ? "no place" : !GEORGIAN.test(r.reply) || !GEORGIAN.test(r.pick.main.why) ? "didn't answer in Georgian" : null) },
+  { name: "English with a Georgian word (en)", messages: [user("Where can I get good ხაჭაპური tonight?")], check: (r) => (!r.pick ? "no place" : GEORGIAN.test(r.reply + r.pick.main.why) ? "answered in Georgian" : null) },
   { name: "late night 02:40 (ka)", messages: [user("კიდევ სად შეიძლება დალევა?")], now: "2026-11-07T02:40+04:00", check: (r) => (r.pick && /Open till 03:|Open till 02:/.test(r.pick.main.openStatus?.label ?? "") && !/დაიკეტ|იკეტება|საათ|03:|02:/.test(r.pick.main.why + r.reply + r.pick.main.goodToKnow) ? "closes soon, doesn't say" : null) },
   // Occasion scores and "what they want to do" (Luka, 2026-11-07)
   { name: "date, nothing else said (ka)", messages: [user("პაემანზე მივდივარ, სად წავიდეთ?")], check: (r) => (!r.pick ? "no place" : occasionScore(place(r)!, "date") < 2 ? `weak date fit (${occasionScore(place(r)!, "date")}): ${place(r)?.name}` : null) },
@@ -78,7 +81,7 @@ function generalProblems(c: Case, r: ChatReply): string[] {
   const lastUser = c.messages.findLast((m) => m.role === "user" && m.text !== "Show me another place")?.text ?? "";
   const texts = [r.reply, r.question?.text, r.pick?.main.why, r.pick?.main.goodToKnow, ...(r.pick?.alternatives.map((a) => a.difference) ?? [])].filter(Boolean) as string[];
   if (/overloaded|used up|went wrong/.test(r.reply) || /გადატვირთულ|ამოიწურა|აირია/.test(r.reply)) return [`AI unavailable: ${r.reply}`];
-  if (GEORGIAN.test(lastUser)) {
+  if (isMainlyGeorgian(lastUser)) {
     for (const t of texts) if (!GEORGIAN.test(t)) problems.push(`not Georgian: "${t}"`);
     if (texts.some((t) => FORMAL.test(t))) problems.push("formal Georgian");
   }

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { answersInWrongLanguage, mixesUpFacts, parseAiAnswer, whyTooThin, type AiInput } from "./ai.ts";
 import { makePlace } from "./test-places.ts";
-import { guessLanguage } from "./language.ts";
+import { guessLanguage, isMainlyGeorgian } from "./language.ts";
 
 const ours = new Set(["cafe", "park", "bar"]);
 
@@ -126,4 +126,15 @@ test("a 'why' that's only a fragment is too thin (then the next model tries)", (
   assert.equal(whyTooThin(withWhy("ღია ტერასა ხედით")), true);
   assert.equal(whyTooThin(withWhy("ღია ტერასაა ქალაქის ხედით, ამიტომ საღამოს ცოცხალი გარემოა.")), false);
   assert.equal(whyTooThin(parseAiAnswer(answer({ mainPick: null }), ours)!), false); // a question, no pick
+});
+
+test("mixed Georgian and English: the main language wins", () => {
+  assert.equal(isMainlyGeorgian("მინდა რამე chill ადგილი, vibe-იანი"), true);
+  assert.equal(isMainlyGeorgian("Fabrika-ში წავიდეთ თუ Zeche-ში?"), true);
+  assert.equal(isMainlyGeorgian("მინდა Wine Factory"), true);
+  assert.equal(isMainlyGeorgian("date-ზე მივდივარ, rooftop მინდა"), true);
+  assert.equal(isMainlyGeorgian("Where can I get good ხაჭაპური tonight?"), false);
+  assert.equal(isMainlyGeorgian("Where to get ხაჭაპური?"), false);
+  assert.equal(isMainlyGeorgian("Something chill"), false);
+  assert.equal(guessLanguage("მინდა რამე chill ადგილი"), "Georgian");
 });

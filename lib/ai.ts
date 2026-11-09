@@ -3,7 +3,7 @@ import type { Place } from "./places.ts";
 import { AREAS, areaOf, type Area } from "./areas.ts";
 import { OCCASION_MEANING, OCCASIONS as ALL_OCCASIONS, occasionScore } from "./occasions.ts";
 import { getBudget, priceText } from "./budget.ts";
-import { guessLanguage } from "./language.ts";
+import { guessLanguage, isMainlyGeorgian, mixesLanguages } from "./language.ts";
 import { ACTIVITIES, AFTER_ACTIVITIES, servesDrinks, servesFood, type AfterActivity, type Preferences } from "./rules.ts";
 
 // ALL AI calls live in this file (CLAUDE.md, rule 3).
@@ -139,7 +139,7 @@ const hasGeorgian = (text: string) => /[\u10A0-\u10FF]/.test(text);
  * (the models sometimes copy the English facts into "why"). Exported for tests.
  */
 export function answersInWrongLanguage(answer: AiAnswer, input: Pick<AiInput, "languageText">): boolean {
-  if (!hasGeorgian(input.languageText || answer.heard)) return false;
+  if (!isMainlyGeorgian(input.languageText || answer.heard)) return false;
   const texts = [
     answer.reply,
     answer.mainPick?.why,
@@ -282,6 +282,11 @@ async function callGemini(model: string, apiKey: string, input: AiInput, timeout
 function buildSystemPrompt(input: AiInput): string {
   const isVoice = Boolean(input.messages[input.messages.length - 1]?.audio);
   const language = isVoice ? "the language the user speaks in the voice message" : guessLanguage(input.languageText);
+  // Georgian with English slang or names ("chill", "vibe", "date-ზე", "Fabrika-ში"): still Georgian
+  const mixNote =
+    isVoice || mixesLanguages(input.languageText)
+      ? ` People mix in words from the other language (English slang like "chill", "vibe", "date", or place names): that doesn't change the language${isVoice ? "; answer in the language most of the sentence is in" : ""}. Understand those words, but write your texts in ${language} only.`
+      : "";
   const placeList = input.candidates.map(describeCandidate).join("\n");
   const closedList = input.closedNow?.length ? input.closedNow.map((c) => `${c.name} (${c.status})`).join("; ") : "none";
   const askRule =
@@ -301,7 +306,7 @@ VOICE: ${
       : `the latest message is typed, so "heard" is "".`
   }
 
-LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" first, then every text (reply, why, goodToKnow, difference, nudge, the question and its options) in ${language}, even though the place facts below are in English: translate them. Being in Tbilisi is not a reason to switch to Georgian. Keep place names exactly as written in the list.
+LANGUAGE: the user's latest message is in ${language}. Write "userLanguage" first, then every text (reply, why, goodToKnow, difference, nudge, the question and its options) in ${language}, even though the place facts below are in English: translate them. Being in Tbilisi is not a reason to switch to Georgian.${mixNote} Keep place names exactly as written in the list.
 If you write Georgian: natural spoken Georgian, like young people text each other. Talk to the user as "შენ", one friend to another, also when they're going with a group: "შეიარე", "დაგიჯდება", never "შეიარეთ", "გელით", "გირჩევთ", "დაგიჯდებათ". "Open 24 hours" is "24 საათი ღიაა".
 Example of the right sound, but use your own words: reply "მეგობრებთან ერთად? მაშინ ფაბრიკა." why "ეზოში რამდენიმე ბარია, ამიტომ მეგობრებთან ერთად მოსაწყენი არ იქნება." nudge "მეგობრებთან ხარ თუ პაემანზე? მითხარი და უფრო ზუსტად მოვარგებ."
 
@@ -554,7 +559,7 @@ function oneOf<T extends string>(value: unknown, allowed: readonly T[]): T | und
 const TRANSCRIBE_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash"];
 const TRANSCRIBE_TIMEOUT_MS = 8_000;
 const TRANSCRIBE_PROMPT =
-  "Write exactly what the speaker says, word for word, in the language they speak (Georgian in Georgian letters). Only their words, nothing else. If nobody is speaking, write nothing.";
+  "Write exactly what the speaker says, word for word, in the language they speak (Georgian in Georgian letters). Georgians often mix in English words (slang like chill or vibe, place names): write those in English letters, as said. Only their words, nothing else. If nobody is speaking, write nothing.";
 
 /** What the user said ("" if nothing), or null if no model could do it. */
 export async function transcribe(audio: AudioClip): Promise<string | null> {
