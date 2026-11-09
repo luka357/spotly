@@ -126,7 +126,10 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
     questionsLeft,
     languageText,
     timeText: describeTime(input.now),
-    weatherText: input.weather ? `${input.weather.temperature}°C, ${input.weather.label.toLowerCase()}` : null,
+    // Wind isn't in the label, but it takes outdoor places away: the AI must know, to say why (e.g. no rooftop view tonight)
+    weatherText: input.weather
+      ? `${input.weather.temperature}°C, ${input.weather.label.toLowerCase()}${input.weather.now.isWindy ? ", strong wind: terraces, rooftops and other outdoor places are left out" : ""}`
+      : null,
   });
 
   if (!result.ok) {
