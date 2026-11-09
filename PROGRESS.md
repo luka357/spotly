@@ -2,6 +2,17 @@
 
 Newest entry at the top.
 
+## 2026-11-10 — More free answers a day
+
+**Done**
+- Real free limits, from AI Studio → Rate limit (Luka's key): flash models 20 a day each, lite models 500 a day each,
+  voices 10 a day each. So chat can't really run out (2 × 500 lite), but voice answers can (it was 2 × 10 = 20 a day).
+- Voice: 4 models now (+ `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts`) = 40 spoken answers a day.
+  These two return raw sound (PCM); `pcmToWav` adds the WAV header (checked: plays as speech, 24 kHz mono).
+- Chat: + `gemini-3-flash-preview` (its own 20 a day of the better model).
+- Our own tests no longer eat the friends' flash answers: `GEMINI_MODELS=` lite models only (eval script note).
+- Tests: 101 pass.
+
 ## 2026-11-09 — Why the wrong name, faster answers, model and seconds in the notes
 
 **Done**

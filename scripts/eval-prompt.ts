@@ -1,5 +1,7 @@
 // Tests the AI prompt on real questions, with the real rules and the real AI. Local tool, run by hand:
 //   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/eval-prompt.ts
+// To keep the flash models' small daily limit for friends, test on the lite models (500 a day each):
+//   GEMINI_MODELS=gemini-3.5-flash-lite,gemini-3.1-flash-lite node ... scripts/eval-prompt.ts
 // Uses about 25 free Gemini requests, one every 14 s (the free limit is ~5 a minute).
 // Hard checks are counted; the texts are printed too, because tone needs a human eye.
 
