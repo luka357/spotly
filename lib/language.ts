@@ -156,18 +156,22 @@ function nameWords(name: string): string[] {
   return name.toLowerCase().split(/[\s\-&,.()'’]+/).filter((w) => w.length >= 3 && !COMMON_NAME_WORDS.test(w));
 }
 
-/** The text names this place: a distinctive word of its name (lenient: the AI shortens names). */
+/** The text names this place: a distinctive word of its name (lenient: the AI shortens names).
+ *  A name made only of common words ("Mtatsminda Park", "Vake Park") must appear whole. */
 export function namesPlace(text: string, name: string): boolean {
   const lower = text.toLowerCase();
-  return nameWords(name).some((w) => lower.includes(w));
+  const words = nameWords(name);
+  if (words.length === 0) return lower.includes(name.toLowerCase());
+  return words.some((w) => lower.includes(w));
 }
 
 /** The text clearly names this place: every distinctive word of its name, as whole words ("beer" alone isn't
- *  "Process Craft Beer Bar"). */
+ *  "Process Craft Beer Bar"), or the whole name when it's only common words. */
 function clearlyNamesPlace(text: string, name: string): boolean {
   const words = nameWords(name);
+  if (words.length === 0) return text.toLowerCase().includes(name.toLowerCase());
   const textWords = new Set(text.toLowerCase().split(/[^\p{L}\p{N}]+/u));
-  return words.length > 0 && words.every((w) => textWords.has(w));
+  return words.every((w) => textWords.has(w));
 }
 
 /**
