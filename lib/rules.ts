@@ -1,5 +1,6 @@
 import { areaOf, type Area } from "./areas.ts";
 import { getBudget } from "./budget.ts";
+import { eventToday, type PlaceEvent } from "./events.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
 import { occasionScore } from "./occasions.ts";
 import type { Place } from "./places.ts";
@@ -23,6 +24,7 @@ export type Preferences = {
   // What the user said they want to DO there ("a walk", "coffee", "board games"). It beats the occasion:
   // a walk on a date → parks, even though a cafe is the usual date; board games on a date → yes, why not.
   activity?: Activity;
+  wantsEvent?: boolean; // "somewhere with something on tonight", "live music", "a concert": places with an event today first
   excludeIds?: string[]; // places already shown ("Show another")
 };
 
@@ -74,6 +76,7 @@ export type Conditions = {
   now: Date;
   weather?: WeatherNow; // if missing, weather rules are skipped
   dark?: boolean; // the sun is down right now (from the real sunset; if missing, evening hours count as dark)
+  events?: PlaceEvent[]; // tests pass their own; otherwise data/events.json
 };
 
 export type RankedPlace = {
@@ -165,6 +168,7 @@ const POINTS = {
   lowBudgetFree: 3, // money is tight and the place is free
   lowBudgetCheap: 2,
   lowBudgetUnknown: -1, // we don't know the price: a bit lower, not out
+  event: 8, // they want something on tonight and this place has it: beats most other wishes, but not the filters
 };
 
 function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
@@ -224,6 +228,14 @@ function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
       reasons.push("budget-friendly");
     } else if (!level) {
       score += POINTS.lowBudgetUnknown;
+    }
+  }
+
+  if (prefs.wantsEvent) {
+    const event = eventToday(place.id, conditions.now, conditions.events);
+    if (event) {
+      score += POINTS.event;
+      reasons.push(`event today: ${event.start} ${event.title}`);
     }
   }
 

@@ -2,6 +2,29 @@
 
 Newest entry at the top.
 
+## 2026-11-10 — Events at our places
+
+**Done**
+- No free events API exists for Tbilisi (yolo.ge, tkt.ge, biletebi.ge and the places' Instagram are pages, not APIs;
+  the only API is paid). yolo.ge lists most events with the venue and an exact schedule, and its robots.txt allows reading.
+- `scripts/collect-events.ts` (run by hand, ~weekly): reads yolo.ge's listing pages one by one, a second apart, keeps only
+  events whose venue is one of our places (`VENUES`, exact names), reads the date, start time and price from each
+  event's own page, writes `data/events.json` (next 14 days). First run: 7 events (Dedaena Bar jam sessions every
+  Tuesday and Nino Katamadze on 15.11, Crossroads Bar open mic on Thursdays, a play at Wine Factory N1).
+- `lib/events.ts`: an event counts "today" until 2 hours after it starts. `preferences.wantsEvent` (the AI sets it for
+  "anything going on", live music, a concert, "ივენთი"...) gives places with an event today +8 points.
+- The AI sees "EVENT TODAY: 22:00 Jam Session (Concerts, 20 ₾)" on those places, names the event, time and price in
+  "why", keeps names as written, prefers music or a party over a play for a night out with friends, and says plainly
+  when none of our places has one (never "look elsewhere", never an invented event).
+- The card shows "On today: 22:00 · Jam Session · 20 ₾" with "Details and tickets" (the yolo.ge page). The usage
+  notes log the event shown and taps on that link (`scripts/usage-view.sql`: run it again in Supabase).
+- Eval: 3 new event cases pass on the lite models; no event-related failures in the full run.
+- Tests: 115 pass.
+
+**Next step**
+- Run `scripts/collect-events.ts` again around 2026-11-17. Fabrika and Zeche post most events only on Instagram:
+  a second source for them is still open.
+
 ## 2026-11-10 — Bad answers found by a script
 
 **Done**

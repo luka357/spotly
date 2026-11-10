@@ -8,6 +8,7 @@
 import { askAi } from "../lib/ai.ts";
 import { isMainlyGeorgian } from "../lib/language.ts";
 import { runTurn, type ChatReply, type TurnMessage } from "../lib/chat.ts";
+import type { PlaceEvent } from "../lib/events.ts";
 import { occasionScore } from "../lib/occasions.ts";
 import { places, type Place } from "../lib/places.ts";
 import { servesDrinks, servesFood } from "../lib/rules.ts";
@@ -26,6 +27,13 @@ const daytime: Weather = { ...clear, isDay: true };
 const windy: Weather = { ...clear, now: { ...clear.now, isWindy: true } };
 const rainy: Weather = { ...clear, label: "Rainy", kind: "rain", now: { ...clear.now, isRaining: true, rainedInLast48h: true } };
 
+const EVENT_DAY = "2026-11-10T20:30+04:00"; // a Tuesday
+const TEST_EVENTS: PlaceEvent[] = [
+  { placeId: "dedaena-bar", title: "Jam Session Georgia by Sandro Nikoladze", category: "Concerts", date: "2026-11-10", start: "22:00", price: "20 ₾", url: "https://yolo.ge/en/poster/jam" },
+  { placeId: "wine-factory-n1", title: "Frankenstein — A Self-Portrait of the Writer", category: "Theater", date: "2026-11-10", start: "21:00", price: "50 ₾", url: "https://yolo.ge/en/poster/play" },
+  { placeId: "crossroads-bar", title: "Weekly open mic night", category: "Concerts", date: "2026-11-10", start: "20:00", price: null, url: "https://yolo.ge/en/poster/open-mic" },
+];
+
 const user = (text: string): TurnMessage => ({ role: "user", text });
 const place = (r: ChatReply) => r.pick?.main.place;
 const isBarLike = (p?: Place) => Boolean(p && (/\b(bar|pub|beer|wine|brewery|cocktail|lounge)/i.test(p.category) || p.offers?.some((o) => ["beer", "cocktails", "wine"].includes(o))));
@@ -37,6 +45,7 @@ type Case = {
   weather?: Weather;
   excludeIds?: string[];
   lastPickId?: string;
+  events?: PlaceEvent[]; // events that day (default: none, so real dates in data/events.json don't matter)
   check?: (r: ChatReply) => string | null; // what's wrong, or null
 };
 
@@ -75,6 +84,10 @@ const CASES: Case[] = [
   { name: "second turn: no second nudge (ka)", messages: [user("რაღაც სახალისო მინდა"), { role: "assistant", text: "ეს ნახე. მეგობრებთან ხარ თუ პაემანზე?" }, user("უფრო ყავით")], check: (r) => (!r.pick ? "no place" : r.pick.nudge ? `nudged again: ${r.pick.nudge}` : null) },
   { name: "board games on a date (en)", messages: [user("Board games on a date tonight?")], check: (r) => (!r.pick ? "no place" : place(r)?.kind !== "games" ? `not games: ${place(r)?.name}` : null) },
   { name: "show another (ka)", messages: [user("მეგობრებთან დასალევად"), { role: "assistant", text: "აი ეს ადგილი." }, user("Show me another place")], excludeIds: ["zeche", "wine-factory-n1", "fabrika"], check: (r) => (r.pick && !GEORGIAN.test(r.pick.main.why) ? "lost the language" : !r.pick ? "no place" : null) },
+  // Events (Luka, 2026-11-10): a Tuesday with a jam session at Dedaena Bar and an open mic at Crossroads
+  { name: "something on tonight, friends (en)", messages: [user("Anything going on tonight? Going out with friends")], now: EVENT_DAY, events: TEST_EVENTS, check: (r) => (!r.pick ? "no place" : !r.pick.main.event ? `no event: ${place(r)?.name}` : !/2[02]:00|\b(8|10) ?pm/i.test(r.pick.main.why) ? "doesn't say when" : r.pick.main.event.category === "Theater" ? "a play for a night out with friends" : null) },
+  { name: "live music (ka)", messages: [user("ცოცხალი მუსიკა სად არის დღეს?")], now: EVENT_DAY, events: TEST_EVENTS, check: (r) => (!r.pick ? "no place" : !r.pick.main.event ? `no event: ${place(r)?.name}` : !GEORGIAN.test(r.pick.main.why) ? "not Georgian" : /სანდრო/.test(r.pick.main.why) && !/ნიკოლაძ/.test(r.pick.main.why) ? "respelled the musician's name" : null) },
+  { name: "event asked, none today (ka)", messages: [user("ამაღამ სადმე ივენთი ხომ არ არის?")], check: (r) => (!r.pick ? "no place" : /\d\d:\d\d/.test(r.pick.main.why) ? "invented a time" : !/არ ვიცი|არ მაქვს|ვერ|არაფერი|არ არის|არ წერია|არ ჩანს/.test(r.pick.main.why + r.reply) ? "doesn't say there's none" : null) },
 ];
 
 /** The checks every answer must pass. */
@@ -119,6 +132,7 @@ for (const [i, c] of cases.entries()) {
     ask: askAi,
     lastPickId: c.lastPickId,
     shownIds: c.lastPickId ? [c.lastPickId] : [],
+    events: c.events ?? [],
   });
   const seconds = ((Date.now() - started) / 1000).toFixed(1);
   const problems = generalProblems(c, r);

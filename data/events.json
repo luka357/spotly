@@ -1,0 +1,69 @@
+{
+  "collectedAt": "2026-11-10",
+  "source": "yolo.ge",
+  "events": [
+    {
+      "placeId": "wine-factory-n1",
+      "title": "Frankenstein — A Self-Portrait of the Writer: A New Creation",
+      "category": "Theater",
+      "date": "2026-11-10",
+      "start": "18:00",
+      "price": "50 ₾",
+      "url": "https://yolo.ge/en/poster/frankenstein-a-self-portrait-of-the-writer-a-new-creation45678765"
+    },
+    {
+      "placeId": "dedaena-bar",
+      "title": "Jam Session Georgia by Sandro Nikoladze",
+      "category": "Concerts",
+      "date": "2026-11-10",
+      "start": "22:00",
+      "price": "20 ₾",
+      "url": "https://yolo.ge/en/poster/jam-session-georgia-by-sandro-nikoladze345678987654"
+    },
+    {
+      "placeId": "crossroads-bar",
+      "title": "Weekly open mic night at Crossroads Bar!",
+      "category": "Concerts",
+      "date": "2026-11-12",
+      "start": "20:00",
+      "price": null,
+      "url": "https://yolo.ge/en/poster/weekly-open-mic-night-at-crossroads-bar234567"
+    },
+    {
+      "placeId": "dedaena-bar",
+      "title": "Nino Katamadze",
+      "category": "Concerts",
+      "date": "2026-11-15",
+      "start": "22:00",
+      "price": "30 ₾",
+      "url": "https://yolo.ge/en/poster/nino-katamadze123456789"
+    },
+    {
+      "placeId": "dedaena-bar",
+      "title": "Jam Session Georgia by Sandro Nikoladze",
+      "category": "Concerts",
+      "date": "2026-11-17",
+      "start": "22:00",
+      "price": "20 ₾",
+      "url": "https://yolo.ge/en/poster/jam-session-georgia-by-sandro-nikoladze345678987654"
+    },
+    {
+      "placeId": "crossroads-bar",
+      "title": "Weekly open mic night at Crossroads Bar!",
+      "category": "Concerts",
+      "date": "2026-11-19",
+      "start": "20:00",
+      "price": null,
+      "url": "https://yolo.ge/en/poster/weekly-open-mic-night-at-crossroads-bar234567"
+    },
+    {
+      "placeId": "dedaena-bar",
+      "title": "Jam Session Georgia by Sandro Nikoladze",
+      "category": "Concerts",
+      "date": "2026-11-24",
+      "start": "22:00",
+      "price": "20 ₾",
+      "url": "https://yolo.ge/en/poster/jam-session-georgia-by-sandro-nikoladze345678987654"
+    }
+  ]
+}

@@ -87,6 +87,7 @@ function describeTurn(body: ChatBody, messages: TurnMessage[], data: ChatReply) 
     alternatives: data.pick?.alternatives.map((a) => a.place.id) ?? [],
     after: data.pick?.after?.place.id ?? null,
     nudge: data.pick?.nudge || null,
+    event: data.pick?.main.event ? `${data.pick.main.event.start} ${data.pick.main.event.title}` : null,
   };
 }
 

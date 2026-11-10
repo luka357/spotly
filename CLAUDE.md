@@ -60,6 +60,11 @@ so Spotly can say which one inside fits the request best.
 ## Stack
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS
 - Data: `data/places.json` (60 places, no database)
+- Events (decided 2026-11-10): `data/events.json`, made by `scripts/collect-events.ts` from yolo.ge (no free events API
+  exists; robots.txt allows reading). Run by hand about once a week; only events whose venue is one of our places
+  (exact names in its `VENUES` list) with a date and start time from the event's own page. Spotly never calls yolo.ge.
+  When the user wants something going on (`wantsEvent`), places with an event today rank first and the AI names it
+  (only from the "EVENT TODAY" fact); the card shows "On today" with a link to the source. No event → it says so.
 - Weather: Open-Meteo forecast API (free, no key). Footer must show "Weather data by Open-Meteo.com" with a link.
 - AI: Google Gemini API, free tier. Key in `.env.local` as `GEMINI_API_KEY`. Check the current official JS SDK
   and model names in Google's docs before changing the AI code. We call the REST API with plain `fetch` (no SDK).

@@ -20,6 +20,7 @@ select
       when 'reviews' then 'What people say'
       when 'google_reviews' then 'Google reviews'
       when 'after' then 'After this'
+      when 'event' then 'the event link'
       when 'suggestion' then 'a Home chip'
       when 'talk' then 'the talk button'
       when 'back' then 'Back to ...'
@@ -41,7 +42,9 @@ select
   -- "tries": every model tried on the way, e.g. "gemini-3.5-flash busy 15.0s, gemini-3.8-flash ok 8.2s"
   (data->>'seconds')::numeric as seconds,
   data->>'model' as model,
-  data->>'tries' as tries
+  data->>'tries' as tries,
+  -- The event shown on the main card today, if any (added 2026-11-10)
+  data->>'event' as event
 from public.events
 order by id desc;
 

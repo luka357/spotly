@@ -24,7 +24,8 @@ export type AiMessage = { role: "user" | "assistant"; text: string; audio?: Audi
 /** One place the AI may choose, with its "open now" status already worked out by our code. */
 // closesInMinutes: it closes soon (for the "closing soon" rule), otherwise left out.
 // walkNearby: minutes on foot to the nearest open park or viewpoint, if one is within 20 minutes.
-export type AiCandidate = { place: Place; openStatus: OpenStatus | null; warnings?: string[]; closesInMinutes?: number; walkNearby?: number };
+// event: what's on there today, from data/events.json ("22:00 Jam Session (Concerts, 20 ₾)")
+export type AiCandidate = { place: Place; openStatus: OpenStatus | null; warnings?: string[]; closesInMinutes?: number; walkNearby?: number; event?: string };
 
 export type AiInput = {
   messages: AiMessage[]; // the conversation so far, oldest first; the last one is the user's
@@ -431,6 +432,7 @@ HOW TO ANSWER
 - AREA: if they name a part of the city, set preferences.area and pick there (ვაკე = Vake, საბურთალო = Saburtalo, ვერა = Vera, მთაწმინდა or რუსთაველი = Mtatsminda, ძველი თბილისი, სოლოლაკი or აბანოთუბანი = Old Tbilisi, ავლაბარი = Avlabari, ჩუღურეთი or მარჯანიშვილი = Chughureti, დიდუბე = Didube, დიღომი = Dighomi, ლისი = Lisi, ისანი = Isani). If nothing there fits, say so and pick in the nearest part of the city. If they don't name one, area is "any". You don't know where the user is: never say something is near or close to them.
 - CAN'T BE DONE RIGHT NOW (e.g. a walk outside in the rain): never ask a question about it. Pick the closest thing that works now (covered, inside, with a view) and say why in one short line in "why".
 - A WISH THE PICK DOESN'T HAVE: if they asked for something (a view, outdoors, food, quiet...) and no open place in your list has it, never hide it and never pretend the pick has it. Start "why" by saying so plainly with the real reason (the hour, or strong wind or rain that rules out terraces and rooftops), then give the honest reason you still pick this place, only from its facts (open all night, calm, cosy, good coffee...), e.g. "Too windy tonight for a rooftop view, but Lui Coffee is open all night and a cosy place to talk." / "ამ საათზე ხედიანი არაფერი მუშაობს, მაგრამ Lui Coffee მთელი ღამე ღიაა და მშვიდად ისაუბრებთ." The "reply" then never names the missing wish as if it were there.
+- EVENTS: preferences.wantsEvent is true if they want something going on: an event, a concert, live music, a DJ, a jam session, open mic, a show, "სადაც რამე ხდება", "ივენთი", "კონცერტი", "ცოცხალი მუსიკა". Then pick a place that says EVENT TODAY and also fits the rest of what they asked (who they're with, the vibe, food...); name the event, its time and, if written, its price in "why", with the event's title or the people in it exactly as written in the list (no translating or respelling names) (e.g. "At 22:00 there's a jam session here, 20 lari."). If several have one, choose the event that fits them best: going out with friends or for fun, live music, a jam session, a DJ or a party comes before a play, a talk or an exhibition (unless they asked for that). If no place in your list says EVENT TODAY, say so plainly in "why" ("I don't know of an event at my places tonight, but ...") and pick the best place for the rest of their wish; never send them to look somewhere else. Events come ONLY from the EVENT TODAY facts: never invent one, never move one to another place, never say a place has live music, a DJ or a party unless it's written. If they didn't ask for an event but the main pick says EVENT TODAY, you may mention it in one short clause in "why" when it fits what they want.
 - WITH A DOG, WORKING, PARKING, KIDS and similar: use the "has" facts. If no fact says a place allows it, don't promise it.
 - ON SCREEN NOW: ${input.lastPick ? describeLastPick(input.lastPick) : "nothing yet"}.
 - WHEN THEY REACT TO IT, set "refine":
@@ -453,7 +455,7 @@ function describeLastPick(place: Place): string {
 }
 
 /** One line per place: only the fields that help choose, so the prompt stays short. */
-function describeCandidate({ place, openStatus, warnings = [], closesInMinutes, walkNearby }: AiCandidate): string {
+function describeCandidate({ place, openStatus, warnings = [], closesInMinutes, walkNearby, event }: AiCandidate): string {
   const firstSentence = place.summary.split(/(?<=\.)\s/)[0];
   const parts = [
     `id: ${place.id}`,
@@ -477,6 +479,7 @@ function describeCandidate({ place, openStatus, warnings = [], closesInMinutes, 
     openStatus?.label, // always known: places with unknown hours never get this far (lib/rules.ts)
     closesInMinutes !== undefined ? `closes in ${closesInMinutes} min` : null,
     walkNearby !== undefined ? `park ${walkNearby} min walk` : null,
+    event ? `EVENT TODAY: ${event}` : null,
     usefulAmenities(place),
     `rating ${place.rating}`,
     firstSentence,
@@ -529,8 +532,9 @@ const ANSWER_SCHEMA = {
         wantsDrinks: { type: "boolean" },
         area: { type: "string", enum: [...AREAS, "any"] },
         activity: { type: "string", enum: [...ACTIVITIES, "none"] },
+        wantsEvent: { type: "boolean" },
       },
-      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood", "lowBudget", "wantsDrinks", "area", "activity"],
+      required: ["occasion", "vibe", "setting", "wantsView", "wantsFood", "lowBudget", "wantsDrinks", "area", "activity", "wantsEvent"],
     },
     followUpQuestion: {
       type: ["object", "null"],
@@ -598,6 +602,7 @@ export function parseAiAnswer(raw: unknown, candidateIds: Set<string>): AiAnswer
     wantsDrinks: prefs.wantsDrinks === true,
     area: oneOf(prefs.area, AREAS),
     activity: oneOf(prefs.activity, ACTIVITIES),
+    wantsEvent: prefs.wantsEvent === true,
   };
 
   let followUpQuestion: AiAnswer["followUpQuestion"] = null;
