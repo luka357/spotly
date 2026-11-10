@@ -2,6 +2,18 @@
 
 Newest entry at the top.
 
+## 2026-11-10 — Opening hours re-checked
+
+**Done**
+- All 60 places re-checked on Google Maps (the Claude browser extension read each place's hours table).
+  58 matched what we collected on 2026-10-31. Two changed, now fixed in `data/places.json`:
+  - Coffeeshop Company Garden: Sunday now opens 08:30 (was 10:00).
+  - Process Craft Beer Bar: every day 16:00–02:00 (was 18:00–03:00).
+- Tbilisi Sea has no hours on Maps (open area), stays `null`.
+- How to repeat it: open each `mapsUrl` with `?hl=en`, read the rows of the hours table (some places hide it behind
+  "See more hours"; the first 7 rows are the main hours). Coordinate-only links don't open the place: search
+  "name + address" instead.
+
 ## 2026-11-10 — More free answers a day
 
 **Done**
