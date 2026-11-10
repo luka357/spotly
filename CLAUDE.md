@@ -80,6 +80,8 @@ so Spotly can say which one inside fits the request best.
   `components/UsageTracker.tsx`). A visit is a random ID: no names, IP or device details. Read it in Supabase's Table Editor: the view
   `friends_activity` (`scripts/usage-view.sql`) shows it in plain words.
   `?notrack=1` once switches the notes off in that browser (Luka's own tests), `?notrack=0` back on.
+  Bad answers are found by `scripts/check-visits.ts` (checks in `lib/visit-checks.ts`: wrong language, reply names
+  another place or not the pick, closed place shown, sorry texts, slow, daily limit hit...). It only lists them.
 - Hosting: Vercel Hobby (free). The same `GEMINI_API_KEY` is set as an environment variable there.
 
 ## Architecture rules (do not break these)

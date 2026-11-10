@@ -2,6 +2,21 @@
 
 Newest entry at the top.
 
+## 2026-11-10 — Bad answers found by a script
+
+**Done**
+- `scripts/check-visits.ts` reads the friends' notes from Supabase and lists bad answers, grouped by problem
+  (checks in `lib/visit-checks.ts`, 9 tests). Run:
+  `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/check-visits.ts [2026-11-10]`
+- Checks: answered in the other language; reply names another place; English reply doesn't name the pick (Georgian
+  replies write names in Georgian letters, so not checked; only since the rule came in on 2026-11-08 evening);
+  a closed place shown (by today's hours); our "sorry" texts; a card after a "listening" line; "Show another"
+  bringing back the same place; slower than 15 s; a model hitting its daily limit.
+- First run over all 28 answers: one real problem, the Cafe Madeleine line (fixed on 2026-11-09).
+- Found on the way: a name made only of common words ("Mtatsminda Park") never counted as named, in the live
+  wrong-name check too. Now the whole name counts.
+- Tests: 110 pass.
+
 ## 2026-11-10 — Opening hours re-checked
 
 **Done**
