@@ -1,4 +1,5 @@
 import { getBudget, priceText } from "@/lib/budget";
+import { tbilisiDateOf, type PlaceEvent } from "@/lib/events";
 import type { Place } from "@/lib/places";
 import { MapPreview } from "./MapPreview";
 import { PlacePhotos } from "./PlacePhotos";
@@ -20,6 +21,7 @@ type Props = {
   busy?: boolean; // Spotly is thinking: the button waits
   noMoreLeft?: boolean; // nothing else fits right now: the button turns off
   forTwo?: boolean; // a date: show the price for two (and say so)
+  event?: PlaceEvent | null; // what's on there today (lib/events.ts), with a link to where it came from
 };
 
 // The pick: one place, shown as a card with the actions under it.
@@ -50,7 +52,7 @@ export function PlacePick(props: Props) {
   );
 }
 
-function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, spot, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false }: Props) {
+function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, spot, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false, event }: Props) {
   const location = place.district ?? place.address.split(",")[0];
   const tags = getTags(place);
   const budget = getBudget(place); // null: no source tells us the price, so we show none
@@ -102,6 +104,28 @@ function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, s
             <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">{reasonTitle}</h3>
             <p className="mt-1 leading-relaxed">{reason}</p>
           </>
+        )}
+
+        {/* An event there today: time, name, price, and the page it came from so people can check */}
+        {/* (A chat saved in the browser can come back tomorrow: then yesterday's event is left out.) */}
+        {event && event.date === tbilisiDateOf(new Date()) && (
+          <div>
+            <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">On today</h3>
+            <p className="mt-1 text-sm leading-relaxed">
+              <span className="font-semibold">{event.start}</span> · {event.title}
+              {event.price && <span className="text-muted"> · {event.price}</span>}
+            </p>
+            <a
+              href={event.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="event"
+              className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4"
+            >
+              Details and tickets
+              <ChevronRightIcon className="size-4" />
+            </a>
+          </div>
         )}
 
         {/* Several venues under one roof: list them, the one that fits the request first and highlighted */}

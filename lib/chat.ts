@@ -1,6 +1,7 @@
 import type { AiAnswer, AiInput, AiResult, AudioClip } from "./ai.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
 import { walkMinutes } from "./areas.ts";
+import { describeEvent, eventToday, type PlaceEvent } from "./events.ts";
 import { afterLine, isEnglish, pickLine, replyNamesOtherPlace, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
 import type { Place } from "./places.ts";
 import {
@@ -34,7 +35,8 @@ export type TurnMessage =
   | { role: "user"; text: string; audio?: AudioClip }
   | { role: "assistant"; text: string; question?: string };
 
-export type ShownPlace = { place: Place; openStatus: OpenStatus | null };
+// event: what's on there today (data/events.json), shown on the card with a link to where it came from
+export type ShownPlace = { place: Place; openStatus: OpenStatus | null; event?: PlaceEvent | null };
 // goodToKnow "" = nothing to warn about now. spot: the venue inside a big space (Zeche, Fabrika...) that fits best.
 // whyIsShort: the AI's own main pick didn't fit our rules, so `why` is the short "how it differs" line of the
 // AI alternative that took its place (the card then says "In short", not "Why this place")
@@ -74,10 +76,12 @@ export type TurnInput = {
   shownIds?: string[]; // every place shown so far: left out when the user wants something different
   // The language picked for the microphone: for a recording, our own texts (errors...) can't read it from text
   voiceLanguage?: "ka" | "en";
+  events?: PlaceEvent[]; // tests pass their own; otherwise data/events.json
 };
 
 export async function runTurn(input: TurnInput): Promise<ChatReply> {
-  const conditions: Conditions = { now: input.now, weather: input.weather?.now, dark: input.weather ? !input.weather.isDay : undefined };
+  const conditions: Conditions = { now: input.now, weather: input.weather?.now, dark: input.weather ? !input.weather.isDay : undefined, events: input.events };
+  const eventOf = (place: Place) => eventToday(place.id, input.now, input.events);
   // The user's own latest words (not the button text): a Georgian chat stays Georgian after "Show another"
   // (For a voice message it's "": the AI hears the language itself.)
   const last = input.messages[input.messages.length - 1];
@@ -120,6 +124,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
       closesInMinutes: closesSoon(r.place, input.now),
       // So the AI can choose a cafe with a park close by for "coffee, then a walk"
       walkNearby: fitsActivity(r.place, "walk") ? undefined : findAfterPlace(r.place, "walk", possible, undefined, "")?.minutes,
+      event: describeEventOf(eventOf(r.place)),
     })),
     closedNow: closedPlaces(input.places, input.now),
     lastPick: lastPick ?? null,
@@ -168,7 +173,14 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   // swapped the AI's pick), a plain line with the main pick's name instead
   const wrongName = replyNamesOtherPlace(answer.reply, pick.main.place.name, possible.map((r) => r.place.name));
   const reply = wrongName ? pickLine(pick.main.place.name, userText) : answer.reply;
+  // What's on today at the places on screen: the card shows it, with the link to where it came from
+  pick.main.event = eventOf(pick.main.place);
+  for (const alternative of pick.alternatives) alternative.event = eventOf(alternative.place);
   return withHeard({ reply: freshLine(reply, input.messages, userText), pick });
+}
+
+function describeEventOf(event: PlaceEvent | null): string | undefined {
+  return event ? describeEvent(event) : undefined;
 }
 
 // Words that only say hi, or only fill a pause. A message made ONLY of these isn't a request yet,

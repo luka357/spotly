@@ -20,6 +20,7 @@ import { guessLanguage, languageOf, useLiveCaptions, type VoiceLanguage } from "
 import { recordAlongside, useRecorder, useSpeaker, type SideRecording } from "./voice";
 import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
 import { visitId } from "@/lib/track";
+import type { PlaceEvent } from "@/lib/events";
 import { loadChat, saveChat } from "@/lib/chat-memory";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
@@ -31,6 +32,7 @@ type Shown = {
   isAlternative?: boolean;
   goodToKnow?: string;
   spot?: string | null;
+  event?: PlaceEvent | null; // what's on there today
 };
 
 // A pick shown before the one on screen, with what went with it ("Back to ...")
@@ -170,8 +172,8 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       }
       const { main, alternatives } = data.pick;
       const items = [
-        { place: main.place, openStatus: main.openStatus, text: main.why, goodToKnow: main.goodToKnow, spot: main.spot, isAlternative: main.whyIsShort },
-        ...alternatives.map((a) => ({ place: a.place, openStatus: a.openStatus, text: a.difference, isAlternative: true })),
+        { place: main.place, openStatus: main.openStatus, text: main.why, goodToKnow: main.goodToKnow, spot: main.spot, isAlternative: main.whyIsShort, event: main.event },
+        ...alternatives.map((a) => ({ place: a.place, openStatus: a.openStatus, text: a.difference, isAlternative: true, event: a.event })),
       ];
       // The place on screen until now goes on the "back" list (not if Spotly showed the same place again)
       if (pick && pick[0].place.id !== main.place.id) {
@@ -467,6 +469,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
                 busy={thinking}
                 noMoreLeft={noMoreLeft}
                 forTwo={forTwo}
+                event={main.event}
                 onShowAnother={() => send(SHOW_ANOTHER_MESSAGE, { showAnother: true, keepTalking: true })}
               />
               {after && after.fromId === main.place.id && <AfterThis from={main.place} place={after.place} minutes={after.minutes} />}

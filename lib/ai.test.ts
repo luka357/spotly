@@ -23,7 +23,7 @@ test("a correct answer is kept, 'unknown' and 'any' become empty", () => {
   const result = parseAiAnswer(answer(), ours);
   assert.equal(result?.mainPick?.placeId, "cafe");
   assert.deepEqual(result?.preferences, {
-    occasion: "date", vibe: undefined, setting: undefined, wantsView: true, wantsFood: false, lowBudget: false, wantsDrinks: false, area: undefined, activity: undefined,
+    occasion: "date", vibe: undefined, setting: undefined, wantsView: true, wantsFood: false, lowBudget: false, wantsDrinks: false, area: undefined, activity: undefined, wantsEvent: false,
   });
 });
 
