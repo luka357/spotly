@@ -89,7 +89,7 @@
       "thu": "08:30–02:00",
       "fri": "08:30–02:00",
       "sat": "08:30–02:00",
-      "sun": "10:00–02:00"
+      "sun": "08:30–02:00"
     },
     "busyPattern": "Quiet mornings, steady through the day, then busiest late at night (21:00–23:00), peaking on Saturday nights.",
     "amenities": [
@@ -3464,13 +3464,13 @@
     "reviewCount": 246,
     "priceLevel": "10–20 ₾",
     "hours": {
-      "mon": "18:00–03:00",
-      "tue": "18:00–03:00",
-      "wed": "18:00–03:00",
-      "thu": "18:00–03:00",
-      "fri": "18:00–03:00",
-      "sat": "18:00–03:00",
-      "sun": "18:00–03:00"
+      "mon": "16:00–02:00",
+      "tue": "16:00–02:00",
+      "wed": "16:00–02:00",
+      "thu": "16:00–02:00",
+      "fri": "16:00–02:00",
+      "sat": "16:00–02:00",
+      "sun": "16:00–02:00"
     },
     "busyPattern": null,
     "amenities": [
