@@ -11,15 +11,12 @@ export type AlternativeItem = { place: Place; text: string }; // text: how it di
 type Props = {
   items: AlternativeItem[];
   onChoose: (placeId: string) => void; // tapped: make it the main pick
-  noMoreLeft?: boolean; // these are the last places that fit right now
 };
 
 // "Also worth a look": 2 small cards under the main pick.
-export function Alternatives({ items, onChoose, noMoreLeft = false }: Props) {
-  const note = noMoreLeft && (
-    <p className="mt-3 text-center text-sm text-muted">That&apos;s everything that fits and is open right now.</p>
-  );
-  if (items.length === 0) return note || null;
+// (When nothing else fits, the note saying so is where "Show other places" would be: components/PlaceCard.tsx.)
+export function Alternatives({ items, onChoose }: Props) {
+  if (items.length === 0) return null;
 
   return (
     <section className="mt-6" aria-labelledby="alternatives-title">
@@ -55,7 +52,6 @@ export function Alternatives({ items, onChoose, noMoreLeft = false }: Props) {
           </li>
         ))}
       </ul>
-      {note}
     </section>
   );
 }
