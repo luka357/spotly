@@ -44,9 +44,10 @@ export function PlacePick(props: Props) {
         <CardBody {...props} />
       </article>
 
-      {/* On narrow cards the buttons sit under the card; on wide cards they're inside it. */}
+      {/* On narrow cards (phones) Directions sits under the card, the whole width; "Show other places" goes under
+          the alternatives (<ShowOtherPlaces />, Luka 2026-11-11). On wide cards both are inside the card. */}
       <div className="mt-3 @2xl:hidden">
-        <PlaceActions place={props.place} onShowAnother={props.onShowAnother} busy={props.busy} noMoreLeft={props.noMoreLeft} />
+        <PlaceActions place={props.place} />
       </div>
     </div>
   );
@@ -156,7 +157,7 @@ function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, s
       <div className="mt-4 flex flex-col gap-3 @2xl:mt-0">
         <MapPreview href={place.mapsUrl} label={location} lat={place.lat} lng={place.lng} />
         <div className="hidden @2xl:block">
-          <PlaceActions place={place} onShowAnother={onShowAnother} busy={busy} noMoreLeft={noMoreLeft} stacked />
+          <PlaceActions place={place} onShowAnother={onShowAnother} busy={busy} noMoreLeft={noMoreLeft} />
         </div>
       </div>
     </div>
@@ -168,16 +169,15 @@ type ActionsProps = {
   onShowAnother?: () => void;
   busy?: boolean;
   noMoreLeft?: boolean;
-  stacked?: boolean;
 };
 
-function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false, stacked = false }: ActionsProps) {
+// Directions, and "Show other places" when `onShowAnother` is given (wide cards; phones have it under the alternatives)
+function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false }: ActionsProps) {
   // Google Maps "directions" link (works on phones and desktop, opens the Maps app if installed).
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
 
   return (
-    // Nothing else fits: no dead button, Directions takes the whole row (the note under the alternatives says why)
-    <div className={stacked || noMoreLeft ? "flex flex-col gap-3" : "grid grid-cols-[1.4fr_1fr] gap-2.5"}>
+    <div className="flex flex-col gap-3">
       <a
         href={directionsUrl}
         data-track="directions"
@@ -188,19 +188,36 @@ function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false, 
         <NavigationIcon className="size-[18px]" />
         Directions
       </a>
-      {!noMoreLeft && (
-        <button
-          type="button"
-          onClick={onShowAnother}
-          disabled={busy}
-          aria-label="Show another place"
-          className="h-[52px] rounded-full border border-ink/70 bg-card font-semibold transition hover:bg-chip disabled:opacity-40"
-        >
-          {/* A narrow card (small phone, bigger text): just "Another", so it never breaks into two lines (Luka) */}
-          <span className="hidden @min-[22rem]:inline">Show another</span>
-          <span className="@min-[22rem]:hidden">Another</span>
-        </button>
-      )}
+      {onShowAnother && <ShowOtherPlacesButton onClick={onShowAnother} busy={busy} noMoreLeft={noMoreLeft} />}
+    </div>
+  );
+}
+
+// "Show other places": a new main pick AND new alternatives, none shown before. Plural on purpose: under the
+// alternatives, "Show another" could sound like it only swaps those two (Luka, 2026-11-11).
+// Nothing else fits: no dead button (the note under the alternatives says why).
+function ShowOtherPlacesButton({ onClick, busy, noMoreLeft }: { onClick: () => void; busy: boolean; noMoreLeft: boolean }) {
+  if (noMoreLeft) return null;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={busy}
+      className="h-[52px] w-full rounded-full border border-ink/70 bg-card font-semibold transition hover:bg-chip disabled:opacity-40"
+    >
+      Show other places
+    </button>
+  );
+}
+
+/** Phones (narrow card): the button under the alternatives, the whole width. Hidden where the card is wide. */
+export function ShowOtherPlaces({ onClick, busy = false, noMoreLeft = false }: { onClick: () => void; busy?: boolean; noMoreLeft?: boolean }) {
+  return (
+    // The same width test as the card (@2xl on a @container): wide → the button is inside the card already
+    <div className="@container">
+      <div className="mt-4 @2xl:hidden">
+        <ShowOtherPlacesButton onClick={onClick} busy={busy} noMoreLeft={noMoreLeft} />
+      </div>
     </div>
   );
 }

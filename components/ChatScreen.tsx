@@ -11,7 +11,7 @@ import { Alternatives } from "./Alternatives";
 import { ChatInput } from "./ChatInput";
 import { Footer } from "./Footer";
 import { Messages, type ChatMessage } from "./Messages";
-import { PlacePick } from "./PlaceCard";
+import { PlacePick, ShowOtherPlaces } from "./PlaceCard";
 import { ThemeToggle } from "./ThemeToggle";
 import { Wordmark } from "./Wordmark";
 import { ArrowLeftIcon, SpeakerIcon, SpeakerOffIcon } from "./icons";
@@ -289,6 +289,11 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     latest.current = { talk, muted: speaker.muted };
   });
 
+  // "Show other places": a new pick, none of the places shown so far
+  function showOtherPlaces() {
+    send(SHOW_ANOTHER_MESSAGE, { showAnother: true, keepTalking: true });
+  }
+
   // Tapping an alternative swaps it with the main pick.
   function choose(placeId: string) {
     if (!pick) return;
@@ -470,10 +475,11 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
                 noMoreLeft={noMoreLeft}
                 forTwo={forTwo}
                 event={main.event}
-                onShowAnother={() => send(SHOW_ANOTHER_MESSAGE, { showAnother: true, keepTalking: true })}
+                onShowAnother={showOtherPlaces}
               />
               {after && after.fromId === main.place.id && <AfterThis from={main.place} place={after.place} minutes={after.minutes} />}
               <Alternatives items={alternatives} onChoose={choose} noMoreLeft={noMoreLeft} />
+              <ShowOtherPlaces onClick={showOtherPlaces} busy={thinking} noMoreLeft={noMoreLeft} />
             </div>
           </section>
         )}

@@ -15,6 +15,10 @@ Newest entry at the top.
   you leave alive, hidden. `components/FreshChat.tsx` keys the chat on `useRouter().bfcacheId`: a link or button
   starts a new chat, the browser's back button still brings the last one back. Checked in the browser.
 - Tests: 116 pass. Build passes.
+- Luka tried voice again on the phone: it heard everything much better.
+- Phones: Directions under the card, the whole width; "Show other places" (was "Show another") under the
+  alternatives, the whole width. Plural on purpose: it changes the main pick and the alternatives, not just those two.
+  Wide screens: both stay inside the card. Checked at 390 px and on a wide window.
 
 **Next step**
 - Luka: try voice on the iPhone again. If a word is still wrong, note what you said and what showed up
