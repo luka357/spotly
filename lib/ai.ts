@@ -653,11 +653,22 @@ function oneOf<T extends string>(value: unknown, allowed: readonly T[]): T | und
 // sentence (1.4 s). The Live API gave no words while speaking, and got more of them wrong.
 const TRANSCRIBE_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash"];
 const TRANSCRIBE_TIMEOUT_MS = 8_000;
-const TRANSCRIBE_PROMPT =
-  "Write exactly what the speaker says, word for word, in the language they speak (Georgian in Georgian letters). Georgians often mix in English words (slang like chill or vibe, place names): write those in English letters, as said. Only their words, nothing else. If nobody is speaking, write nothing.";
+// Luka, 2026-11-11: on his phone some words came out wrong or different. Without knowing what the talk is about,
+// the model guessed odd or unknown words (place names above all). So it now hears what kind of message this is and
+// the names it may hear, and is told not to finish or tidy up the sentence.
+export function transcribePrompt(placeNames: string[]): string {
+  return [
+    "Write exactly what the speaker says, word for word, in the language they speak (Georgian in Georgian letters).",
+    "Context: a young person in Tbilisi is telling an app called Spotly where they'd like to go right now: their mood, who they're with (friends, a date), what they want (coffee, food, drinks, a walk, a view, games, an event, live music), the area, the weather, money.",
+    `They may name one of these places (write such a name in English letters, exactly as here): ${placeNames.join("; ")}.`,
+    "Georgians often mix in English words (chill, vibe, rooftop, event): write those in English letters, as said.",
+    "Use the context only to hear unclear words right. Never add, finish, correct or reword anything: if they stop mid-sentence, stop there too.",
+    "Only their words, nothing else (no quotes, no notes). If nobody is speaking, write nothing.",
+  ].join("\n");
+}
 
-/** What the user said ("" if nothing), or null if no model could do it. */
-export async function transcribe(audio: AudioClip): Promise<string | null> {
+/** What the user said ("" if nothing), or null if no model could do it. `placeNames`: names it may hear. */
+export async function transcribe(audio: AudioClip, placeNames: string[] = []): Promise<string | null> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
@@ -667,8 +678,10 @@ export async function transcribe(audio: AudioClip): Promise<string | null> {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: TRANSCRIBE_PROMPT }] },
+          systemInstruction: { parts: [{ text: transcribePrompt(placeNames) }] },
           contents: [{ role: "user", parts: [{ inlineData: { mimeType: audio.mimeType, data: audio.data } }] }],
+          // Writing down, not inventing: always the most likely words
+          generationConfig: { temperature: 0 },
         }),
         signal: AbortSignal.timeout(TRANSCRIBE_TIMEOUT_MS),
       });

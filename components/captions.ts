@@ -13,7 +13,7 @@ import { isMainlyGeorgian } from "@/lib/language";
 
 export type VoiceLanguage = "ka" | "en";
 
-const SILENCE_AFTER_SPEECH_MS = 1_500; // no new words for this long after talking → done, send it
+const SILENCE_AFTER_SPEECH_MS = 2_000; // no new words for this long after talking → done, send it (1.5 s cut people off)
 const NO_SPEECH_MS = 8_000; // nothing said at all → stop, send nothing
 const MAX_LISTENING_MS = 30_000;
 

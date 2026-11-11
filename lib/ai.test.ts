@@ -1,7 +1,7 @@
 // Tests for checking the AI's answer (lib/ai.ts). No real AI call here. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { answersInWrongLanguage, mixesUpFacts, parseAiAnswer, pcmToWav, whyTooThin, type AiInput } from "./ai.ts";
+import { answersInWrongLanguage, mixesUpFacts, parseAiAnswer, pcmToWav, transcribePrompt, whyTooThin, type AiInput } from "./ai.ts";
 import { makePlace } from "./test-places.ts";
 import { guessLanguage, isMainlyGeorgian, replyNamesOtherPlace } from "./language.ts";
 
@@ -157,4 +157,10 @@ test("raw voice sound gets a WAV header the browser can play", () => {
   assert.equal(view.getUint32(24, true), 24000); // samples per second
   assert.equal(view.getUint32(40, true), 4); // sound bytes
   assert.deepEqual([...wav.slice(44)], [1, 0, 2, 0]);
+});
+
+test("writing down a voice message: it knows our place names and never finishes the sentence", () => {
+  const prompt = transcribePrompt(["Zeche", "Fabrika"]);
+  assert.match(prompt, /Zeche; Fabrika/);
+  assert.match(prompt, /Never add, finish, correct or reword/);
 });

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { ChatScreen } from "@/components/ChatScreen";
+import { FreshChat } from "@/components/FreshChat";
 import { WeatherChip } from "@/components/WeatherChip";
 import { getWeather } from "@/lib/weather";
 
@@ -28,13 +29,16 @@ async function Chat({ searchParams }: Pick<PageProps<"/chat">, "searchParams">) 
 
   // `key`: a new message from Home starts a fresh conversation (React forgets the old state).
   // The weather chip is a server component, so it's made here and handed to the client screen.
+  // <FreshChat>: coming here from Home (a chip, a message, the talk button) always starts a new chat.
   return (
-    <ChatScreen
-      key={message}
-      initialMessage={message || undefined}
-      startTalking={talk === "1"}
-      weather={<WeatherChip variant="chat" />}
-      sky={sky}
-    />
+    <FreshChat>
+      <ChatScreen
+        key={message}
+        initialMessage={message || undefined}
+        startTalking={talk === "1"}
+        weather={<WeatherChip variant="chat" />}
+        sky={sky}
+      />
+    </FreshChat>
   );
 }

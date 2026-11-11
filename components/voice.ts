@@ -11,7 +11,8 @@ const MAX_RECORDING_MS = 30_000; // stop by itself after 30 seconds
 const MIN_RECORDING_BYTES = 1_000; // shorter than this is an accidental tap, not speech
 
 // End of speech: once the user has talked, this much quiet means "I'm done" → send by itself.
-const SILENCE_AFTER_SPEECH_MS = 1_500;
+// (1.5 s cut people off while they thought mid-sentence: "...წასვლა სადმე, რომ", Luka's phone, 2026-11-11)
+const SILENCE_AFTER_SPEECH_MS = 2_000;
 const NO_SPEECH_MS = 8_000; // nothing said at all for this long → stop, send nothing
 const MIN_SPEECH_MS = 250; // loud for at least this long = real talking (not a cough or a click)
 const CALIBRATE_MS = 300; // the first moment: measure the room's background noise
@@ -158,7 +159,10 @@ async function watchForEndOfSpeech(stream: MediaStream, onDone: (spoke: boolean)
   const samples = new Float32Array(analyser.fftSize);
 
   const startedAt = performance.now();
-  let noise = 0; // the room's background loudness, measured at the start
+  // The room's background loudness, measured at the start. The QUIETEST moment, not the loudest: people often start
+  // talking right after the tap, and taking their voice for "the room" made normal talking count as quiet
+  // (the recording then stopped mid-sentence).
+  let noise = Infinity;
   let loudSince: number | null = null; // when the current loud stretch began
   let spoke = false;
   let quietSince = performance.now();
@@ -172,10 +176,11 @@ async function watchForEndOfSpeech(stream: MediaStream, onDone: (spoke: boolean)
     const now = performance.now();
 
     if (now - startedAt < CALIBRATE_MS) {
-      noise = Math.max(noise, level);
+      noise = Math.min(noise, level);
       return;
     }
-    const isLoud = level > Math.max(0.015, noise * 2.5); // clearly louder than the room
+    // Clearly louder than the room, but never a bar so high that normal talking falls under it
+    const isLoud = level > Math.max(0.015, Math.min(noise * 2.5, 0.05));
 
     if (isLoud) {
       loudSince ??= now;

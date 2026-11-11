@@ -2,6 +2,25 @@
 
 Newest entry at the top.
 
+## 2026-11-11 — Voice hears better; Home always starts a new chat
+
+**Done (from Luka's phone test)**
+- Voice cut off mid-sentence ("...წასვლა სადმე, რომ" in the usage notes): the recorder measured "the room's noise"
+  as the loudest moment of the first 0.3 s, so starting to talk right after the tap set the bar so high that normal
+  talking counted as quiet. Now: the quietest moment, and the bar is capped. The pause that means "I'm done" is
+  2 s instead of 1.5 s (recorder and live captions).
+- Words heard wrong: the transcription (`/api/transcribe`) now tells Gemini what the talk is about (where to go in
+  Tbilisi), gives it our 60 place names, says never to finish or reword the sentence, temperature 0.
+- Back to Home, then the talk button, brought back the OLD chat and place: Next.js 16 (`cacheComponents`) keeps a page
+  you leave alive, hidden. `components/FreshChat.tsx` keys the chat on `useRouter().bfcacheId`: a link or button
+  starts a new chat, the browser's back button still brings the last one back. Checked in the browser.
+- Tests: 116 pass. Build passes.
+
+**Next step**
+- Luka: try voice on the iPhone again. If a word is still wrong, note what you said and what showed up
+  (the usage notes keep what Spotly heard).
+- Then PLAN.md section 7: My places.
+
 ## 2026-11-10 — Events at our places
 
 **Done**
