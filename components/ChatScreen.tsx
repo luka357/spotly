@@ -478,7 +478,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
                 onShowAnother={showOtherPlaces}
               />
               {after && after.fromId === main.place.id && <AfterThis from={main.place} place={after.place} minutes={after.minutes} />}
-              <Alternatives items={alternatives} onChoose={choose} noMoreLeft={noMoreLeft} />
+              <Alternatives items={alternatives} onChoose={choose} />
               <ShowOtherPlaces onClick={showOtherPlaces} busy={thinking} noMoreLeft={noMoreLeft} />
             </div>
           </section>

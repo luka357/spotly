@@ -19,6 +19,8 @@ Newest entry at the top.
 - Phones: Directions under the card, the whole width; "Show other places" (was "Show another") under the
   alternatives, the whole width. Plural on purpose: it changes the main pick and the alternatives, not just those two.
   Wide screens: both stay inside the card. Checked at 390 px and on a wide window.
+- At 1 a.m. Luka saw no alternatives and no button on desktop: only one bar fit and was open, and the note saying
+  so sat under the card, out of sight. The note now takes the button's place (under Directions).
 
 **Next step**
 - Luka: try voice on the iPhone again. If a word is still wrong, note what you said and what showed up

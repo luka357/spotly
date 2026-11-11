@@ -195,9 +195,10 @@ function PlaceActions({ place, onShowAnother, busy = false, noMoreLeft = false }
 
 // "Show other places": a new main pick AND new alternatives, none shown before. Plural on purpose: under the
 // alternatives, "Show another" could sound like it only swaps those two (Luka, 2026-11-11).
-// Nothing else fits: no dead button (the note under the alternatives says why).
+// Nothing else fits: no dead button, a short note in its place saying why. (It used to sit under the card, out of
+// sight on wide screens: Luka, 1 a.m., saw no alternatives and no button, and no reason.)
 function ShowOtherPlacesButton({ onClick, busy, noMoreLeft }: { onClick: () => void; busy: boolean; noMoreLeft: boolean }) {
-  if (noMoreLeft) return null;
+  if (noMoreLeft) return <p className="text-center text-sm text-muted">That&apos;s everything that fits and is open right now.</p>;
   return (
     <button
       type="button"
