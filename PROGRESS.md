@@ -2,6 +2,15 @@
 
 Newest entry at the top.
 
+## 2026-11-15 — Who comes back
+- Every browser now gets a second random ID (`browserId()` in `lib/track.ts`, saved in localStorage, so it stays
+  after the tab closes). It's sent with every usage note and saved as `data.browser`. Still no name, IP or device details.
+- New queries 4 and 5 in `scripts/usage-queries.sql`: one row per browser (days, visits, messages, first/last time),
+  and one line: how many browsers, how many came back on another day.
+- `friends_activity` view: new `browser` column at the end (re-run `scripts/usage-view.sql` in Supabase).
+- Limits: phone + laptop = 2; private mode, cleared data, or an iPhone unused for 7 days = a "new" browser.
+  Only visits from today on can be linked.
+
 ## 2026-11-11 — Voice hears better; Home always starts a new chat
 
 **Done (from Luka's phone test)**

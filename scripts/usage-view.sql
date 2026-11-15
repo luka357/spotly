@@ -44,7 +44,9 @@ select
   data->>'model' as model,
   data->>'tries' as tries,
   -- The event shown on the main card today, if any (added 2026-11-10)
-  data->>'event' as event
+  data->>'event' as event,
+  -- The same on every visit from one browser (added 2026-11-15), to see who comes back
+  left(data->>'browser', 6) as browser
 from public.events
 order by id desc;
 

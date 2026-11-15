@@ -5,7 +5,7 @@ import { runTurn, type ChatReply, type TurnMessage } from "@/lib/chat";
 import { spotlyText } from "@/lib/language";
 import { places } from "@/lib/places";
 import { isRateLimited } from "@/lib/rate-limit";
-import { isRobot, logUsage, readVisit } from "@/lib/usage-log";
+import { isRobot, logUsage, readVisit, withBrowser } from "@/lib/usage-log";
 import { getWeather } from "@/lib/weather";
 
 // POST /api/chat: one turn of the conversation. Runs only on the server,
@@ -28,6 +28,7 @@ type ChatBody = {
   voiceLanguage?: unknown;
   voice?: unknown; // the user spoke (live captions)
   visit?: unknown; // random visit ID for the usage notes
+  browser?: unknown; // random browser ID, the same on every visit (lib/track.ts)
 } | null;
 
 export async function POST(request: Request) {
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
   // Usage notes for the friends' tests (lib/usage-log.ts), saved after the answer is sent, so nobody waits
   const visit = readVisit(body?.visit);
   if (visit && !isRobot(request)) {
-    after(() => logUsage({ visit, type: "turn", data: { ...describeTurn(body, messages, result.data), seconds, ...describeTries(tries) } }));
+    after(() => logUsage({ visit, type: "turn", data: withBrowser({ ...describeTurn(body, messages, result.data), seconds, ...describeTries(tries) }, body?.browser) }));
   }
   return reply(result.data, result.status);
 }
