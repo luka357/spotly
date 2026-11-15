@@ -38,6 +38,12 @@ export function readVisit(raw: unknown): string | null {
   return typeof raw === "string" && /^[a-z0-9-]{8,40}$/.test(raw) ? raw : null;
 }
 
+/** Adds the browser's ID (same on every visit, lib/track.ts) to the saved data, when it's a valid one. */
+export function withBrowser(data: Record<string, unknown>, raw: unknown): Record<string, unknown> {
+  const browser = readVisit(raw);
+  return browser ? { ...data, browser } : data;
+}
+
 export async function logUsage(event: UsageEvent): Promise<void> {
   if (!usageLogIsOn()) return;
   try {

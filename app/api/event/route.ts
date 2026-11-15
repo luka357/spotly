@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { isRateLimited } from "@/lib/rate-limit";
-import { isRobot, logUsage, readVisit } from "@/lib/usage-log";
+import { isRobot, logUsage, readVisit, withBrowser } from "@/lib/usage-log";
 
 // POST /api/event: the browser tells us a page opened or something was tapped (lib/track.ts).
 // Only the names below are accepted, so nobody can fill our table with anything else.
@@ -33,6 +33,6 @@ export async function POST(request: Request) {
   }
 
   // Saved after the answer is sent: tapping never waits for the database
-  after(() => logUsage({ visit, type: body.type, data }));
+  after(() => logUsage({ visit, type: body.type, data: withBrowser(data, body.browser) }));
   return new Response(null, { status: 204 });
 }

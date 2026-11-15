@@ -19,7 +19,7 @@ import { backLine, spotlyTextIn } from "@/lib/language";
 import { guessLanguage, languageOf, useLiveCaptions, type VoiceLanguage } from "./captions";
 import { recordAlongside, useRecorder, useSpeaker, type SideRecording } from "./voice";
 import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
-import { visitId } from "@/lib/track";
+import { browserId, visitId } from "@/lib/track";
 import type { PlaceEvent } from "@/lib/events";
 import { loadChat, saveChat } from "@/lib/chat-memory";
 
@@ -126,6 +126,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           voiceLanguage, // for a recording: the language of Spotly's own texts (errors...)
           voice: spoke,
           visit: visitId() ?? undefined, // usage notes for the friends' tests (lib/track.ts)
+          browser: browserId() ?? undefined, // the same on every visit: who comes back
         }),
       });
       data = await response.json();

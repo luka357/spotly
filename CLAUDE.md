@@ -82,7 +82,8 @@ so Spotly can say which one inside fits the request best.
 - Usage notes for friends' tests (decided 2026-11-08): Supabase free tier, table `events` (visit, type, data), written
   with plain `fetch` from the server only (`lib/usage-log.ts`, `SUPABASE_URL` + `SUPABASE_SECRET_KEY`), and only on the
   live site. Saved: what they say, what Spotly showed (place IDs), and taps marked `data-track` (`lib/track.ts`,
-  `components/UsageTracker.tsx`). A visit is a random ID: no names, IP or device details. Read it in Supabase's Table Editor: the view
+  `components/UsageTracker.tsx`). A visit is a random ID: no names, IP or device details. A second random ID stays in the browser
+  (`spotly-browser`, localStorage, decided 2026-11-15) to count who comes back on another day (`scripts/usage-queries.sql`, 4–5). Read it in Supabase's Table Editor: the view
   `friends_activity` (`scripts/usage-view.sql`) shows it in plain words.
   `?notrack=1` once switches the notes off in that browser (Luka's own tests), `?notrack=0` back on.
   Bad answers are found by `scripts/check-visits.ts` (checks in `lib/visit-checks.ts`: wrong language, reply names
