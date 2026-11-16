@@ -2,6 +2,21 @@
 
 Newest entry at the top.
 
+## 2026-11-16 — Week plan, step 0: the "before" result
+- `PLAN-week.md` (this week's plan: new decision logic) is now in the project.
+- `scripts/before-after.ts` runs the 15 real first messages from the friends' notes (9 Home chips, 6 friends' own
+  words; "მოიცა" and "hello hello..." left out) with a fixed Friday 20:30, cloudy 12 °C, no events, and a fixed
+  location (Freedom Square), and saves what Spotly showed to `data/eval/before.json` (or `after.json` in step 9).
+  Lite models only: it refuses to run without `GEMINI_MODELS=...lite...`.
+- Before result: 14 of 15 got a place, 1 got a question back (the garbled voice message about an event).
+  Distance from Freedom Square (the current code doesn't use location): 1.3 km on average, at most 2.2 km.
+  BNKR came up twice (work, warm café), See360 twice (both view dates), Fabrika twice, Beletage twice.
+  "sherloki" (not one of our places): says it doesn't know it and suggests Crossroads Bar.
+- 13 answers by gemini-3.1-flash-lite, 2 by 3.5-flash-lite (it was busy: HTTP 503 four times).
+
+**Next step**
+- Step 1: clean yes/no tags (food, Wi-Fi, outlets) for the 12 work places and the cafes.
+
 ## 2026-11-15 — Who comes back
 - Every browser now gets a second random ID (`browserId()` in `lib/track.ts`, saved in localStorage, so it stays
   after the tab closes). It's sent with every usage note and saved as `data.browser`. Still no name, IP or device details.
