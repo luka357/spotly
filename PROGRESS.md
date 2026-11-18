@@ -2,6 +2,11 @@
 
 Newest entry at the top.
 
+## 2026-11-18 — "What people say" on the right (wide screens)
+- Wide screens: "What people say" moved to the right column, under Directions / "Show other places", so the two
+  columns end at about the same height. Phones: unchanged (inside the card, above Directions).
+  Checked in the browser: wide window (closed and opened) and 390 px.
+
 ## 2026-11-18 — Week plan, step 1: benefits on the card
 - New optional field `outlets` ("yes" | "no" | "unknown") on 13 places (the 12 work places + Cafe Stamba):
   yes = Coffee Lab Kazbegi, Caffeine by WorkIn, Cafe Stamba (web search, 16 Nov); the other 10 = unknown.
