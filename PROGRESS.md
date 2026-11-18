@@ -15,11 +15,12 @@ Newest entry at the top.
   that is the AI answering differently from run to run, not this step. For step 9: one run each isn't a fair
   before/after comparison.
 - Tests: 120 pass (3 new). Type check and lint pass.
-- `npm run build` compiles everything but ends with exit code 1: a security advisory for Next.js 16.2.0–16.4.4
-  (we have 16.4.3; 16.4.6 fixes it). Same on main without this change. Waiting for Luka's OK to update Next.js.
+- `npm run build` ended with exit code 1 because of two security advisories for Next.js 16.2.0–16.4.4
+  (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8: cache leaks in `'use cache'`; first fixed in 16.4.5). Luka said yes:
+  Next.js updated 16.4.3 → 16.4.6 (only `next` and its own @next/* parts; eslint-config-next stays 16.4.3, the
+  advisory doesn't name it). Build passes again (exit code 0).
 
 **Next step**
-- Luka: OK to update Next.js to 16.4.6? Then push.
 - Step 2: distance helper (haversine) with 3 known pairs.
 
 ## 2026-11-16 — Week plan, step 0: the "before" result
