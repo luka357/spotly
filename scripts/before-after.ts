@@ -4,10 +4,10 @@
 //
 // Run (lite models only, so the flash models' 20 a day stay free for friends):
 //   GEMINI_MODELS=gemini-3.5-flash-lite,gemini-3.1-flash-lite node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/before-after.ts before
-// Step 9 runs the same with "after" instead of "before".
+// Step 9 runs the same with "after" instead of "before"; a check in between uses its own name, e.g. "step1".
 // Uses 15 Gemini requests (sometimes a few more when a model is busy), one every 14 s (free limit ~5 a minute).
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { askAi, type AiInput, type AiTry } from "../lib/ai.ts";
 import { runTurn, type ChatReply } from "../lib/chat.ts";
 import { places, type Place } from "../lib/places.ts";
@@ -51,9 +51,14 @@ function km(place: Place): number {
   return Math.round(2 * 6371 * Math.asin(Math.sqrt(a)) * 10) / 10;
 }
 
-const name = process.argv[2];
-if (name !== "before" && name !== "after") {
-  console.error('Say which run this is: "before" or "after".');
+// "before" (step 0), "after" (step 9), or a check in between, e.g. "step1". A saved run is never overwritten.
+const name = process.argv[2] ?? "";
+if (!/^[a-z0-9-]+$/.test(name)) {
+  console.error('Say which run this is: "before", "after", or a short name like "step1".');
+  process.exit(1);
+}
+if (existsSync(`data/eval/${name}.json`)) {
+  console.error(`data/eval/${name}.json already exists: delete it first, or pick another name.`);
   process.exit(1);
 }
 const models = process.env.GEMINI_MODELS?.split(",").map((m) => m.trim()).filter(Boolean) ?? [];
