@@ -165,13 +165,20 @@ function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, s
           </div>
         )}
 
-        <WhatPeopleSay place={place} />
+        {/* Phones: under the text. Wide screens: in the right column, under the buttons (below). */}
+        <div className="@2xl:hidden">
+          <WhatPeopleSay place={place} />
+        </div>
       </div>
 
       <div className="mt-4 flex flex-col gap-3 @2xl:mt-0">
         <MapPreview href={place.mapsUrl} label={location} lat={place.lat} lng={place.lng} />
         <div className="hidden @2xl:block">
           <PlaceActions place={place} onShowAnother={onShowAnother} busy={busy} noMoreLeft={noMoreLeft} />
+        </div>
+        {/* Wide screens: under "Show other places", so both columns end at about the same height (Luka, 2026-11-18) */}
+        <div className="hidden @2xl:block">
+          <WhatPeopleSay place={place} />
         </div>
       </div>
     </div>
