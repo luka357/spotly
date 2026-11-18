@@ -26,6 +26,9 @@ export type Place = {
   hoursNote?: string;
   busyPattern: string | null;
   amenities: string[];
+  // Power sockets for a laptop: only on the work places + Cafe Stamba (web search, 16 Nov). "unknown" = not checked.
+  // Card info only: never used for ranking, scoring or the AI prompt.
+  outlets?: "yes" | "no" | "unknown";
   photos: string[];
   setting: "indoor" | "outdoor" | "both";
   kind: Kind; // what sort of place it is: decides which occasions it can have (lib/occasions.ts)

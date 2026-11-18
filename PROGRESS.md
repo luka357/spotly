@@ -2,6 +2,26 @@
 
 Newest entry at the top.
 
+## 2026-11-18 — Week plan, step 1: benefits on the card
+- New optional field `outlets` ("yes" | "no" | "unknown") on 13 places (the 12 work places + Cafe Stamba):
+  yes = Coffee Lab Kazbegi, Caffeine by WorkIn, Cafe Stamba (web search, 16 Nov); the other 10 = unknown.
+- `lib/benefits.ts`: at most 3 labels from data we already had: "Wi-Fi" (amenities: free wi-fi / wifi / wi-fi,
+  18 places), "Sockets" (outlets = yes, 3 places), "Food" (offers: food, 17 places). "no" and "unknown" show
+  nothing; a place with none gets no row. The card shows them as outlined chips under the tags.
+- Card info only: ranking, scores, the AI prompt and guardrails are untouched. Checked: the exact request body that
+  would go to Gemini is the same, character for character, with and without the change, for all 15 test requests.
+- `scripts/before-after.ts step1` (a run can now have its own name; a saved run is never overwritten):
+  7 of 15 main picks are the same as "before", 7 differ, 1 failed (model busy). Since the AI's input didn't change,
+  that is the AI answering differently from run to run, not this step. For step 9: one run each isn't a fair
+  before/after comparison.
+- Tests: 120 pass (3 new). Type check and lint pass.
+- `npm run build` compiles everything but ends with exit code 1: a security advisory for Next.js 16.2.0–16.4.4
+  (we have 16.4.3; 16.4.6 fixes it). Same on main without this change. Waiting for Luka's OK to update Next.js.
+
+**Next step**
+- Luka: OK to update Next.js to 16.4.6? Then push.
+- Step 2: distance helper (haversine) with 3 known pairs.
+
 ## 2026-11-16 — Week plan, step 0: the "before" result
 - `PLAN-week.md` (this week's plan: new decision logic) is now in the project.
 - `scripts/before-after.ts` runs the 15 real first messages from the friends' notes (9 Home chips, 6 friends' own

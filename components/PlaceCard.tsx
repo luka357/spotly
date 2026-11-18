@@ -1,3 +1,4 @@
+import { getBenefits } from "@/lib/benefits";
 import { getBudget, priceText } from "@/lib/budget";
 import { tbilisiDateOf, type PlaceEvent } from "@/lib/events";
 import type { Place } from "@/lib/places";
@@ -56,6 +57,7 @@ export function PlacePick(props: Props) {
 function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, spot, openStatus, onShowAnother, busy, noMoreLeft, forTwo = false, event }: Props) {
   const location = place.district ?? place.address.split(",")[0];
   const tags = getTags(place);
+  const benefits = getBenefits(place); // Wi-Fi, Sockets, Food: info only, never used for ranking
   const budget = getBudget(place); // null: no source tells us the price, so we show none
 
   return (
@@ -98,6 +100,18 @@ function CardBody({ place, reason, reasonTitle = "Why this place", goodToKnow, s
             </li>
           )}
         </ul>
+
+        {/* Benefits (lib/benefits.ts): outlined, so they read as "what's there", not as the vibe tags above.
+            Nothing known → no row. */}
+        {benefits.length > 0 && (
+          <ul aria-label="What's there" className="mt-2 flex flex-wrap gap-1.5">
+            {benefits.map((benefit) => (
+              <li key={benefit} className="rounded-full border border-line px-3 py-1 text-[13px] text-muted">
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* Can be empty when an alternative without an AI text was tapped */}
         {reason && (
