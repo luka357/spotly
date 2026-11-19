@@ -27,7 +27,7 @@ Rules for the work:
 ## Steps
 - [ ] 0. Before/after script: scripts/before-after.ts runs the 15 requests with a fixed time (Friday 20:30), fixed weather and a fixed location. It saves the main pick, the alternatives and the reply to data/eval/before.json. Use lite Gemini requests. Run it now, BEFORE any other change.
 - [x] 1. Card info (not ranking): 13 places (12 work places plus cafe-stamba). Add an `outlets` field: yes / no / unknown. Never guess. Start values from web search (16 Nov): yes = coffee-lab-kazbegi, caffeine-by-workin, cafe-stamba; all other 10 = unknown. The app only SHOWS this on the place card (for example "Sockets: yes") when the value is yes. It never changes the ranking. Unknown shows nothing. Wi-Fi: show it on the card only if existing amenities data already says it. Food: same, only from existing data.
-- [ ] 2. Distance helper: a small function that gives the distance between two points (haversine). Test it with 3 known pairs.
+- [x] 2. Distance helper: a small function that gives the distance between two points (haversine). Test it with 3 known pairs.
 - [ ] 3. Transport table: map each button (foot, bus, taxi, car) to a maximum distance. One place in the code, easy to change.
 - [ ] 4. Layer 1: remove places beyond the limit. If none are left, widen a little and tell the user.
 - [ ] 5. Layer 4: sort ties by distance, then by rating (only with enough reviews).
