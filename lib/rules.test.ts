@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import { areaOf } from "./areas.ts";
 import { ALLOWED_OCCASIONS, finalOccasions, KINDS, OCCASION_OVERRIDES, OCCASIONS, occasionScore, SCORE_OVERRIDES } from "./occasions.ts";
 import { places } from "./places.ts";
-import { bestForOccasion, compareTies, isEvening, MIN_REVIEWS_FOR_RATING, rankPlaces, type WeatherNow } from "./rules.ts";
+import { BANDS_PER_LIMIT, bestForOccasion, compareTies, distanceBandKm, isEvening, MIN_REVIEWS_FOR_RATING, rankPlaces, type WeatherNow } from "./rules.ts";
+import { withinReach } from "./reach.ts";
+import type { Transport } from "./transport.ts";
 import type { Place } from "./places.ts";
 import { makePlace } from "./test-places.ts";
 import realPlacesJson from "../data/places.json" with { type: "json" };
@@ -242,26 +244,48 @@ test("what they want to do beats the occasion: a walk on a date → parks; board
   assert.ok(!rankPlaces([cafe, park, games], { occasion: "date" }, { now: afternoon }).some((r) => r.place.id === "games"));
 });
 
-// ---------- Tie-breakers (step 5): only between places that fit equally well ----------
+// ---------- Tie-breakers (steps 5 and 5b): only between places that fit equally well ----------
 // Freedom Square; 0.009° of latitude ≈ 1 km north. All these places fit a date equally well.
+// Closer-first happens in withinReach (lib/reach.ts), the only place that knows the distance limit really used.
 const SQUARE = { lat: 41.6934, lng: 44.8015 };
 const tieNow = { now: new Date("2026-11-06T15:00+04:00") };
 const datePlace = (id: string, km: number, rating: number, reviewCount: number) =>
   makePlace(id, { occasions: ["date"], lat: SQUARE.lat + km * 0.009, lng: SQUARE.lng, rating, reviewCount });
-const order = (list: Place[], from?: { lat: number; lng: number }) =>
-  rankPlaces(list, { occasion: "date" }, { ...tieNow, from }).map((r) => r.place.id);
+const order = (list: Place[], transport?: Transport) => {
+  const ranked = rankPlaces(list, { occasion: "date" }, tieNow);
+  return (transport ? withinReach(ranked, { from: SQUARE, transport }) : ranked).map((r) => r.place.id);
+};
 
-test("equal fit: the closer place wins, even with a lower rating", () => {
-  assert.deepEqual(order([datePlace("far-4.9", 3, 4.9, 900), datePlace("near-4.1", 0.3, 4.1, 900)], SQUARE), ["near-4.1", "far-4.9"]);
+test("the distance band is the limit ÷ 3: foot 0.5 km, bus ~1.33, taxi ~2.33, car ~3.33", () => {
+  assert.equal(BANDS_PER_LIMIT, 3);
+  assert.equal(distanceBandKm(1.5), 0.5);
+  assert.ok(Math.abs(distanceBandKm(4) - 1.333) < 0.001);
+  assert.ok(Math.abs(distanceBandKm(7) - 2.333) < 0.001);
 });
 
-test("equal fit, same 0.5 km band: the higher rating wins (more than 50 reviews)", () => {
-  assert.deepEqual(order([datePlace("b-4.3", 1.1, 4.3, 400), datePlace("a-4.8", 1.3, 4.8, 400)], SQUARE), ["a-4.8", "b-4.3"]);
+test("equal fit: the closer place wins, even with a lower rating", () => {
+  assert.deepEqual(order([datePlace("far-4.9", 3, 4.9, 900), datePlace("near-4.1", 0.3, 4.1, 900)], "taxi"), ["near-4.1", "far-4.9"]);
+});
+
+test("foot uses 0.5 km bands: in the same band the higher rating wins (more than 50 reviews)", () => {
+  assert.deepEqual(order([datePlace("b-4.3", 1.1, 4.3, 400), datePlace("a-4.8", 1.3, 4.8, 400)], "foot"), ["a-4.8", "b-4.3"]);
+});
+
+test("a better rated place 0.4 km farther wins for a taxi user, not for a foot user", () => {
+  const list = [datePlace("near-4.2", 0.3, 4.2, 400), datePlace("farther-4.9", 0.7, 4.9, 400)];
+  assert.deepEqual(order(list, "foot"), ["near-4.2", "farther-4.9"]); // 0.3 and 0.7 km: different 0.5 km bands
+  assert.deepEqual(order(list, "taxi"), ["farther-4.9", "near-4.2"]); // both in the first ~2.33 km band
+});
+
+test("widened: the bands come from the widened limit", () => {
+  // On foot nothing within 1.5 km → ×1.5 = 2.25 km, so 0.75 km bands: 1.6 and 2.2 km are both in the 3rd band
+  const list = [datePlace("1.6-4.2", 1.6, 4.2, 400), datePlace("2.2-4.9", 2.2, 4.9, 400)];
+  assert.deepEqual(order(list, "foot"), ["2.2-4.9", "1.6-4.2"]);
 });
 
 test("50 reviews or fewer: never wins by rating, never removed", () => {
   const list = [datePlace("few-5.0", 1, 5.0, MIN_REVIEWS_FOR_RATING), datePlace("many-4.2", 1, 4.2, 51)];
-  assert.deepEqual(order(list, SQUARE), ["many-4.2", "few-5.0"]);
+  assert.deepEqual(order(list, "foot"), ["many-4.2", "few-5.0"]);
   assert.deepEqual(order(list), ["many-4.2", "few-5.0"]);
 });
 
@@ -278,7 +302,9 @@ test("a better fit still beats every tie-breaker: the rating is no longer part o
 test("the same input always gives the same order, whatever order the places come in", () => {
   const list = [datePlace("c", 1, 4.5, 100), datePlace("a", 1, 4.5, 100), datePlace("few-x", 1, 4.9, 10), datePlace("few-b", 1, 4.1, 3), datePlace("b", 1, 4.5, 100)];
   const expected = ["a", "b", "c", "few-b", "few-x"];
-  assert.deepEqual(order(list, SQUARE), expected);
-  assert.deepEqual(order([...list].reverse(), SQUARE), expected);
-  assert.equal(compareTies(list[0], list[0], SQUARE), 0);
+  for (const transport of ["foot", "taxi", undefined] as const) {
+    assert.deepEqual(order(list, transport), expected);
+    assert.deepEqual(order([...list].reverse(), transport), expected);
+  }
+  assert.equal(compareTies(list[0], list[0], { from: SQUARE, bandKm: 0.5 }), 0);
 });

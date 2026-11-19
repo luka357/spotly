@@ -78,7 +78,6 @@ export type Conditions = {
   weather?: WeatherNow; // if missing, weather rules are skipped
   dark?: boolean; // the sun is down right now (from the real sunset; if missing, evening hours count as dark)
   events?: PlaceEvent[]; // tests pass their own; otherwise data/events.json
-  from?: Point; // where the user is: only for the tie-breakers (closer first). Missing → rating only.
 };
 
 export type RankedPlace = {
@@ -99,27 +98,35 @@ export function rankPlaces(places: Place[], prefs: Preferences, conditions: Cond
     results.push({ ...scorePlace(place, prefs, conditions), openStatus });
   }
 
-  // Best fit first; places that fit equally well are ordered by the tie-breakers below
-  return results.sort((a, b) => b.score - a.score || compareTies(a.place, b.place, conditions.from));
+  // Best fit first; places that fit equally well are ordered by the tie-breakers below. Closer-first needs the
+  // user's location and distance limit: withinReach() (lib/reach.ts) re-sorts with them.
+  return results.sort((a, b) => b.score - a.score || compareTies(a.place, b.place));
 }
 
 // ---------- Tie-breakers (layer 4, PLAN-week.md step 5): only between places that fit equally well ----------
 
 // A rating only counts with more reviews than this: 4.9 from a handful of people says little
 export const MIN_REVIEWS_FOR_RATING = 50;
-// Distances are compared in bands of this size: 1.23 and 1.24 km are "equally close", so the rating can decide
-export const DISTANCE_BAND_KM = 0.5;
+// Distances are compared in bands: the distance limit used for this request ÷ 3 (foot 1.5 km → 0.5 km bands,
+// taxi 7 km → ~2.33 km). Places in the same band count as "equally close", so the rating can decide.
+// A taxi user doesn't care about 400 m more; someone on foot does.
+export const BANDS_PER_LIMIT = 3;
+
+/** The band size for a distance limit (the one really used, widened or not). */
+export function distanceBandKm(limitKm: number): number {
+  return limitKm / BANDS_PER_LIMIT;
+}
 
 /**
  * Order of two places that fit equally well (negative = a first):
- *   1. closer first, in bands of DISTANCE_BAND_KM (only with a location)
+ *   1. closer first, in bands of `distance.bandKm` (only with a location: see withinReach in lib/reach.ts)
  *   2. places with more than MIN_REVIEWS_FOR_RATING reviews, highest rating first
  *   3. then places with fewer reviews: never ranked by rating, never removed
  *   4. the id, so the same input always gives the same order
  */
-export function compareTies(a: Place, b: Place, from?: Point): number {
-  if (from) {
-    const band = (place: Place) => Math.floor(distanceKm(from, place) / DISTANCE_BAND_KM);
+export function compareTies(a: Place, b: Place, distance?: { from: Point; bandKm: number }): number {
+  if (distance) {
+    const band = (place: Place) => Math.floor(distanceKm(distance.from, place) / distance.bandKm);
     const byDistance = band(a) - band(b);
     if (byDistance !== 0) return byDistance;
   }
