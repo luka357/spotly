@@ -381,3 +381,54 @@ test("one nudge per conversation: after Spotly already asked something, no secon
   );
   assert.equal(second.pick?.nudge, "");
 });
+
+// ---------- "Not too far" (lib/reach.ts) ----------
+// Freedom Square, 0.009° of latitude ≈ 1 km north. On foot: 1.5 km.
+const FREEDOM_SQUARE = { lat: 41.6934, lng: 44.8015 };
+const north = (km: number) => ({ lat: FREEDOM_SQUARE.lat + km * 0.009, lng: FREEDOM_SQUARE.lng });
+const onFoot = { from: FREEDOM_SQUARE, transport: "foot" as const };
+const CLOSED = { mon: "Closed", tue: "Closed", wed: "Closed", thu: "Closed", fri: "Closed", sat: "Closed", sun: "Closed" };
+
+test("with a location, a date place beyond the walking limit is left out", async () => {
+  const around = [
+    makePlace("near-date", { occasions: ["date"], ...north(0.6) }),
+    makePlace("far-date", { occasions: ["date"], ...north(5) }),
+  ];
+  const { ask, calls } = fakeAi({ mainPick: { placeId: "far-date", why: "..." }, alternatives: [] });
+  const result = await runTurn({ messages: hello, excludeIds: [], places: around, now, weather: null, ask, reach: onFoot });
+  assert.deepEqual(calls[0].candidates.map((c) => c.place.id), ["near-date"]); // the AI never even sees the far one
+  assert.equal(result.pick?.main.place.id, "near-date");
+  assert.equal(result.pick?.farther, ""); // within the limit: no line
+});
+
+test("nothing within the limit: widened, and our own line says how far (English and Georgian)", async () => {
+  const around = [makePlace("date-2km", { occasions: ["date"], ...north(2) })];
+  const ask = fakeAi({ mainPick: { placeId: "date-2km", why: "..." }, alternatives: [] }).ask;
+  const en = await runTurn({ messages: hello, excludeIds: [], places: around, now, weather: null, ask, reach: onFoot });
+  assert.equal(en.pick?.main.place.id, "date-2km");
+  assert.equal(en.pick?.farther, "Nothing that close; this one is a bit farther (about 2 km in a straight line).");
+  const ka = await runTurn({ messages: [{ role: "user", text: "პაემნისთვის სადმე" }], excludeIds: [], places: around, now, weather: null, ask, reach: onFoot });
+  assert.match(ka.pick?.farther ?? "", /დაახლოებით 2 კმ/);
+});
+
+test("no location: no distance filter, no line (same as before)", async () => {
+  const around = [makePlace("date-far", { occasions: ["date"], ...north(30) })];
+  const ask = fakeAi({ mainPick: { placeId: "date-far", why: "..." }, alternatives: [] }).ask;
+  const result = await runTurn({ messages: hello, excludeIds: [], places: around, now, weather: null, ask });
+  assert.equal(result.pick?.main.place.id, "date-far");
+  assert.equal(result.pick?.farther, "");
+});
+
+test("when widened, the other must-haves still apply: never a closed, pricey or already shown place because it's closer", async () => {
+  const around = [
+    makePlace("near-closed", { occasions: ["date"], hours: CLOSED, ...north(0.3) }),
+    makePlace("near-pricey", { occasions: ["date"], priceLevel: "80–100 ₾", ...north(0.5) }),
+    makePlace("near-shown", { occasions: ["date"], ...north(0.7) }),
+    makePlace("far-cheap", { occasions: ["date"], priceLevel: "5–10 ₾", ...north(2.6) }),
+  ];
+  // Money is tight; the AI even picks the near pricey one
+  const ask = fakeAi({ preferences: { occasion: "date", lowBudget: true }, mainPick: { placeId: "near-pricey", why: "..." }, alternatives: [] }).ask;
+  const result = await runTurn({ messages: hello, excludeIds: ["near-shown"], places: around, now, weather: null, ask, reach: onFoot });
+  assert.equal(result.pick?.main.place.id, "far-cheap");
+  assert.match(result.pick?.farther ?? "", /about 2\.6 km/);
+});

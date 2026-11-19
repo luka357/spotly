@@ -2,8 +2,9 @@ import type { AiAnswer, AiInput, AiResult, AudioClip } from "./ai.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
 import { walkMinutes } from "./areas.ts";
 import { describeEvent, eventToday, type PlaceEvent } from "./events.ts";
-import { afterLine, isEnglish, pickLine, replyNamesOtherPlace, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
+import { afterLine, fartherLine, isEnglish, pickLine, replyNamesOtherPlace, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
 import type { Place } from "./places.ts";
+import { widenedKm, withinReach, type Reach } from "./reach.ts";
 import {
   bestForOccasion,
   fitsActivity,
@@ -53,6 +54,7 @@ export type Pick = {
   noMoreLeft: boolean; // true: these are the last places that fit right now ("Show another" turns off)
   forTwo: boolean; // a date: the card shows the price for two
   nudge: string; // a short line that gets the user to say more ("" if nothing's missing)
+  farther: string; // nothing was within the distance limit: our own line with the distance ("" otherwise)
 };
 
 const MAX_WALK_AFTER_MINUTES = 20; // farther than this isn't "nearby": then we show nothing
@@ -77,6 +79,8 @@ export type TurnInput = {
   // The language picked for the microphone: for a recording, our own texts (errors...) can't read it from text
   voiceLanguage?: "ka" | "en";
   events?: PlaceEvent[]; // tests pass their own; otherwise data/events.json
+  // Where the user is and how they'll go (step 6 adds it). Missing → no distance filter, same as before.
+  reach?: Reach | null;
 };
 
 export async function runTurn(input: TurnInput): Promise<ChatReply> {
@@ -100,7 +104,9 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   const notYet = isVoice ? null : notARequestYet(languageText);
   if (notYet) return { reply: say(notYet === "greeting" ? "greeting" : "listening"), listening: true };
 
-  const possible = rankPlaces(input.places, { excludeIds: input.excludeIds }, conditions).slice(0, MAX_CANDIDATES);
+  // Every place that passes the must-haves we know before the AI (open, weather, not shown); then "not too far"
+  const allPossible = rankPlaces(input.places, { excludeIds: input.excludeIds }, conditions);
+  const possible = withinReach(allPossible, input.reach).slice(0, MAX_CANDIDATES);
   if (possible.length === 0) {
     return { reply: say("nothingOpen") };
   }
@@ -164,7 +170,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   }
 
   // 3. A pick, checked by our rules
-  const pick = checkPick(answer, possible, input.excludeIds, conditions, userText, { lastPick, shownIds: input.shownIds });
+  const pick = checkPick(answer, possible, input.excludeIds, conditions, userText, { lastPick, shownIds: input.shownIds, reach: input.reach, allPossible });
   if (!pick) return withHeard({ reply: say("nothingLeft", userText) });
   // One nudge (or question) per conversation is enough: asking again sounds like a form, not a friend
   const alreadyAsked = input.messages.some((m) => m.role === "assistant" && (m.question || m.text.includes("?")));
@@ -176,6 +182,9 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   // What's on today at the places on screen: the card shows it, with the link to where it came from
   pick.main.event = eventOf(pick.main.place);
   for (const alternative of pick.alternatives) alternative.event = eventOf(alternative.place);
+  // Nothing was within the distance limit, so we went a bit farther: say so, with the distance (our own line)
+  const km = widenedKm(pick.main.place, input.reach);
+  pick.farther = km === null ? "" : fartherLine(km, userText);
   return withHeard({ reply: freshLine(reply, input.messages, userText), pick });
 }
 
@@ -218,20 +227,24 @@ export function checkPick(
   excludeIds: string[],
   conditions: Conditions,
   languageText = "",
-  { lastPick, shownIds = [] }: { lastPick?: Place; shownIds?: string[] } = {},
+  { lastPick, shownIds = [], reach, allPossible }: { lastPick?: Place; shownIds?: string[]; reach?: Reach | null; allPossible?: RankedPlace[] } = {},
 ): Pick | null {
-  const places = possible.map((r) => r.place);
+  // With a location: every place that passed the early must-haves, so "not too far" can widen after the AI's
+  // wishes (budget...) are known. Without one: the AI's candidates, as before.
+  const places = (reach && allPossible ? allPossible : possible).map((r) => r.place);
+  // Our must-haves with these wishes, then "not too far" (widens only if nothing nearer passes them all)
+  const rank = (prefs: Preferences) => withinReach(rankPlaces(places, prefs, conditions), reach);
   // "Something different": nothing they've already seen
   const skip = answer.refine === "different" ? [...new Set([...excludeIds, ...shownIds])] : excludeIds;
   // Places that fit the preferences the AI understood.
-  let fitting = rankPlaces(places, { ...answer.preferences, excludeIds: skip }, conditions);
+  let fitting = rank({ ...answer.preferences, excludeIds: skip });
   // Nothing open in that part of the city: the same wishes anywhere else (the AI says so in its text)
   if (fitting.length === 0 && answer.preferences.area && excludeIds.length === 0) {
-    fitting = rankPlaces(places, { ...answer.preferences, area: undefined, excludeIds: skip }, conditions);
+    fitting = rank({ ...answer.preferences, area: undefined, excludeIds: skip });
   }
   // What they want to do can't be done now (a walk in the rain): the rest of their wishes, without it
   if (fitting.length === 0 && answer.preferences.activity) {
-    fitting = rankPlaces(places, { ...answer.preferences, activity: undefined, excludeIds: skip }, conditions);
+    fitting = rank({ ...answer.preferences, activity: undefined, excludeIds: skip });
   }
   // Only the places that fit the occasion best (a calm cafe before a park on a date)
   fitting = bestForOccasion(fitting, answer.preferences.occasion);
@@ -299,7 +312,7 @@ export function checkPick(
 
   const after = answer.after ? findAfterPlace(main.place, answer.after, possible, answer.preferences.occasion, languageText) : null;
 
-  return { main, alternatives, after, noMoreLeft, forTwo: answer.preferences.occasion === "date", nudge: keepNudge(answer, excludeIds) };
+  return { main, alternatives, after, noMoreLeft, forTwo: answer.preferences.occasion === "date", nudge: keepNudge(answer, excludeIds), farther: "" };
 }
 
 /**
