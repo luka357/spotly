@@ -124,6 +124,16 @@ export function afterLine(name: string, minutes: number, userText: string): stri
     : `For afterwards, ${name} is about a ${minutes}-minute walk from there.`;
 }
 
+/**
+ * The line when nothing was within the user's distance limit and we widened it (lib/reach.ts). Written by us,
+ * not the AI. Both languages here, so they're easy to read and fix. km = straight line, rounded to 0.1.
+ */
+export function fartherLine(km: number, userText: string): string {
+  return isMainlyGeorgian(userText)
+    ? `ასე ახლოს ვერაფერი ვიპოვე, ეს ცოტა შორსაა (დაახლოებით ${km} კმ პირდაპირი ხაზით).`
+    : `Nothing that close; this one is a bit farther (about ${km} km in a straight line).`;
+}
+
 /** Spotly's line when the user goes back to the place shown before ("Back to ..." under the card). */
 export function backLine(name: string, language: "ka" | "en"): string {
   return language === "ka" ? `კარგი, ისევ ${name}.` : `Sure, back to ${name}.`;

@@ -2,6 +2,23 @@
 
 Newest entry at the top.
 
+## 2026-11-19 — Week plan, step 4: "not too far" in layer 1
+- `lib/reach.ts`: `withinReach(ranked, reach)` keeps the places within the transport limit (lib/transport.ts),
+  in the same order. Nothing left → ×1.5, then ×2, then the closest one. It only gets places that already passed
+  every other must-have (open, weather, budget, not shown), so it never skips one of them to find a closer place.
+- `lib/chat.ts`: used twice: on the AI's candidates (it never sees places beyond the limit), and in `checkPick`
+  once the AI's wishes are known (budget...), so "only pricey places nearby" widens to a cheap one farther away.
+  `TurnInput.reach` is optional: **no location = no filter, exactly as before** (the request to Gemini is the
+  same, character for character, for all 15 test requests).
+- Widened → `pick.farther`, our own line, never the AI's: "Nothing that close; this one is a bit farther (about
+  2.1 km in a straight line)." / Georgian. Both in `fartherLine()` in `lib/language.ts`. Shown and read aloud
+  after the reply. The AI prompt is unchanged: the AI doesn't know about the widening.
+- Tests: 135 pass (9 new: beyond the limit removed; ×1.5 / ×2 / closest; no location = no filter; Skip = taxi;
+  the line in both languages; closed, pricey and already shown places stay out when widened).
+
+**Next step**
+- Step 5: tie-breakers (closer first, then rating with enough reviews). Step 6 brings the location (GPS / areas).
+
 ## 2026-11-19 — Week plan, step 3: transport table
 - `lib/transport.ts`: `MAX_KM` = foot 1.5, bus 4, taxi 7, car 10 km (straight line, first guesses: change them only
   there). `maxKmFor(transport)`: Skip / no answer = taxi. `readTransport(raw)` lets only these 4 in from the browser.

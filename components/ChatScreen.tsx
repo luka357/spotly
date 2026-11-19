@@ -144,7 +144,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
       ...shown,
       {
         role: "assistant",
-        text: [data.reply, data.pick?.after?.line, data.pick?.nudge].filter(Boolean).join(" "),
+        text: [data.reply, data.pick?.farther, data.pick?.after?.line, data.pick?.nudge].filter(Boolean).join(" "),
         question: data.question?.text,
         options: data.question?.options,
       },
@@ -152,7 +152,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
     // The user spoke → Spotly answers aloud: the reply line, then the question or why this place.
     // (Typed messages get a typed answer only: that saves the small free voice limit for Georgian.)
     if (talkingRef.current) {
-      const spoken = [data.reply, data.question?.text ?? data.pick?.main.why, data.pick?.after?.line, data.pick?.nudge];
+      const spoken = [data.reply, data.pick?.farther, data.question?.text ?? data.pick?.main.why, data.pick?.after?.line, data.pick?.nudge];
       speaker.say(spoken.filter(Boolean).join(" ")).then(() => {
         // Spotly asked something or invited more, and finished saying it: now it listens
         if ((data.question || data.pick?.nudge || data.listening) && turn === listenTurnRef.current && !latest.current.muted) {
