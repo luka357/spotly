@@ -2,6 +2,17 @@
 
 Newest entry at the top.
 
+## 2026-11-19 — Week plan, step 2: distance helper
+- `lib/distance.ts`: `distanceKm(a, b)`, the straight-line distance between two points in km (haversine,
+  the Earth as a ball). Not used anywhere yet: ranking is unchanged.
+- Tests (`lib/distance.test.ts`), against the exact Vincenty distance (WGS84, what map tools use), 2% allowed:
+  Fabrika → Dedaena Bar 0.941 km (real 0.940, +0.12%), Rike Park → Vake Park 5.365 km (real 5.377, −0.23%),
+  Tbilisi Sea → Turtle Lake 9.102 km (real 9.101, +0.01%). Same point = 0; swapped points = the same result.
+- Tests: 123 pass. Type check and lint pass.
+
+**Next step**
+- Step 3: transport table (foot 1.5 km, bus 4 km, taxi 7 km, car 10 km). Then step 4: distance filter in layer 1.
+
 ## 2026-11-18 — "What people say" on the right (wide screens)
 - Wide screens: "What people say" moved to the right column, under Directions / "Show other places", so the two
   columns end at about the same height. Phones: unchanged (inside the card, above Directions).
