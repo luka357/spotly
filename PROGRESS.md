@@ -2,6 +2,27 @@
 
 Newest entry at the top.
 
+## 2026-11-19 — Week plan, step 5: tie-breakers
+- **The rating left the score completely**: the score now only measures fit (occasion, vibe, view, food, weather,
+  evening, event, budget). Layer 1 (the filters) and the distance filter are unchanged.
+- Places that fit equally well are ordered by `compareTies()` in `lib/rules.ts`: closer first, in bands of
+  `DISTANCE_BAND_KM` = 0.5 km (only with a location); in the same band, places with more than
+  `MIN_REVIEWS_FOR_RATING` = 50 reviews, highest rating first; then places with 50 or fewer, by id (never ranked
+  by rating, never removed); last the id, so the same input always gives the same order.
+- Both uses of `rankPlaces()` (the shortlist before the AI and the final check) follow it: `Conditions.from` comes
+  from `reach` in `lib/chat.ts`.
+- **The order before the AI changed on purpose.** Before the AI, Spotly doesn't know the wishes yet, so the
+  shortlist is the same for every request: **all 15 test requests** get a new shortlist order (no location yet).
+  It has the same 51 places (Friday 20:30); only 6 of 51 keep their position. Before, the rating counted for
+  every place, so a 4.9 could pass a better-fitting 4.5; now fit decides first.
+- With hand-made wishes (no AI): "Quiet spot to work" unchanged with and without a location; "First date, nice
+  view" and "Something fun with friends" change below the top 2 when Freedom Square is the location (closer
+  places move up, e.g. Cloud 9 and Dedaena Bar before Terrace Bar).
+- Tests: 141 pass (6 new). Type check, lint and build pass.
+
+**Next step**
+- Step 6: location input (GPS first, area buttons as a fallback; never stored).
+
 ## 2026-11-19 — Week plan, step 4: "not too far" in layer 1
 - `lib/reach.ts`: `withinReach(ranked, reach)` keeps the places within the transport limit (lib/transport.ts),
   in the same order. Nothing left → ×1.5, then ×2, then the closest one. It only gets places that already passed

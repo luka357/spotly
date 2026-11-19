@@ -1,4 +1,5 @@
 import { areaOf, type Area } from "./areas.ts";
+import { distanceKm, type Point } from "./distance.ts";
 import { getBudget } from "./budget.ts";
 import { eventToday, type PlaceEvent } from "./events.ts";
 import { getOpenStatus, minutesUntilClose, tbilisiTime, type OpenStatus } from "./hours.ts";
@@ -77,6 +78,7 @@ export type Conditions = {
   weather?: WeatherNow; // if missing, weather rules are skipped
   dark?: boolean; // the sun is down right now (from the real sunset; if missing, evening hours count as dark)
   events?: PlaceEvent[]; // tests pass their own; otherwise data/events.json
+  from?: Point; // where the user is: only for the tie-breakers (closer first). Missing → rating only.
 };
 
 export type RankedPlace = {
@@ -97,7 +99,34 @@ export function rankPlaces(places: Place[], prefs: Preferences, conditions: Cond
     results.push({ ...scorePlace(place, prefs, conditions), openStatus });
   }
 
-  return results.sort((a, b) => b.score - a.score);
+  // Best fit first; places that fit equally well are ordered by the tie-breakers below
+  return results.sort((a, b) => b.score - a.score || compareTies(a.place, b.place, conditions.from));
+}
+
+// ---------- Tie-breakers (layer 4, PLAN-week.md step 5): only between places that fit equally well ----------
+
+// A rating only counts with more reviews than this: 4.9 from a handful of people says little
+export const MIN_REVIEWS_FOR_RATING = 50;
+// Distances are compared in bands of this size: 1.23 and 1.24 km are "equally close", so the rating can decide
+export const DISTANCE_BAND_KM = 0.5;
+
+/**
+ * Order of two places that fit equally well (negative = a first):
+ *   1. closer first, in bands of DISTANCE_BAND_KM (only with a location)
+ *   2. places with more than MIN_REVIEWS_FOR_RATING reviews, highest rating first
+ *   3. then places with fewer reviews: never ranked by rating, never removed
+ *   4. the id, so the same input always gives the same order
+ */
+export function compareTies(a: Place, b: Place, from?: Point): number {
+  if (from) {
+    const band = (place: Place) => Math.floor(distanceKm(from, place) / DISTANCE_BAND_KM);
+    const byDistance = band(a) - band(b);
+    if (byDistance !== 0) return byDistance;
+  }
+  const rated = (place: Place) => place.reviewCount > MIN_REVIEWS_FOR_RATING;
+  if (rated(a) !== rated(b)) return rated(a) ? -1 : 1;
+  if (rated(a) && a.rating !== b.rating) return b.rating - a.rating;
+  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
 
 // ---------- Filter: is this place possible at all? ----------
@@ -177,8 +206,7 @@ function scorePlace(place: Place, prefs: Preferences, conditions: Conditions) {
   const warnings: string[] = [];
   const weather = conditions.weather;
 
-  // Small tie-breaker from the Google rating: 4.0 → 0, 4.5 → 1, 5.0 → 2
-  score += (place.rating - 4) * 2;
+  // The score only measures how well the place fits. The rating is a tie-breaker (compareTies), not part of it.
 
   // How well it fits the occasion, 0–3 (lib/occasions.ts)
   if (prefs.occasion) score += occasionScore(place, prefs.occasion) * POINTS.occasionPerStep;

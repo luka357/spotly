@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { areaOf } from "./areas.ts";
 import { ALLOWED_OCCASIONS, finalOccasions, KINDS, OCCASION_OVERRIDES, OCCASIONS, occasionScore, SCORE_OVERRIDES } from "./occasions.ts";
 import { places } from "./places.ts";
-import { bestForOccasion, isEvening, rankPlaces, type WeatherNow } from "./rules.ts";
+import { bestForOccasion, compareTies, isEvening, MIN_REVIEWS_FOR_RATING, rankPlaces, type WeatherNow } from "./rules.ts";
 import type { Place } from "./places.ts";
 import { makePlace } from "./test-places.ts";
 import realPlacesJson from "../data/places.json" with { type: "json" };
@@ -240,4 +240,45 @@ test("what they want to do beats the occasion: a walk on a date → parks; board
   assert.deepEqual(play.map((r) => r.place.id), ["games"]);
   // Without an activity, the occasion rule still keeps games away from a date
   assert.ok(!rankPlaces([cafe, park, games], { occasion: "date" }, { now: afternoon }).some((r) => r.place.id === "games"));
+});
+
+// ---------- Tie-breakers (step 5): only between places that fit equally well ----------
+// Freedom Square; 0.009° of latitude ≈ 1 km north. All these places fit a date equally well.
+const SQUARE = { lat: 41.6934, lng: 44.8015 };
+const tieNow = { now: new Date("2026-11-06T15:00+04:00") };
+const datePlace = (id: string, km: number, rating: number, reviewCount: number) =>
+  makePlace(id, { occasions: ["date"], lat: SQUARE.lat + km * 0.009, lng: SQUARE.lng, rating, reviewCount });
+const order = (list: Place[], from?: { lat: number; lng: number }) =>
+  rankPlaces(list, { occasion: "date" }, { ...tieNow, from }).map((r) => r.place.id);
+
+test("equal fit: the closer place wins, even with a lower rating", () => {
+  assert.deepEqual(order([datePlace("far-4.9", 3, 4.9, 900), datePlace("near-4.1", 0.3, 4.1, 900)], SQUARE), ["near-4.1", "far-4.9"]);
+});
+
+test("equal fit, same 0.5 km band: the higher rating wins (more than 50 reviews)", () => {
+  assert.deepEqual(order([datePlace("b-4.3", 1.1, 4.3, 400), datePlace("a-4.8", 1.3, 4.8, 400)], SQUARE), ["a-4.8", "b-4.3"]);
+});
+
+test("50 reviews or fewer: never wins by rating, never removed", () => {
+  const list = [datePlace("few-5.0", 1, 5.0, MIN_REVIEWS_FOR_RATING), datePlace("many-4.2", 1, 4.2, 51)];
+  assert.deepEqual(order(list, SQUARE), ["many-4.2", "few-5.0"]);
+  assert.deepEqual(order(list), ["many-4.2", "few-5.0"]);
+});
+
+test("no location: rating only (distance is skipped)", () => {
+  assert.deepEqual(order([datePlace("near-4.1", 0.3, 4.1, 900), datePlace("far-4.9", 9, 4.9, 900)]), ["far-4.9", "near-4.1"]);
+});
+
+test("a better fit still beats every tie-breaker: the rating is no longer part of the score", () => {
+  const view = makePlace("view-4.0", { occasions: ["date"], view: true, rating: 4.0, reviewCount: 900, ...SQUARE });
+  const plain = makePlace("plain-5.0", { occasions: ["date"], rating: 5.0, reviewCount: 900, ...SQUARE });
+  assert.deepEqual(rankPlaces([plain, view], { occasion: "date", wantsView: true }, tieNow).map((r) => r.place.id), ["view-4.0", "plain-5.0"]);
+});
+
+test("the same input always gives the same order, whatever order the places come in", () => {
+  const list = [datePlace("c", 1, 4.5, 100), datePlace("a", 1, 4.5, 100), datePlace("few-x", 1, 4.9, 10), datePlace("few-b", 1, 4.1, 3), datePlace("b", 1, 4.5, 100)];
+  const expected = ["a", "b", "c", "few-b", "few-x"];
+  assert.deepEqual(order(list, SQUARE), expected);
+  assert.deepEqual(order([...list].reverse(), SQUARE), expected);
+  assert.equal(compareTies(list[0], list[0], SQUARE), 0);
 });
