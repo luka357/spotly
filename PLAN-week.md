@@ -34,7 +34,7 @@ Rules for the work:
 - [ ] 6. Location input: GPS first, area buttons as a fallback. Do not store the location.
 - [ ] 7. Transport buttons with Skip (UI).
 - [ ] 8. Variety: the browser (localStorage) remembers the last 5 main places and sends them with each message. The code skips them, unless nothing else fits. Nothing is stored on the server. It must work with ?notrack=1.
-- [ ] 9. Retest: run the same 15 requests. Compare with the "before" result. Write the differences in PROGRESS.md.
+- [ ] 9. Retest: the AI answers differently each time (found on 19 Nov: 7 of 15 picks changed with no change in the request). So run the 15 requests 3 times with the old code and 3 times with the new code. Count only differences that show up in all runs, or count how often each place appears. If a request fails because the model is busy, run it again. Write the results in PROGRESS.md.
 
 ## Stretch (only if time is left)
 - [ ] 10. Add about 40 new places to data/places.json, in batches of 10. For each place: all the same fields as the current places (kind, occasions, vibe, setting, view, dirtPath, goodInEvening, lat, lng, mapsUrl, hours, price, amenities), and the new yes/no tags. After each batch: check the file is valid, check every pin on the map, and run the retest again.
@@ -45,3 +45,6 @@ Rules for the work:
 - In Georgian chat, when the code uses its own top place, the card has no "why" text. Fix this.
 - Pins: all 60 checked against OpenStreetMap on 15 Nov and look right. Optional: a second check on Google Maps.
 - Accept the AI's pick only if it is in the code's top 5? Measure first.
+- Step 1b (new branch): when the user asks for sockets, Wi-Fi, laptop-friendly or food, the AI uses these facts. Prefer "yes" places. Never remove "unknown" places. Never say "has sockets" for an unknown place; say "I am not sure". Our own default ranking still ignores them. After this step, results of some of the 15 requests may change; that is allowed.
+- Mobile app (idea from Guja: React Native with Expo). Decide after this week. First ask Guja why: web app, PWA (web app on the home screen) and a real app are different choices. Expo can send code and screen updates over the air without store review; new phone features or an Expo update need a new store build. Check store costs and rules before deciding (Apple about $99 per year, Google Play one-time about $25, stores take 15 to 30% of payments). Keep the logic in plain TypeScript files in lib/ so it can be reused.
+- Photo idea: a vision AI checks place photos for sockets. It can only prove "yes", never "no". Check Google's photo terms first. Test it on the 3 known "yes" places before trusting it. Another idea: ask visitors "Does this place have sockets?".
