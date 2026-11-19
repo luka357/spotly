@@ -30,7 +30,7 @@ Rules for the work:
 - [x] 2. Distance helper: a small function that gives the distance between two points (haversine). Test it with 3 known pairs.
 - [x] 3. Transport table: map each button (foot, bus, taxi, car) to a maximum distance. One place in the code, easy to change.
 - [x] 4. Layer 1: remove places beyond the limit. If none are left, widen a little and tell the user.
-- [ ] 5. Layer 4: sort ties by distance, then by rating (only with enough reviews).
+- [x] 5. Layer 4: sort ties by distance, then by rating (only with enough reviews).
 - [ ] 6. Location input: GPS first, area buttons as a fallback. Do not store the location.
 - [ ] 7. Transport buttons with Skip (UI).
 - [ ] 8. Variety: the browser (localStorage) remembers the last 5 main places and sends them with each message. The code skips them, unless nothing else fits. Nothing is stored on the server. It must work with ?notrack=1.
