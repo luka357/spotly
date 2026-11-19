@@ -2,6 +2,11 @@
 
 Newest entry at the top.
 
+## 2026-11-19 — Week plan, step 3: transport table
+- `lib/transport.ts`: `MAX_KM` = foot 1.5, bus 4, taxi 7, car 10 km (straight line, first guesses: change them only
+  there). `maxKmFor(transport)`: Skip / no answer = taxi. `readTransport(raw)` lets only these 4 in from the browser.
+- Not used anywhere yet. Tests: 126 pass (3 new). Type check and lint pass.
+
 ## 2026-11-19 — Week plan, step 2: distance helper
 - `lib/distance.ts`: `distanceKm(a, b)`, the straight-line distance between two points in km (haversine,
   the Earth as a ball). Not used anywhere yet: ranking is unchanged.
