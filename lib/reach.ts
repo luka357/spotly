@@ -5,7 +5,7 @@
 // No location (until step 6, or the user said no) → no distance filter: Spotly works exactly like before.
 
 import { distanceKm, type Point } from "./distance.ts";
-import type { RankedPlace } from "./rules.ts";
+import { compareTies, distanceBandKm, type RankedPlace } from "./rules.ts";
 import { maxKmFor, type Transport } from "./transport.ts";
 
 export type Reach = {
@@ -16,14 +16,18 @@ export type Reach = {
 // Nothing within the limit → try a bit farther: ×1.5, then ×2. Still nothing → the closest place.
 export const WIDEN_STEPS = [1, 1.5, 2];
 
-/** Places within reach, in the same order. Widens when nothing is left (see WIDEN_STEPS). */
+/**
+ * Places within reach. Widens when nothing is left (see WIDEN_STEPS). Places that fit equally well are then put
+ * closer-first, in distance bands from the limit really used (widened or not; Skip = taxi): lib/rules.ts compareTies.
+ */
 export function withinReach(ranked: RankedPlace[], reach: Reach | null | undefined): RankedPlace[] {
   if (!reach || ranked.length === 0) return ranked;
   const limit = maxKmFor(reach.transport);
   const far = (r: RankedPlace) => distanceKm(reach.from, r.place);
   for (const step of WIDEN_STEPS) {
     const inside = ranked.filter((r) => far(r) <= limit * step);
-    if (inside.length > 0) return inside;
+    const distance = { from: reach.from, bandKm: distanceBandKm(limit * step) };
+    if (inside.length > 0) return inside.sort((a, b) => b.score - a.score || compareTies(a.place, b.place, distance));
   }
   const closest = ranked.reduce((best, r) => (far(r) < far(best) ? r : best));
   return [closest];

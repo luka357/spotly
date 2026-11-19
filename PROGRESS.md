@@ -2,6 +2,17 @@
 
 Newest entry at the top.
 
+## 2026-11-19 — Distance bands follow the transport limit
+- The tie-breaker's distance band is no longer a fixed 0.5 km: band = the limit really used ÷ `BANDS_PER_LIMIT` (3),
+  so foot 0.5 km, bus ~1.33, taxi ~2.33, car ~3.33 km. Widened → the widened limit; Skip → taxi.
+- Closer-first moved into `withinReach()` (`lib/reach.ts`), the only place that knows which limit was used;
+  `compareTies()` gets the band from there. `rankPlaces()` alone orders ties by rating only. The rest of the order
+  is unchanged (band, then rating with more than 50 reviews, then 50 or fewer by id, then id).
+- Date wish from Freedom Square: foot unchanged; taxi now puts Oxygen Bar and Rolling Stone (★4.7, 1.2–1.3 km)
+  before Tiffany (★4.7, 0.9 km) and 144 Stairs (★4.6, 0.7 km): a taxi user doesn't care about 400 m.
+- Tests: 144 pass (foot 0.5 km bands; a better rated place 0.4 km farther wins by taxi, not on foot; widened bands;
+  same order every time). Type check, lint and build pass.
+
 ## 2026-11-19 — Week plan, step 5: tie-breakers
 - **The rating left the score completely**: the score now only measures fit (occasion, vibe, view, food, weather,
   evening, event, budget). Layer 1 (the filters) and the distance filter are unchanged.
