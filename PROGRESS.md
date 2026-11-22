@@ -2,6 +2,21 @@
 
 Newest entry at the top.
 
+## 2026-11-22 — Week plan, step 8: variety
+- The browser remembers the last `RECENT_MAX` = 5 main places it was shown (`lib/recent-picks.ts`, localStorage
+  `spotly-recent`, place ids only) and sends them with each message as `recentIds`. Independent of `?notrack=1`.
+- `lib/chat.ts`: those places are left out of the AI's candidates (if anything else is left) and out of the final
+  pick and alternatives, **unless nothing else fits** (then they're used again). Not skipped: the place on screen
+  now (`lastPickId`: they may be asking about it) and a place the user names in their message ("back to ...").
+  "Show another" still counts them as left (`noMoreLeft` is counted before the variety step).
+- Privacy: not stored on the server, not in `describeTurn()`, so never in the usage notes or Supabase.
+  Blocked storage (private mode): an empty list, Spotly works as before.
+- Tested by hand (localhost, `?notrack=1`): "First date, nice view" twice → See360, then Tiffany; the second
+  request carried `["see360-restaurant"]`.
+- Tests: 155 pass (8 new: skipped and hidden from the AI; used again when nothing else fits; on-screen and named
+  places stay; no list = same pick; only the last 5, newest last; works without localStorage). Type check, lint,
+  build pass.
+
 ## 2026-11-22 — Week plan, step 6: location input
 - A "Use my location" pill: on Home it's the first suggestion chip, in the chat it sits above the input. Nothing is
   asked when the page opens. GPS first (`GPS_TIMEOUT_MS` = 8000); denied, slow/failing, or more than

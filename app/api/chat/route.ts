@@ -4,6 +4,7 @@ import { readAudio } from "@/lib/audio";
 import { runTurn, type ChatReply, type TurnMessage } from "@/lib/chat";
 import { spotlyText } from "@/lib/language";
 import { readFrom } from "@/lib/location";
+import { readRecentIds } from "@/lib/recent-picks";
 import { places } from "@/lib/places";
 import { isRateLimited } from "@/lib/rate-limit";
 import { isRobot, logUsage, readVisit, withBrowser } from "@/lib/usage-log";
@@ -30,6 +31,7 @@ type ChatBody = {
   voice?: unknown; // the user spoke (live captions)
   visit?: unknown; // random visit ID for the usage notes
   browser?: unknown; // random browser ID, the same on every visit (lib/track.ts)
+  recentIds?: unknown; // the last main places this browser was shown (variety): never logged
   from?: unknown; // where the user is { lat, lng }, for this answer only: never logged (lib/location.ts)
 } | null;
 
@@ -74,6 +76,7 @@ async function answer(request: Request, body: ChatBody, messages: TurnMessage[],
     shownIds: readIds(body?.shownIds),
     // Where the user is: used for this answer and then forgotten. No transport choice yet (step 7) → taxi limit.
     reach: from ? { from, transport: null } : null,
+    recentIds: readRecentIds(body?.recentIds), // variety: skipped unless nothing else fits
   });
   return { data: result, status: 200 };
 }

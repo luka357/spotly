@@ -432,3 +432,35 @@ test("when widened, the other must-haves still apply: never a closed, pricey or 
   assert.equal(result.pick?.main.place.id, "far-cheap");
   assert.match(result.pick?.farther ?? "", /about 2\.6 km/);
 });
+
+// Variety (step 8): the last main places this browser was shown
+const recentTurn = (ask: (i: AiInput) => Promise<AiResult>, recentIds: string[], extra: Partial<Parameters<typeof runTurn>[0]> = {}) =>
+  runTurn({ messages: hello, excludeIds: [], places, now, weather: null, ask, recentIds, ...extra });
+
+test("variety: a place in the last 5 is skipped, and the AI doesn't see it", async () => {
+  const ai = fakeAi({ alternatives: [] });
+  const result = await recentTurn(ai.ask, ["date-rooftop"]);
+  assert.ok(!ai.calls[0].candidates.some((c) => c.place.id === "date-rooftop"));
+  assert.notEqual(result.pick?.main.place.id, "date-rooftop");
+  assert.ok(!result.pick?.alternatives.some((a) => a.place.id === "date-rooftop"));
+  assert.ok(result.pick?.main.place.occasions.includes("date"));
+});
+
+test("variety: if nothing else fits, a recent place is used again", async () => {
+  const result = await recentTurn(fakeAi({}).ask, ["date-rooftop", "date-wine-bar", "date-garden"]);
+  assert.ok(["date-rooftop", "date-wine-bar", "date-garden"].includes(result.pick?.main.place.id ?? ""));
+});
+
+test("variety: the place on screen and a place the user names are not skipped", async () => {
+  const named = places.map((p) => (p.id === "date-rooftop" ? { ...p, name: "Sky Roof | Old Town" } : p));
+  const result = await runTurn({ messages: [{ role: "user", text: "back to sky roof please" }], excludeIds: [], places: named, now, weather: null, ask: fakeAi({}).ask, recentIds: ["date-rooftop"] });
+  assert.equal(result.pick?.main.place.id, "date-rooftop");
+  const onScreen = await recentTurn(fakeAi({}).ask, ["date-rooftop"], { lastPickId: "date-rooftop" });
+  assert.equal(onScreen.pick?.main.place.id, "date-rooftop");
+});
+
+test("variety: no list → the same pick as before", async () => {
+  const before = await turn(hello, fakeAi({}).ask);
+  const empty = await recentTurn(fakeAi({}).ask, []);
+  assert.equal(empty.pick?.main.place.id, before.pick?.main.place.id);
+});

@@ -81,6 +81,9 @@ export type TurnInput = {
   events?: PlaceEvent[]; // tests pass their own; otherwise data/events.json
   // Where the user is and how they'll go (step 6 adds it). Missing → no distance filter, same as before.
   reach?: Reach | null;
+  // Variety (step 8): the last main places this browser was shown (lib/recent-picks.ts). Skipped unless nothing
+  // else fits. Missing → nothing skipped, same as before.
+  recentIds?: string[];
 };
 
 export async function runTurn(input: TurnInput): Promise<ChatReply> {
@@ -111,6 +114,11 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
     return { reply: say("nothingOpen") };
   }
 
+  // Variety: the AI doesn't see the last places this browser was shown (if anything else is left to choose from)
+  const recent = recentToSkip(input.recentIds, input.lastPickId, languageText, input.places);
+  const fresh = possible.filter((r) => !recent.includes(r.place.id));
+  const candidates = fresh.length > 0 ? fresh : possible;
+
   // 2. Ask the AI
   const lastPick = input.places.find((place) => place.id === input.lastPickId);
   const questionsAsked = input.messages.filter((m) => m.role === "assistant" && m.question).length;
@@ -123,7 +131,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
       text: m.role === "assistant" && m.question ? `${m.text} ${m.question}` : m.text,
       audio: m.role === "user" ? m.audio : undefined,
     })),
-    candidates: possible.map((r) => ({
+    candidates: candidates.map((r) => ({
       place: r.place,
       openStatus: r.openStatus,
       warnings: r.warnings,
@@ -170,7 +178,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   }
 
   // 3. A pick, checked by our rules
-  const pick = checkPick(answer, possible, input.excludeIds, conditions, userText, { lastPick, shownIds: input.shownIds, reach: input.reach, allPossible });
+  const pick = checkPick(answer, possible, input.excludeIds, conditions, userText, { lastPick, shownIds: input.shownIds, reach: input.reach, allPossible, recent });
   if (!pick) return withHeard({ reply: say("nothingLeft", userText) });
   // One nudge (or question) per conversation is enough: asking again sounds like a form, not a friend
   const alreadyAsked = input.messages.some((m) => m.role === "assistant" && (m.question || m.text.includes("?")));
@@ -186,6 +194,19 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   const km = widenedKm(pick.main.place, input.reach);
   pick.farther = km === null ? "" : fartherLine(km, userText);
   return withHeard({ reply: freshLine(reply, input.messages, userText), pick });
+}
+
+/**
+ * The recent places to skip this turn (variety). Not skipped: the place on screen now (they may be asking about
+ * it), and a place the user names in their message ("back to Fabrika").
+ */
+function recentToSkip(recentIds: string[] = [], lastPickId: string | undefined, userText: string, places: Place[]): string[] {
+  const text = userText.toLowerCase();
+  const named = (id: string) => {
+    const name = places.find((place) => place.id === id)?.name.split("|")[0].trim().toLowerCase() ?? "";
+    return name.length >= 3 && text.includes(name);
+  };
+  return recentIds.filter((id) => id !== lastPickId && !named(id));
 }
 
 function describeEventOf(event: PlaceEvent | null): string | undefined {
@@ -227,7 +248,7 @@ export function checkPick(
   excludeIds: string[],
   conditions: Conditions,
   languageText = "",
-  { lastPick, shownIds = [], reach, allPossible }: { lastPick?: Place; shownIds?: string[]; reach?: Reach | null; allPossible?: RankedPlace[] } = {},
+  { lastPick, shownIds = [], reach, allPossible, recent = [] }: { lastPick?: Place; shownIds?: string[]; reach?: Reach | null; allPossible?: RankedPlace[]; recent?: string[] } = {},
 ): Pick | null {
   // With a location: every place that passed the early must-haves, so "not too far" can widen after the AI's
   // wishes (budget...) are known. Without one: the AI's candidates, as before.
@@ -266,6 +287,11 @@ export function checkPick(
     // First answer and nothing fits (e.g. everything for work is closed at night): best of what's open.
     fitting = possible;
   }
+  // Counted before the variety step below: places shown recently still count as "left" for "Show another"
+  const fittingCount = fitting.length;
+  // Variety: the last places this browser was shown, only if nothing else fits
+  const notRecent = fitting.filter((r) => !recent.includes(r.place.id));
+  if (notRecent.length > 0) fitting = notRecent;
 
   const byId = new Map(fitting.map((r) => [r.place.id, r]));
 
@@ -308,7 +334,7 @@ export function checkPick(
   }
 
   // Nothing else fits beyond what we're showing now → the next "Show another" would have nothing to show
-  const noMoreLeft = fitting.length <= 1 + alternatives.length;
+  const noMoreLeft = fittingCount <= 1 + alternatives.length;
 
   const after = answer.after ? findAfterPlace(main.place, answer.after, possible, answer.preferences.occasion, languageText) : null;
 
