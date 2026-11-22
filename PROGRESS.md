@@ -2,6 +2,27 @@
 
 Newest entry at the top.
 
+## 2026-11-22 — Week plan, step 6: location input
+- A "Use my location" pill: on Home it's the first suggestion chip, in the chat it sits above the input. Nothing is
+  asked when the page opens. GPS first (`GPS_TIMEOUT_MS` = 8000); denied, slow/failing, or more than
+  `MAX_KM_FROM_CENTER` = 25 km from Freedom Square → a short line ("Location is off / Couldn't find you / You seem
+  to be outside Tbilisi. Pick your area:") and 6 area buttons. Chosen → "Near you" (or the area name) with an ×.
+- Areas (`START_AREAS` in `lib/location.ts`, each point checked on OpenStreetMap): Old Town (Gorgasali Square),
+  Rustaveli (Freedom Square), Vera (Vasil Barnov St), Vake (Chavchavadze Ave), Saburtalo (Kazbegi Ave),
+  Marjanishvili (Marjanishvili Square). (`lib/areas.ts` is a different, older file: which area a PLACE is in.)
+- **Privacy:** the point lives in page memory only (`components/where.ts`, a variable, kept from Home to the chat,
+  gone on reload). Not in localStorage, not in sessionStorage (the saved chat doesn't include it), no `data-track`.
+  The server checks it (`readFrom()`: numbers, in Tbilisi), uses it for that answer and forgets it: it's not in
+  `describeTurn()`, so it never reaches the usage notes or Supabase.
+- No transport choice yet (step 7): with a location the taxi limit (7 km) is used.
+- Phones: Home still fits on one screen (checked 390×844, 375×667, 375×553, 320×568): phones now show 4 chips next
+  to the pill (3 on very short screens), and fewer while the area buttons are open; the area buttons are one
+  swipeable row.
+- Tested by hand in Chrome (localhost, the GPS answer faked in the page): allowed → "Near you", the point goes with
+  the chat request and is in neither storage; denied → areas; slow → areas after 8.1 s; Kutaisi → "outside
+  Tbilisi"; an area button → its name with ×; × → back to "Use my location". Real GPS on a phone: not tested yet.
+- Tests: 147 pass (3 new). Type check, lint and build pass.
+
 ## 2026-11-19 — Distance bands follow the transport limit
 - The tie-breaker's distance band is no longer a fixed 0.5 km: band = the limit really used ÷ `BANDS_PER_LIMIT` (3),
   so foot 0.5 km, bus ~1.33, taxi ~2.33, car ~3.33 km. Widened → the widened limit; Skip → taxi.
