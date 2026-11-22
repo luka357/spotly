@@ -24,6 +24,7 @@ import type { PlaceEvent } from "@/lib/events";
 import { loadChat, saveChat } from "@/lib/chat-memory";
 import { LocationPicker } from "./LocationPicker";
 import { whereNow } from "./where";
+import { loadRecent, rememberPick } from "@/lib/recent-picks";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
 // and "how it differs" for an alternative (`isAlternative`, also after it's tapped and becomes the big card).
@@ -129,6 +130,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           voice: spoke,
           visit: visitId() ?? undefined, // usage notes for the friends' tests (lib/track.ts)
           browser: browserId() ?? undefined, // the same on every visit: who comes back
+          recentIds: loadRecent(), // variety: the last main places this browser was shown (lib/recent-picks.ts)
           from: whereNow() ?? undefined, // where the user is, if they said (page memory only, ./where.ts)
         }),
       });
@@ -184,6 +186,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
         setEarlier((list) => [...list.filter((e) => e.pick[0].place.id !== pick[0].place.id), { pick, after, noMoreLeft }]);
       }
       setPick(items);
+      rememberPick(main.place.id); // variety: this browser won't get it again for the next few picks
       setNoMoreLeft(data.pick.noMoreLeft);
       setForTwo(data.pick.forTwo);
       setAfter(data.pick.after ? { ...data.pick.after, fromId: main.place.id } : null);
