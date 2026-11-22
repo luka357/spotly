@@ -2,6 +2,19 @@
 
 Newest entry at the top.
 
+## 2026-11-22 — What the Luza case taught us (investigation only, no code changed)
+- Case: "cheap date idea", on foot, Sunday about 20:40, GPS in the north (Dighomi). Spotly picked The Billiard Club LUZA.
+- The distance filter runs before the AI knows the occasion, so the pool can be too small: on foot in Dighomi only
+  2 places are within 1.5 km (alagiori and Luza), both games places for friends/fun, none fits a date.
+- The AI then added an activity the user never said (`activity: "games"`), and "a said activity beats the occasion"
+  let a non-date place through the final check. Luza's tags (friends, fun) are correct: the data is not the problem.
+- No area button can lead to Luza on foot (it is 7.4–12 km from every area point).
+- Also from the saved retest runs (`scripts/retest-shares.ts`, no new AI calls): main picks within the limit
+  old 98%, new 100%; open at the test time 100% in all groups; same pick as the previous request old 0%, new 5–13%.
+- **Next week, first priority (not built yet):**
+  1. If no place that fits the occasion is within reach, widen the distance before calling the AI.
+  2. Ignore an activity the AI sets when the user didn't actually say it.
+
 ## 2026-11-22 — Week plan, step 9: retest
 - Same 15 requests (Friday 20:30, cloudy 12°C, no events, lite models), 3 runs each, mixed in time:
   **old** = main before step 1 (c8506d1, run from a side folder); **new** = today's main, from **Freedom Square**
