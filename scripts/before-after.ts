@@ -5,10 +5,14 @@
 // Run (lite models only, so the flash models' 20 a day stay free for friends):
 //   GEMINI_MODELS=gemini-3.5-flash-lite,gemini-3.1-flash-lite node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/before-after.ts before
 // Step 9 runs the same with "after" instead of "before"; a check in between uses its own name, e.g. "step1".
-// Uses 15 Gemini requests (sometimes a few more when a model is busy), one every 14 s (free limit ~5 a minute).
+// Step 9 (the retest): a second word says where the user stands (needs the code from step 6 on):
+//   ... scripts/before-after.ts new-freedom-1 freedom      (or saburtalo; leave it out = no location)
+// The transport is Skip (the taxi distance), like a user who doesn't answer.
+// Uses 15 Gemini requests, one every 14 s (free limit ~5 a minute). A request where every model was busy is
+// tried again (up to 3 more times, 30 s apart); the report keeps how many tries it took and the seconds.
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { askAi, type AiInput, type AiTry } from "../lib/ai.ts";
+import { askAi, type AiInput, type AiResult, type AiTry } from "../lib/ai.ts";
 import { runTurn, type ChatReply } from "../lib/chat.ts";
 import { places, type Place } from "../lib/places.ts";
 import type { Weather } from "../lib/weather-parse.ts";
@@ -39,9 +43,18 @@ const WEATHER: Weather = {
   temperature: 12, label: "Cloudy", kind: "cloudy", isDay: false, sunrise: 450, sunset: 1060,
   now: { isRaining: false, isWindy: false, isSunnyAndWarm: false, rainedInLast48h: false },
 };
-// The user's location: Freedom Square, the middle of town. The current code doesn't use a location yet;
-// the distances below are measured from here so "before" and "after" can be compared.
-const LOCATION = { name: "Freedom Square", lat: 41.6934, lng: 44.8015 };
+// Where the user stands (step 9). No location: the distances in the report are measured from Freedom Square.
+const LOCATIONS = {
+  freedom: { name: "Freedom Square", lat: 41.6934, lng: 44.8015 },
+  saburtalo: { name: "Saburtalo (Kazbegi Ave)", lat: 41.7255, lng: 44.756 }, // the Saburtalo area button
+} as const;
+const where = process.argv[3];
+if (where !== undefined && !(where in LOCATIONS)) {
+  console.error(`The location should be "freedom", "saburtalo" or left out, not "${where}".`);
+  process.exit(1);
+}
+const FROM = where ? LOCATIONS[where as keyof typeof LOCATIONS] : null;
+const LOCATION = FROM ?? LOCATIONS.freedom;
 
 // Straight-line distance in km, rounded to 0.1 (step 2 adds the real helper to lib/; this is only for the report)
 function km(place: Place): number {
@@ -79,23 +92,51 @@ function describe(r: ChatReply) {
   };
 }
 
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const MAX_RETRIES = 3;
+// 22 Nov: one AI call never came back (after a model timed out, the process waited 35 min). So: an answer that
+// takes longer than this counts as busy, and the request is tried again. Only this script; the app is unchanged.
+const WATCHDOG_MS = 60_000;
+function withWatchdog(call: Promise<AiResult>, tries: AiTry[]): Promise<AiResult> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const hung = new Promise<AiResult>((resolve) => {
+    timer = setTimeout(() => {
+      console.warn(`[watchdog] no answer after ${WATCHDOG_MS / 1000} s: trying again`);
+      tries.push({ model: "watchdog", outcome: "hung", ms: WATCHDOG_MS });
+      resolve({ ok: false, reason: "busy" });
+    }, WATCHDOG_MS);
+  });
+  return Promise.race([call, hung]).finally(() => clearTimeout(timer));
+}
 const results = [];
 for (const [i, request] of REQUESTS.entries()) {
-  if (i > 0) await new Promise((resolve) => setTimeout(resolve, 14_000));
-  const tries: AiTry[] = [];
-  const started = Date.now();
-  const r = await runTurn({
-    messages: [{ role: "user", text: request.text }],
-    excludeIds: [],
-    places,
-    now: new Date(NOW),
-    weather: WEATHER,
-    ask: (input: AiInput) => askAi(input, tries),
-    events: [], // no events, so the real data/events.json dates don't change the answers
-  });
-  const seconds = Math.round((Date.now() - started) / 100) / 10;
+  if (i > 0) await wait(14_000);
+  let tries: AiTry[] = [];
+  let r: ChatReply | null = null;
+  let seconds = 0;
+  let attempts = 0;
+  const firstStarted = Date.now();
+  // Every model busy (or failing): try the same request again, it says nothing about our code
+  while (attempts === 0 || (!tries.some((t) => t.outcome === "ok") && attempts <= MAX_RETRIES)) {
+    if (attempts > 0) await wait(30_000);
+    attempts++;
+    tries = [];
+    const started = Date.now();
+    r = await runTurn({
+      messages: [{ role: "user", text: request.text }],
+      excludeIds: [],
+      places,
+      now: new Date(NOW),
+      weather: WEATHER,
+      ask: (input: AiInput) => withWatchdog(askAi(input, tries), tries),
+      events: [], // no events, so the real data/events.json dates don't change the answers
+      reach: FROM ? { from: FROM, transport: null } : null, // ignored by the code before step 6
+    });
+    seconds = Math.round((Date.now() - started) / 100) / 10;
+  }
   const model = tries.find((t) => t.outcome === "ok")?.model ?? null;
-  const result = { n: i + 1, request: request.text, source: request.source, model, seconds, ...describe(r) };
+  const totalSeconds = Math.round((Date.now() - firstStarted) / 100) / 10;
+  const result = { n: i + 1, request: request.text, source: request.source, model, seconds, attempts, totalSeconds, ...describe(r!) };
   results.push(result);
   const main = result.main ? `${result.main.name} (${result.main.km} km)` : `no place: ${result.question ?? result.reply}`;
   console.log(`${String(i + 1).padStart(2)}. ${request.text.slice(0, 50).padEnd(50)} → ${main}`);
@@ -106,10 +147,11 @@ const file = `data/eval/${name}.json`;
 const report = {
   run: name,
   ranAt: new Date().toISOString(),
-  conditions: { now: NOW, weather: `${WEATHER.label}, ${WEATHER.temperature}°C, no rain, no wind`, location: LOCATION, events: "none" },
+  conditions: { now: NOW, weather: `${WEATHER.label}, ${WEATHER.temperature}°C, no rain, no wind`, location: FROM, transport: FROM ? "skip (taxi)" : null, kmFrom: LOCATION.name, events: "none" },
   models,
   answered: results.filter((r) => r.main).length,
   results,
 };
 writeFileSync(file, JSON.stringify(report, null, 2) + "\n");
 console.log(`\nSaved ${file}: ${report.answered} of ${results.length} with a place.`);
+process.exit(0); // a call the watchdog gave up on may still hold the connection open: don't wait for it

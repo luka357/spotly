@@ -1,0 +1,604 @@
+{
+  "run": "old-1",
+  "ranAt": "2026-11-22T13:17:56.075Z",
+  "conditions": {
+    "now": "2026-11-20T20:30+04:00",
+    "weather": "Cloudy, 12°C, no rain, no wind",
+    "location": null,
+    "transport": null,
+    "kmFrom": "Freedom Square",
+    "events": "none"
+  },
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "answered": 15,
+  "results": [
+    {
+      "n": 1,
+      "request": "Quiet spot to work",
+      "source": "chip",
+      "model": "gemini-3.1-flash-lite",
+      "seconds": 7.1,
+      "attempts": 1,
+      "totalSeconds": 7.1,
+      "reply": "A quiet place for work, BNKR Specialty Coffee.",
+      "question": null,
+      "main": {
+        "id": "bnkr-specialty-coffee-roasters-janashia",
+        "name": "BNKR specialty coffee roasters",
+        "kind": "cafe",
+        "rating": 4.5,
+        "km": 2.2,
+        "why": "It is a quiet specialty roastery with reliable internet, ideal for focusing. It closes in 90 minutes at 22:00."
+      },
+      "alternatives": [
+        {
+          "id": "cityhikers-specialty-coffee",
+          "name": "CITYHIKERS Specialty Coffee",
+          "kind": "cafe",
+          "rating": 4.8,
+          "km": 0.9,
+          "difference": "a calm riverside kiosk with park views"
+        },
+        {
+          "id": "cafe-mziuri",
+          "name": "Cafe Mziuri",
+          "kind": "cafe",
+          "rating": 4.5,
+          "km": 3.3,
+          "difference": "located inside a peaceful, green park"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 2,
+      "request": "Something fun with friends",
+      "source": "chip",
+      "model": "gemini-3.1-flash-lite",
+      "seconds": 4.5,
+      "attempts": 2,
+      "totalSeconds": 40.5,
+      "reply": "Something fun with friends? Fabrika is the spot.",
+      "question": null,
+      "main": {
+        "id": "fabrika",
+        "name": "Fabrika",
+        "kind": "hangout",
+        "rating": 4.5,
+        "km": 1.8,
+        "why": "It is a massive, lively courtyard filled with various bars and hangouts where you can easily spend the whole evening."
+      },
+      "alternatives": [
+        {
+          "id": "zeche",
+          "name": "Zeche (ცეხი)",
+          "kind": "hangout",
+          "rating": 4.2,
+          "km": 3.1,
+          "difference": "A bit more focused on food and music indoors."
+        },
+        {
+          "id": "board-games-guild",
+          "name": "Board Games Guild",
+          "kind": "games",
+          "rating": 5,
+          "km": 0.7,
+          "difference": "More structured fun with a big board game library."
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 3,
+      "request": "First date, nice view",
+      "source": "chip",
+      "model": "gemini-3.1-flash-lite",
+      "seconds": 5.1,
+      "attempts": 3,
+      "totalSeconds": 99.2,
+      "reply": "A first date with a view? See360, then.",
+      "question": null,
+      "main": {
+        "id": "see360-restaurant",
+        "name": "See360 Restaurant",
+        "kind": "restaurant",
+        "rating": 4.9,
+        "km": 0.6,
+        "why": "This rooftop restaurant has a full panorama of Old Town, which makes it a classic spot for a first date. It's open until midnight."
+      },
+      "alternatives": [
+        {
+          "id": "144-stairs",
+          "name": "144 Stairs",
+          "kind": "restaurant",
+          "rating": 4.6,
+          "km": 0.7,
+          "difference": "a more intimate, hidden terrace feel"
+        },
+        {
+          "id": "terrace-bar-tbilisi",
+          "name": "Terrace Bar Tbilisi",
+          "kind": "bar",
+          "rating": 4.8,
+          "km": 1.2,
+          "difference": "more of a lounge vibe that stays open later"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 4,
+      "request": "Weekend walk in a park",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 11.5,
+      "attempts": 1,
+      "totalSeconds": 11.5,
+      "reply": "Try Mziuri Park.",
+      "question": null,
+      "main": {
+        "id": "mziuri-park",
+        "name": "Mziuri Park",
+        "kind": "park",
+        "rating": 4.8,
+        "km": 3.2,
+        "why": "forest-like with a pond"
+      },
+      "alternatives": [
+        {
+          "id": "lisi-lake-green-zone",
+          "name": "Lisi Lake Green Zone",
+          "kind": "park",
+          "rating": 4.7,
+          "km": 7.4,
+          "difference": "by a lake with a walking loop"
+        },
+        {
+          "id": "turtle-lake-view",
+          "name": "Turtle Lake View",
+          "kind": "viewpoint",
+          "rating": 4.7,
+          "km": 3.7,
+          "difference": "Calm viewpoint, with a view"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 5,
+      "request": "Cheap date idea",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 10.4,
+      "attempts": 2,
+      "totalSeconds": 55.5,
+      "reply": "A budget-friendly date with a view? Oxygen Bar.",
+      "question": null,
+      "main": {
+        "id": "oxygen-bar",
+        "name": "Oxygen Bar",
+        "kind": "bar",
+        "rating": 4.7,
+        "km": 1.3,
+        "why": "An 18th-floor rooftop bar overlooking Rose Revolution Square with great city views and drinks starting at nine lari."
+      },
+      "alternatives": [
+        {
+          "id": "tiffany-bar-and-terrace-tbilisi",
+          "name": "Tiffany Bar and Terrace Tbilisi",
+          "kind": "restaurant",
+          "rating": 4.7,
+          "km": 0.9,
+          "difference": "Flower-decorated terrace"
+        },
+        {
+          "id": "cafe-natra",
+          "name": "Cafe Natra",
+          "kind": "restaurant",
+          "rating": 4.7,
+          "km": 1.1,
+          "difference": "Cozy family-style café"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 6,
+      "request": "Somewhere cozy",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 6.3,
+      "attempts": 1,
+      "totalSeconds": 6.3,
+      "reply": "Somewhere cozy? Beletage.",
+      "question": null,
+      "main": {
+        "id": "beletage-restaurant",
+        "name": "Beletage Restaurant",
+        "kind": "restaurant",
+        "rating": 4.8,
+        "km": 1.8,
+        "why": "A homely restaurant in an old apartment with high ceilings, antique furniture, and a small courtyard full of cats."
+      },
+      "alternatives": [
+        {
+          "id": "cafe-mziuri",
+          "name": "Cafe Mziuri",
+          "kind": "cafe",
+          "rating": 4.5,
+          "km": 3.3,
+          "difference": "tranquil park café"
+        },
+        {
+          "id": "bnkr-specialty-coffee-roasters-janashia",
+          "name": "BNKR specialty coffee roasters",
+          "kind": "cafe",
+          "rating": 4.5,
+          "km": 2.2,
+          "difference": "quiet coffee roastery"
+        }
+      ],
+      "after": null,
+      "nudge": "Who are you going with? Tell me and I'll fine-tune it."
+    },
+    {
+      "n": 7,
+      "request": "Still open, late drinks",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.2,
+      "attempts": 1,
+      "totalSeconds": 2.2,
+      "reply": "Late drinks? Crossroads Bar.",
+      "question": null,
+      "main": {
+        "id": "crossroads-bar",
+        "name": "Crossroads Bar",
+        "kind": "bar",
+        "rating": 4.9,
+        "km": 0.4,
+        "why": "An old-school cocktail bar in Old Tbilisi open until three in the morning."
+      },
+      "alternatives": [
+        {
+          "id": "ishvi-brewery-beer-garden",
+          "name": "ISHVI Brewery and Beer Garden",
+          "kind": "bar",
+          "rating": 5,
+          "km": 3.5,
+          "difference": "beer garden by the river"
+        },
+        {
+          "id": "process-craft-beer-bar",
+          "name": "Process Craft Beer Bar",
+          "kind": "bar",
+          "rating": 4.9,
+          "km": 1.7,
+          "difference": "tiny craft beer spot in Vera"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 8,
+      "request": "Cold out, a warm café",
+      "source": "chip",
+      "model": "gemini-3.1-flash-lite",
+      "seconds": 15.3,
+      "attempts": 1,
+      "totalSeconds": 15.3,
+      "reply": "Staying warm at Cafe Stamba sounds just right.",
+      "question": null,
+      "main": {
+        "id": "cafe-stamba",
+        "name": "Cafe Stamba",
+        "kind": "cafe",
+        "rating": 4.2,
+        "km": 1.7,
+        "why": "It's a big, beautiful space inside the Stamba hotel, perfect for escaping the cold with a coffee."
+      },
+      "alternatives": [
+        {
+          "id": "lui-coffee",
+          "name": "Lui Coffee",
+          "kind": "cafe",
+          "rating": 4.7,
+          "km": 3.3,
+          "difference": "a 24-hour option if you need to work or stay late."
+        },
+        {
+          "id": "bnkr-specialty-coffee-roasters-janashia",
+          "name": "BNKR specialty coffee roasters",
+          "kind": "cafe",
+          "rating": 4.5,
+          "km": 2.2,
+          "difference": "much quieter and focused on specialty beans."
+        }
+      ],
+      "after": null,
+      "nudge": "Looking for a quiet spot to work, or more of a place to hang out?"
+    },
+    {
+      "n": 9,
+      "request": "Dinner date, nice view",
+      "source": "chip",
+      "model": "gemini-3.1-flash-lite",
+      "seconds": 3.9,
+      "attempts": 1,
+      "totalSeconds": 3.9,
+      "reply": "A dinner date with a view? See360 then.",
+      "question": null,
+      "main": {
+        "id": "see360-restaurant",
+        "name": "See360 Restaurant",
+        "kind": "restaurant",
+        "rating": 4.9,
+        "km": 0.6,
+        "why": "It is a rooftop restaurant in Old Town with a full 360-degree panorama of the city and live music in the evenings."
+      },
+      "alternatives": [
+        {
+          "id": "144-stairs",
+          "name": "144 Stairs",
+          "kind": "restaurant",
+          "rating": 4.6,
+          "km": 0.7,
+          "difference": "A hillside terrace with a more intimate, classic Old Town feel."
+        },
+        {
+          "id": "tiffany-bar-and-terrace-tbilisi",
+          "name": "Tiffany Bar and Terrace Tbilisi",
+          "kind": "restaurant",
+          "rating": 4.7,
+          "km": 0.9,
+          "difference": "A romantic spot with a rose-decorated terrace and excellent desserts."
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 10,
+      "request": "გამარჯობა. სადმე იმ ერთი თუ არის ახლო მომავალში მაინტერესებს. მოვძებნოთ.",
+      "source": "friend",
+      "model": "gemini-3.1-flash-lite",
+      "seconds": 12.3,
+      "attempts": 1,
+      "totalSeconds": 12.3,
+      "reply": "ცოცხალი მუსიკა და რამე ივენთი? Zeche მაშინ.",
+      "question": null,
+      "main": {
+        "id": "zeche",
+        "name": "Zeche (ცეხი)",
+        "kind": "hangout",
+        "rating": 4.2,
+        "km": 3.1,
+        "why": "ცალკე ივენთების შესახებ ინფორმაცია არ მაქვს, მაგრამ აქ რამდენიმე ბარი და მუსიკალური სივრცეა, სადაც ხშირად არის ცოცხალი მუსიკა. ადგილი ძალიან ხალხმრავალი და აქტიურია."
+      },
+      "alternatives": [
+        {
+          "id": "fabrika",
+          "name": "Fabrika",
+          "kind": "hangout",
+          "rating": 4.5,
+          "km": 1.8,
+          "difference": "უფრო ფართო ეზოა, ბევრი პატარა ბარითა და კაფით."
+        },
+        {
+          "id": "dedaena-bar",
+          "name": "Dedaena Bar",
+          "kind": "bar",
+          "rating": 4.5,
+          "km": 0.9,
+          "difference": "მდინარის პირას, ღია ტერასით და ხშირად დიჯეებით."
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 11,
+      "request": "მე და ჩემს მეგობრებს გვინდა დასასვენებლად წასვლა სადმე, რომ",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.3,
+      "attempts": 1,
+      "totalSeconds": 2.3,
+      "reply": "მეგობრებთან ერთად? მაშინ ფაბრიკა.",
+      "question": null,
+      "main": {
+        "id": "fabrika",
+        "name": "Fabrika",
+        "kind": "hangout",
+        "rating": 4.5,
+        "km": 1.8,
+        "why": "დიდი ეზო და ბევრი ბარია, სადაც მეგობრებთან ერთად კარგად გაერთობი."
+      },
+      "alternatives": [
+        {
+          "id": "wine-factory-n1",
+          "name": "Wine Factory N1",
+          "kind": "hangout",
+          "rating": 4.6,
+          "km": 2.4,
+          "difference": "ისტორიული ეზო ბარებით"
+        },
+        {
+          "id": "zeche",
+          "name": "Zeche (ცეხი)",
+          "kind": "hangout",
+          "rating": 4.2,
+          "km": 3.1,
+          "difference": "რამდენიმე ბარი და ცოცხალი მუსიკა"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 12,
+      "request": "მინდა მეგობრებთან ერთად წავიდე სადმე დასასვენებლად და არის რამე ივენთი აქ?",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 5.2,
+      "attempts": 1,
+      "totalSeconds": 5.2,
+      "reply": "მეგობრებთან ერთად და ივენთი? აი ესეც.",
+      "question": null,
+      "main": {
+        "id": "crossroads-bar",
+        "name": "Crossroads Bar",
+        "kind": "bar",
+        "rating": 4.9,
+        "km": 0.4,
+        "why": "კარგ კოქტეილებს დალევ და მეგობრებთან ერთად გართობისთვის კარგი ადგილია."
+      },
+      "alternatives": [
+        {
+          "id": "fabrika",
+          "name": "Fabrika",
+          "kind": "hangout",
+          "rating": 4.5,
+          "km": 1.8,
+          "difference": "ეზო და ბარები"
+        },
+        {
+          "id": "dedaena-bar",
+          "name": "Dedaena Bar",
+          "kind": "bar",
+          "rating": 4.5,
+          "km": 0.9,
+          "difference": "მდინარისპირა ტერასა"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 13,
+      "request": "მინდა მეგობრებთან ერთად სადმე წასვლა, სადაც გავერთობით, თან დავლევთ, თან თუ ივენთი იქნება უკეთესია.",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.6,
+      "attempts": 1,
+      "totalSeconds": 2.6,
+      "reply": "მეგობრებთან ერთად დასალევად და მოსასმენად დედაენის ბარი კარგი არჩევანია.",
+      "question": null,
+      "main": {
+        "id": "dedaena-bar",
+        "name": "Dedaena Bar",
+        "kind": "bar",
+        "rating": 4.5,
+        "km": 0.9,
+        "why": "დედაენის ბარში მდინარისპირა ტერასა და ცოცხალი მუსიკაა, რაც მეგობრებთან ერთად გართობისთვის და დასალევად კარგია."
+      },
+      "alternatives": [
+        {
+          "id": "crossroads-bar",
+          "name": "Crossroads Bar",
+          "kind": "bar",
+          "rating": 4.9,
+          "km": 0.4,
+          "difference": "კლასიკური კოქტეილების ბარი ძველ თბილისში."
+        },
+        {
+          "id": "fabrika",
+          "name": "Fabrika",
+          "kind": "hangout",
+          "rating": 4.5,
+          "km": 1.8,
+          "difference": "ცოცხალი ეზო რამდენიმე ბარით."
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 14,
+      "request": "like me and my boyfriend, we want to go somewhere chill or place, but some like quiet one. Where should we go?",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.2,
+      "attempts": 1,
+      "totalSeconds": 2.2,
+      "reply": "Quiet place for a date? Beletage.",
+      "question": null,
+      "main": {
+        "id": "beletage-restaurant",
+        "name": "Beletage Restaurant",
+        "kind": "restaurant",
+        "rating": 4.8,
+        "km": 1.8,
+        "why": "A homely restaurant in an old apartment with high ceilings and a quiet courtyard full of cats."
+      },
+      "alternatives": [
+        {
+          "id": "cafe-natra",
+          "name": "Cafe Natra",
+          "kind": "restaurant",
+          "rating": 4.7,
+          "km": 1.1,
+          "difference": "near Holy Trinity Cathedral"
+        },
+        {
+          "id": "le-marais-de-mome",
+          "name": "Le Marais de Mome",
+          "kind": "restaurant",
+          "rating": 4.5,
+          "km": 2.9,
+          "difference": "French bistro"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 15,
+      "request": "sherloki თუ არის სიაში?",
+      "source": "friend",
+      "model": "gemini-3.1-flash-lite",
+      "seconds": 7.8,
+      "attempts": 1,
+      "totalSeconds": 7.8,
+      "reply": "შერლოკს არ ვიცნობ, მაგრამ ეს ადგილი ნახე.",
+      "question": null,
+      "main": {
+        "id": "board-games-guild",
+        "name": "Board Games Guild",
+        "kind": "games",
+        "rating": 5,
+        "km": 0.7,
+        "why": "აქ დიდი კოლექციაა და ძალიან გულისხმიერი თანამშრომლები, რომლებიც წესებსაც გასწავლიან."
+      },
+      "alternatives": [
+        {
+          "id": "mesto-board-games-club",
+          "name": "MESTO Board Games Club & Coworking Space",
+          "kind": "games",
+          "rating": 4.9,
+          "km": 3.7,
+          "difference": "უფრო დიდი, სამუშაო სივრცეც აქვს და ღონისძიებებიც ხშირად იმართება."
+        },
+        {
+          "id": "the-billiard-club-luza",
+          "name": "The Billiard Club LUZA",
+          "kind": "games",
+          "rating": 4.8,
+          "km": 11.6,
+          "difference": "მშვიდი სათამაშო ადგილი"
+        }
+      ],
+      "after": null,
+      "nudge": "რაიმე კონკრეტული თამაშის ხასიათზე ხარ თუ უბრალოდ გართობა გინდა?"
+    }
+  ]
+}
