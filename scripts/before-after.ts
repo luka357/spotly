@@ -12,7 +12,7 @@
 // tried again (up to 3 more times, 30 s apart); the report keeps how many tries it took and the seconds.
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { askAi, type AiInput, type AiTry } from "../lib/ai.ts";
+import { askAi, type AiInput, type AiResult, type AiTry } from "../lib/ai.ts";
 import { runTurn, type ChatReply } from "../lib/chat.ts";
 import { places, type Place } from "../lib/places.ts";
 import type { Weather } from "../lib/weather-parse.ts";
@@ -94,6 +94,20 @@ function describe(r: ChatReply) {
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const MAX_RETRIES = 3;
+// 22 Nov: one AI call never came back (after a model timed out, the process waited 35 min). So: an answer that
+// takes longer than this counts as busy, and the request is tried again. Only this script; the app is unchanged.
+const WATCHDOG_MS = 60_000;
+function withWatchdog(call: Promise<AiResult>, tries: AiTry[]): Promise<AiResult> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const hung = new Promise<AiResult>((resolve) => {
+    timer = setTimeout(() => {
+      console.warn(`[watchdog] no answer after ${WATCHDOG_MS / 1000} s: trying again`);
+      tries.push({ model: "watchdog", outcome: "hung", ms: WATCHDOG_MS });
+      resolve({ ok: false, reason: "busy" });
+    }, WATCHDOG_MS);
+  });
+  return Promise.race([call, hung]).finally(() => clearTimeout(timer));
+}
 const results = [];
 for (const [i, request] of REQUESTS.entries()) {
   if (i > 0) await wait(14_000);
@@ -114,7 +128,7 @@ for (const [i, request] of REQUESTS.entries()) {
       places,
       now: new Date(NOW),
       weather: WEATHER,
-      ask: (input: AiInput) => askAi(input, tries),
+      ask: (input: AiInput) => withWatchdog(askAi(input, tries), tries),
       events: [], // no events, so the real data/events.json dates don't change the answers
       reach: FROM ? { from: FROM, transport: null } : null, // ignored by the code before step 6
     });
@@ -140,3 +154,4 @@ const report = {
 };
 writeFileSync(file, JSON.stringify(report, null, 2) + "\n");
 console.log(`\nSaved ${file}: ${report.answered} of ${results.length} with a place.`);
+process.exit(0); // a call the watchdog gave up on may still hold the connection open: don't wait for it
