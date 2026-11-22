@@ -5,6 +5,7 @@ import { runTurn, type ChatReply, type TurnMessage } from "@/lib/chat";
 import { spotlyText } from "@/lib/language";
 import { readFrom } from "@/lib/location";
 import { readRecentIds } from "@/lib/recent-picks";
+import { readTransport } from "@/lib/transport";
 import { places } from "@/lib/places";
 import { isRateLimited } from "@/lib/rate-limit";
 import { isRobot, logUsage, readVisit, withBrowser } from "@/lib/usage-log";
@@ -32,6 +33,7 @@ type ChatBody = {
   visit?: unknown; // random visit ID for the usage notes
   browser?: unknown; // random browser ID, the same on every visit (lib/track.ts)
   recentIds?: unknown; // the last main places this browser was shown (variety): never logged
+  transport?: unknown; // how they'll go: foot, bus, taxi, car (lib/transport.ts); anything else → Skip (taxi)
   from?: unknown; // where the user is { lat, lng }, for this answer only: never logged (lib/location.ts)
 } | null;
 
@@ -74,8 +76,8 @@ async function answer(request: Request, body: ChatBody, messages: TurnMessage[],
     voiceLanguage: body?.voiceLanguage === "ka" ? "ka" : "en",
     lastPickId: typeof body?.lastPickId === "string" ? body.lastPickId : undefined,
     shownIds: readIds(body?.shownIds),
-    // Where the user is: used for this answer and then forgotten. No transport choice yet (step 7) → taxi limit.
-    reach: from ? { from, transport: null } : null,
+    // Where the user is and how they'll go: used for this answer and then forgotten. No transport → taxi limit.
+    reach: from ? { from, transport: readTransport(body?.transport) } : null,
     recentIds: readRecentIds(body?.recentIds), // variety: skipped unless nothing else fits
   });
   return { data: result, status: 200 };

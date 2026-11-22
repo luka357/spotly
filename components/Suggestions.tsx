@@ -7,7 +7,7 @@ import { getWeather } from "@/lib/weather";
 
 // The suggestion chips on Home, chosen for right now: time of day, weekend, weather (lib/suggestions.ts).
 // `first`: the "Use my location" pill (LocationPicker), as the first chip, so it takes no extra room on phones.
-// Phones show 4 chips next to it (3 on very short screens); while its area buttons are open they take a full row
+// Phones show 4 chips next to it (3 on very short screens); while its area or transport buttons are open they take a full row
 // and fewer chips show, so Home still fits on one screen without scrolling.
 // A chip is a ready-made message: tapping it opens the chat with that text.
 // The same chips on phones and computers (Luka, 2026-11-03).
@@ -34,8 +34,8 @@ async function CurrentSuggestions({ first }: { first?: ReactNode }) {
 
 function ChipList({ chips, first }: { chips: string[]; first?: ReactNode }) {
   return (
-    <ul className="mt-3 flex flex-wrap gap-1.5 max-sm:[&>li:nth-child(n+6)]:hidden short:[&>li:nth-child(n+5)]:hidden max-sm:[main:has(#location-areas)_&>li:nth-child(n+5)]:hidden short:[main:has(#location-areas)_&>li:nth-child(n+4)]:hidden sm:mt-6 sm:max-w-[620px] sm:justify-center sm:gap-2.5" aria-label="Suggestions">
-      {first && <li className="has-[#location-areas]:w-full has-[#location-areas]:min-w-0">{first}</li>}
+    <ul className="mt-3 flex flex-wrap gap-1.5 max-sm:[&>li:nth-child(n+6)]:hidden short:[&>li:nth-child(n+5)]:hidden max-sm:[main:has([data-picker-row])_&>li:nth-child(n+5)]:hidden short:[main:has([data-picker-row])_&>li:nth-child(n+4)]:hidden sm:mt-6 sm:max-w-[620px] sm:justify-center sm:gap-2.5" aria-label="Suggestions">
+      {first && <li className="has-[[data-picker-row]]:w-full has-[[data-picker-row]]:min-w-0">{first}</li>}
       {chips.map((text) => (
         <li key={text}>
           <Link

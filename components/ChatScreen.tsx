@@ -23,7 +23,7 @@ import { browserId, visitId } from "@/lib/track";
 import type { PlaceEvent } from "@/lib/events";
 import { loadChat, saveChat } from "@/lib/chat-memory";
 import { LocationPicker } from "./LocationPicker";
-import { whereNow } from "./where";
+import { transportNow, whereNow } from "./where";
 import { loadRecent, rememberPick } from "@/lib/recent-picks";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
@@ -132,6 +132,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           browser: browserId() ?? undefined, // the same on every visit: who comes back
           recentIds: loadRecent(), // variety: the last main places this browser was shown (lib/recent-picks.ts)
           from: whereNow() ?? undefined, // where the user is, if they said (page memory only, ./where.ts)
+          transport: transportNow() ?? undefined, // how they'll go (step 7); none → taxi distance
         }),
       });
       data = await response.json();
