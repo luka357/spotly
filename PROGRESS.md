@@ -2,6 +2,40 @@
 
 Newest entry at the top.
 
+## 2026-11-22 — Week plan, step 9: retest
+- Same 15 requests (Friday 20:30, cloudy 12°C, no events, lite models), 3 runs each, mixed in time:
+  **old** = main before step 1 (c8506d1, run from a side folder); **new** = today's main, from **Freedom Square**
+  and from **Saburtalo** (the area button, Kazbegi Ave), transport Skip (= taxi, 7 km), no recent places.
+  Files: `data/eval/old-1..3.json`, `new-freedom-1..3.json`, `new-saburtalo-1..3.json`;
+  compare: `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/retest-compare.ts old new-freedom new-saburtalo`.
+
+| | old | new, Freedom Sq. | new, Saburtalo |
+|---|---|---|---|
+| got a place (of 45) | 44 | 42 | 44 |
+| same main pick in all 3 runs (of 15) | 9 | 8 | 8 |
+| different main places | 15 | 12 | 14 |
+| main pick within 1.5 / 4 km | 21 / 43 | 21 / 42 | **0** / 21 |
+| avg distance of the main pick | 1.8 km | 1.4 km | 3.8 km |
+| avg seconds per answer (incl. retries) | 6.1 (15.3) | 5.7 (18.0) | 5.5 (16.4) |
+
+- **Stable differences** (in all 3 runs): only 2 requests. "Cold out, a warm café": old and Freedom always Cafe
+  Stamba, Saburtalo always Cafe Mziuri (2.0 km instead of ~5). Georgian "friends + event": old always Crossroads
+  Bar, Saburtalo never (Fabrika / Wine Factory).
+- **From Freedom Square the new code ≈ the old code**: the centre is where most places are, and with taxi
+  (7 km) nearly every place is in reach. Only noise-level changes (Rike Park 2 of 3 for the park walk, 1.5 km
+  closer on average).
+- **From Saburtalo, the location barely matters with Skip/taxi**: 0 of 44 main picks within walking distance,
+  half farther than 4 km (See360 5.8 km for a date, Crossroads 5.5 km for late drinks), although places like
+  Coffee Lab Kazbegi are 0.2 km away. Distance is only a tie-breaker, and 7 km covers almost all of Tbilisi.
+  This is a question for the next plan (not changed during the retest): a smaller Skip distance, or asking the
+  transport before the first answer.
+- The AI's own variation is as big as the code's effect: 6–7 of 15 requests change between identical runs in
+  every group. The vague Georgian requests (10, 11, 15) change most.
+- Speed: no difference (5.5–6.1 s per answer). Google was busy: 23 of 135 requests needed a retry.
+- Found on the way: in the first try one AI call never came back (35 min, after a model timed out). The retest
+  script now has a 60 s watchdog (it never fired in the real runs). The app itself has no such guard: a friend
+  would wait until Vercel stops the request at 60 s. Not fixed (no code changes during the retest): see PLAN Later.
+
 ## 2026-11-22 — Week plan, step 7: transport buttons
 - Once Spotly knows where (GPS or an area), the picker asks "<Near you / area>. How will you go?" with one tap:
   On foot · Bus · Taxi · My car, and a quieter Skip. Then the pill shows e.g. "Near you · On foot" with the ×
