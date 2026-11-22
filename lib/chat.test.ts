@@ -464,3 +464,22 @@ test("variety: no list → the same pick as before", async () => {
   const empty = await recentTurn(fakeAi({}).ask, []);
   assert.equal(empty.pick?.main.place.id, before.pick?.main.place.id);
 });
+
+test("transport (step 7): the button decides the limit; Skip uses the taxi distance", async () => {
+  const around = [
+    makePlace("near-date", { occasions: ["date"], ...north(0.6) }),
+    makePlace("bus-date", { occasions: ["date"], ...north(3) }),
+    makePlace("taxi-date", { occasions: ["date"], ...north(6) }),
+    makePlace("car-date", { occasions: ["date"], ...north(9) }),
+  ];
+  const seen = async (transport: "foot" | "bus" | "taxi" | "car" | null) => {
+    const { ask, calls } = fakeAi({ mainPick: { placeId: "near-date", why: "..." }, alternatives: [] });
+    await runTurn({ messages: hello, excludeIds: [], places: around, now, weather: null, ask, reach: { from: FREEDOM_SQUARE, transport } });
+    return calls[0].candidates.map((c) => c.place.id).sort();
+  };
+  assert.deepEqual(await seen("foot"), ["near-date"]);
+  assert.deepEqual(await seen("bus"), ["bus-date", "near-date"]);
+  assert.deepEqual(await seen("taxi"), ["bus-date", "near-date", "taxi-date"]);
+  assert.deepEqual(await seen(null), await seen("taxi")); // Skip
+  assert.deepEqual(await seen("car"), ["bus-date", "car-date", "near-date", "taxi-date"]);
+});

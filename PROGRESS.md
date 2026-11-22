@@ -2,6 +2,18 @@
 
 Newest entry at the top.
 
+## 2026-11-22 — Week plan, step 7: transport buttons
+- Once Spotly knows where (GPS or an area), the picker asks "<Near you / area>. How will you go?" with one tap:
+  On foot · Bus · Taxi · My car, and a quieter Skip. Then the pill shows e.g. "Near you · On foot" with the ×
+  (which forgets both). Same look and place as the location pill; on Home the row is swipeable like the areas.
+- The choice lives in page memory with the point (`components/where.ts`, `transportNow()`); not answered or Skip
+  → the server uses the taxi distance. The server reads it with `readTransport()`; the limits stay in
+  `lib/transport.ts` (foot 1.5, bus 4, taxi 7, car 10 km). Not logged, not stored.
+- Tested by hand (localhost, `?notrack=1`): area → transport row → "Saburtalo · On foot"; Skip → "Near you";
+  Bus → the chat request carried `transport: "bus"` and the point; after the answer neither the point nor the
+  transport was in localStorage or sessionStorage. Home fits without scrolling with the row open (4 phone sizes).
+- Tests: 156 pass (1 new: each button gives its limit, Skip = taxi). Type check, lint, build pass.
+
 ## 2026-11-22 — Week plan, step 8: variety
 - The browser remembers the last `RECENT_MAX` = 5 main places it was shown (`lib/recent-picks.ts`, localStorage
   `spotly-recent`, place ids only) and sends them with each message as `recentIds`. Independent of `?notrack=1`.
