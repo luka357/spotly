@@ -31,7 +31,7 @@ Rules for the work:
 - [x] 3. Transport table: map each button (foot, bus, taxi, car) to a maximum distance. One place in the code, easy to change.
 - [x] 4. Layer 1: remove places beyond the limit. If none are left, widen a little and tell the user.
 - [x] 5. Layer 4: sort ties by distance, then by rating (only with enough reviews).
-- [ ] 6. Location input: GPS first, area buttons as a fallback. Do not store the location.
+- [x] 6. Location input: GPS first, area buttons as a fallback. Do not store the location.
 - [ ] 7. Transport buttons with Skip (UI).
 - [ ] 8. Variety: the browser (localStorage) remembers the last 5 main places and sends them with each message. The code skips them, unless nothing else fits. Nothing is stored on the server. It must work with ?notrack=1.
 - [ ] 9. Retest: the AI answers differently each time (found on 19 Nov: 7 of 15 picks changed with no change in the request). So run the 15 requests 3 times with the old code and 3 times with the new code. Count only differences that show up in all runs, or count how often each place appears. If a request fails because the model is busy, run it again. Write the results in PROGRESS.md.

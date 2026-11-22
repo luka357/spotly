@@ -22,6 +22,8 @@ import { foundSceneMs, WaitingScene, type Sky } from "./WaitingScene";
 import { browserId, visitId } from "@/lib/track";
 import type { PlaceEvent } from "@/lib/events";
 import { loadChat, saveChat } from "@/lib/chat-memory";
+import { LocationPicker } from "./LocationPicker";
+import { whereNow } from "./where";
 
 // One place on screen. `text` is "why this place" for the AI's main pick,
 // and "how it differs" for an alternative (`isAlternative`, also after it's tapped and becomes the big card).
@@ -127,6 +129,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
           voice: spoke,
           visit: visitId() ?? undefined, // usage notes for the friends' tests (lib/track.ts)
           browser: browserId() ?? undefined, // the same on every visit: who comes back
+          from: whereNow() ?? undefined, // where the user is, if they said (page memory only, ./where.ts)
         }),
       });
       data = await response.json();
@@ -419,6 +422,7 @@ export function ChatScreen({ initialMessage, startTalking = false, weather, sky 
             <WaitingScene stage={sceneStage} sky={sky} compact />
           </div>
           <div className={showCard ? "lg:mt-4" : "mt-4"}>
+            <LocationPicker className="mb-2" />
             <ChatInput
               placeholder={transcribing ? "Writing it down..." : placeholder}
               disabled={thinking || transcribing}

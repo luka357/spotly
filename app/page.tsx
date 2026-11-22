@@ -2,6 +2,7 @@ import { ForgetChat } from "@/components/ForgetChat";
 import { Footer } from "@/components/Footer";
 import { Suggestions } from "@/components/Suggestions";
 import { HomeIntro } from "@/components/HomeIntro";
+import { LocationPicker } from "@/components/LocationPicker";
 import { TimeOfDay } from "@/components/TimeOfDay";
 import { Wordmark } from "@/components/Wordmark";
 import { WeatherChip } from "@/components/WeatherChip";
@@ -49,7 +50,8 @@ export default function Home() {
 
           {/* Chips that fit right now: time of day, weekend, weather (components/Suggestions.tsx) */}
           <div className="intro-in flex w-full flex-col [animation-delay:240ms] sm:items-center">
-            <Suggestions />
+            {/* The first chip is "Use my location" (step 6): asked only after a tap, kept in page memory for the chat */}
+            <Suggestions first={<LocationPicker centered />} />
           </div>
         </div>
 
