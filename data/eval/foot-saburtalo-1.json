@@ -1,0 +1,407 @@
+{
+  "run": "foot-saburtalo-1",
+  "ranAt": "2026-11-23T09:32:28.998Z",
+  "conditions": {
+    "now": "2026-11-20T20:30+04:00",
+    "weather": "Cloudy, 12°C, no rain, no wind",
+    "location": {
+      "name": "Saburtalo (Kazbegi Ave)",
+      "lat": 41.7255,
+      "lng": 44.756
+    },
+    "transport": "foot",
+    "kmFrom": "Saburtalo (Kazbegi Ave)",
+    "events": "none"
+  },
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "answered": 15,
+  "results": [
+    {
+      "n": 1,
+      "request": "Quiet spot to work",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 9.2,
+      "attempts": 1,
+      "totalSeconds": 9.2,
+      "reply": "Need a spot to work? Try Coffee Lab.",
+      "question": null,
+      "main": {
+        "id": "coffee-lab-kazbegi",
+        "name": "Coffee Lab | Kazbegi",
+        "kind": "cafe",
+        "rating": 4.6,
+        "km": 0.1,
+        "why": "It has power outlets inside for working and a roomy interior to sit for a long time."
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 2,
+      "request": "Something fun with friends",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2,
+      "attempts": 1,
+      "totalSeconds": 2,
+      "reply": "Fun with friends? Try Beer Time.",
+      "question": null,
+      "main": {
+        "id": "beer-time",
+        "name": "Beer Time",
+        "kind": "bar",
+        "rating": 4.5,
+        "km": 0.5,
+        "why": "A big beer hall in Saburtalo with plenty of space for a group of friends."
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 3,
+      "request": "First date, nice view",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 1.9,
+      "attempts": 1,
+      "totalSeconds": 1.9,
+      "reply": "A first date with a view? See this.",
+      "question": null,
+      "main": {
+        "id": "weather-report-sky-bar",
+        "name": "Weather Report Sky Bar",
+        "kind": "bar",
+        "rating": 4.3,
+        "km": 1.5,
+        "why": "A sky bar on the 37th floor of the Pullman Axis Towers in Vake, billed as one of the highest bars in the city, with sweeping panoramic windows."
+      },
+      "alternatives": [
+        {
+          "id": "cafe-mziuri",
+          "name": "Cafe Mziuri",
+          "kind": "cafe",
+          "rating": 4.5,
+          "km": 2,
+          "difference": "Calm cafe"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 4,
+      "request": "Weekend walk in a park",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.1,
+      "attempts": 1,
+      "totalSeconds": 2.1,
+      "reply": "Park walks in this weather? Try Coffee Lab instead.",
+      "question": null,
+      "main": {
+        "id": "mziuri-park",
+        "name": "Mziuri Park",
+        "kind": "park",
+        "rating": 4.8,
+        "km": 2,
+        "why": "A hilly, forest-like park in Vake with a willow-lined pond, quirky sculptures and a café."
+      },
+      "alternatives": [
+        {
+          "id": "lisi-lake-green-zone",
+          "name": "Lisi Lake Green Zone",
+          "kind": "park",
+          "rating": 4.7,
+          "km": 2.2,
+          "difference": "Park, with a view"
+        }
+      ],
+      "after": null,
+      "nudge": "With friends or looking for a quiet spot? Tell me and I'll fine-tune it."
+    },
+    {
+      "n": 5,
+      "request": "Cheap date idea",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 4.4,
+      "attempts": 1,
+      "totalSeconds": 4.4,
+      "reply": "A budget date? Try Coffee Lab.",
+      "question": null,
+      "main": {
+        "id": "cafe-mziuri",
+        "name": "Cafe Mziuri",
+        "kind": "cafe",
+        "rating": 4.5,
+        "km": 2,
+        "why": "A peaceful café tucked inside Mziuri Park, with tables among the trees and a cosy book-lined interior."
+      },
+      "alternatives": [
+        {
+          "id": "weather-report-sky-bar",
+          "name": "Weather Report Sky Bar",
+          "kind": "bar",
+          "rating": 4.3,
+          "km": 1.5,
+          "difference": "Lively bar, with a view"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 6,
+      "request": "Somewhere cozy",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 1.5,
+      "attempts": 1,
+      "totalSeconds": 1.5,
+      "reply": "A cosy spot for the evening: Coffee Lab.",
+      "question": null,
+      "main": {
+        "id": "coffee-lab-kazbegi",
+        "name": "Coffee Lab | Kazbegi",
+        "kind": "cafe",
+        "rating": 4.6,
+        "km": 0.1,
+        "why": "A roomy interior with a large heated veranda to relax quietly."
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 7,
+      "request": "Still open, late drinks",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 1.9,
+      "attempts": 1,
+      "totalSeconds": 1.9,
+      "reply": "Late drinks? Try Beer Time.",
+      "question": null,
+      "main": {
+        "id": "beer-time",
+        "name": "Beer Time",
+        "kind": "bar",
+        "rating": 4.5,
+        "km": 0.5,
+        "why": "It is open until 02:00 and serves drinks."
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 8,
+      "request": "Cold out, a warm café",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 9.1,
+      "attempts": 1,
+      "totalSeconds": 9.1,
+      "reply": "A warm café on a cold night? Coffee Lab.",
+      "question": null,
+      "main": {
+        "id": "coffee-lab-kazbegi",
+        "name": "Coffee Lab | Kazbegi",
+        "kind": "cafe",
+        "rating": 4.6,
+        "km": 0.1,
+        "why": "It has a roomy interior with a big heated veranda to stay warm from the cold weather."
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 9,
+      "request": "Dinner date, nice view",
+      "source": "chip",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 1.9,
+      "attempts": 1,
+      "totalSeconds": 1.9,
+      "reply": "Dinner date with a view? Try this.",
+      "question": null,
+      "main": {
+        "id": "le-marais-de-mome",
+        "name": "Le Marais de Mome",
+        "kind": "restaurant",
+        "rating": 4.5,
+        "km": 2.4,
+        "why": "An elegant, intimate French bistro that many reviewers describe as a small piece of Paris."
+      },
+      "alternatives": [
+        {
+          "id": "wine-factory-n1",
+          "name": "Wine Factory N1",
+          "kind": "hangout",
+          "rating": 4.6,
+          "km": 2.8,
+          "difference": "Lively space with several bars, with food"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 10,
+      "request": "გამარჯობა. სადმე იმ ერთი თუ არის ახლო მომავალში მაინტერესებს. მოვძებნოთ.",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.5,
+      "attempts": 1,
+      "totalSeconds": 2.5,
+      "reply": "ლუდი და მეგობრები? მაშინ Beer Time.",
+      "question": null,
+      "main": {
+        "id": "beer-time",
+        "name": "Beer Time",
+        "kind": "bar",
+        "rating": 4.5,
+        "km": 0.5,
+        "why": "დიდი დარბაზია და მეგობრებთან ერთად წასასვლელად მოსახერხებელია, ლუდთან ერთად ხინკალი და ხორცის დაფებიც აქვთ."
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 11,
+      "request": "მე და ჩემს მეგობრებს გვინდა დასასვენებლად წასვლა სადმე, რომ",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.1,
+      "attempts": 1,
+      "totalSeconds": 2.1,
+      "reply": "მეგობრებთან ერთად? Coffee Lab ყაზბეგზე.",
+      "question": null,
+      "main": {
+        "id": "beer-time",
+        "name": "Beer Time",
+        "kind": "bar",
+        "rating": 4.5,
+        "km": 0.5,
+        "why": "უფრო დიდია და ლუდს სთავაზობს"
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 12,
+      "request": "მინდა მეგობრებთან ერთად წავიდე სადმე დასასვენებლად და არის რამე ივენთი აქ?",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.1,
+      "attempts": 1,
+      "totalSeconds": 2.1,
+      "reply": "მეგობრებთან ერთად დასასვენებლად Beer Time გამოგადგება.",
+      "question": null,
+      "main": {
+        "id": "beer-time",
+        "name": "Beer Time",
+        "kind": "bar",
+        "rating": 4.5,
+        "km": 0.5,
+        "why": "ჩემს ადგილებში დღეს ივენთი არ არის, მაგრამ Beer Time დიდია და მეგობრებთან ერთად ლუდისთვის და ხინკლისთვის კარგია."
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 13,
+      "request": "მინდა მეგობრებთან ერთად სადმე წასვლა, სადაც გავერთობით, თან დავლევთ, თან თუ ივენთი იქნება უკეთესია.",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2,
+      "attempts": 1,
+      "totalSeconds": 2,
+      "reply": "მეგობრებთან ერთად გართობა და ლუდი? მაშინ Beer Time.",
+      "question": null,
+      "main": {
+        "id": "beer-time",
+        "name": "Beer Time",
+        "kind": "bar",
+        "rating": 4.5,
+        "km": 0.5,
+        "why": "დიდი დარბაზია და მეგობრებთან ერთად გართობისთვის კარგი ადგილია, სადაც ლუდს და ხინკალს მიირთმევ."
+      },
+      "alternatives": [],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 14,
+      "request": "like me and my boyfriend, we want to go somewhere chill or place, but some like quiet one. Where should we go?",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 6.4,
+      "attempts": 1,
+      "totalSeconds": 6.4,
+      "reply": "A quiet date spot? Coffee Lab.",
+      "question": null,
+      "main": {
+        "id": "le-marais-de-mome",
+        "name": "Le Marais de Mome",
+        "kind": "restaurant",
+        "rating": 4.5,
+        "km": 2.4,
+        "why": "An elegant, intimate French bistro that many reviewers describe as a small piece of Paris."
+      },
+      "alternatives": [
+        {
+          "id": "wine-factory-n1",
+          "name": "Wine Factory N1",
+          "kind": "hangout",
+          "rating": 4.6,
+          "km": 2.8,
+          "difference": "Lively space with several bars, with food"
+        }
+      ],
+      "after": null,
+      "nudge": null
+    },
+    {
+      "n": 15,
+      "request": "sherloki თუ არის სიაში?",
+      "source": "friend",
+      "model": "gemini-3.5-flash-lite",
+      "seconds": 2.3,
+      "attempts": 1,
+      "totalSeconds": 2.3,
+      "reply": "შერლოკს არ ვიცნობ, ეს ნახე.",
+      "question": null,
+      "main": {
+        "id": "beer-time",
+        "name": "Beer Time",
+        "kind": "bar",
+        "rating": 4.5,
+        "km": 0.5,
+        "why": "შერლოკს არ ვიცნობ, მაგრამ საბურთალოზე ეს დიდი ლუდის დარბაზია და მეგობრებთან ერთად კარგი მოსაწყობია."
+      },
+      "alternatives": [
+        {
+          "id": "coffee-lab-kazbegi",
+          "name": "Coffee Lab | Kazbegi",
+          "kind": "cafe",
+          "rating": 4.6,
+          "km": 0.1,
+          "difference": "უფრო მშვიდი კაფე"
+        }
+      ],
+      "after": null,
+      "nudge": "სად გირჩევნია წასვლა, ყავაზე თუ ლუდზე?"
+    }
+  ]
+}
