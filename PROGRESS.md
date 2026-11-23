@@ -2,6 +2,30 @@
 
 Newest entry at the top.
 
+## 2026-11-23 — Retest extras: foot runs, variety test, objective checks (scripts only, no product code)
+- Gemini limit checked first in AI Studio (Rate Limit, 1 day): lite models 0 of 500 used today. About 100 lite calls used.
+- **Why new-freedom had 3 answers without a place:** all 3 were the AI asking (request 10 "is there an event soon?",
+  and twice request 11, a message cut off halfway). No busy model, no error, not the filter.
+- **Foot runs** (`scripts/before-after.ts <name> saburtalo|vera foot`, summary `scripts/foot-summary.ts`):
+
+| | Saburtalo, Skip (22 Nov) | Saburtalo, on foot | Vera, on foot |
+|---|---|---|---|
+| got a place (of 45) | 44 | 45 | 42 |
+| AI asked instead | 1 | 0 | 3 |
+| real failures | 0 | 0 | 0 |
+| main pick within 1.5 km | 0 | 33 | 42 |
+| avg distance | 3.8 km | 0.9 km | 0.8 km |
+| different main places | 14 | 6 | 13 |
+
+  On foot from Saburtalo the other 12 picks are 2–2.4 km (the final check widened ×1.5/×2 for a date or a park walk:
+  Mziuri Park, Cafe Mziuri, Le Marais de Mome), with the "farther" line. Saburtalo has few places, so the same few
+  come back (Beer Time for 7 of 15 requests, Coffee Lab Kazbegi for 4).
+- **Variety test** (`scripts/variety-test.ts`): one browser taps "Somewhere cozy" on 5 visits, each a new
+  conversation that sends the last-5 memory, from Freedom Square. Old code (c8506d1): Beletage 4 times + 1 question
+  = 3 repeats. New code: Beletage, Cafe Mziuri, Cafe Natra, Bistro Conili, Brasserie Buvette = 0 repeats.
+- **1.7 vs 1.8 km for the old code** (`retest-distance.ts` vs `retest-compare.ts`): checked, only rounding. The
+  real average is 1.75 km; one script rounds each pick first (1.752 → 1.8), the other doesn't (1.747 → 1.7).
+
 ## 2026-11-22 — What the Luza case taught us (investigation only, no code changed)
 - Case: "cheap date idea", on foot, Sunday about 20:40, GPS in the north (Dighomi). Spotly picked The Billiard Club LUZA.
 - The distance filter runs before the AI knows the occasion, so the pool can be too small: on foot in Dighomi only
@@ -10,7 +34,9 @@ Newest entry at the top.
   let a non-date place through the final check. Luza's tags (friends, fun) are correct: the data is not the problem.
 - No area button can lead to Luza on foot (it is 7.4–12 km from every area point).
 - Also from the saved retest runs (`scripts/retest-shares.ts`, no new AI calls): main picks within the limit
-  old 98%, new 100%; open at the test time 100% in all groups; same pick as the previous request old 0%, new 5–13%.
+  old 98%, new 100%; open at the test time 100% in all groups. (A "same pick as the previous request" count was
+  removed on 23 Nov: the retest ran 15 unrelated one-message conversations and never sent the last-5 memory, so it
+  said nothing about variety. The real variety test is in the 23 Nov entry.)
 - **Next week, first priority (not built yet):**
   1. If no place that fits the occasion is within reach, widen the distance before calling the AI.
   2. Ignore an activity the AI sets when the user didn't actually say it.

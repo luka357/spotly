@@ -1,5 +1,7 @@
 // Step 9 follow-up: from the saved retest runs (no new AI calls), per group the share of main picks that are
 // within the distance limit (Skip = taxi, 7 km), open at the test time, and the same as the previous request's pick.
+// Careful: the retest never sent the last-5 memory and its 15 requests are unrelated, so that last count does NOT
+// test variety (scripts/variety-test.ts does).
 //   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/retest-shares.ts old new-freedom new-saburtalo
 import { readFileSync } from "node:fs";
 import { getOpenStatus } from "../lib/hours.ts";

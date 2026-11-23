@@ -1,0 +1,71 @@
+{
+  "run": "variety-old",
+  "ranAt": "2026-11-23T09:30:07.417Z",
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "visits": [
+    {
+      "visit": 1,
+      "text": "Somewhere cozy",
+      "sentRecent": [],
+      "main": {
+        "id": "beletage-restaurant",
+        "name": "Beletage Restaurant"
+      },
+      "question": null,
+      "attempts": 1
+    },
+    {
+      "visit": 2,
+      "text": "Somewhere cozy",
+      "sentRecent": [
+        "beletage-restaurant"
+      ],
+      "main": {
+        "id": "beletage-restaurant",
+        "name": "Beletage Restaurant"
+      },
+      "question": null,
+      "attempts": 1
+    },
+    {
+      "visit": 3,
+      "text": "Somewhere cozy",
+      "sentRecent": [
+        "beletage-restaurant"
+      ],
+      "main": {
+        "id": "beletage-restaurant",
+        "name": "Beletage Restaurant"
+      },
+      "question": null,
+      "attempts": 1
+    },
+    {
+      "visit": 4,
+      "text": "Somewhere cozy",
+      "sentRecent": [
+        "beletage-restaurant"
+      ],
+      "main": null,
+      "question": "What do you feel like doing while you're there?",
+      "attempts": 1
+    },
+    {
+      "visit": 5,
+      "text": "Somewhere cozy",
+      "sentRecent": [
+        "beletage-restaurant"
+      ],
+      "main": {
+        "id": "beletage-restaurant",
+        "name": "Beletage Restaurant"
+      },
+      "question": null,
+      "attempts": 1
+    }
+  ],
+  "repeats": 3
+}

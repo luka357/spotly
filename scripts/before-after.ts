@@ -6,8 +6,9 @@
 //   GEMINI_MODELS=gemini-3.5-flash-lite,gemini-3.1-flash-lite node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/before-after.ts before
 // Step 9 runs the same with "after" instead of "before"; a check in between uses its own name, e.g. "step1".
 // Step 9 (the retest): a second word says where the user stands (needs the code from step 6 on):
-//   ... scripts/before-after.ts new-freedom-1 freedom      (or saburtalo; leave it out = no location)
-// The transport is Skip (the taxi distance), like a user who doesn't answer.
+//   ... scripts/before-after.ts new-freedom-1 freedom      (or saburtalo, vera; leave it out = no location)
+// The transport is Skip (the taxi distance), like a user who doesn't answer, unless a third word says it:
+//   ... scripts/before-after.ts foot-saburtalo-1 saburtalo foot
 // Uses 15 Gemini requests, one every 14 s (free limit ~5 a minute). A request where every model was busy is
 // tried again (up to 3 more times, 30 s apart); the report keeps how many tries it took and the seconds.
 
@@ -16,6 +17,7 @@ import { askAi, type AiInput, type AiResult, type AiTry } from "../lib/ai.ts";
 import { runTurn, type ChatReply } from "../lib/chat.ts";
 import { places, type Place } from "../lib/places.ts";
 import type { Weather } from "../lib/weather-parse.ts";
+import { MAX_KM, type Transport } from "../lib/transport.ts";
 
 // The 15 real first messages (Supabase, 8–14 Nov), as Spotly heard them. Left out: "მოიცა" and "hello hello...",
 // which aren't requests. Voice messages are run as text: the notes keep what Spotly heard, not the sound.
@@ -47,14 +49,21 @@ const WEATHER: Weather = {
 const LOCATIONS = {
   freedom: { name: "Freedom Square", lat: 41.6934, lng: 44.8015 },
   saburtalo: { name: "Saburtalo (Kazbegi Ave)", lat: 41.7255, lng: 44.756 }, // the Saburtalo area button
+  vera: { name: "Vera (Vasil Barnov St)", lat: 41.704, lng: 44.783 }, // the Vera area button
 } as const;
 const where = process.argv[3];
 if (where !== undefined && !(where in LOCATIONS)) {
-  console.error(`The location should be "freedom", "saburtalo" or left out, not "${where}".`);
+  console.error(`The location should be "freedom", "saburtalo", "vera" or left out, not "${where}".`);
   process.exit(1);
 }
 const FROM = where ? LOCATIONS[where as keyof typeof LOCATIONS] : null;
 const LOCATION = FROM ?? LOCATIONS.freedom;
+// A third word: how they go (foot, bus, taxi, car). Left out = Skip (the taxi distance).
+const TRANSPORT = (process.argv[4] ?? null) as Transport | null;
+if (TRANSPORT !== null && !(TRANSPORT in MAX_KM)) {
+  console.error(`The transport should be foot, bus, taxi, car or left out, not "${TRANSPORT}".`);
+  process.exit(1);
+}
 
 // Straight-line distance in km, rounded to 0.1 (step 2 adds the real helper to lib/; this is only for the report)
 function km(place: Place): number {
@@ -130,7 +139,7 @@ for (const [i, request] of REQUESTS.entries()) {
       weather: WEATHER,
       ask: (input: AiInput) => withWatchdog(askAi(input, tries), tries),
       events: [], // no events, so the real data/events.json dates don't change the answers
-      reach: FROM ? { from: FROM, transport: null } : null, // ignored by the code before step 6
+      reach: FROM ? { from: FROM, transport: TRANSPORT } : null, // ignored by the code before step 6
     });
     seconds = Math.round((Date.now() - started) / 100) / 10;
   }
@@ -147,7 +156,7 @@ const file = `data/eval/${name}.json`;
 const report = {
   run: name,
   ranAt: new Date().toISOString(),
-  conditions: { now: NOW, weather: `${WEATHER.label}, ${WEATHER.temperature}°C, no rain, no wind`, location: FROM, transport: FROM ? "skip (taxi)" : null, kmFrom: LOCATION.name, events: "none" },
+  conditions: { now: NOW, weather: `${WEATHER.label}, ${WEATHER.temperature}°C, no rain, no wind`, location: FROM, transport: FROM ? (TRANSPORT ?? "skip (taxi)") : null, kmFrom: LOCATION.name, events: "none" },
   models,
   answered: results.filter((r) => r.main).length,
   results,
