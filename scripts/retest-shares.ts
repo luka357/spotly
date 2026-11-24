@@ -6,8 +6,9 @@
 import { readFileSync } from "node:fs";
 import { getOpenStatus } from "../lib/hours.ts";
 import { MAX_KM } from "../lib/transport.ts";
+import type { WeekHours } from "../lib/places.ts";
 
-const places = JSON.parse(readFileSync("data/places.json", "utf8")) as { id: string; hours: any }[];
+const places = JSON.parse(readFileSync("data/places.json", "utf8")) as { id: string; hours: WeekHours | null }[];
 const limit = MAX_KM.taxi;
 const pct = (a: number, b: number) => `${a}/${b} (${Math.round((a / b) * 100)}%)`;
 for (const group of process.argv.slice(2)) {

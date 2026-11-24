@@ -1,0 +1,280 @@
+{
+  "run": "activity-new",
+  "ranAt": "2026-11-24T19:19:41.257Z",
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "results": [
+    {
+      "run": 1,
+      "text": "Cheap date idea",
+      "aiActivity": null,
+      "main": null,
+      "farther": null,
+      "question": null,
+      "answered": false
+    },
+    {
+      "run": 1,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 1,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 2,
+      "text": "Cheap date idea",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 2,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 2,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 3,
+      "text": "Cheap date idea",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 3,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 3,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 4,
+      "text": "Cheap date idea",
+      "aiActivity": null,
+      "main": null,
+      "farther": null,
+      "question": null,
+      "answered": false
+    },
+    {
+      "run": 4,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 4,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": null,
+      "farther": null,
+      "question": null,
+      "answered": false
+    },
+    {
+      "run": 5,
+      "text": "Cheap date idea",
+      "aiActivity": "games",
+      "main": "zeche",
+      "farther": "Nothing that close; this one is a bit farther (about 7.7 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 5,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": null,
+      "farther": null,
+      "question": null,
+      "answered": false
+    },
+    {
+      "run": 5,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 6,
+      "text": "Cheap date idea",
+      "aiActivity": "games",
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 6,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 6,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 7,
+      "text": "Cheap date idea",
+      "aiActivity": null,
+      "main": null,
+      "farther": null,
+      "question": null,
+      "answered": false
+    },
+    {
+      "run": 7,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 7,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 8,
+      "text": "Cheap date idea",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 8,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 8,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 9,
+      "text": "Cheap date idea",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 9,
+      "text": "First date, nice view",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 9,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 10,
+      "text": "Cheap date idea",
+      "aiActivity": null,
+      "main": "lisi-lake-green-zone",
+      "farther": "Nothing that close; this one is a bit farther (about 5 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 10,
+      "text": "First date, nice view",
+      "aiActivity": "games",
+      "main": "zeche",
+      "farther": "Nothing that close; this one is a bit farther (about 7.7 km in a straight line).",
+      "question": null,
+      "answered": true
+    },
+    {
+      "run": 10,
+      "text": "Somewhere to sit with friends tonight",
+      "aiActivity": null,
+      "main": "alagiori",
+      "farther": null,
+      "question": null,
+      "answered": true
+    }
+  ]
+}

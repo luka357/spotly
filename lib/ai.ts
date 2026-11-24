@@ -417,6 +417,7 @@ Each place says how well it fits each occasion, 0 to 3 ("fits date 3"). If they 
 
 WHAT THEY WANT TO DO
 - preferences.activity: "coffee", "walk", "games" (board games, billiards, bowling...) or "sport" (tennis, padel...) if they say they want to do that; otherwise "none". Food and drinks are wantsFood and wantsDrinks, not an activity.
+- Only write an activity if the user said it.
 - What they want to do comes before the occasion: "a walk on a date" means a park, and board games on a date are fine.
 - "after": if they want to do something after the first place ("coffee and then a walk", "dinner and then drinks"): "coffee", "food", "drinks", "walk", "games" or "sport". Then preferences describe only the FIRST place, and you pick that. For a walk afterwards, pick a place that says "park ... min walk". Never name or promise a place for the second part: Spotly adds the nearest one under the card by itself. Otherwise "none".
 

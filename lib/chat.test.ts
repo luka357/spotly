@@ -6,6 +6,8 @@ import type { AiAnswer, AiInput, AiResult } from "./ai.ts";
 import { findAfterPlace, notARequestYet, runTurn, shortFacts, SHOW_ANOTHER_MESSAGE, type TurnMessage } from "./chat.ts";
 import { rankPlaces } from "./rules.ts";
 import { makePlace } from "./test-places.ts";
+import { distanceKm } from "./distance.ts";
+import { places as realPlaces } from "./places.ts";
 
 const places = [
   makePlace("work-cafe", { occasions: ["work"], vibe: "calm" }),
@@ -287,13 +289,17 @@ test("on a date with no activity, a 1-out-of-3 place is swapped for a better fit
     makePlace("calm-cafe", { kind: "cafe", vibe: "calm", occasions: ["date"] }),
     makePlace("park", { kind: "park", setting: "both", occasions: ["date", "relax"] }),
   ];
-  const run = (answer: Partial<AiAnswer>) =>
-    runTurn({ messages: hello, excludeIds: [], places: datePlaces, now, weather: null, ask: fakeAi(answer).ask });
+  const run = (answer: Partial<AiAnswer>, messages = hello) =>
+    runTurn({ messages, excludeIds: [], places: datePlaces, now, weather: null, ask: fakeAi(answer).ask });
 
   const plain = await run({ mainPick: { placeId: "park", why: "Green." }, alternatives: [] });
   assert.equal(plain.pick?.main.place.id, "calm-cafe");
-  const walk = await run({ preferences: { occasion: "date", activity: "walk" }, mainPick: { placeId: "park", why: "Green." }, alternatives: [] });
+  // The walk must be in their own words (lib/said-activity.ts): the AI saying "walk" alone isn't enough
+  const walkAnswer: Partial<AiAnswer> = { preferences: { occasion: "date", activity: "walk" }, mainPick: { placeId: "park", why: "Green." }, alternatives: [] };
+  const walk = await run(walkAnswer, [{ role: "user", text: "A walk on a date" }]);
   assert.equal(walk.pick?.main.place.id, "park");
+  const notSaid = await run(walkAnswer);
+  assert.equal(notSaid.pick?.main.place.id, "calm-cafe");
 });
 
 test("'coffee, then a walk': the nearest open park within 20 minutes, with a line in the user's language", async () => {
@@ -482,4 +488,55 @@ test("transport (step 7): the button decides the limit; Skip uses the taxi dista
   assert.deepEqual(await seen("taxi"), ["bus-date", "near-date", "taxi-date"]);
   assert.deepEqual(await seen(null), await seen("taxi")); // Skip
   assert.deepEqual(await seen("car"), ["bus-date", "car-date", "near-date", "taxi-date"]);
+});
+
+// ---------- An activity the user never said (the Luza case, 22 Nov) ----------
+// Real places, Sunday 20:40, on foot from a made-up point in Dighomi about 0.8 km from The Billiard Club LUZA
+// (not anyone's real location). Only 2 places are within walking distance there, both games places.
+const DIGHOMI = { lat: 41.785, lng: 44.76 };
+const sundayEvening = new Date("2026-11-22T20:40+04:00");
+const luzaAnswer = (activity: "games" | undefined): Partial<AiAnswer> => ({
+  preferences: { occasion: "date", lowBudget: true, activity },
+  mainPick: { placeId: "the-billiard-club-luza", why: "..." },
+  alternatives: [],
+  reply: "LUZA, then.",
+});
+const luzaTurn = (text: string, activity: "games" | undefined, from = DIGHOMI) =>
+  runTurn({
+    messages: [{ role: "user", text }], excludeIds: [], places: realPlaces, now: sundayEvening, weather: null,
+    ask: fakeAi(luzaAnswer(activity)).ask, reach: { from, transport: "foot" },
+  });
+
+test("the Luza case: an invented 'games' doesn't beat the date; the search widens and says it's farther", async () => {
+  const result = await luzaTurn("Cheap date idea", "games");
+  assert.notEqual(result.pick?.main.place.id, "the-billiard-club-luza");
+  assert.ok(result.pick?.main.place.occasions.includes("date"));
+  assert.ok(distanceKm(DIGHOMI, result.pick!.main.place) > 1.5);
+  assert.match(result.pick?.farther ?? "", /a bit farther/);
+});
+
+test("the user really says billiards on a date (English or Georgian): LUZA can pass", async () => {
+  for (const text of ["let's play billiards on a date", "ბილიარდზე წავიდეთ პაემანზე"]) {
+    const result = await luzaTurn(text, "games");
+    assert.equal(result.pick?.main.place.id, "the-billiard-club-luza", text);
+    assert.equal(result.pick?.farther, "", text);
+  }
+});
+
+test("many fitting places within reach: the AI's fitting date pick stays, nothing changes", async () => {
+  const result = await runTurn({
+    messages: [{ role: "user", text: "Cheap date idea" }], excludeIds: [], places: realPlaces, now: sundayEvening, weather: null,
+    ask: fakeAi({ preferences: { occasion: "date", lowBudget: true }, mainPick: { placeId: "cityhikers-specialty-coffee", why: "..." }, alternatives: [] }).ask,
+    reach: { from: FREEDOM_SQUARE, transport: "foot" },
+  });
+  assert.equal(result.pick?.main.place.id, "cityhikers-specialty-coffee");
+  assert.equal(result.pick?.farther, "");
+});
+
+test("the Luza case: the same input always gives the same answer", async () => {
+  const a = await luzaTurn("Cheap date idea", "games");
+  const b = await luzaTurn("Cheap date idea", "games");
+  assert.equal(a.pick?.main.place.id, b.pick?.main.place.id);
+  assert.deepEqual(a.pick?.alternatives.map((x) => x.place.id), b.pick?.alternatives.map((x) => x.place.id));
+  assert.equal(a.pick?.farther, b.pick?.farther);
 });
