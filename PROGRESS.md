@@ -2,6 +2,36 @@
 
 Newest entry at the top.
 
+## 2026-11-24 — Luza fix, option A: an activity counts only if the user said it
+- `lib/said-activity.ts` (new): `saidActivity(text, activity)`. English words must START a word ("walk", not
+  "sidewalk"); Georgian stems (Georgian or Latin letters) may sit inside a word, because Georgian verbs add letters
+  before and after (ვი+თამაშ+ოთ, ბილიარდ+ზე). Look-alikes are taken out first: parking, walking distance, პარკინგ.
+  Games words now include pool (only "play pool", "pool table"..., never "swimming pool"), ping pong, table tennis,
+  foosball. Left out (not sure of the spelling people use): Georgian foosball, Latin-letter coffee (kava/yava),
+  Latin-letter football.
+- `lib/chat.ts`: before the final check, the AI's activity is dropped unless the user's own words in the
+  conversation (or what Spotly heard) name it. Then the occasion applies again, and the final check widens
+  (×1.5, ×2, then the closest fitting place) as before, with the "farther" line. Scoring and tie-breakers unchanged.
+- `lib/ai.ts`: one prompt line, "Only write an activity if the user said it."
+- Tests (fake AI, real places): the Luza case (Dighomi point, on foot, invented "games") → not LUZA, widened,
+  "farther" line; "let's play billiards on a date" (and Georgian) → LUZA passes; Freedom Square → nothing changes;
+  same input → same answer. One old test faked a "walk" the user never said: it now says it. 166 tests pass.
+- Supabase (counts only, no messages printed): 48 friends' messages with text: 12 in Georgian letters, 0 in Latin-letter
+  Georgian, 36 English. The list finds an activity word in 4 (coffee 3, walk 1). Misses can't be counted: the AI's
+  activity isn't stored.
+- Real AI (`scripts/activity-count.ts`, Dighomi on foot, 10 runs of 3 requests, about 70 lite calls):
+
+| | old prompt and code | new prompt and code |
+|---|---|---|
+| AI invented an activity (answers that came back) | 8 of 27 | 3 of 25 |
+| … "Cheap date idea" | 4 of 9 | 2 of 7 |
+| … friends request | 4 of 9 | 0 of 9 |
+| LUZA as the final date answer | **4 of 9** | **0 of 7** |
+
+  The prompt line helps, but alone it isn't enough (still 3 inventions); the word check catches them. Dates now end
+  at Lisi Lake Green Zone (about 5 km, with the "farther" line), as the old code did whenever the AI didn't invent
+  "games". 8 answers were "busy" (both runs at once): not counted.
+
 ## 2026-11-23 — Retest extras: foot runs, variety test, objective checks (scripts only, no product code)
 - Gemini limit checked first in AI Studio (Rate Limit, 1 day): lite models 0 of 500 used today. About 100 lite calls used.
 - **Why new-freedom had 3 answers without a place:** all 3 were the AI asking (request 10 "is there an event soon?",

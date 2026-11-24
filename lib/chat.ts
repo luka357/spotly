@@ -5,6 +5,7 @@ import { describeEvent, eventToday, type PlaceEvent } from "./events.ts";
 import { afterLine, fartherLine, isEnglish, pickLine, replyNamesOtherPlace, spotlyText, spotlyTextIn, type TextKey } from "./language.ts";
 import type { Place } from "./places.ts";
 import { widenedKm, withinReach, type Reach } from "./reach.ts";
+import { saidActivity } from "./said-activity.ts";
 import {
   bestForOccasion,
   fitsActivity,
@@ -176,6 +177,12 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
     const leadIn = answer.reply.includes("?") ? say("leadIn", userText) : answer.reply;
     return withHeard({ reply: leadIn, question: answer.followUpQuestion });
   }
+
+  // An activity the user never said (the Luza case: "games" on a "cheap date idea") doesn't beat the occasion:
+  // keep it only when their own words in this conversation name it (lib/said-activity.ts)
+  const activity = answer.preferences.activity;
+  const everythingSaid = [...input.messages.filter((m) => m.role === "user").map((m) => m.text), answer.heard].join(" \n ");
+  if (activity && !saidActivity(everythingSaid, activity)) answer.preferences = { ...answer.preferences, activity: undefined };
 
   // 3. A pick, checked by our rules
   const pick = checkPick(answer, possible, input.excludeIds, conditions, userText, { lastPick, shownIds: input.shownIds, reach: input.reach, allPossible, recent });

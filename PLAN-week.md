@@ -35,12 +35,14 @@ Rules for the work:
 - [x] 7. Transport buttons with Skip (UI).
 - [x] 8. Variety: the browser (localStorage) remembers the last 5 main places and sends them with each message. The code skips them, unless nothing else fits. Nothing is stored on the server. It must work with ?notrack=1.
 - [x] 9. Retest: the AI answers differently each time (found on 19 Nov: 7 of 15 picks changed with no change in the request). So run the 15 requests 3 times with the old code and 3 times with the new code. Count only differences that show up in all runs, or count how often each place appears. If a request fails because the model is busy, run it again. Write the results in PROGRESS.md.
+- [x] 11. Luza fix, option A (24 Nov): keep the AI's activity only when the user's own words name it (lib/said-activity.ts, English, Georgian, Latin-letter Georgian), plus one prompt line "Only write an activity if the user said it." The final check then widens to find a place that fits the occasion (no new code needed there).
 
 ## Stretch (only if time is left)
 - [ ] 10. Add about 40 new places to data/places.json, in batches of 10. For each place: all the same fields as the current places (kind, occasions, vibe, setting, view, dirtPath, goodInEvening, lat, lng, mapsUrl, hours, price, amenities), and the new yes/no tags. After each batch: check the file is valid, check every pin on the map, and run the retest again.
 - Note: the AI gets up to 60 places per request today. With about 100 places, the code must filter first (the layers above do this), so the AI still sees at most 60.
 
 ## Later (not this week)
+- Luza follow-up (24 Nov): on foot in Dighomi, a date at 20:40 widens to Lisi Lake Green Zone (a park, about 5 km), past the ×2 step. Is a dark park 5 km away a good date answer? Decide the fallback separately (not changed in the Luza fix).
 - Retest (22 Nov): from Saburtalo with Skip (taxi, 7 km) no main pick was within walking distance. Decide: a smaller Skip distance, or ask the transport before the first answer.
 - One Gemini call hung for 35 min in the retest (after a timeout). Check the timeout in lib/ai.ts (AbortSignal.any + AbortSignal.timeout) and add a hard limit per answer.
 - Check the Gemini free limits (requests and tokens).
