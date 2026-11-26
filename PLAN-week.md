@@ -44,6 +44,7 @@ Rules for the work:
 
 ## Later (not this week)
 - Luza follow-up (24 Nov): on foot in Dighomi, a date at 20:40 widens to Lisi Lake Green Zone (a park, about 5 km), past the ×2 step. Is a park 5 km away a good date answer? Not fixed by the ×1.5 margin (26 Nov): it is the only date place within 8.9 km.
+- Check the Lisi Lake path lighting with a second source (Luka saw it lit in the evening, 26 Nov; one source only, so not in places.json yet).
 - Retest (22 Nov): from Saburtalo with Skip (taxi, 7 km) no main pick was within walking distance. Decide: a smaller Skip distance, or ask the transport before the first answer.
 - One Gemini call hung for 35 min in the retest (after a timeout). Check the timeout in lib/ai.ts (AbortSignal.any + AbortSignal.timeout) and add a hard limit per answer.
 - Check the Gemini free limits (requests and tokens).
