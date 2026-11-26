@@ -3,8 +3,8 @@
 Newest entry at the top.
 
 ## 2026-11-26 — Lisi Lake: one honest downside
-- `data/places.json`, `lisi-lake-green-zone` cons: added "Very quiet late at night; plan a taxi back". Source: Luka's
-  own check (26 Nov). English only, like every other con in the file.
+- `data/places.json`, `lisi-lake-green-zone` cons: added "Very quiet late at night; plan a taxi back". Source: from a Google summary, read by Luka on 26 Nov, one source, not verified on site
+  (the summary cited Tripadvisor and other pages). English only, like every other con in the file.
 - Not added: "the path is lit in the evening" (one source only). In PLAN-week "Later": check it with a second source.
 
 ## 2026-11-26 — The Zeche case: past ×2, the best fit near the closest place, and the real distance
@@ -32,7 +32,7 @@ Newest entry at the top.
   ×1.5: always 2 alternatives at this step (the old code gave none). ×2 also fixes the Lisi Lake case, but sends
   people twice as far as the closest place; not chosen.
 - Not fixed: the Lisi Lake case. A dark park at 5.9 km is the only date place within 8.9 km, so it stays (see Later).
-- Dropped (26 Nov): the idea "after dark, a park doesn't count as a date place". "Dark" was my assumption, not data: Lisi Lake has goodInEvening true, and Luka checked that its path is lit in the evening and good for a late walk. It can feel isolated late at night, so people should plan a taxi back.
+- Dropped (26 Nov): the idea "after dark, a park doesn't count as a date place". "Dark" was my assumption, not data: Lisi Lake has goodInEvening true, and a source says its path is lit in the evening and good for a late walk, but it can feel isolated late at night, so people should plan a taxi back (from a Google summary, read by Luka on 26 Nov, one source, not verified on site).
 - Tests: reach (best fit beyond the closest, tie-breakers), wording (foot / bus / Skip, Georgian), the Zeche case with
   real places. 170 tests pass.
 
