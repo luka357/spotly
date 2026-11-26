@@ -43,7 +43,7 @@ Rules for the work:
 - Note: the AI gets up to 60 places per request today. With about 100 places, the code must filter first (the layers above do this), so the AI still sees at most 60.
 
 ## Later (not this week)
-- Luza follow-up (24 Nov): on foot in Dighomi, a date at 20:40 widens to Lisi Lake Green Zone (a park, about 5 km), past the ×2 step. Is a dark park 5 km away a good date answer? Not fixed by the ×1.5 margin (26 Nov): it is the only date place within 8.9 km. Idea (not built): after dark, a park or viewpoint doesn't count as a date place unless the user asked for a walk.
+- Luza follow-up (24 Nov): on foot in Dighomi, a date at 20:40 widens to Lisi Lake Green Zone (a park, about 5 km), past the ×2 step. Is a park 5 km away a good date answer? Not fixed by the ×1.5 margin (26 Nov): it is the only date place within 8.9 km.
 - Retest (22 Nov): from Saburtalo with Skip (taxi, 7 km) no main pick was within walking distance. Decide: a smaller Skip distance, or ask the transport before the first answer.
 - One Gemini call hung for 35 min in the retest (after a timeout). Check the timeout in lib/ai.ts (AbortSignal.any + AbortSignal.timeout) and add a hard limit per answer.
 - Check the Gemini free limits (requests and tokens).
