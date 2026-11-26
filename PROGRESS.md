@@ -2,6 +2,11 @@
 
 Newest entry at the top.
 
+## 2026-11-26 — Lisi Lake: one honest downside
+- `data/places.json`, `lisi-lake-green-zone` cons: added "Very quiet late at night; plan a taxi back". Source: Luka's
+  own check (26 Nov). English only, like every other con in the file.
+- Not added: "the path is lit in the evening" (one source only). In PLAN-week "Later": check it with a second source.
+
 ## 2026-11-26 — The Zeche case: past ×2, the best fit near the closest place, and the real distance
 - The case: "dinner date nice view", on foot, Didi Dighomi. Only LUZA is within 1.5 km, nothing for a dinner date within
   3 km, so the old last step took the single closest place: Zeche, 9.2 km, a lively hangout with no view (date score
