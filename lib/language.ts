@@ -1,3 +1,5 @@
+import type { Transport } from "./transport.ts";
+
 // Small helper shared by lib/ai.ts (the prompt) and lib/chat.ts (texts we write ourselves).
 
 const GEORGIAN = /[\u10A0-\u10FF]/;
@@ -127,11 +129,13 @@ export function afterLine(name: string, minutes: number, userText: string): stri
 /**
  * The line when nothing was within the user's distance limit and we widened it (lib/reach.ts). Written by us,
  * not the AI. Both languages here, so they're easy to read and fix. km = straight line, rounded to 0.1.
+ * The real distance, never "a bit farther" (it can be 9 km: the Zeche case, 26 Nov). On foot: a taxi or a bus.
  */
-export function fartherLine(km: number, userText: string): string {
+export function fartherLine(km: number, userText: string, transport: Transport | null = null): string {
+  const onFoot = transport === "foot";
   return isMainlyGeorgian(userText)
-    ? `ასე ახლოს ვერაფერი ვიპოვე, ეს ცოტა შორსაა (დაახლოებით ${km} კმ პირდაპირი ხაზით).`
-    : `Nothing that close; this one is a bit farther (about ${km} km in a straight line).`;
+    ? `ასე ახლოს ვერაფერი ვიპოვე, ეს დაახლოებით ${km} კმ-შია პირდაპირი ხაზით${onFoot ? ", ამიტომ ტაქსით ან ავტობუსით წასვლა ჯობია" : ""}.`
+    : `Nothing that close; this one is about ${km} km away in a straight line${onFoot ? ", so a taxi or a bus may be easier" : ""}.`;
 }
 
 /** Spotly's line when the user goes back to the place shown before ("Back to ..." under the card). */

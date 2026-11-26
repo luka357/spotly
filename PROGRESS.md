@@ -2,6 +2,34 @@
 
 Newest entry at the top.
 
+## 2026-11-26 — The Zeche case: past ×2, the best fit near the closest place, and the real distance
+- The case: "dinner date nice view", on foot, Didi Dighomi. Only LUZA is within 1.5 km, nothing for a dinner date within
+  3 km, so the old last step took the single closest place: Zeche, 9.2 km, a lively hangout with no view (date score
+  1 of 3), and no alternatives. Five date places with a view and food (score 14 vs 7) were only 2–4 km farther.
+- `lib/reach.ts`: past ×2, everything up to the closest place's distance × `FAR_MARGIN` (1.5), best score first, same
+  tie-breakers. Note: at this step all places fall in one distance band, so equal scores go by rating.
+  This also runs for the AI's list when nothing open is within ×2, so the AI then sees more than one place.
+- `lib/language.ts` `fartherLine`: the real distance, never "a bit farther". On foot it adds "so a taxi or a bus may
+  be easier" / "ამიტომ ტაქსით ან ავტობუსით წასვლა ჯობია". Bus, taxi, car or Skip: only the distance.
+- Margin chosen with a fake AI (fixed wishes, no AI calls): the 3 cases plus 12 saved requests from 5 points
+  (Didi Dighomi, Dighomi, Saburtalo, Vera, Freedom Sq.) × foot / bus / Skip, 183 turns. 163 are the same for every
+  margin (Saburtalo, Vera and Freedom never reach this step). The changes:
+
+| Request (on foot) | Old | ×1.25 | ×1.5 (chosen) | ×2 |
+|---|---|---|---|---|
+| Zeche case, Didi Dighomi | Zeche 9.2 | Rolling Stone 11.0 | See360 12.8 | Rolling Stone 11.0 |
+| Lisi Lake case (date, no food) | Lisi Lake 5.9 | Lisi Lake 5.9 | Lisi Lake 5.9 | CITYHIKERS 11.5 |
+| Luza case, Dighomi | Lisi Lake 5.0 | Lisi Lake 5.0 | Lisi Lake 5.0 | CITYHIKERS 10.0 |
+| Late drinks, Didi Dighomi | Beer Time 7.8 | ISHVI 8.7 | ISHVI 8.7 | ISHVI 8.7 |
+| Warm café, Dighomi | Coffee Lab 6.6 (no alts) | Coffee Lab 6.6 | Lui Coffee 8.4 | Lui Coffee 8.4 |
+| Quiet work, Dighomi | Coffee Lab 6.6 (no alts) | Coffee Lab 6.6 (1 alt) | Cafe Mziuri 8.3 | Cafe Mziuri 8.3 |
+
+  ×1.5: always 2 alternatives at this step (the old code gave none). ×2 also fixes the Lisi Lake case, but sends
+  people twice as far as the closest place; not chosen.
+- Not fixed: the Lisi Lake case. A dark park at 5.9 km is the only date place within 8.9 km, so it stays (see Later).
+- Tests: reach (best fit beyond the closest, tie-breakers), wording (foot / bus / Skip, Georgian), the Zeche case with
+  real places. 170 tests pass.
+
 ## 2026-11-24 — Luza fix, option A: an activity counts only if the user said it
 - `lib/said-activity.ts` (new): `saidActivity(text, activity)`. English words must START a word ("walk", not
   "sidewalk"); Georgian stems (Georgian or Latin letters) may sit inside a word, because Georgian verbs add letters

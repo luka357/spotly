@@ -199,7 +199,7 @@ export async function runTurn(input: TurnInput): Promise<ChatReply> {
   for (const alternative of pick.alternatives) alternative.event = eventOf(alternative.place);
   // Nothing was within the distance limit, so we went a bit farther: say so, with the distance (our own line)
   const km = widenedKm(pick.main.place, input.reach);
-  pick.farther = km === null ? "" : fartherLine(km, userText);
+  pick.farther = km === null ? "" : fartherLine(km, userText, input.reach?.transport ?? null);
   return withHeard({ reply: freshLine(reply, input.messages, userText), pick });
 }
 
