@@ -412,9 +412,20 @@ test("nothing within the limit: widened, and our own line says how far (English 
   const ask = fakeAi({ mainPick: { placeId: "date-2km", why: "..." }, alternatives: [] }).ask;
   const en = await runTurn({ messages: hello, excludeIds: [], places: around, now, weather: null, ask, reach: onFoot });
   assert.equal(en.pick?.main.place.id, "date-2km");
-  assert.equal(en.pick?.farther, "Nothing that close; this one is a bit farther (about 2 km in a straight line).");
+  assert.equal(en.pick?.farther, "Nothing that close; this one is about 2 km away in a straight line, so a taxi or a bus may be easier.");
   const ka = await runTurn({ messages: [{ role: "user", text: "პაემნისთვის სადმე" }], excludeIds: [], places: around, now, weather: null, ask, reach: onFoot });
-  assert.match(ka.pick?.farther ?? "", /დაახლოებით 2 კმ/);
+  assert.equal(ka.pick?.farther, "ასე ახლოს ვერაფერი ვიპოვე, ეს დაახლოებით 2 კმ-შია პირდაპირი ხაზით, ამიტომ ტაქსით ან ავტობუსით წასვლა ჯობია.");
+});
+
+test("the farther line: the real distance, never 'a bit'; a taxi or bus only for someone on foot", async () => {
+  const around = [makePlace("date-9km", { occasions: ["date"], ...north(9) })];
+  const ask = fakeAi({ mainPick: { placeId: "date-9km", why: "..." }, alternatives: [] }).ask;
+  const by = (transport: "foot" | "bus" | null) =>
+    runTurn({ messages: hello, excludeIds: [], places: around, now, weather: null, ask, reach: { from: FREEDOM_SQUARE, transport } });
+  assert.equal((await by("foot")).pick?.farther, "Nothing that close; this one is about 9 km away in a straight line, so a taxi or a bus may be easier.");
+  assert.equal((await by("bus")).pick?.farther, "Nothing that close; this one is about 9 km away in a straight line.");
+  assert.equal((await by(null)).pick?.farther, "Nothing that close; this one is about 9 km away in a straight line."); // Skip = taxi
+  for (const transport of ["foot", "bus", null] as const) assert.doesNotMatch((await by(transport)).pick?.farther ?? "", /a bit/);
 });
 
 test("no location: no distance filter, no line (same as before)", async () => {
@@ -512,7 +523,7 @@ test("the Luza case: an invented 'games' doesn't beat the date; the search widen
   assert.notEqual(result.pick?.main.place.id, "the-billiard-club-luza");
   assert.ok(result.pick?.main.place.occasions.includes("date"));
   assert.ok(distanceKm(DIGHOMI, result.pick!.main.place) > 1.5);
-  assert.match(result.pick?.farther ?? "", /a bit farther/);
+  assert.match(result.pick?.farther ?? "", /km away in a straight line, so a taxi or a bus/);
 });
 
 test("the user really says billiards on a date (English or Georgian): LUZA can pass", async () => {
@@ -539,4 +550,22 @@ test("the Luza case: the same input always gives the same answer", async () => {
   assert.equal(a.pick?.main.place.id, b.pick?.main.place.id);
   assert.deepEqual(a.pick?.alternatives.map((x) => x.place.id), b.pick?.alternatives.map((x) => x.place.id));
   assert.equal(a.pick?.farther, b.pick?.farther);
+});
+
+// ---------- The Zeche case (26 Nov) ----------
+// "dinner date nice view" on foot from a made-up point in Didi Dighomi (not anyone's real location), Wednesday 20:00.
+// Nothing for a dinner date within 3 km; before, the closest one won: Zeche, a lively hangout with no view, 9.2 km.
+test("the Zeche case: past ×2, a date place with a view a bit farther beats the closest weak one", async () => {
+  const DIDI_DIGHOMI = { lat: 41.795, lng: 44.745 };
+  const ask = fakeAi({ preferences: { occasion: "date", wantsFood: true, wantsView: true }, mainPick: null, alternatives: [] }).ask;
+  const result = await runTurn({
+    messages: [{ role: "user", text: "dinner date nice view" }], excludeIds: [], places: realPlaces,
+    now: new Date("2026-11-26T20:00+04:00"), weather: null, ask, reach: { from: DIDI_DIGHOMI, transport: "foot" },
+  });
+  const main = result.pick!.main.place;
+  assert.notEqual(main.id, "zeche");
+  assert.ok(main.view && main.occasions.includes("date"), main.id);
+  assert.ok(distanceKm(DIDI_DIGHOMI, main) <= 9.2 * 1.5, main.id);
+  assert.equal(result.pick!.alternatives.length, 2); // before: none (only one place was left)
+  assert.match(result.pick!.farther, /km away in a straight line, so a taxi or a bus may be easier/);
 });
