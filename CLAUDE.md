@@ -9,7 +9,8 @@
 
 ## Who you work with
 - Luka, a first-year IT student, solo developer. New to React, Next.js and TypeScript, learning as he builds.
-- **Talk to him in Georgian.** Code, comments, commit messages and file names stay in English.
+- **Talk to him in simple English** (short sentences, plain words; changed from Georgian on 2026-12-12, his wish).
+  Code, comments, commit messages and file names stay in English.
 - He wants to learn the terminal: when he must run a command, show it and explain each part.
 - Prefer simple, readable code over clever code. Ask before adding a library or making a big structural change.
 - **Zero budget.** Everything must be free (free tiers only, no paid APIs, no card on file). If something would cost money, say so and offer a free option.
