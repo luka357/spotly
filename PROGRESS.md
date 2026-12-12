@@ -2,6 +2,50 @@
 
 Newest entry at the top.
 
+## 2026-12-12 — Good to know as a practical tip: step 1 of 4 done (branch `feature/goodtoknow-rules`, not merged)
+Stopped here because this Mac goes back to its owner. Pick up on this branch.
+
+**Why (8 Dec):** a check of the 15 real requests (`scripts/check-prices-times.ts`, lite models, Friday 20:30) found
+no wrong price or time in any "why", but goodToKnow broke lines 448–449 of the prompt in `lib/ai.ts`. It was filled in
+9 of 15 answers and copied cons word for word: money (See360 "100 lari", Stamba "not cheap"), service, wheelchair access.
+Reasons: the AI sees every con labeled as a downside, the schema requires the field, the "don't count" list is easy to
+skip, and no code checks goodToKnow.
+
+**Decided with Luka (8 Dec):** goodToKnow becomes one practical tip from the place's own data, filled on almost every
+card. Booking is allowed, and "fills up fast" counts as a tip (come early or book). Never money (the card shows the
+price), service, parking, cleaning, wheelchair access or quality complaints, unless the user asked.
+
+**Done (step 1):** `lib/tips.ts` `tipFacts(place, { now, closesInMinutes, rainedInLast48h })`: practical cons (allow
+list), "takes reservations", closing soon (the same 120 min the AI already gets), muddy path after rain. 42 of 60
+places have a tip. `lib/tips.test.ts`: 9 tests, 179 in total pass. Not used by the AI yet.
+
+**Next steps:**
+- Step 2: add `tips: ...` to each place line (`describeCandidate`, `lib/ai.ts`); rewrite line 449: goodToKnow = one
+  tip from "tips" only, in the user's language, "" only if there are none, never money.
+- Step 3: a code check that empties goodToKnow if it talks about money, service, crowds, parking, cleaning or
+  wheelchair access (English and Georgian words) and the user didn't. Booking words stay allowed. Numbers and times
+  must be in that place's tips.
+- Step 4: retest with `scripts/check-prices-times.ts` (about 15 lite calls). Goal: a tip on about 12 or more of 15
+  cards, 0 bad ones. Then `npm test`, tick, merge.
+- Add the Good to know rule to CLAUDE.md (Luka asked for it, 8 Dec).
+- Open question: many cafes only get "takes reservations". Keep it, or drop it as filler?
+
+**Known gap:** when our rules replace the AI's pick, the card has no goodToKnow, because only the AI writes the tip in
+the user's language. Left as is for now (Luka, 8 Dec).
+
+**Expo app research (29 Nov, read only, nothing built):**
+- The API routes have no CORS or origin check. A native app in Expo Go can call the Vercel URL directly
+  (CORS only applies in browsers).
+- The server keeps no chat: the app must send the whole conversation, plus `shownIds`, `lastPickId`, `excludeIds`,
+  `recentIds` (AsyncStorage), location (`expo-location`, memory only) and transport.
+- When the Gemini daily limit is used up, `/api/chat` still returns 200 with the "used up today's free answers" text;
+  `/api/speak` and `/api/transcribe` return 503.
+- Voice: `expo-audio` (record with `RecordingPresets.HIGH_QUALITY` = m4a; play the WAV from `/api/speak`) and
+  `expo-file-system` (`File.base64()`); both work in Expo Go. `expo-av` is deprecated. Live captions probably need a
+  development build, so record first, then `/api/transcribe`.
+- Plan in 4 steps: typed chat → pick cards → location and transport → voice. Decide first with Guja why an app and not
+  a PWA (see PLAN-week "Later").
+
 ## 2026-11-26 — Lisi Lake: one honest downside
 - `data/places.json`, `lisi-lake-green-zone` cons: added "Very quiet late at night; plan a taxi back". Source: from a Google summary, read by Luka on 26 Nov, one source, not verified on site
   (the summary cited Tripadvisor and other pages). English only, like every other con in the file.
